@@ -346,7 +346,8 @@ export default async function ({ test, assert, ajuda }) {
       do {
         const r = await get(`/api/admin/nps/comentarios?periodo=30&limite=10${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ""}`, H);
         assert.equal(r.status, 200, r.text);
-        assert.equal(r.json.totais.todos, 26);
+        // Página 1: 26; depois entra 1 resposta nova (mais recente que o cursor) e o total do recorte vira 27.
+        assert.equal(r.json.totais.todos, paginas === 0 ? 26 : 27);
         vistos.push(...r.json.itens.map((i) => i.id));
         cursor = r.json.proximo;
         paginas++;
@@ -361,6 +362,66 @@ export default async function ({ test, assert, ajuda }) {
       assert.equal(inv.json.code, "INVALID_CURSOR");
       const lim = await get("/api/admin/nps/comentarios?limite=500", H);
       assert.equal(lim.json.itens.length, 20, "limite até 20");
+    });
+
+    // ------------------------------- G4.4 -------------------------------
+    await test("CA31 (NPS, RNF1): com 10.000 respostas, API4 devolve cards, série, tabela por profissional e comentários numa ida, bem abaixo de 2 s", async () => {
+      const c = await novaClinica("CA31");
+      const profs = Array.from({ length: 8 }, (_, i) => c.prof(`Dr. Carga ${i}`));
+      const servs = Array.from({ length: 5 }, (_, i) => c.serv(`Serviço ${i}`));
+      const pacs = Array.from({ length: 500 }, (_, i) => c.paciente(`Paciente ${i} Carga`));
+      const db = ctx.db;
+      const t0 = Date.now();
+      db.exec("BEGIN");
+      try {
+        for (let i = 0; i < 10_000; i++) {
+          c.resposta({
+            nota: i % 11,
+            prof: profs[i % 8],
+            serv: servs[i % 5],
+            paciente: pacs[i % 500],
+            em: haDias(i % 180, (i % 600) / 60),
+            comentario: i % 3 ? null : `Comentário ${i}`,
+          });
+        }
+        db.exec("COMMIT");
+      } catch (err) {
+        db.exec("ROLLBACK");
+        throw err;
+      }
+      const massaMs = Date.now() - t0;
+      assert.equal(db.prepare("SELECT COUNT(*) AS n FROM nps_responses WHERE clinic_id = ?").get(c.clinicId).n, 10_000);
+      const H = await c.usuario("gestao");
+      const tempos = [];
+      let ultimo = null;
+      for (let k = 0; k < 3; k++) {
+        const a = performance.now();
+        ultimo = await get("/api/admin/nps/painel?periodo=30", H);
+        tempos.push(performance.now() - a);
+        assert.equal(ultimo.status, 200, ultimo.text);
+      }
+      const p = ultimo.json;
+      assert.ok(p.nps.respostas > 1000, "período padrão com milhares de respostas");
+      assert.equal(p.serie6Meses.length, 6);
+      assert.equal(p.porProfissional.length, 8);
+      assert.equal(p.comentarios.itens.length, 20);
+      assert.ok(p.comentarios.proximo);
+      const mediana = [...tempos].sort((x, y) => x - y)[1];
+      const pagina2 = performance.now();
+      const r2 = await get(`/api/admin/nps/comentarios?periodo=30&cursor=${encodeURIComponent(p.comentarios.proximo)}`, H);
+      const tPagina2 = performance.now() - pagina2;
+      assert.equal(r2.status, 200);
+      console.log(`    CA31: massa ${massaMs} ms; API4 ${tempos.map((x) => x.toFixed(0)).join("/")} ms (mediana ${mediana.toFixed(0)}); API5 página 2 ${tPagina2.toFixed(0)} ms`);
+      // Orçamento do back-end dentro dos 2 s da RNF1: 500 ms por chamada, o resto fica para a tela.
+      assert.ok(mediana < 500, `API4 em ${mediana.toFixed(0)} ms`);
+      assert.ok(tPagina2 < 500, `API5 em ${tPagina2.toFixed(0)} ms`);
+      // As consultas usam os índices do esquema (sem varredura da tabela).
+      const plano = db
+        .prepare("EXPLAIN QUERY PLAN SELECT COUNT(*) FROM nps_responses r WHERE r.clinic_id = ? AND r.respondida_em >= ? AND r.respondida_em < ?")
+        .all(c.clinicId, haDias(30), haDias(0))
+        .map((x) => x.detail)
+        .join(" ");
+      assert.match(plano, /idx_nps_responses_clinic_respondida/);
     });
   } finally {
     await ctx.fechar();
