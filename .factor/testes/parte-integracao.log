@@ -1,0 +1,511 @@
+commit=9761d5e2a3ca774b9ce18424867704484ce5d775
+
+> pulso@1.0.0 build
+> vite build
+
+vite v6.4.6 building for production...
+transforming...
+✓ 1793 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                          0.73 kB │ gzip:   0.45 kB
+dist/assets/ibm-plex-mono-vietnamese-500-normal-C8zxqsMH.woff            5.62 kB
+dist/assets/ibm-plex-mono-vietnamese-400-normal-DDuiU_S-.woff            5.62 kB
+dist/assets/ibm-plex-mono-vietnamese-700-normal-Bs14ezHR.woff            5.64 kB
+dist/assets/ibm-plex-mono-vietnamese-600-normal-iLQfcSjf.woff            5.71 kB
+dist/assets/ibm-plex-mono-cyrillic-ext-700-normal-CtgKGIh5.woff          5.75 kB
+dist/assets/ibm-plex-mono-cyrillic-ext-500-normal-BIfNGwUT.woff          5.77 kB
+dist/assets/ibm-plex-mono-cyrillic-ext-600-normal-9HEixskS.woff          5.79 kB
+dist/assets/ibm-plex-mono-cyrillic-ext-400-normal-DMdlQ8Kv.woff          5.82 kB
+dist/assets/ibm-plex-mono-vietnamese-400-normal-BulugwFq.woff2           5.87 kB
+dist/assets/ibm-plex-mono-vietnamese-500-normal-DZ4AoWbu.woff2           6.04 kB
+dist/assets/ibm-plex-mono-vietnamese-700-normal-apsD3J7v.woff2           6.07 kB
+dist/assets/ibm-plex-mono-cyrillic-ext-400-normal-xuaO2J-f.woff2         6.91 kB
+dist/assets/ibm-plex-mono-vietnamese-600-normal-D2EvbN8M.woff2           6.93 kB
+dist/assets/ibm-plex-mono-cyrillic-ext-500-normal-BqneJy0T.woff2         6.97 kB
+dist/assets/ibm-plex-mono-cyrillic-ext-700-normal-BDQ-w_bc.woff2         7.18 kB
+dist/assets/ibm-plex-mono-cyrillic-400-normal-CEL4l2ZJ.woff              7.20 kB
+dist/assets/ibm-plex-mono-cyrillic-500-normal-Ael50iVv.woff              7.21 kB
+dist/assets/ibm-plex-mono-cyrillic-600-normal-fLZuRloM.woff              7.27 kB
+dist/assets/ibm-plex-mono-cyrillic-700-normal-O_YjL27c.woff              7.28 kB
+dist/assets/ibm-plex-mono-cyrillic-ext-600-normal-V-xxqcpd.woff2         7.69 kB
+dist/assets/plus-jakarta-sans-vietnamese-wght-normal-qRpaaN48.woff2      8.35 kB
+dist/assets/ibm-plex-mono-cyrillic-400-normal-BSMlKf0J.woff2             8.36 kB
+dist/assets/ibm-plex-mono-cyrillic-500-normal-Bq9vWWag.woff2             8.46 kB
+dist/assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2                8.52 kB
+dist/assets/ibm-plex-mono-cyrillic-700-normal-Bp80XfeI.woff2             8.68 kB
+dist/assets/ibm-plex-mono-cyrillic-600-normal-CTOM6hUh.woff2             9.35 kB
+dist/assets/manrope-greek-wght-normal-DL7QRZyv.woff2                     9.44 kB
+dist/assets/ibm-plex-mono-latin-ext-700-normal-Cwsjk1Jb.woff            11.65 kB
+dist/assets/ibm-plex-mono-latin-ext-400-normal-D3D2R8hC.woff            11.77 kB
+dist/assets/ibm-plex-mono-latin-ext-500-normal-CZ70TYgx.woff            11.77 kB
+dist/assets/ibm-plex-mono-latin-ext-600-normal-DmB0ttJJ.woff            11.83 kB
+dist/assets/ibm-plex-mono-latin-400-normal-CvHOgSBP.woff                13.14 kB
+dist/assets/ibm-plex-mono-latin-500-normal-CB9ihrfo.woff                13.16 kB
+dist/assets/ibm-plex-mono-latin-600-normal-DWFSQ4vo.woff                13.21 kB
+dist/assets/ibm-plex-mono-latin-700-normal-CNHXzs6v.woff                13.21 kB
+dist/assets/ibm-plex-mono-latin-ext-400-normal-BmRBH3aV.woff2           13.35 kB
+dist/assets/ibm-plex-mono-latin-ext-700-normal-Dhimjc7-.woff2           13.38 kB
+dist/assets/ibm-plex-mono-latin-ext-500-normal-CAhNIIs5.woff2           13.43 kB
+dist/assets/ibm-plex-mono-latin-ext-600-normal-D38SheWl.woff2           14.33 kB
+dist/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2                 14.50 kB
+dist/assets/ibm-plex-mono-latin-400-normal-DMJ8VG8y.woff2               14.71 kB
+dist/assets/ibm-plex-mono-latin-500-normal-DSY6xOcd.woff2               14.89 kB
+dist/assets/ibm-plex-mono-latin-700-normal-7sUh57Bg.woff2               14.91 kB
+dist/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2                15.12 kB
+dist/assets/ibm-plex-mono-latin-600-normal-BgSNZQsw.woff2               15.62 kB
+dist/assets/plus-jakarta-sans-latin-ext-wght-normal-DmpS2jIq.woff2      21.73 kB
+dist/assets/manrope-latin-wght-normal-DHIcAJRg.woff2                    24.84 kB
+dist/assets/plus-jakarta-sans-latin-wght-normal-eXO_dkmS.woff2          27.35 kB
+dist/assets/Paginacao-CyEkFduc.css                                       1.31 kB │ gzip:   0.58 kB
+dist/assets/FormaPagamento-CAjUqpy5.css                                  2.41 kB │ gzip:   0.95 kB
+dist/assets/AdminSiteStudio-OgRZ5A8r.css                                 2.92 kB │ gzip:   0.89 kB
+dist/assets/AdminRelatorios-DQh5sLGg.css                                 3.19 kB │ gzip:   0.97 kB
+dist/assets/AdminSusRadar-bfV0AnGd.css                                   3.42 kB │ gzip:   1.07 kB
+dist/assets/ConsultaSus-DDSI5Lsl.css                                     3.60 kB │ gzip:   1.01 kB
+dist/assets/AdminContratos-CuaeUKbS.css                                  3.63 kB │ gzip:   1.07 kB
+dist/assets/AdminConversas-DA9dIkNJ.css                                  3.67 kB │ gzip:   1.16 kB
+dist/assets/AdminDashboard-DJlN0aaH.css                                  3.81 kB │ gzip:   1.10 kB
+dist/assets/AdminPedagio-CZBzUVsH.css                                    4.67 kB │ gzip:   1.62 kB
+dist/assets/AdminRadar-Dz2Eo5PS.css                                      4.82 kB │ gzip:   1.36 kB
+dist/assets/AdminConexoes-eHR0vU0D.css                                   5.00 kB │ gzip:   1.47 kB
+dist/assets/AdminAtendimentos-DdLXDg0x.css                               5.34 kB │ gzip:   1.66 kB
+dist/assets/PesquisaNps-BnhcCb36.css                                     5.93 kB │ gzip:   1.62 kB
+dist/assets/nps-painel-gM1dBwUK.css                                      6.25 kB │ gzip:   1.63 kB
+dist/assets/MeuPerfil-DisRMY4_.css                                       6.51 kB │ gzip:   1.76 kB
+dist/assets/AdminIa-D7x5QPMz.css                                         6.62 kB │ gzip:   1.81 kB
+dist/assets/AdminBpa-D7VR8oaE.css                                        6.79 kB │ gzip:   1.71 kB
+dist/assets/Body3D-DAorWUnt.css                                          7.42 kB │ gzip:   2.15 kB
+dist/assets/AgentManager-C4nI1Km2.css                                   11.07 kB │ gzip:   2.65 kB
+dist/assets/AdminFinance-BtMmyh7Z.css                                   12.24 kB │ gzip:   2.79 kB
+dist/assets/PatientDrawer360-DZhWiOb3.css                               18.21 kB │ gzip:   4.03 kB
+dist/assets/NovidadesTela-XZwKncmp.css                                  18.36 kB │ gzip:   4.71 kB
+dist/assets/whatsapp-Ce_2sbJ2.css                                       22.24 kB │ gzip:   4.40 kB
+dist/assets/index-B1i34i7m.css                                         302.00 kB │ gzip:  52.23 kB
+dist/assets/minus-ByyHCVh5.js                                            0.29 kB │ gzip:   0.24 kB
+dist/assets/play-CJoMbKhi.js                                             0.31 kB │ gzip:   0.25 kB
+dist/assets/money-BWtjS5BP.js                                            0.32 kB │ gzip:   0.23 kB
+dist/assets/arrow-up-right-BxOI0a0v.js                                   0.34 kB │ gzip:   0.27 kB
+dist/assets/a4-print-DbbLLE5h.js                                         0.37 kB │ gzip:   0.26 kB
+dist/assets/smartphone-DXVcgmpJ.js                                       0.37 kB │ gzip:   0.29 kB
+dist/assets/circle-x-BG7pDyWD.js                                         0.38 kB │ gzip:   0.28 kB
+dist/assets/download-DkfIvXPA.js                                         0.41 kB │ gzip:   0.30 kB
+dist/assets/globe-C4ZWMLps.js                                            0.42 kB │ gzip:   0.30 kB
+dist/assets/camera-NjZnQS9I.js                                           0.42 kB │ gzip:   0.31 kB
+dist/assets/triangle-alert-BGiRUHdb.js                                   0.44 kB │ gzip:   0.32 kB
+dist/assets/inbox-BGc-MaUG.js                                            0.46 kB │ gzip:   0.33 kB
+dist/assets/send-De6wIfjU.js                                             0.46 kB │ gzip:   0.33 kB
+dist/assets/user-plus-0Io6w3S4.js                                        0.48 kB │ gzip:   0.33 kB
+dist/assets/printer--Nrq61Lr.js                                          0.49 kB │ gzip:   0.34 kB
+dist/assets/save-B5ZzF1DU.js                                             0.50 kB │ gzip:   0.33 kB
+dist/assets/bot-XWhTZ6Hi.js                                              0.50 kB │ gzip:   0.33 kB
+dist/assets/shield-alert-BEcqrJYa.js                                     0.53 kB │ gzip:   0.37 kB
+dist/assets/key-round-BRuLcdgH.js                                        0.53 kB │ gzip:   0.36 kB
+dist/assets/volume-2-CxgIWnlM.js                                         0.56 kB │ gzip:   0.38 kB
+dist/assets/AdminNpsComentarios-BdTiWUdf.js                              1.68 kB │ gzip:   0.73 kB
+dist/assets/Paginacao-pwPZfo0o.js                                        1.84 kB │ gzip:   0.90 kB
+dist/assets/FormaPagamento-Csz8dIK6.js                                   2.96 kB │ gzip:   1.32 kB
+dist/assets/Vitrine3D-CHIzzbud.js                                        3.92 kB │ gzip:   2.06 kB
+dist/assets/AdminPedagio-yjawawvP.js                                     4.71 kB │ gzip:   1.93 kB
+dist/assets/Mouth3D-sxsFNr5N.js                                          6.83 kB │ gzip:   2.90 kB
+dist/assets/nps-painel-BLUxqhx8.js                                       6.97 kB │ gzip:   2.93 kB
+dist/assets/Heart3D-DPfYvwYG.js                                          8.11 kB │ gzip:   3.51 kB
+dist/assets/AdminNps-B8zgpNoY.js                                         8.40 kB │ gzip:   2.68 kB
+dist/assets/AdminCrm-C8Yll9zy.js                                         9.19 kB │ gzip:   3.06 kB
+dist/assets/AdminPacientes-BEm1JE_9.js                                   9.60 kB │ gzip:   3.85 kB
+dist/assets/PesquisaNps-CbMkJsZT.js                                      9.81 kB │ gzip:   3.75 kB
+dist/assets/ExamesPanel-DbKRLLCB.js                                      9.89 kB │ gzip:   3.61 kB
+dist/assets/ConsultaSus-CrspNeMj.js                                      9.91 kB │ gzip:   3.34 kB
+dist/assets/especialidades-B8Is_bto.js                                   9.98 kB │ gzip:   4.10 kB
+dist/assets/AdminAgency-LWupOIWV.js                                     10.82 kB │ gzip:   3.54 kB
+dist/assets/AdminServicos-A63AGvqh.js                                   10.86 kB │ gzip:   3.72 kB
+dist/assets/NovidadesTela-CcXKLx-f.js                                   11.20 kB │ gzip:   4.21 kB
+dist/assets/AdminRelatorios-p2Xy19Bb.js                                 11.34 kB │ gzip:   3.59 kB
+dist/assets/VascularBody3D-Z3MhA52r.js                                  12.82 kB │ gzip:   4.24 kB
+dist/assets/TvPanelPage-D5PMhrXd.js                                     13.26 kB │ gzip:   4.34 kB
+dist/assets/ProposalPage-Bh1o2A4h.js                                    14.44 kB │ gzip:   4.40 kB
+dist/assets/relatorio-executivo-BCluDgez.js                             16.29 kB │ gzip:   5.74 kB
+dist/assets/TriagePage-C8YKg75-.js                                      16.33 kB │ gzip:   5.02 kB
+dist/assets/AdminSiteStudio-CR-RfrH4.js                                 16.90 kB │ gzip:   5.25 kB
+dist/assets/AdminIa-DByzXMOR.js                                         17.05 kB │ gzip:   5.43 kB
+dist/assets/AdminRadar-xlN7yiYj.js                                      20.30 kB │ gzip:   6.27 kB
+dist/assets/AdminDashboard-COnJo4Zs.js                                  20.66 kB │ gzip:   6.50 kB
+dist/assets/MeuPerfil-ofo7iRlI.js                                       20.96 kB │ gzip:   6.38 kB
+dist/assets/ConfirmPage-C0LqsdeD.js                                     21.24 kB │ gzip:   6.28 kB
+dist/assets/AgentManager-DL_o4-l_.js                                    23.67 kB │ gzip:   7.23 kB
+dist/assets/AdminFinance-CwckIUL3.js                                    27.41 kB │ gzip:   8.14 kB
+dist/assets/AdminBpa-CcnD45Ta.js                                        32.69 kB │ gzip:   9.36 kB
+dist/assets/AdminSusRadar-CDr2lwVn.js                                   34.49 kB │ gzip:   9.83 kB
+dist/assets/AdminAtendimentos-DLMzV4rr.js                               36.63 kB │ gzip:  11.65 kB
+dist/assets/AdminConversas-Bf3KRShn.js                                  39.24 kB │ gzip:  11.68 kB
+dist/assets/ClinicStat-BZLG4mD_.js                                      42.33 kB │ gzip:  15.12 kB
+dist/assets/AdminContratos-l0B7TwAT.js                                  42.52 kB │ gzip:  12.82 kB
+dist/assets/Body3D-DcXzYwpB.js                                          46.10 kB │ gzip:  15.17 kB
+dist/assets/AdminAgenda-CZIUhP_3.js                                     54.52 kB │ gzip:  14.17 kB
+dist/assets/AdminConexoes-DOgxT_g5.js                                   64.66 kB │ gzip:  18.74 kB
+dist/assets/index-CaHz1p_B.js                                          420.73 kB │ gzip: 122.04 kB
+dist/assets/RoomEnvironment-DOeSMwwD.js                                644.47 kB │ gzip: 161.94 kB
+dist/assets/PatientDrawer360-fNkEZfwM.js                             1,189.43 kB │ gzip: 340.54 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 6.34s
+
+> pulso@1.0.0 test
+> node scripts/run-tests.mjs
+
+
+=== PULSO â€” SUITE DE TESTES AUTOMATIZADOS ===
+
+  [OK] NEWS2: limites da tabela, Escala 2, oxigênio suplementar e dados incompletos (1ms)
+(node:49620) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  [OK] Pix EMVCo: gera payload valido, CRC16 confere e QR Code PNG DataURL e gerado (33ms)
+  [OK] ICS RFC 5545: gera evento VCALENDAR valido com resumo e horarios (0ms)
+  [FAIL] DATASUS: base sus.sqlite indexada com SIGTAP, CID-10, CBOs e 5.722 municipios IBGE: Base sus.sqlite precisa estar indexada
+
+false !== true
+
+  [FAIL] DATASUS Diff: compara 202610 -> 202611 retornando novos, revogados, reajustes e regras: Expected values to be strictly equal:
++ actual - expected
+
++ null
+- undefined
+
+  [FAIL] DATASUS: serviço/classificação (S_PASRV) exigido pelo procedimento segura a glosa: Cannot read properties of undefined (reading 'competencia')
+  [FAIL] DATASUS Validador Anti-Glosa & Simulador de Edital de Prefeitura: Busca SIGTAP deveria retornar consultas
+  [OK] Parser DBF nativo: valida leitura de arquivo DBF dBase III sintetico (1ms)
+  [OK] Auth: bloqueia /api/admin sem sessao (401) e autentica via demo-login com HttpOnly (52ms)
+  [FAIL] Demo por função: recepção, enfermagem e médico entram com o acesso certo; dia demo, problemas e perfil: Expected values to be strictly equal:
+
+404 !== 200
+
+  [OK] Recepção recebe: gera Pix da consulta (QR + copia e cola), confirma, recebe em dinheiro e fecha o caixa do dia (77ms)
+  [OK] Fluxo E2E completo: Agendamento Publico -> Double-Booking 409 -> Confirmacao -> Triagem -> ICS -> Proposta -> Pix -> Metricas do Raio-X (92ms)
+  [OK] Isolamento Multi-Clinica: clonar clinica B nao vaza pacientes da clinica A (8ms)
+  [OK] API v1: cria chave pls_live_, autentica via Bearer e executa endpoints v1 (24ms)
+  [OK] Seguranca: usuario de outra clinica NAO acessa, lista, clona nem apaga a clinica A (647ms)
+  [OK] Seguranca: CSRF de outro site e bloqueado, mesma origem passa (4ms)
+  [OK] Seguranca: forca bruta trava a conta e X-Forwarded-For forjado nao burla o limite (3623ms)
+  [OK] Seguranca: senha antiga e re-hasheada (scrypt2 N=2^17) e cookie e HttpOnly+SameSite=Strict (666ms)
+  [OK] Seguranca: headers (CSP, nosniff, frame) e trocar senha derruba as outras sessoes (1188ms)
+  [OK] Seguranca: em producao o login demo some e a conta de senha publica e desativada (588ms)
+  [OK] WhatsApp: credenciais criptografadas no banco e segredo nunca volta para a tela (603ms)
+  [OK] WhatsApp: webhook exige token/assinatura, aceita Meta e gateways, ignora grupo e repeticao (22ms)
+  [OK] WhatsApp: outra clinica nao le conversas nem injeta mensagem com o proprio token (298ms)
+  [OK] WhatsApp: envio via gateway (WAHA), falha fica registrada e Pix sai com copia e cola valido (27ms)
+  [OK] IA: responde sozinha com dados da clinica, respeita regras de saude, passa para a equipe e pausa quando humano assume (311ms)
+  [OK] IA: intruso nao le nem troca a configuracao de IA de outra clinica (311ms)
+  [OK] IA (Claude 5.x): boas-vindas antes da IA nao vira prefill, max_tokens com folga, data no prompt, falha vai para a equipe (49ms)
+  [OK] Multiatendimento: equipe, setores, distribuicao, assumir, transferir, nota interna, finalizar e reabrir (1929ms)
+  [OK] Fase 3 ICP-Brasil/Selo: gera selo SHA-256 de documento A4 e verifica publicamente sem vazar PII (7ms)
+  [OK] Fase 2 Einstein: exame crítico com read-back (oculto à recepção) e trilha de override CDS na prescrição (11ms)
+  [OK] Fase 1 P0: imutabilidade + adendo CFM, consentimento triagem backend, sexo/CNS e auditoria /fila (35ms)
+  [OK] Especialidades: guarda Odontologia, Cardiologia e Fisioterapia no prontuário (6ms)
+  [OK] Prontuario: evolucao guarda o mapa do corpo e a receita (campo drug do painel) (9ms)
+  [OK] Equipes (PEC): recepcao -> escuta -> medico -> desfecho -> recepcao, exames com recado, cada um no seu quadrado (1869ms)
+  [OK] Configurações: dono cadastra, troca senha e apaga funcionário; recepção não mexe no WhatsApp; modo visitante (3291ms)
+  [OK] Anexos do atendimento: médico anexa foto/PDF, arquivo falso é barrado, recepção não vê, servido em caixa de areia (1214ms)
+  [OK] Serviços: código SUS (SIGTAP), apagar com histórico só desativa, médico novo ganha cadastro na agenda (1541ms)
+  [OK] Agentes de IA: triagem manda para o setor, agente do setor responde, passa para a equipe, pessoa assume (660ms)
+  [OK] Recuperação: manda pelo WhatsApp do Pulso, fica na conversa e no histórico; recuperado e dispensado gravam certo (385ms)
+  [OK] Relatórios e contratos: números do mês, pacote com parcelas e sessões, convênio com teto e cobrança, só a gestão (991ms)
+  [FAIL] Radar SUS da clínica: preço SUS de cada serviço, código que saiu da tabela, preço que caiu, contrato × tabela, selo do menu, só a gestão: Provided value cannot be bound to SQLite parameter 1.
+  [OK] Testar atendimento: IA responde sozinha, manda para o setor certo e passa para a equipe em assunto de saúde (29ms)
+  [OK] Fotos: logo, capa, galeria e foto do profissional pela gestão; cada um troca a própria; só imagem de verdade; aparece no site (325ms)
+  [OK] IA: grava tokens e custo, respeita o teto do mês e o modelo de cada uso; recepção não usa o assistente (298ms)
+  [OK] Primeiro acesso: dono só com a clínica de exemplo cria a dele; demo e equipe nunca veem; exemplo não é alterado (917ms)
+  [OK] Segurança: chave de API nasce só leitura e link de confirmação vence depois da consulta (12ms)
+  [OK] Segurança/rotas públicas: limite de gravações por IP (429) e lista de clínicas fechada sem demo (9ms)
+  [OK] Segurança/CORS: outra origem (até outra porta do próprio PC) não lê a API nem grava com a sessão (29ms)
+  [OK] Segurança/maiúsculas: /API/Admin sem sessão é 401 e a recepção não lê prontuário trocando a caixa da URL (315ms)
+  [OK] Segurança/SSRF: porteiro barra a rede interna em todos os jeitos de escrever; webhook de clínica não lê a rede interna (16ms)
+  [OK] Segurança/webhook do WhatsApp: sem token ou com token errado nada entra; mídia não escapa da pasta; outra clínica não abre a conversa (297ms)
+  [OK] Segurança/agendamento público: quem sabe o telefone não lê nem troca a ficha; triagem só soma alergia; link não usa Host forjado (20ms)
+  [OK] Segurança/recepção e equipe: salvar a ficha não devolve dado clínico; só o dono cria ou tira admin; TV com código (2342ms)
+  [OK] LGPD: gestão baixa os dados do paciente; remover arquiva quem tem prontuário e apaga quem nunca foi atendido; recepção não faz nenhum dos dois (312ms)
+  [FAIL] Fase 3 (SUS): CIAP-2 na evolução e exportação BPA-I com pendências/prontos, auditada: {"error":"Não foi possível verificar as regras SIGTAP/CBO agora. Tente novamente após sincronizar a base SUS.","code":"SUS_RULES_UNAVAILABLE"} (profRow=prof_helena; sessionProfessional=prof_helena; clinic=cli_helena)
+
+503 !== 201
+
+  [OK] Fase 3 — Escopo de visibilidade profissional (own) + break-glass auditado (609ms)
+  [OK] P1 #5 — Trilha de auditoria paginada e eventos break-glass (só gestão, sem expor segredos) (600ms)
+  [OK] P1 #11 — Consentimentos e preferências versionados (append-only, validação e exportação LGPD) (17ms)
+  [OK] SBIS/CFM NGS2 — Trilha de auditoria Hash Chain SHA-256, triggers append-only e detecção de adulteração (42ms)
+  [OK] SBIS/CFM NGS2 — 2FA/TOTP (RFC 6238), códigos reserva, bloqueio de sessão clínica (423) e política de timeout (2953ms)
+  [OK] Bloco 3 SBIS/CFM (P1 #7): alergias e medicamentos estruturados com proveniência, status sem exclusão, sync CDS e bloqueio à recepção (22ms)
+  [OK] Bloco 4 SBIS/CFM NGS2: Certificado Digital A1, assinatura criptográfica real, detecção de adulteração e bloqueio por perfil (165ms)
+  [OK] Bloco 5: Prescrição estruturada DCB/ANVISA e receitas controladas (C1, Antimicrobiano e Notificação A/B) (13ms)
+  [FAIL] Bloco 6 (P2 Demográfico APS/SUS): endereço estruturado, raça/cor, nacionalidade, responsável legal integrados a Receita Controlada e BPA-I: {"error":"Não foi possível verificar as regras SIGTAP/CBO agora. Tente novamente após sincronizar a base SUS.","code":"SUS_RULES_UNAVAILABLE"}
+
+503 !== 201
+
+  [OK] Segurança/token da API: só pelo cabeçalho, não entra no painel e tentativas erradas em sequência são limitadas (429) (29ms)
+
+=== NPS: 17 arquivo(s) em scripts/nps-tests ===
+
+  [OK] E1-E5 e E8 (NPS): tabelas, índices e users.phone existem no banco novo (1ms)
+  [OK] E2 e E3 (RN2, RN11, RN14): uma pesquisa por consulta, uma resposta por pesquisa e faixa coerente com a nota [PRD₀ R2, R8, R9] (1ms)
+  [OK] E4 e E5 (RN20, R26): item da fila só de 0 a 6, status válido e histórico que não se altera (0ms)
+  [OK] E1 (ADR17, RN42, RN40): banco que já existia sobe com o NPS desligado; clínica nova lê os padrões ligados (33ms)
+  [OK] E1-E5 (R38): apagar a clínica apaga todos os dados do NPS dela (3ms)
+  [OK] RN14 (módulo comum): faixa da nota de 0 a 10 [PRD₀ R9] (1ms)
+  [OK] ADR4 (módulo comum): data e hora no fuso America/Sao_Paulo (0ms)
+  [OK] RN28 (ADR3, D3, módulo comum): Atrasado é Novo com mais de 24 horas úteis, de segunda a sexta no fuso (0ms)
+  [OK] ADR10 e ADR19 (módulo comum): ordem da fila e dos Novo (1ms)
+  [OK] RN7 e D2 (módulo comum): cancelarAgendadas cancela só as agendadas da clínica, com motivo e data [PRD₀ R6] (662ms)
+  [OK] RN46 (ADR20): rotas novas do NPS negadas por padrão fora da lista; gestão passa sem estar listada (0ms)
+  [OK] CA58 (RN46, RN32): GET /api/admin/recovery dá 403 a recepção, enfermagem e profissional; Detratores dá 403 a enfermagem e profissional [PRD₀ R17] (1603ms)
+  [OK] CA41 (R34): Satisfação (NPS) está no grupo Pacientes da gestão, sem selo NOVO, e o clique abre o painel (1ms)
+  [OK] CA42 (R46, D1): menu de 54512f2 preservado por acesso; a mais só Satisfação (NPS) na gestão e os itens do D1 (1ms)
+  [OK] CA58 (front): radar e dashboard não aparecem em espaço novo; a recepção ganha só a seção detratores (0ms)
+  [OK] R5 (rota do paciente): /n/:token abre a pesquisa pública, fora do painel (0ms)
+  [OK] RN29 (NPS): leituras do NPS da clínica B (painel, comentários, fila, contagem e configuração) não trazem nenhum dado da clínica A [PRD₀ R14] (1336ms)
+  [OK] RN47: limite por IP só nos POST de book, confirm, triage e proposal, com contador compartilhado e PULSO_PUBLIC_RATE_MAX configurável (5 dá 429 no 6º POST; GET não conta) (717ms)
+  [OK] CA65 (NPS): gestão da clínica B recebe 403 no painel, na fila, na mudança de status e nas configurações da clínica A; painel e fila dela mostram só a B; item e configuração da A não mudam (18ms)
+  [OK] CA68: /confirmar, /triagem e /p abrem e gravam como no commit 54512f2; dos 21 POST públicos somados (book, confirm, triage, proposal) só o 21º é recusado, com PULSO_PUBLIC_RATE_MAX não definido (1570ms)
+  [OK] CA17 (RN10, API9): dois links diferentes, sem ids internos; um caractere trocado dá link inválido sem dados [PRD₀ R7] (8ms)
+  [OK] RN10 (unidade): só o token gerado abre a pesquisa; não enviada e token fora do formato dão link inválido [PRD₀ R7] (4ms)
+  [OK] API9: pesquisa aberta traz primeiro nome, clínica, profissional, serviço, data e hora no fuso, validade e opções do D7 (4ms)
+  [OK] CA25 (RN12): validade de 7 dias, consulta há 10 e envio há 9: pesquisa encerrada, API recusa a nota 8 e a pesquisa continua sem nota [PRD₀ R8] (3ms)
+  [OK] RN12 (unidade): a validade conta do envio; aberta até expira_em, encerrada a partir dele [PRD₀ R8] (2ms)
+  [OK] CA20 (RN13): sem nota, nota 11, nota −1 e nota 7.5 são recusadas com erro de validação e a pesquisa continua não respondida [PRD₀ R9] (5ms)
+  [OK] RN13 (unidade): a nota é obrigatória e inteira de 0 a 10 [PRD₀ R9] (1ms)
+  [OK] CA21 (RN14, RN15): comentário de 1.001 caracteres é recusado; o de script e negrito é gravado sem marcação [PRD₀ R9] (3ms)
+  [OK] RN14 (unidade): comentário opcional, até 1.000 caracteres [PRD₀ R9] (2ms)
+  [OK] RN15 (unidade): HTML e script do comentário viram texto, sem tag [PRD₀ R9] (1ms)
+  [OK] CA22 (RN36): nota 4 e "Demorou muito" não entram no prontuário; o registro da consulta fica igual [PRD₀ R18] (22ms)
+  [OK] RN36 (unidade): gravarResposta só escreve nas tabelas do NPS [PRD₀ R18] (2ms)
+  [OK] CA24 (RN11): respondida com 9, o link mostra já respondida e a API recusa a nota 2; a resposta continua 9 [PRD₀ R8] (4ms)
+  [OK] RN11 (unidade): duas respostas ao mesmo tempo gravam uma só [PRD₀ R8] (5ms)
+  [OK] RN17 (unidade): faixa gravada e devolvida pela nota; opções só da lista da faixa (17ms)
+  [OK] CA23 (RN16, RNF2): sem PULSO_PUBLIC_RATE_MAX, 21 respostas do mesmo IP em 15 min: 20 gravadas e a 21ª recusada pelo limitador [PRD₀ R10] (846ms)
+  [OK] CA46 (RN20, RN17): respostas 4 e 7 numa fila vazia: um item, o da nota 4, com status Novo; a nota 7 não entra (661ms)
+  [OK] RN20 (unidade): de 0 a 6 cria item Novo; de 7 a 10 não cria; item e resposta na mesma transação (7ms)
+  [OK] CA28 (RN19, API11): nota 10 com o pedido ligado e o link: o clique passa pela rota do Pulso, abre o link do Google e registra um clique (7ms)
+  [OK] CA29 (RN19): pedido desligado numa clínica e link vazio na outra: nota 10 sem o botão Avaliar no Google (11ms)
+  [OK] RN19 (unidade): botão só com nota 9 ou 10, pedido ligado e link configurado (5ms)
+  [OK] RN22 (NPS): (promotores − detratores) ÷ respondidas × 100, inteiro; sem respostas null (—), nunca 0 [PRD₀ R11] (0ms)
+  [OK] RN23 (NPS): aviso poucas respostas de 1 a 9 respostas; sem aviso com 0 ou com 10 ou mais (0ms)
+  [OK] RN24 (NPS): cada resposta conta só para o profissional e o serviço da consulta [PRD₀ R12] (2ms)
+  [OK] CA32 (NPS): 0 respostas dá NPS — (não 0); 1 e 9 respostas dão 100 com poucas respostas; 10 dão 100 sem o aviso (2370ms)
+  [OK] CA33 (NPS): NPS 60 nos últimos 30 dias e 30 nos 30 anteriores dão card 60 com variação de +30 pontos (592ms)
+  [OK] CA34 (NPS): filtro Dr. A dá NPS 67 (83%/0%/17%), serviço Retorno dá 50 (50%/50%/0%) e 7 dias dá — (585ms)
+  [OK] RN25 (NPS): taxa = respondidas ÷ enviadas pela data de envio; não enviadas fora do numerador e do denominador [PRD₀ R13] (3ms)
+  [OK] RN26 (NPS): não enviadas do período contadas por motivo; as de fora do período não entram (1ms)
+  [OK] CA36 (NPS): taxa continua 63% (10 de 16) com a linha de não enviadas 2 sem consentimento, 1 sem telefone válido e 1 WhatsApp desconectado (592ms)
+  [OK] CA37 (NPS): série mês a mês de julho a dezembro de 2026, com NPS 50 nos meses com resposta e novembro — (nunca 0) (601ms)
+  [OK] CA38 (NPS): tabela por profissional com Dr. A 6 respostas, 1 detrator, NPS 67 e Dr. B 4 respostas, 0 detratores, NPS 50 (585ms)
+  [OK] RN35 (NPS): nome abreviado é o primeiro nome e a inicial do sobrenome, com ponto (0ms)
+  [OK] RN34 (NPS): profissional vê só as respostas das próprias consultas, com nota, texto e nome abreviado, sem telefone [PRD₀ R16] (2332ms)
+  [OK] CA35 (NPS): gestão da clínica B, recepção, enfermagem e profissional da clínica A recebem 403 sem dados; a gestão da clínica A recebe os dados (2901ms)
+  [OK] CA39 (NPS): filtros Todos (10), Detratores (só a nota 3) e Com comentário (4); a nota 3 mostra 3, Esperei muito, Maria S., Consulta e 10/12/2026 (589ms)
+  [OK] CA39 (NPS): Carregar mais com cursor (respondida_em, id) não repete nem pula itens com a mesma data, e os totais valem em toda página (594ms)
+    CA31: massa 1199 ms; API4 11/9/9 ms (mediana 9); API5 página 2 2 ms
+  [OK] CA31 (NPS, RNF1): com 10.000 respostas, API4 devolve cards, série, tabela por profissional e comentários numa ida, bem abaixo de 2 s (1885ms)
+  [OK] RN28 (unidade): Novo há mais de 1 dia útil fica Atrasado; fim de semana não conta; Contatado nunca (0ms)
+  [OK] CA54 (aceite, RN28): gestão e recepção veem X no topo com Atrasado; Y e Z sem o selo; nenhuma notificação (8ms)
+  [OK] API7 (RN27; D9): contagem X de Y = Novo de Novo + Contatado; semContato = Novo; filtro por status (6ms)
+  [OK] RN32 e CA56 (rotas): a recepção recebe a fila sem dinheiro nem prontuário; Recuperação e prontuário dão 403 [PRD₀ R17] (6ms)
+  [OK] RN33: a gestão vê tudo, Recuperação inteira e pode reabrir o Resolvido; a recepção não reabre [PRD₀ R15] (9ms)
+  [OK] RN31 (acesso): profissional e enfermagem não alcançam a fila (403) [PRD₀ R17] (2ms)
+  [OK] CA50 (aceite, RN33, RN37): a gestão marca Contatado e depois Resolvido; o status fica após recarregar [PRD₀ R15, R19] (12ms)
+  [OK] CA51 (aceite, RN38): a anotação fica no item após recarregar e não aparece na página da paciente (10ms)
+  [OK] CA52 (aceite, RN37): o histórico mostra enviada, respondida, entrou na fila, contatado por Ana e resolvido por Carlos [PRD₀ R19] (7ms)
+  [OK] CA53 (RN37): a auditoria tem Novo→Contatado por Ana às 15:10 e Contatado→Resolvido por Carlos às 16:00 [PRD₀ R19] (1ms)
+  [OK] RN37 e D8: reabrir só a gestão; mesmo status ou volta a Novo é 409; nada fica sem registro [PRD₀ R19] (11ms)
+  [OK] API8: corpo vazio e status desconhecido 400; item inexistente 404; modo visitante não grava (10ms)
+  [OK] CA47 (aceite, RN33): a aba fica ao lado das outras e o item mostra nota, paciente, consulta, comentário, há quanto tempo e Novo [PRD₀ R15] (2728ms)
+  [OK] CA48 (aceite, R29, RN27): com 3 Novo, 1 Contatado e 1 Resolvido o indicador mostra 3, e o dinheiro do card não muda (839ms)
+  [OK] CA54 (aceite, RN28): na tela, gestão e recepção veem X no topo com o selo âmbar Atrasado; Y e Z sem o selo; nenhuma notificação (4427ms)
+  [OK] T5 (gestão): os rótulos novos da tela batem com a Especificação (aba, indicador, painel) (1766ms)
+  [OK] RN44 (unidade): o mesmo modelo fixo para todo detrator, com primeiro nome e clínica; wa.me com o texto editado (1ms)
+  [OK] CA49 (aceite, RN44): os dois textos iniciais são o mesmo modelo com Clínica Demo; o WhatsApp abre com o texto editado de Maria; nada é enviado (3229ms)
+  [OK] CA55 (aceite, RN31): Ana vê os dados, abre o WhatsApp, marca Contatado, anota Liguei, marca Resolvido e, ao recarregar, tudo ficou [PRD₀ R17] (4373ms)
+  [OK] CA56 (aceite, tela, RN32): Ana vê só a aba Detratores (NPS), sem as outras filas, sem o card Dinheiro em risco e sem R$; o item não traz prontuário [PRD₀ R17] (2917ms)
+  [OK] RN31 (tela): na recepção, Resolvido não reabre (Marcar como contatado desabilitado); a gestão reabre [PRD₀ R17] (3232ms)
+  [OK] CA57 (RN45): três filas, histórico, Dinheiro em risco e Recuperado pelo Radar iguais em 54512f2 e na entrega (16ms)
+  [OK] CA57 (RN45): recovery-send dá 403 FORBIDDEN para a recepção e recusa a fila fora das três, nas duas versões (620ms)
+  [OK] RN27 (NPS, R20): o número do Raio-X conta todos os Novo, sem janela de 7 dias; Contatado e Resolvido não contam (3ms)
+  [OK] CA44 (NPS, R21; API6): com 13 Novo e 1 Contatado, GET /api/admin/nps/resumo-raio-x devolve detratores.novos 13 e os 13 itens, sem o Contatado (21ms)
+  [OK] API6 (NPS, RN46): só a gestão lê o resumo do Raio-X; recepção e profissional recebem 403 (616ms)
+  [OK] API6 (NPS, D10): NPS do mês por respondida_em no fuso, variação contra o mês anterior e classificação por zona (9ms)
+  [OK] CA43 (NPS, R20; RN27, RN22): o card Satisfação do mês mostra NPS 60, +30, barra 70/20/10, 3 detratores com o subtítulo Nota 0–6 aguardando contato e os dois atalhos [PRD₀ R11] (72ms)
+  [OK] CA44 (NPS, R21; RN27, RN15): o chip mostra Detratores (13) e cada linha da lista mostra nota, serviço, trecho e WhatsApp, sem o Contatado [PRD₀ R9] (74ms)
+  [OK] CA45 (NPS, R41): GET /api/admin/overview não muda e os cartões, os cinco chips e a lista de ações são os mesmos de 54512f2 (49ms)
+  [OK] CA66 (NPS, R35; ADR18): na demo com banco em arquivo, o login grava os dados de exemplo e o Raio-X mostra NPS e detratores aguardando contato (732ms)
+  [OK] CA66 (NPS, ADR18): no banco em memória dos testes, o login demo não grava dados de exemplo do NPS (5ms)
+  [OK] CA15 (R5): o link abre sem login com Clínica Demo, Retorno e 17/12/2026, a pergunta para Maria e 11 botões de 0 a 10 (433ms)
+  [OK] CA16 (R5, RNF4): só com Tab os 11 botões recebem foco de 0 a 10, cada um com o número no nome acessível, e Enter na nota 8 mostra a pergunta seguinte (375ms)
+  [OK] CA18 (R6, RN21, RN14): nota 9 mostra "O que você mais gostou?", nota 5 "O que podemos melhorar?"; duas opções marcadas juntas; limite de 1.000 no comentário; envio com comentário vazio [PRD₀ R9] (852ms)
+  [OK] CA19 (R7, RN17): nota 9 com pontualidade e "Ótimo atendimento" deixa a pesquisa respondida com tudo gravado e a resposta nos comentários do painel da gestão (414ms)
+  [OK] RN21 (R6): pergunta seguinte de 9 a 10 "O que você mais gostou?" e de 0 a 8 "O que podemos melhorar?", com a lista de opções da faixa (1ms)
+  [OK] CA26 (R8, RN10): token que o sistema nunca gerou mostra link inválido, diferente de encerrada e de já respondida, sem nome de clínica, paciente ou serviço [PRD₀ R7] (1004ms)
+  [OK] CA27 (R9, RN17, RN18, RN19): nota 10 vê Avaliar no Google, nota 8 o agradecimento simples sem botão e nota 4 o aviso de contato sem botão (1200ms)
+  [OK] CA15 (R9, RN15): com o Google ligado, nota 8 agradecimento simples, nota 3 aviso de contato e nota 9 o botão Avaliar no Google [PRD₀ R9] (1195ms)
+  [OK] CA16 (R10, RN15): nota 10 e clique em Avaliar no Google abre o link do Google da clínica e registra o clique na pesquisa [PRD₀ R9] (405ms)
+  [OK] RN18 (R9): depois de enviar, 9 e 10 veem Avaliar no Google se configurado, 7 e 8 o simples e 0 a 6 o aviso de contato (0ms)
+    CA30: painel lido de API4
+  [OK] CA30 (R12; RN22, RN23, RN25): painel de 30 dias com 16 enviadas e 10 respondidas mostra NPS 60, 70/20/10% e taxa de 63% (10 de 16) [PRD₀ R11, R13] (689ms)
+  [OK] T1-S02 (RN22, RN23; D10): NPS sem resposta aparece —, com 1 a 9 respostas leva o aviso poucas respostas, e a zona segue o D10 [PRD₀ R11] (4ms)
+  [OK] T1-S01 (D4): filtros Período, Profissional e Serviço, nessa ordem, com Últimos 30 dias por padrão (1ms)
+  [OK] T1-S03 (RN22): NPS mês a mês com 6 barras, mês sem resposta com — e sem barra, mês corrente destacado; tabela Por profissional [PRD₀ R11] (2ms)
+  [OK] T1-S04 (R17; RN23 nome abreviado): filtros Todos, Detratores e Com comentário com os totais do recorte inteiro, linhas e Carregar mais (6ms)
+    CA40: painel lido de API4
+  [OK] CA40 (R18): clínica sem nenhuma pesquisa mostra o estado vazio com a explicação, sem números zerados, e o atalho abre Configurações na seção Pesquisa de satisfação (NPS) (697ms)
+  [OK] RN9 (NPS): envio agendado para a conclusão + tempo configurado (30 min, 2 h, 24 h); na faixa 21h-8h vai às 8h seguintes (1ms)
+  [OK] RN1 (NPS): só consulta realizada (completed) gera pesquisa; cancelada, falta e agendada não [PRD₀ R1] (74ms)
+  [OK] RN2 (NPS): no máximo uma pesquisa por consulta, mesmo que o status mude de realizada e volte [PRD₀ R2] (15ms)
+  [OK] RN3 (NPS): com o NPS desligado na clínica nenhuma pesquisa é agendada; ligado, agenda (26ms)
+  [OK] CA1 (NPS): consulta marcada como realizada às 10:00 por POST /status tem exatamente uma pesquisa agendada para 12:00 do mesmo dia (51ms)
+  [OK] CA2 (NPS): consultas cancelada, falta (no-show) e só agendada não têm pesquisa nem mensagem de pesquisa, mesmo depois do tempo configurado (92ms)
+  [OK] CA3 (NPS): realizada → agendada → realizada continua com exatamente uma pesquisa ligada à consulta (32ms)
+  [OK] CA4 (NPS): com o NPS desligado, a recepção marca a consulta como realizada e nenhuma pesquisa é agendada (311ms)
+  [OK] CA5 (NPS): concluídas por PATCH /appointments/:id e por POST /fila/:id/finalizar, cada consulta tem exatamente uma pesquisa agendada 2 h depois (33ms)
+[pulso] NPS: pesquisa não criada: NPS_FALHA_FORCADA
+  [OK] CA6 (NPS): com a criação da pesquisa forçada a falhar, POST /status responde 200 como hoje, grava completed, last_visit_at, promove no CRM e dispara appointment.completed (43ms)
+[pulso] NPS: pesquisa não criada: NPS_FALHA_FORCADA
+[pulso] NPS: pesquisa não criada: NPS_FALHA_FORCADA
+  [OK] CA7 (NPS): PATCH /appointments/:id e POST /fila/:id/finalizar devolvem o mesmo código e campos do commit 54512f2 e gravam os mesmos valores, com a criação da pesquisa forçada a falhar (1554ms)
+  [OK] RN43 (NPS): {paciente}, {profissional}, {clinica} e {link} viram nome do paciente, do profissional, da clínica e o link único (0ms)
+  [OK] RN6 (NPS): telefone válido tem 10 a 15 dígitos e é normalizado com 55; fora disso não há telefone válido [PRD₀ R5] (0ms)
+  [OK] RN4 (NPS): consentimento é o último evento communication_whatsapp granted; revoked, declined ou sem evento não consentem [PRD₀ R3] (22ms)
+  [OK] RN6 (NPS): sem telefone válido ou com WhatsApp desconectado, a pesquisa fica não enviada com o motivo e não é tentada de novo [PRD₀ R5] (39ms)
+  [OK] CA8 (NPS): às 12:00 a varredura envia: a pesquisa fica enviada e a mensagem gravada tem Maria Souza, Dr. Paulo, Clínica Demo e o endereço completo do link único (24ms)
+  [OK] CA11 (NPS): só A (último evento granted) recebe; B (granted e revoked), C (declined) e D (sem evento) ficam não enviada com motivo sem consentimento (68ms)
+  [OK] CA12 (NPS): sem telefone cadastrado a pesquisa fica não enviada com motivo sem telefone válido; a recepção não vê o link nem ação de envio manual (331ms)
+  [OK] CA13 (NPS): com o WhatsApp desconectado, nenhuma mensagem chega e a pesquisa fica não enviada com motivo WhatsApp desconectado (24ms)
+  [OK] RN8 (NPS): faixa noturna é 21:00 a 07:59 em America/Sao_Paulo e o envio vai às 08:00 seguintes (0ms)
+  [OK] RN8 (NPS): pesquisa vencida não sai na faixa noturna, mesmo atrasada; sai na varredura das 08:00 (19ms)
+  [OK] RN5 (NPS): pesquisa recebida (enviada) nos últimos N dias barra a nova; só agendada não conta; fora do intervalo envia [PRD₀ R4] (32ms)
+  [OK] CA9 (NPS): de 21:00 a 08:05, nenhuma mensagem de pesquisa sai entre 21:00 e 07:59; as pesquisas de 21:30 e de 07:30 passam a enviadas às 08:00 (865ms)
+  [OK] CA10 (NPS): com intervalo de 90 dias, A (recebeu há 30 dias) não recebe e a nova pesquisa não fica enviada; B (recebeu há 120 dias) passa a enviada (734ms)
+  [OK] RN42: clínica que já existia fica com o NPS desligado e a nova ligada; nas duas 2 h, 90 dias, 7 dias e Gestão e profissional avaliado (1126ms)
+  [OK] RN41: o consentimento continua obrigatório mesmo quando o salvar pede para desligá-lo [PRD₀ R3] (672ms)
+  [OK] RN30: recepção, enfermagem e profissional recebem 403 ao ler e ao salvar; só a gestão mexe [PRD₀ R15] (1554ms)
+  [OK] CA61: gestão da clínica B e recepção, enfermagem e profissional da A recebem 403 e a configuração da A não muda; a gestão da A lê e salva (2168ms)
+  [OK] RN39: texto sem {link} é recusado com mensagem e o texto anterior continua valendo (665ms)
+  [OK] RN40: texto com {link} e 601 caracteres não é salvo; com {link} e 600 é salvo (700ms)
+  [OK] RN7: desligar o NPS cancela as pesquisas agendadas na mesma transação do salvar [PRD₀ R6] (687ms)
+  [OK] CA14: com duas pesquisas agendadas para daqui a 2 h, a gestão desliga e salva; passada a hora, as duas estão canceladas e nenhuma mensagem de pesquisa é enviada (674ms)
+  [OK] API12 e API13 (ADR8): Meu perfil lê e salva o telefone; inválido dá 400; sem o campo não muda (656ms)
+  [OK] CA63: Enviar teste para meu WhatsApp manda o texto configurado ao telefone da gestão pelo WhatsApp da clínica; nenhum paciente recebe (666ms)
+  [OK] CA59: a gestão muda os seis campos na tela, salva e, ao recarregar, vê os valores; consulta realizada às 10:00 agenda a pesquisa para 10:30 (5616ms)
+  [OK] CA60: na tela, a clínica antiga vem com o NPS desligado e a nova ligada, ambas com 2 h, 90 dias, 7 dias e Gestão e profissional avaliado; o consentimento vem marcado e travado com a explicação e continua obrigatório (5019ms)
+  [OK] CA62: os botões {paciente}, {profissional}, {clinica} e {link} inserem a variável, a prévia e o contador acompanham; sem {link} é recusado; 601 caracteres não salva; 600 com {link} salva e volta ao recarregar (7300ms)
+  [OK] CA64: os blocos acessos, whatsapp, equipe e ia abrem pela âncora, mostram os mesmos campos de 54512f2 e salvam; a única diferença é o bloco Pesquisa de satisfação (NPS) (11609ms)
+
+Resultado: 201 passou, 8 falhou.
+
+DETALHE [DATASUS: base sus.sqlite indexada com SIGTAP, CID-10, CBOs e 5.722 municipios IBGE]: AssertionError [ERR_ASSERTION]: Base sus.sqlite precisa estar indexada
+
+false !== true
+
+    at file:///tmp/factor/construcao/pulso-express-integracao/scripts/run-tests.mjs:163:10
+    at test (file:///tmp/factor/construcao/pulso-express-integracao/scripts/run-tests.mjs:54:11)
+    at file:///tmp/factor/construcao/pulso-express-integracao/scripts/run-tests.mjs:161:7
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+DETALHE [DATASUS Diff: compara 202610 -> 202611 retornando novos, revogados, reajustes e regras]: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ null
+- undefined
+
+    at file:///tmp/factor/construcao/pulso-express-integracao/scripts/run-tests.mjs:180:10
+    at test (file:///tmp/factor/construcao/pulso-express-integracao/scripts/run-tests.mjs:54:11)
+    at file:///tmp/factor/construcao/pulso-express-integracao/scripts/run-tests.mjs:174:7
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: null,
+  expected: undefined,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+DETALHE [DATASUS: serviço/classificação (S_PASRV) exigido pelo procedimento segura a glosa]: TypeError: Cannot read properties of undefined (reading 'competencia')
+    at file:///tmp/factor/construcao/pulso-express-integracao/scripts/run-tests.mjs:192:52
+    at test (file:///tmp/factor/construcao/pulso-express-integracao/scripts/run-tests.mjs:54:11)
+    at file:///tmp/factor/construcao/pulso-express-integracao/scripts/run-tests.mjs:189:7
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+DETALHE [DATASUS Validador Anti-Glosa & Simulador de Edital de Prefeitura]: AssertionError [ERR_ASSERTION]: Busca SIGTAP deveria retornar consultas
+    at file:///tmp/factor/construcao/pulso-express-integracao/scripts/run-tests.mjs:208:10
+    at test (file:///tmp/factor/construcao/pulso-express-integracao/scripts/run-tests.mjs:54:11)
+    at file:///tmp/factor/construcao/pulso-express-integracao/scripts/run-tests.mjs:205:7
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+DETALHE [Demo por função: recepção, enfermagem e médico entram com o acesso certo; dia demo, problemas e perfil]: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+404 !== 200
+
+    at file:///tmp/factor/construcao/pulso-express-integracao/scripts/run-tests.mjs:379:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async test (file:///tmp/factor/construcao/pulso-express-integracao/scripts/run-tests.mjs:54:5)
+    at async file:///tmp/factor/construcao/pulso-express-integracao/scripts/run-tests.mjs:325:3 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 404,
+  expected: 200,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+DETALHE [Radar SUS da clínica: preço SUS de cada serviço, código que saiu da tabela, preço que caiu, contrato × tabela, selo do menu, só a gestão]: TypeError: Provided value cannot be bound to SQLite parameter 1.
+    at file:///tmp/factor/construcao/pulso-express-integracao/scripts/run-tests.mjs:2664:109
+    at test (file:///tmp/factor/construcao/pulso-express-integracao/scripts/run-tests.mjs:54:11)
+    at file:///tmp/factor/construcao/pulso-express-integracao/scripts/run-tests.mjs:2658:9
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5) {
+  code: 'ERR_INVALID_ARG_TYPE'
+}
+DETALHE [Fase 3 (SUS): CIAP-2 na evolução e exportação BPA-I com pendências/prontos, auditada]: AssertionError [ERR_ASSERTION]: {"error":"Não foi possível verificar as regras SIGTAP/CBO agora. Tente novamente após sincronizar a base SUS.","code":"SUS_RULES_UNAVAILABLE"} (profRow=prof_helena; sessionProfessional=prof_helena; clinic=cli_helena)
+
+503 !== 201
+
+    at file:///tmp/factor/construcao/pulso-express-integracao/scripts/run-tests.mjs:3310:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async test (file:///tmp/factor/construcao/pulso-express-integracao/scripts/run-tests.mjs:54:5)
+    at async file:///tmp/factor/construcao/pulso-express-integracao/scripts/run-tests.mjs:3189:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 503,
+  expected: 201,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+DETALHE [Bloco 6 (P2 Demográfico APS/SUS): endereço estruturado, raça/cor, nacionalidade, responsável legal integrados a Receita Controlada e BPA-I]: AssertionError [ERR_ASSERTION]: {"error":"Não foi possível verificar as regras SIGTAP/CBO agora. Tente novamente após sincronizar a base SUS.","code":"SUS_RULES_UNAVAILABLE"}
+
+503 !== 201
+
+    at file:///tmp/factor/construcao/pulso-express-integracao/scripts/run-tests.mjs:4585:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async test (file:///tmp/factor/construcao/pulso-express-integracao/scripts/run-tests.mjs:54:5)
+    at async file:///tmp/factor/construcao/pulso-express-integracao/scripts/run-tests.mjs:4479:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 503,
+  expected: 201,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+exit_npm=1
+exit=0
+
+=== Conferência da integração (lida do resumo [OK]/[FAIL] acima) ===
+linha_de_base=main b57db3a94debb4a308b741794e897ed751254cf2: 57 [OK], 8 [FAIL]
+CA69: dos 57 [OK] da linha de base, ausentes do [OK] da entrega: 0; [FAIL] da entrega iguais aos 8 de DATASUS/SUS da linha de base: sim
+CA67: linhas [OK] por regra do PRD₀: R1=1 R2=2 R3=2 R4=1 R5=2 R6=2 R7=3 R8=5 R9=11 R10=1 R11=5 R12=1 R13=2 R14=1 R15=4 R16=1 R17=6 R18=2 R19=4 
+CA67: testes novos em [FAIL]: 0
+contagem: aceite (CA) 75 [OK] e 0 [FAIL]; unidade e demais 126 [OK] e 8 [FAIL]
