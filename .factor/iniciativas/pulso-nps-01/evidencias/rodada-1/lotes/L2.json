@@ -342,6 +342,47 @@
       "criterio_ambiguo": false,
       "duvida_criterio": null,
       "defeito": null
+    },
+    {
+      "caso": "CT27",
+      "caso_teste_id": "07ca90bc-1d92-4ee3-a6d5-69cd385b469c",
+      "resultado": "aprovado",
+      "observado": "Nota 10: agradecimento 'Obrigado, Maria!' com o cartão 'Pode ajudar outros pacientes?' e o botão Avaliar no Google; nota 8: agradecimento simples, sem cartão nem botão; nota 4: 'Sentimos muito. A clínica vai entrar em contato com você em até 1 dia útil.', sem cartão nem botão. Conferência visual da nota 10 (getComputedStyle): T3-S01 cabeçalho 0-77 px com subtítulo 'Pesquisa enviada'; T3-S02 bloco do check 84x84 rgb(231,246,236) (#e7f6ec) com traço rgb(21,128,61) (#15803d), 'Obrigado, Maria!' centralizado; T3-S03 cartão x 24 a 366, 5 estrelas amarelas, título 'Pode ajudar outros pacientes?', botão Avaliar no Google rgb(31,86,255) x 45 a 345; T3-S04 'Agora não' sublinhado rgb(76,86,107) (#4c566b), fundo rgb(245,247,251). Diferenças dentro da tolerância (até 1 px). Captura igual ao Material 03-obrigado-google.png na disposição; o quadro laranja do protótipo não aparece.",
+      "executado_em": "2026-12-17T09:20:50Z",
+      "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+      "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+      "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT27.txt",
+          "descricao": "Comando, linha [OK]/[FAIL] da suíte, saída das chamadas e observações da execução"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT27-nota10.png",
+          "descricao": "Agradecimento depois da nota 10 a 390 px"
+        },
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT27-estilo.json",
+          "descricao": "getComputedStyle e getBoundingClientRect das seções T3-S01 a T3-S04 (nota 10)"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT27-nota8.png",
+          "descricao": "Agradecimento depois da nota 8 a 390 px"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT27-nota4.png",
+          "descricao": "Agradecimento depois da nota 4 a 390 px"
+        }
+      ],
+      "motivo_bloqueio": null,
+      "criterio_ambiguo": false,
+      "duvida_criterio": null,
+      "defeito": null
     }
   ]
 }

@@ -1,0 +1,17 @@
+Caso CT27 · reaproveitado da Fase 4 + passos executados na aplicação
+Comando: npm run build && npm test
+Repositorio: pulso-express · commit 9761d5e2a3ca774b9ce18424867704484ce5d775
+Saida completa: saidas/pulso-express-1.txt
+
+== Trecho literal da saida (linha do teste) ==
+  [OK] CA27 (R9, RN17, RN18, RN19): nota 10 vê Avaliar no Google, nota 8 o agradecimento simples sem botão e nota 4 o aviso de contato sem botão (1259ms)
+
+== Execução dos passos (Chromium headless /usr/bin/chromium-browser, app do commit 9761d5e2 com o preparo de scripts/nps-tests) ==
+Nota 10: "HV\nDra. Helena Vilar · Clínica Médica\nPesquisa enviada\nObrigado, Maria!\n\nSua nota 10 já chegou para a equipe da Dra. Helena Vilar.\n\nPode ajudar outros pacientes?\n\nLeva 1 minuto. Sua avaliação no Google ajuda quem está procurando um médico de confiança.\n\nAvaliar no Google\nAgora não" · {"botao":1,"cartao":true,"laranja":false}
+Nota 8: "HV\nDra. Helena Vilar · Clínica Médica\nPesquisa enviada\nObrigado, Maria!\n\nSua nota 8 já chegou para a equipe da Dra. Helena Vilar." · {"botao":0,"cartao":false,"laranja":false}
+Nota 4: "HV\nDra. Helena Vilar · Clínica Médica\nPesquisa enviada\nObrigado, Maria!\n\nSua nota 4 já chegou para a equipe da Dra. Helena Vilar.\n\nSentimos muito. A clínica vai entrar em contato com você em até 1 dia útil." · {"botao":0,"cartao":false,"laranja":false}
+
+== Cenario do teste: scripts/nps-tests/parte-7-pesquisa.mjs, linhas 225-227 ==
+ 225      await test("CA27 (R9, RN17, RN18, RN19): nota 10 vê Avaliar no Google, nota 8 o agradecimento simples sem botão e nota 4 o aviso de contato sem botão", async () => {
+ 226        for (const nota of [10, 8, 4]) conferirAgradecimento(await responderNaTela(nota), nota);
+ 227      });
