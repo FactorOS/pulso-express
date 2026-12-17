@@ -43,6 +43,42 @@
      "descricao": "GET, PUT sem phone e GET de /api/admin/me/perfil nas duas versões, com a linha de users antes e depois"
     }
    ]
+  },
+  {
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null,
+   "caso": "CT60",
+   "caso_teste_id": "38304ab2-b329-48ac-baf7-27cd46409692",
+   "resultado": "aprovado",
+   "observado": "Suíte: teste CA60 de parte3-tela.mjs em [OK]. Clínica antiga (banco da referência 54512f2 com a entrega por cima, porta 4340): selo Desligada, envio desligado, 2 horas, 90 dias, 7 dias, Gestão e profissional avaliado. Clínica nova (banco criado pela entrega, porta 4350): selo Ativa, envio ligado e os mesmos 2 horas, 90, 7 e Gestão e profissional avaliado. Consentimento marcado e desabilitado com a explicação 'Sempre ligado: a lei só permite...'; o clique não desmarca. PUT com consentimentoObrigatorio false devolve 200 com consentimentoObrigatorio true, e o GET seguinte continua true.",
+   "executado_em": "2026-12-17T13:27:23Z",
+   "evidencias": [
+    {
+     "tipo": "print",
+     "caminho": "prints/CT60-antiga.png",
+     "descricao": "Seção NPS da clínica antiga: Desligada, 2 horas, 90, 7, consentimento travado"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT60-nova.png",
+     "descricao": "Seção NPS da clínica nova: Ativa, 2 horas, 90, 7, consentimento travado"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT60-consentimento.png",
+     "descricao": "Consentimento continua marcado depois do clique"
+    },
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT60.txt",
+     "descricao": "Linha da suíte, leituras da tela e PUT com consentimento desligado"
+    }
+   ]
   }
  ]
 }
