@@ -1,0 +1,38 @@
+Caso CT29 · reaproveitado da Fase 4 + passos executados na aplicação
+Comando: npm run build && npm test
+Repositorio: pulso-express · commit 9761d5e2a3ca774b9ce18424867704484ce5d775
+Saida completa: saidas/pulso-express-1.txt
+
+== Trecho literal da saida (linha do teste) ==
+  [OK] CA29 (RN19): pedido desligado numa clínica e link vazio na outra: nota 10 sem o botão Avaliar no Google (13ms)
+
+== Execução dos passos (Chromium headless /usr/bin/chromium-browser, app do commit 9761d5e2 com o preparo de scripts/nps-tests) ==
+Clínicas no banco: [{"id":"cli_helena","name":"Dra. Helena Vilar · Clínica Médica"},{"id":"cli_odontoprime","name":"Instituto OdontoPrime"}]
+desligado: config [{"clinic_id":"cli_helena","google_ativo":0,"google_link":"https://g.page/r/clinica-demo-pulso/review"}] · página: "HV\nDra. Helena Vilar · Clínica Médica\nPesquisa enviada\nObrigado, Maria!\n\nSua nota 10 já chegou para a equipe da Dra. Helena Vilar." · botões Avaliar no Google: 0
+link-vazio: config [{"clinic_id":"cli_odontoprime","google_ativo":1,"google_link":""}] · página: "IO\nInstituto OdontoPrime\nPesquisa enviada\nObrigado, Maria!\n\nSua nota 10 já chegou para a equipe do Dr. Bruno Alencar." · botões Avaliar no Google: 0
+
+== Cenario do teste: scripts/nps-tests/parte-2-publico.mjs, linhas 423-446 ==
+ 423      await test("CA29 (RN19): pedido desligado numa clínica e link vazio na outra: nota 10 sem o botão Avaliar no Google", async () => {
+ 424        const base = db.prepare("SELECT * FROM clinics WHERE id = ?").get(clinicId);
+ 425        const outra = makeId("cli");
+ 426        const cols = Object.keys(base);
+ 427        db.prepare(`INSERT INTO clinics (${cols.join(", ")}) VALUES (${cols.map(() => "?").join(", ")})`).run(
+ 428          ...cols.map((k) => (k === "id" ? outra : k === "slug" ? `${base.slug}-nps-${outra.slice(-6)}` : k === "name" ? "Clínica Sem Google" : base[k])),
+ 429        );
+ 430        configurar(db, clinicId, { googleAtivo: false, googleLink: "https://g.page/r/clinica-demo/review" });
+ 431        configurar(db, outra, { googleAtivo: true, googleLink: "" });
+ 432        const prim = pesquisaEnviada(db, { relogio, clinicId });
+ 433        const seg = pesquisaEnviada(db, { relogio, clinicId });
+ 434        db.prepare("UPDATE nps_surveys SET clinic_id = ? WHERE id = ?").run(outra, seg.id);
+ 435        for (const p of [prim, seg]) {
+ 436          const r = await post(p.token, { nota: 10, opcoes: [] });
+ 437          assert.equal(r.status, 201);
+ 438          assert.equal(r.json.googleDisponivel, false, "agradecimento sem o botão");
+ 439          const g = await http(`/api/public/nps/${p.token}`);
+ 440          assert.equal(g.json.resposta.googleDisponivel, false);
+ 441          const c = await http(`/api/public/nps/${p.token}/google`);
+ 442          assert.equal(c.status, 404, "o clique não redireciona");
+ 443          assert.equal(db.prepare("SELECT google_cliques FROM nps_responses WHERE survey_id = ?").get(p.id).google_cliques, 0);
+ 444        }
+ 445        assert.equal((await post(seg.token, { nota: 10 })).status, 409);
+ 446      });

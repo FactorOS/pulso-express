@@ -414,6 +414,37 @@
       "criterio_ambiguo": false,
       "duvida_criterio": null,
       "defeito": null
+    },
+    {
+      "caso": "CT29",
+      "caso_teste_id": "4d9f3b0c-28b8-42ef-9119-721c109ee8bb",
+      "resultado": "aprovado",
+      "observado": "Clínica Dra. Helena Vilar com o pedido do Google desligado (google_ativo 0) e clínica Instituto OdontoPrime com o pedido ligado e link vazio (google_ativo 1, google_link ''): nas duas, nota 10 mostra o agradecimento 'Obrigado, Maria!' sem o botão Avaliar no Google (0 botões).",
+      "executado_em": "2026-12-17T09:20:59Z",
+      "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+      "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+      "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT29.txt",
+          "descricao": "Comando, linha [OK]/[FAIL] da suíte, saída das chamadas e observações da execução"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT29-desligado.png",
+          "descricao": "Agradecimento da nota 10 com o pedido do Google desligado"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT29-link-vazio.png",
+          "descricao": "Agradecimento da nota 10 com o pedido do Google ligado e link vazio"
+        }
+      ],
+      "motivo_bloqueio": null,
+      "criterio_ambiguo": false,
+      "duvida_criterio": null,
+      "defeito": null
     }
   ]
 }
