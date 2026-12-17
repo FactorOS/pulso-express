@@ -187,7 +187,9 @@ export default async function ({ test, assert, ajuda }) {
   });
 
   async function agendarDuas(ctx, relogio) {
-    const ap = ctx.db.prepare("SELECT id, clinic_id, patient_id, professional_id FROM appointments WHERE patient_id IS NOT NULL ORDER BY starts_at LIMIT 2").all();
+    // As duas consultas da clínica da gestão (a demo tem mais de uma clínica).
+    const clinica = ctx.db.prepare("SELECT id FROM clinics ORDER BY created_at LIMIT 1").get().id;
+    const ap = ctx.db.prepare("SELECT id, clinic_id, patient_id, professional_id FROM appointments WHERE clinic_id = ? AND patient_id IS NOT NULL ORDER BY starts_at LIMIT 2").all(clinica);
     assert.equal(ap.length, 2, "a clínica demo tem consultas");
     const agora = relogio.iso();
     const daqui2h = new Date(relogio.agora().getTime() + 2 * 3600_000).toISOString();

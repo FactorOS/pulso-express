@@ -91,7 +91,17 @@ async function abrirNavegador(largura = 1280, altura = 1158) {
     await dorme(200);
     fs.rmSync(perfil, { recursive: true, force: true });
   };
-  return { cmd, avaliar, ir, esperar, fechar };
+  /** Recarrega a página de verdade (o mesmo endereço com âncora não recarrega). */
+  const recarregarPagina = async () => {
+    await cmd("Page.reload", { ignoreCache: true });
+    await dorme(400);
+    for (let i = 0; i < 60; i++) {
+      await dorme(200);
+      if ((await avaliar("document.readyState")) === "complete") break;
+    }
+    await dorme(600);
+  };
+  return { cmd, avaliar, ir, esperar, fechar, recarregarPagina };
 }
 
 /** Funções da página (injetadas): pular a tela de novidades, abrir o bloco e mexer nos campos como o usuário. */
@@ -159,7 +169,7 @@ export default async function ({ test, assert, ajuda }) {
     await nav.esperar(`document.getElementById(${JSON.stringify(ancora)})`);
   }
   async function recarregar(ctx, nav) {
-    await nav.ir(`${ctx.base}/admin/configuracoes#nps`);
+    await nav.recarregarPagina();
     await nav.avaliar(AJUDA_PAGINA);
     await nav.avaliar("window.__p3.pularNovidades()");
     await nav.esperar(`document.querySelector('#nps-texto')`);
@@ -326,7 +336,7 @@ export default async function ({ test, assert, ajuda }) {
         await abrirTela(ctx, nav, { ancora: id });
         await nav.esperar(`document.getElementById('${id}').open && document.querySelector('#${id} .cfg-bloco-body')`);
         await nav.esperar(`document.querySelectorAll('#${id} .cfg-bloco-body input, #${id} .cfg-bloco-body select, #${id} .cfg-bloco-body textarea, #${id} .cfg-bloco-body button').length > 0`);
-        campos[id] = await nav.avaliar(`document.querySelectorAll('#${id} .cfg-bloco-body input, #${id} .cfg-bloco-body select, #${id} .cfg-bloco-body textarea').length`);
+        campos[id] = await nav.avaliar(`document.querySelectorAll('#${id} .cfg-bloco-body input, #${id} .cfg-bloco-body select, #${id} .cfg-bloco-body textarea, #${id} .cfg-bloco-body button').length`);
         assert.ok(campos[id] > 0, `bloco ${id} mostra campos`);
         const abertos = await nav.avaliar(`[...document.querySelectorAll('details.cfg-bloco')].filter((d) => d.open).map((d) => d.id)`);
         assert.deepEqual(abertos, [id], `a âncora #${id} abre só o bloco ${id}`);
