@@ -213,6 +213,47 @@
    "criterio_ambiguo": false,
    "duvida_criterio": null,
    "defeito": null
+  },
+  {
+   "caso": "CT47",
+   "caso_teste_id": "17d7770b-0f0f-4531-86fb-dfdec3b7f9a4",
+   "resultado": "reprovado",
+   "observado": "Na Recuperação (gestão, 1280x720, entrega na porta 4326 com o item Novo de Maria Souza criado por criarDetrator de scripts/nps-tests/_parte5.mjs), as abas são Anti-No-Show 24h, Orçamentos Parados, Retornos Vencidos, Detratores (NPS), Histórico; o item mostra 4 de 10, Maria Souza, Retorno · Dr. Paulo · 16/12/2026 às 14:00, Novo, “Demorou muito”, Respondeu há 3 horas. Os quatro indicadores do card Dinheiro em risco agora estão lado a lado (x 301, 432, 563, 694; y 246) e Detratores sem contato é o quarto, mas mede 123 x 128 px (x 694 a 816, y 246 a 373) contra 137 x 74 px (x 717 a 853, y 218 a 291) de T5-S01-L1: altura 54 px acima, além da tolerância de 30 px; largura -14, x -23 e y +28 ficam dentro da tolerância. Painel de contato: 372 px, x 880 a 1251 (esperado 892 a 1263, 12 px, ressalva), borda 2px rgb(31, 86, 255); título Contato com Maria Souza e (11) 98765-4321; mensagem pronta em caixa rgb(244, 246, 250); botões Enviar pelo WhatsApp e Copiar script; anotação com 'visível só para a equipe'. Teste CA47 em [OK] na suíte.",
+   "executado_em": "2026-12-17T18:46:41Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT47-estilo-2.json",
+     "descricao": "getBoundingClientRect e getComputedStyle de T5-S01 a T5-S04, com a comparação de T5-S01-L1 e do painel"
+    },
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT47-suite.txt",
+     "descricao": "Linha [OK] do teste CA47 na suíte da Fase 4"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT47-indicador.png",
+     "descricao": "Card Dinheiro em risco agora com os quatro indicadores; Detratores sem contato mais alto que o esperado"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT47-aba-detratores.png",
+     "descricao": "Aba Detratores (NPS) com o item e o painel de contato aberto"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": {
+    "codigo": "DF15",
+    "severidade": "alta",
+    "secao": "T5-S01",
+    "resumo": "Indicador Detratores sem contato com 128 px de altura contra 74 px de T5-S01-L1"
+   }
   }
  ]
 }

@@ -1,0 +1,2 @@
+CT47 · trecho da suíte da Fase 4 (saidas/pulso-express-1.txt, npm run build && npm test, commit 7f1eff0)
+329:  [OK] CA47 (aceite, RN33): a aba fica ao lado das outras e o item mostra nota, paciente, consulta, comentário, há quanto tempo e Novo [PRD₀ R15] (2785ms)
