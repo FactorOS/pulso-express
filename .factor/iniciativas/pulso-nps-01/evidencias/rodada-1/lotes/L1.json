@@ -190,6 +190,27 @@
       "criterio_ambiguo": false,
       "duvida_criterio": null,
       "defeito": null
+    },
+    {
+      "caso": "CT10",
+      "caso_teste_id": "39b2f448-a39c-4f2a-a157-c426a89167b7",
+      "resultado": "aprovado",
+      "observado": "O teste «CA10 (NPS): com intervalo de 90 dias, A (recebeu há 30 dias) não recebe…» aparece em [OK]. Com intervalo de 90 dias, A (pesquisa enviada há 30 dias) não recebe mensagem nova e a nova pesquisa fica cancelada com motivo intervalo (não enviada); a nova pesquisa de B (última há 120 dias) fica enviada.",
+      "executado_em": "2026-12-17T09:03:46Z",
+      "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+      "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+      "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT10.txt",
+          "descricao": "Comando, linha [OK] do teste CA10 na saída da suíte e o cenário do teste"
+        }
+      ],
+      "motivo_bloqueio": null,
+      "criterio_ambiguo": false,
+      "duvida_criterio": null,
+      "defeito": null
     }
   ]
 }
