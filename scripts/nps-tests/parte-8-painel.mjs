@@ -206,4 +206,52 @@ export default async function ({ test, assert, ajuda }) {
     assert.ok(t.includes("Satisfação (NPS)") && t.includes("Pesquisa enviada pelo WhatsApp depois de cada consulta realizada."));
     assert.deepEqual(lib.montarQuery("mes:2026-11", "p1", ""), { periodo: "mes", mes: "2026-11", profissional: "p1" });
   });
+
+  await test("T1-S03 (RN22): NPS mês a mês com 6 barras, mês sem resposta com — e sem barra, mês corrente destacado; tabela Por profissional", async () => {
+    const painel = painelDoContrato({ notas: [10, 9, 3], enviadas: 5 });
+    painel.serie6Meses = [
+      { mes: "2026-07", nps: 54, respostas: 9 }, { mes: "2026-08", nps: 58, respostas: 9 }, { mes: "2026-09", nps: 61, respostas: 9 },
+      { mes: "2026-10", nps: 63, respostas: 9 }, { mes: "2026-11", nps: null, respostas: 0 }, { mes: "2026-12", nps: 72, respostas: 9 },
+    ];
+    painel.porProfissional = [{ profissionalId: "p1", nome: "Dra. Helena Vilar", respostas: 6, detratores: 1, nps: 67 }];
+    const html = desenhar({ context: null, painel, estado: "sucesso", periodo: "30", profissional: "", servico: "" });
+    const t = texto(html);
+    assert.equal((html.match(/data-nps="mes"/g) || []).length, 6, "uma coluna por mês");
+    assert.equal((html.match(/data-nps="barra(-atual)?"/g) || []).length, 5, "novembro sem resposta não tem barra");
+    assert.ok(/data-mes="2026-11"[^>]*><span[^>]*data-nps="mes-valor">—</.test(html), "novembro sem valor (—), nunca 0");
+    assert.equal((html.match(/data-nps="barra-atual"/g) || []).length, 1, "só o mês corrente destacado");
+    assert.ok(t.includes("Jul Ago Set Out Nov Dez"), "meses abaixo das barras");
+    assert.ok(t.includes("NPS mês a mês") && t.includes("Por profissional"));
+    assert.ok(t.includes("Profissional Respostas Detratores NPS"), "cabeçalho da tabela");
+    assert.ok(t.includes("Dra. Helena Vilar 6 1 67"), "linha do profissional");
+  });
+
+  await test("T1-S04 (R17; RN23 nome abreviado): filtros Todos, Detratores e Com comentário com os totais do recorte inteiro, linhas e Carregar mais", async () => {
+    const painel = painelDoContrato({ notas: [10, 4, 8], enviadas: 3 });
+    const agora = new Date("2026-12-17T15:00:00.000Z");
+    painel.comentarios = {
+      totais: { todos: 142, detratores: 9, comComentario: 64 },
+      itens: [
+        { id: "a", nota: 10, faixa: "promotor", comentario: "Atendimento no horário.", opcoes: [], pacienteAbreviado: "Mariana A.", servico: "Check-up", respondidaEm: "2026-12-17T14:42:00.000Z" },
+        { id: "b", nota: 4, faixa: "detrator", comentario: "Esperei 40 minutos.", opcoes: [], pacienteAbreviado: "Paulo R.", servico: "Consulta Cardiológica", respondidaEm: "2026-12-16T21:10:00.000Z" },
+        { id: "c", nota: 8, faixa: "neutro", comentario: null, opcoes: ["Estacionamento"], pacienteAbreviado: "Juliana F.", servico: "Protocolo", respondidaEm: "2026-12-10T12:00:00.000Z" },
+      ],
+      proximo: "cursor-opaco",
+    };
+    const html = desenhar({ context: null, painel, estado: "sucesso", periodo: "30", profissional: "", servico: "", agora });
+    const t = texto(html);
+    assert.ok(t.includes("Todos 142") && t.includes("Detratores 9") && t.includes("Com comentário 64"), "totais de comentarios.totais, não as 3 linhas carregadas");
+    assert.ok(t.indexOf("Todos 142") < t.indexOf("Detratores 9") && t.indexOf("Detratores 9") < t.indexOf("Com comentário 64"), "nessa ordem");
+    assert.match(html, /nps-pilula nps-pilula-ativa"[^>]*aria-pressed="true"[^>]*data-nps="filtro-todos"/, "Todos selecionado");
+    assert.ok(t.includes("“Atendimento no horário.”"), "comentário entre aspas");
+    assert.ok(t.includes("Mariana A. · Check-up · hoje, 11:42"), "nome abreviado · serviço · data no fuso da clínica");
+    assert.ok(t.includes("Paulo R. · Consulta Cardiológica · ontem, 18:10"));
+    assert.ok(t.includes("Juliana F. · Protocolo · 10/12, 09:00"));
+    for (const f of ["promotor", "detrator", "neutro"]) assert.ok(html.includes(`nps-nota nps-nota-${f}`) && html.includes(`nps-selo nps-selo-${f}`), f);
+    assert.ok(t.includes("Promotor") && t.includes("Detrator") && t.includes("Neutro"), "selos da faixa");
+    assert.ok(html.includes('data-nps="carregar-mais"'), "Carregar mais quando há próxima página");
+    painel.comentarios = { ...painel.comentarios, proximo: null };
+    assert.ok(!desenhar({ context: null, painel, estado: "sucesso", periodo: "30", profissional: "", servico: "", agora }).includes('data-nps="carregar-mais"'), "sem próxima página, sem Carregar mais");
+    assert.ok(!/\+?\d+ telefone|55119/.test(t), "nenhum telefone na lista");
+  });
 }

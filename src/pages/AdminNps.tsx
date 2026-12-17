@@ -1,8 +1,10 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Loader2 } from "lucide-react";
 import { api, ApiError, type AdminContextResponse, type NpsPainel } from "../lib/api";
-import { montarQuery, PERIODO_PADRAO } from "../lib/nps-painel";
+import { baseComentarios, montarQuery, PERIODO_PADRAO } from "../lib/nps-painel";
 import { CabecalhoNps, CardsNps } from "../components/nps/CardsNps";
+import { GraficoMeses, TabelaProfissionais } from "../components/nps/BlocosNps";
+import { ComentariosRecentes } from "../components/nps/ComentariosNps";
 import "../styles/nps-painel.css";
 
 export type EstadoPainel = "carregando" | "sucesso" | "erro" | "sem_permissao";
@@ -50,7 +52,20 @@ export const PainelNpsVista: React.FC<{
           {erro || "Não foi possível carregar o painel."}
         </div>
       )}
-      {estado === "sucesso" && painel && <CardsNps painel={painel} periodo={periodo} />}
+      {estado === "sucesso" && painel && (
+        <>
+          <CardsNps painel={painel} periodo={periodo} />
+          <section className="nps-faixa-dupla" aria-label="Evolução e profissionais">
+            <GraficoMeses serie={painel.serie6Meses} />
+            <TabelaProfissionais linhas={painel.porProfissional} context={context} />
+          </section>
+          <ComentariosRecentes
+            base={baseComentarios(montarQuery(periodo, profissional, servico))}
+            inicial={painel.comentarios}
+            agora={agora}
+          />
+        </>
+      )}
     </section>
   );
 };

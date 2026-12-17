@@ -124,3 +124,45 @@ export const ROTULO_FAIXA: Record<NpsFaixa, string> = { promotor: "Promotor", ne
 export function faixaDaNota(nota: number): NpsFaixa {
   return nota >= 9 ? "promotor" : nota >= 7 ? "neutro" : "detrator";
 }
+
+/** Altura da barra do gráfico mês a mês: −100 a +100 em até 140 px, mínimo 6 px para o mês com resposta. */
+export function alturaBarra(nps: number): number {
+  const v = Math.max(-100, Math.min(100, nps));
+  return Math.max(6, Math.round(((v + 100) / 200) * 140));
+}
+
+function diaHora(data: Date): { dia: string; hora: string } {
+  const p = new Intl.DateTimeFormat("pt-BR", {
+    timeZone: FUSO_CLINICA,
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  }).formatToParts(data);
+  const v = (t: string) => p.find((x) => x.type === t)?.value ?? "";
+  return { dia: `${v("year")}-${v("month")}-${v("day")}`, hora: `${v("hour")}:${v("minute")}` };
+}
+
+/** Data da resposta no fuso da clínica: "hoje, 11:42", "ontem, 18:10" ou "12/12, 09:30" (T1-S04-L5). */
+export function dataComentario(iso: string, agora: Date = new Date()): string {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  const r = diaHora(d);
+  const hoje = diaHora(agora).dia;
+  const ontem = diaHora(new Date(agora.getTime() - 86400000)).dia;
+  if (r.dia === hoje) return `hoje, ${r.hora}`;
+  if (r.dia === ontem) return `ontem, ${r.hora}`;
+  const [y, m, dd] = r.dia.split("-");
+  return `${dd}/${m}${y === hoje.slice(0, 4) ? "" : `/${y}`}, ${r.hora}`;
+}
+
+/** Query de API5 com os mesmos filtros do painel (período, profissional, serviço). */
+export function baseComentarios(q: NpsPainelQuery): { periodo: string; mes?: string; profissional?: string; servico?: string } {
+  const b: { periodo: string; mes?: string; profissional?: string; servico?: string } = { periodo: q.periodo };
+  if (q.mes) b.mes = q.mes;
+  if (q.profissional) b.profissional = q.profissional;
+  if (q.servico) b.servico = q.servico;
+  return b;
+}

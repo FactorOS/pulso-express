@@ -201,3 +201,235 @@
   margin-top: 6px;
   font-size: 12px;
 }
+
+.nps-faixa-dupla {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.nps-card-titulo {
+  margin: 0 0 14px;
+  font-family: var(--nps-fonte-titulo);
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--tinta-1);
+}
+
+.nps-grafico {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  height: 170px;
+  border-bottom: 1px solid #e3e7ef;
+  padding-bottom: 6px;
+}
+
+.nps-grafico-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  height: 100%;
+}
+
+.nps-grafico-valor {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--tinta-1);
+}
+
+.nps-grafico-barra {
+  width: 100%;
+  max-width: 42px;
+  border-radius: 10px 10px 4px 4px;
+  background: var(--nps-barra);
+}
+
+.nps-grafico-barra-atual {
+  background: var(--azul-fundo-1, #1f56ff);
+}
+
+.nps-grafico-meses {
+  display: flex;
+  gap: 14px;
+  margin-top: 6px;
+}
+
+.nps-grafico-meses span {
+  flex: 1;
+  text-align: center;
+  font-size: 12px;
+  color: var(--tinta-2);
+}
+
+.nps-card-tabela .nps-card-titulo {
+  margin-bottom: 10px;
+}
+
+.nps-tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.nps-tabela th {
+  padding: 8px 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--tinta-2);
+  text-align: left;
+}
+
+.nps-tabela td {
+  border-top: 1px solid var(--nps-divisoria);
+}
+
+.nps-tabela-nome {
+  padding: 13px 0;
+}
+
+.nps-tabela-sub {
+  font-size: 12px;
+  color: var(--tinta-2);
+}
+
+.nps-tabela .nps-tabela-nps {
+  text-align: right;
+}
+
+.nps-tabela-valor {
+  font-family: var(--nps-fonte-titulo);
+  font-weight: 800;
+  font-size: 18px;
+  color: var(--nps-promotor);
+}
+
+.nps-card-comentarios {
+  display: flex;
+  flex-direction: column;
+}
+
+.nps-comentarios-cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.nps-comentarios-cabecalho .nps-card-titulo {
+  margin: 0;
+}
+
+.nps-comentarios-filtros {
+  display: flex;
+  gap: 6px;
+}
+
+.nps-pilula {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  border: 1px solid var(--nps-borda-campo);
+  border-radius: 999px;
+  padding: 8px 14px;
+  background: var(--superficie, #fff);
+  color: var(--tinta-1);
+  cursor: pointer;
+}
+
+.nps-pilula-ativa {
+  border-color: var(--tinta-1);
+  background: var(--tinta-1);
+  color: #fff;
+}
+
+.nps-comentarios {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nps-comentario {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 13px 0;
+  border-top: 1px solid var(--nps-divisoria);
+}
+
+.nps-nota {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-family: var(--nps-fonte-titulo);
+  font-weight: 800;
+  font-size: 17px;
+}
+
+.nps-nota-promotor,
+.nps-selo-promotor {
+  background: var(--nps-promotor-suave);
+  color: var(--nps-promotor);
+}
+
+.nps-nota-detrator,
+.nps-selo-detrator {
+  background: var(--nps-detrator-suave);
+  color: var(--nps-detrator-tinta);
+}
+
+.nps-nota-neutro,
+.nps-selo-neutro {
+  background: var(--nps-neutro-suave);
+  color: var(--tinta-2);
+}
+
+.nps-comentario-corpo {
+  flex: 1;
+  min-width: 0;
+}
+
+.nps-comentario-texto {
+  font-size: 14px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.nps-comentario-sem-texto {
+  color: var(--tinta-2);
+}
+
+.nps-comentario-opcoes,
+.nps-comentario-meta {
+  font-size: 12px;
+  color: var(--tinta-2);
+  margin-top: 3px;
+}
+
+.nps-selo {
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+
+.nps-carregar-mais {
+  align-self: center;
+  margin-top: 12px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  border: 1px solid var(--nps-borda-campo);
+  border-radius: 999px;
+  padding: 8px 18px;
+  background: var(--superficie, #fff);
+  color: var(--tinta-1);
+  cursor: pointer;
+}
