@@ -466,6 +466,27 @@
       "criterio_ambiguo": false,
       "duvida_criterio": null,
       "defeito": null
+    },
+    {
+      "caso": "CT71",
+      "caso_teste_id": "71faab4c-6fbe-4f86-a4bb-fcc0785d5ace",
+      "resultado": "aprovado",
+      "observado": "Limite de 20 POST por IP a cada 15 min na rota de resposta: com o valor padrão (sem PULSO_PUBLIC_RATE_MAX), as 20 primeiras chamadas do mesmo IP foram aceitas (201, 20 respostas gravadas) e a 21ª, dentro da mesma janela, foi recusada com 429 RATE_LIMITED e Retry-After 900 s (15 min), sem gravar resposta.",
+      "executado_em": "2026-12-17T09:22:47Z",
+      "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+      "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+      "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT71.txt",
+          "descricao": "Comando, linha [OK]/[FAIL] da suíte, saída das chamadas e observações da execução"
+        }
+      ],
+      "motivo_bloqueio": null,
+      "criterio_ambiguo": false,
+      "duvida_criterio": null,
+      "defeito": null
     }
   ]
 }
