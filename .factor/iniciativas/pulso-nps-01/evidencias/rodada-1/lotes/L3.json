@@ -1,0 +1,47 @@
+{
+ "lote": "L3",
+ "volta": 0,
+ "casos": [
+  {
+   "caso": "CT30",
+   "caso_teste_id": "0a7cb8aa-c9b7-44b6-990e-9d630f95b9cf",
+   "resultado": "reprovado",
+   "observado": "Teste CA30 [OK]. Tela: NPS 60 sem aviso poucas respostas, distribuição 70%/20%/10% (segmentos 306/87/44 px = 70/20/10% da barra de 439 px), taxa 63% (10 de 16); sem selo NOVO; cores, fontes e textos das linhas iguais (título 30px Plus Jakarta Sans; degradê #1f56ff a #123ad1; barra 14 px #15803d/#a3acbd/#d45a14; barra do mês corrente #1f56ff e demais #c9d6ff; cabeçalho Profissional | Respostas | Detratores | NPS; NPS da tabela #15803d; pílula ativa #0d1424 texto branco; quadrado de nota 40 px com as cores da faixa; selos). Fora da tolerância de 4 px: filtros Período x 892 a 1038 (esperado 916 a 1056), Profissional x 1046 a 1156 (1067 a 1170), Serviço x 1164 a 1252 (1181 a 1262); cards de y 105 a 271 (esperado 108 a 262) e Taxa x 1020 a 1252 (1027 a 1263); título x 280 (272); item Satisfação (NPS) do menu em y 550 a 588 (esperado 248 a 288, o menu real tem mais grupos acima); divisórias entre comentários com border-bottom 0px (esperado 1 px #edf0f5). Linha T1-S02-L4/L8 (altura da tinta) sem medida de tinta: número do NPS font-size 52px, percentual da taxa 40px. Card NPS sem variação (não há respostas no período anterior). Data dos comentários no formato 10/12, 12:00.",
+   "executado_em": "2026-12-17T09:29:47Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT30.txt",
+     "descricao": "Comando, trecho literal da saída da Fase 4 e leitura da tela"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT30.png",
+     "descricao": "Painel Satisfação (NPS) a 1280x1040, 30 dias (padrão), clínica com as 10 respostas e 16 enviadas de CA30: seções T1-S01 a T1-S04"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT30-comentarios.png",
+     "descricao": "Mesmo painel com os 4 comentários de CA39, para as linhas T1-S04-L5 (comentário entre aspas e meta)"
+    },
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT30-estilo.json",
+     "descricao": "getComputedStyle e getBoundingClientRect das seções T1-S01 a T1-S04"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/material-T1.png",
+     "descricao": "Material M2 01-painel-nps.png (commit 54512f2), para comparação"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": "DF_T1_POSICOES"
+  }
+ ]
+}
