@@ -1,0 +1,39 @@
+$ npm run build && npm test   (commit 9761d5e2...; saida em saidas/pulso-express-1.txt)
+  [OK] CA55 (aceite, RN31): Ana vê os dados, abre o WhatsApp, marca Contatado, anota Liguei, marca Resolvido e, ao recarregar, tudo ficou [PRD₀ R17] (4383ms)
+
+O que Ana vê (item e painel):
+4
+de 10
+Maria Souza
+Retorno · Dr. Paulo · 16/12/2026 às 14:00
+Novo
+
+“Demorou muito”
+
+Respondeu há 3 horas
+WhatsApp
+Marcar como contatado
+Resolvido
+Contato com Maria Souza
+Nota 4 · Retorno · (11) 90000-0000
+MENSAGEM PRONTA PARA O WHATSAPP
+Enviar pelo WhatsApp
+Copiar script
+ANOTAÇÃO DO CONTATO
+visível só para a equipe
+Marcar como contatado
+Resolvido
+17/12 07:00 · Pesquisa NPS enviada pelo WhatsApp
+17/12 07:00 · Respondeu nota 4
+17/12 07:00 · Entrou na fila de Detratores
+
+Endereço aberto: ["https://wa.me/5511900000000?text=Ol%C3%A1%20Maria%2C%20aqui%20%C3%A9%20da%20Dra.%20Helena%20Vilar%20%C2%B7%20Cl%C3%ADnica%20M%C3%A9dica.%20Vimos%20sua%20avalia%C3%A7%C3%A3o%20da%20consulta%20e%20queremos%20entender%20o%20que%20aconteceu%20para%20melhorar.%20Podemos%20conversar%3F"]
+Depois de recarregar, item: 4 de 10 Maria Souza Retorno · Dr. Paulo · 16/12/2026 às 14:00 Resolvido “Demorou muito” Respondeu há 3 horas WhatsApp Marcar como contatado Resolvido
+Anotação: Liguei
+Histórico:
+17/12 07:00 · Pesquisa NPS enviada pelo WhatsApp
+17/12 07:00 · Respondeu nota 4
+17/12 07:00 · Entrou na fila de Detratores
+17/12 10:00 · Contatado por Ana
+17/12 10:00 · Anotação salva por Ana
+17/12 10:00 · Resolvido por Ana

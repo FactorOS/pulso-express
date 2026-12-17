@@ -338,6 +338,109 @@
    "criterio_ambiguo": false,
    "duvida_criterio": null,
    "defeito": null
+  },
+  {
+   "caso": "CT54",
+   "caso_teste_id": "16bf0f4a-fc25-40bf-8951-2690d69fd2d2",
+   "resultado": "aprovado",
+   "observado": "Suíte da Fase 4: [OK] CA54 (aceite, RN28) e [OK] CA54 na tela. Com o relógio em 17/12/2026 10:00, gestão e recepção veem a mesma ordem na aba Detratores (NPS): Paciente X (Novo, respondeu em 14/12) no topo com o selo Atrasado em âmbar (texto rgb(138, 90, 0), fundo rgb(255, 243, 207)); Paciente Y (Novo, respondeu hoje) e Paciente Z (Contatado) sem o selo. wa_messages 0 antes e 0 depois; a base não tem tabela notifications (nenhuma notificação).",
+   "executado_em": "2026-12-17T10:44:43Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT54.txt",
+     "descricao": "Saída da Fase 4 (CA54), a ordem e os selos para gestão e recepção e as contagens de mensagens"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT54-gestao.png",
+     "descricao": "Aba Detratores (NPS) vista pela gestao"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT54-recepcao.png",
+     "descricao": "Aba Detratores (NPS) vista pela recepcao"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
+  },
+  {
+   "caso": "CT55",
+   "caso_teste_id": "793b66de-6d51-4746-8b0a-8de69f2fbe4f",
+   "resultado": "aprovado",
+   "observado": "Suíte da Fase 4: [OK] CA55 (aceite, RN31). Ana (recepção) vê no item e no painel Maria Souza, nota 4, “Demorou muito”, Retorno · Dr. Paulo · 16/12/2026 às 14:00 e (11) 90000-0000. Enviar pelo WhatsApp abre https://wa.me/5511900000000?text=Olá Maria, aqui é da Dra. Helena Vilar · Clínica Médica. Vimos sua avaliação... Depois de Marcar como contatado, anotação Liguei, Resolvido e recarregar: item Resolvido, anotação Liguei e histórico com Contatado por Ana, Anotação salva por Ana e Resolvido por Ana.",
+   "executado_em": "2026-12-17T10:44:53Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT55.txt",
+     "descricao": "Saída da Fase 4 (CA55), os dados vistos por Ana, o endereço aberto e o item depois de recarregar"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT55-item.png",
+     "descricao": "Ana (recepção) vê o item de Maria Souza e o painel de contato"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT55-endereco-aberto.png",
+     "descricao": "Endereço do WhatsApp aberto, escrito por cima da página só para o print"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT55-recarregado.png",
+     "descricao": "Item depois de recarregar: Resolvido, anotação e histórico"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
+  },
+  {
+   "caso": "CT56",
+   "caso_teste_id": "d7eb1150-7608-4bce-9541-2e21bc5e5b44",
+   "resultado": "aprovado",
+   "observado": "Suíte da Fase 4: [OK] CA56 (aceite, tela, RN32) e [OK] RN32 e CA56 (rotas). Ana (recepção) abrindo /admin/recuperacao vai para /admin/atendimentos; no menu dela a Recuperação é o item Detratores (NPS) (/admin/detratores), que mostra só a aba Detratores (NPS): sem Anti-No-Show, Orçamentos Parados, Retornos Vencidos, Histórico, sem o card Dinheiro em risco e sem valor em R$; o item mostra nome, serviço, profissional, data, nota, comentário e telefone, sem dado de prontuário. Com a sessão de Ana, GET /api/admin/recovery 403, GET /api/admin/patients/<id>/export 403 e /problemas 403; GET /api/admin/nps/detratores 200.",
+   "executado_em": "2026-12-17T10:45:06Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT56.txt",
+     "descricao": "Saída da Fase 4 (CA56), o texto da página vista por Ana e as respostas das rotas"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT56.png",
+     "descricao": "Ana (recepção) abrindo a Recuperação"
+    },
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT56-menu.txt",
+     "descricao": "Menu de Ana (recepção), o item da Recuperação clicado e o texto da página aberta"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT56-menu-recuperacao.png",
+     "descricao": "Ana (recepção) depois de clicar no item do menu Detratores (NPS)"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
   }
  ]
 }

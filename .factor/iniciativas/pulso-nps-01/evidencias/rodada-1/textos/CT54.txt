@@ -1,0 +1,10 @@
+$ npm run build && npm test   (commit 9761d5e2...; saida em saidas/pulso-express-1.txt)
+  [OK] CA54 (aceite, RN28): gestão e recepção veem X no topo com Atrasado; Y e Z sem o selo; nenhuma notificação (21ms)
+  [OK] CA54 (aceite, RN28): na tela, gestão e recepção veem X no topo com o selo âmbar Atrasado; Y e Z sem o selo; nenhuma notificação (4462ms)
+
+Relógio do app e do navegador: 17/12/2026 10:00 (São Paulo)
+Gestão, itens em ordem: 3 de 10 Paciente X Consulta Clínica Completa · Dra. Helena Vilar · 16/12/2026 às 09:00 Atrasado Novo “Esperei muito para ser atendida.” Respondeu há 3 dias WhatsApp Marcar como contatado Resolvido | 5 de 10 Paciente Y Protocolo Metabólico & Nutrologia · Dra. Camila Duarte · 16/12/2026 às 14:00 Novo “Esperei muito para ser atendida.” Respondeu há 1 hora WhatsApp Marcar como contatado Resolvido | 2 de 10 Paciente Z Consulta Cardiológica Preventiva · Dr. Rafael Nogueira · 15/12/2026 às 10:00 Contatado “Esperei muito para ser atendida.” Respondeu há 2 dias WhatsApp Contatado Resolvido
+Gestão, selo por item: [{"selo":"Atrasado","cor":"rgb(138, 90, 0)","fundo":"rgb(255, 243, 207)"},null,null]
+Recepção, itens em ordem: 3 de 10 Paciente X Consulta Clínica Completa · Dra. Helena Vilar · 16/12/2026 às 09:00 Atrasado Novo “Esperei muito para ser atendida.” Respondeu há 3 dias WhatsApp Marcar como contatado Resolvido | 5 de 10 Paciente Y Protocolo Metabólico & Nutrologia · Dra. Camila Duarte · 16/12/2026 às 14:00 Novo “Esperei muito para ser atendida.” Respondeu há 1 hora WhatsApp Marcar como contatado Resolvido | 2 de 10 Paciente Z Consulta Cardiológica Preventiva · Dr. Rafael Nogueira · 15/12/2026 às 10:00 Contatado “Esperei muito para ser atendida.” Respondeu há 2 dias WhatsApp Contatado Resolvido
+Recepção, selo por item: [{"selo":"Atrasado","cor":"rgb(138, 90, 0)","fundo":"rgb(255, 243, 207)"},null,null]
+wa_messages antes/depois: 0/0; notifications antes/depois: sem tabela notifications/sem tabela notifications
