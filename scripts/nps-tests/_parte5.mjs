@@ -80,3 +80,27 @@ export async function nomear(ctx, sessao, nome) {
 }
 
 export const contarWa = (db) => Number(db.prepare("SELECT COUNT(*) AS n FROM wa_messages").get().n);
+
+/**
+ * Dá à consulta do item o serviço, o profissional e a data do contexto do critério. Serviço e
+ * profissional ganham linhas próprias (cópia das da consulta), para não renomear os da demo.
+ */
+export function vestirConsulta(db, ap, { servico, profissional, inicio }) {
+  if (servico) {
+    const sid = `svc_p5_${crypto.randomBytes(4).toString("hex")}`;
+    const cols = db.prepare("PRAGMA table_info(services)").all().map((c) => c.name).filter((c) => c !== "id" && c !== "name");
+    db.prepare(`INSERT INTO services (id, name, ${cols.join(", ")}) SELECT ?, ?, ${cols.join(", ")} FROM services WHERE id = ?`).run(sid, servico, ap.service_id);
+    db.prepare("UPDATE appointments SET service_id = ? WHERE id = ?").run(sid, ap.id);
+    db.prepare("UPDATE nps_surveys SET service_id = ? WHERE appointment_id = ?").run(sid, ap.id);
+    db.prepare("UPDATE nps_responses SET service_id = ? WHERE survey_id IN (SELECT id FROM nps_surveys WHERE appointment_id = ?)").run(sid, ap.id);
+  }
+  if (profissional) {
+    const pid = `pro_p5_${crypto.randomBytes(4).toString("hex")}`;
+    const cols = db.prepare("PRAGMA table_info(professionals)").all().map((c) => c.name).filter((c) => !["id", "name", "slug", "email"].includes(c));
+    db.prepare(`INSERT INTO professionals (id, name, ${cols.join(", ")}) SELECT ?, ?, ${cols.join(", ")} FROM professionals WHERE id = ?`).run(pid, profissional, ap.professional_id);
+    db.prepare("UPDATE appointments SET professional_id = ? WHERE id = ?").run(pid, ap.id);
+    db.prepare("UPDATE nps_surveys SET professional_id = ? WHERE appointment_id = ?").run(pid, ap.id);
+    db.prepare("UPDATE nps_responses SET professional_id = ? WHERE survey_id IN (SELECT id FROM nps_surveys WHERE appointment_id = ?)").run(pid, ap.id);
+  }
+  if (inicio) db.prepare("UPDATE appointments SET starts_at = ? WHERE id = ?").run(inicio, ap.id);
+}

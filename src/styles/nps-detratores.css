@@ -1,0 +1,182 @@
+/* NPS (PULSO-NPS-01), tela T5: aba Detratores (NPS) da Recuperação. Cores da Especificação e4113908. */
+
+/* T5-S01: quarto indicador do card Dinheiro em risco agora, no formato dos três que já existem. */
+.cpill.nps-det-indicador { background: #fff3ea; --tc: #b5470c; --ts: #ffe2cc; }
+.cpill.nps-det-indicador .cpill-label { color: #8f3a0a; }
+.cpill.nps-det-indicador .cpill-val { color: #b5470c; }
+
+/* T5-S02: aba Detratores (NPS) selecionada com contorno #b5470c. */
+.seg-tab.nps-det-tab.is-active { box-shadow: inset 0 0 0 1.5px #b5470c; }
+.seg-tab.nps-det-tab.is-active .seg-tab-count { background: #fff3ea; color: #b5470c; }
+
+.nps-det { display: flex; flex-direction: column; gap: 12px; }
+.nps-det-vazio { padding: 24px; color: var(--tinta-2); }
+
+/* T5-S03 e T5-S04: lista e painel lateral de 372 px. */
+.nps-det-work { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
+.nps-det-work.has-drawer { grid-template-columns: minmax(0, 1fr) 372px; }
+.nps-det-list { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+
+.nps-det-item {
+  background: var(--superficie, #fff);
+  border-radius: 22px;
+  padding: 16px 18px;
+  display: flex;
+  gap: 14px;
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+.nps-det-item.is-open { border-color: #1f56ff; }
+.nps-det-item.is-done { background: #fafbfd; }
+
+.nps-det-score {
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  box-sizing: border-box;
+  border-radius: 14px;
+  background: #fff3ea;
+  color: #b5470c;
+  border: 1.5px solid #f3b48a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+.nps-det-score b { font-family: var(--fonte-titulo); font-size: 24px; font-weight: 800; }
+.nps-det-score small { font-size: 10px; font-weight: 700; margin-top: 2px; }
+
+.nps-det-body { flex: 1; min-width: 0; }
+.nps-det-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.nps-det-name { font-family: var(--fonte-titulo); font-size: 16px; font-weight: 800; margin: 0; color: var(--tinta-1); }
+.nps-det-meta { font-size: 12.5px; color: var(--tinta-2); margin-top: 3px; }
+.nps-det-quote {
+  font-size: 14px;
+  line-height: 1.45;
+  margin: 10px 0 8px;
+  padding-left: 10px;
+  border-left: 3px solid #f3b48a;
+  color: var(--tinta-1);
+}
+.nps-det-quote-vazio { color: var(--tinta-3); font-style: italic; }
+.nps-det-when { font-size: 12px; color: var(--tinta-2); display: flex; align-items: center; gap: 6px; }
+
+.nps-det-selos { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
+.nps-det-st { font-size: 12px; font-weight: 800; border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
+.nps-det-st-novo { background: #fff3ea; color: #b5470c; }
+.nps-det-st-contatado { background: #eaf0ff; color: #1640c9; }
+.nps-det-st-resolvido { background: #e7f6ec; color: #15803d; }
+.nps-det-st-atrasado { background: #fff3cf; color: #8a5a00; }
+
+.nps-det-acts { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+
+.nps-det-btn {
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 6px 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #d7dce6;
+  background: #fff;
+  color: var(--tinta-1);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.nps-det-btn:disabled { cursor: default; opacity: 0.55; }
+.nps-det-btn.is-on:disabled { opacity: 1; }
+.nps-det-btn-pri { background: #1f56ff; border-color: #1f56ff; color: #fff; }
+.nps-det-btn-ok { color: #15803d; border-color: #b9e2c6; }
+.nps-det-btn.is-on { background: #eaf0ff; border-color: #c5d4ff; color: #1640c9; }
+.nps-det-btn-ok.is-on { background: #e7f6ec; border-color: #b9e2c6; color: #15803d; }
+
+.nps-det-drawer {
+  background: var(--superficie, #fff);
+  border-radius: 22px;
+  padding: 18px 18px 16px;
+  border: 2px solid #1f56ff;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-sizing: border-box;
+  width: 372px;
+}
+.nps-det-drawer h2 { margin: 0; font-size: 17px; font-family: var(--fonte-titulo); color: var(--tinta-1); }
+.nps-det-sub { font-size: 12.5px; color: var(--tinta-2); margin-top: 3px; }
+.nps-det-sub b { color: #b5470c; }
+.nps-det-tel { white-space: nowrap; }
+.nps-det-x {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid #d7dce6;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  color: var(--tinta-2);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.nps-det-lbl {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--tinta-2);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nps-det-lbl-aux { letter-spacing: 0; text-transform: none; font-weight: 600; }
+.nps-det-msg {
+  background: #f4f6fa;
+  border: 1px solid #d7dce6;
+  border-radius: 14px;
+  padding: 12px;
+  font: inherit;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--tinta-1);
+  resize: vertical;
+  min-height: 84px;
+  box-sizing: border-box;
+}
+.nps-det-note {
+  border: 1px solid #c3c9d6;
+  border-radius: 14px;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--tinta-1);
+  min-height: 74px;
+  line-height: 1.45;
+  resize: vertical;
+  box-sizing: border-box;
+  background: #fff;
+}
+.nps-det-split { display: flex; gap: 8px; }
+.nps-det-split .nps-det-btn { flex: 1; justify-content: center; }
+.nps-det-tl {
+  font-size: 12px;
+  color: var(--tinta-2);
+  border-top: 1px solid #edf0f5;
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.nps-det-tl div { display: flex; gap: 8px; align-items: center; }
+.nps-det-dot { width: 7px; height: 7px; border-radius: 50%; background: #a3acbd; flex-shrink: 0; }
+.nps-det-dot-respondida { background: #d45a14; }
+.nps-det-dot-entrou_na_fila,
+.nps-det-dot-contatado,
+.nps-det-dot-reaberto { background: #1f56ff; }
+.nps-det-dot-resolvido { background: #15803d; }
+
+@media (max-width: 1100px) {
+  .nps-det-work.has-drawer { grid-template-columns: minmax(0, 1fr); }
+  .nps-det-drawer { width: auto; }
+}
