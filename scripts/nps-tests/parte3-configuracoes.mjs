@@ -23,15 +23,19 @@ export default async function ({ test, assert, ajuda }) {
     const arquivo = path.join(dir, `antiga-${process.pid}.sqlite`);
     for (const f of [arquivo, `${arquivo}-wal`, `${arquivo}-shm`]) fs.rmSync(f, { force: true });
     // Instalação de antes da entrega: a clínica demo nasce, e as tabelas do NPS ainda não existiam.
-    const antes = await criarAppNps({ db: openDatabase(arquivo) });
+    // createApp recebe o banco pronto; o ctx.db da ajuda é outro, então o teste guarda o seu.
+    const dbAntes = openDatabase(arquivo);
+    const antes = await criarAppNps({ db: dbAntes });
     const g0 = await antes.entrar();
     assert.equal(g0.status, 200);
-    const clinicaAntiga = g0.json?.clinic?.id || antes.db.prepare("SELECT id FROM clinics ORDER BY created_at LIMIT 1").get().id;
-    antes.db.exec("PRAGMA foreign_keys = OFF");
-    for (const t of ["nps_detractor_events", "nps_detractors", "nps_responses", "nps_surveys", "nps_settings"]) antes.db.exec(`DROP TABLE IF EXISTS ${t}`);
+    const clinicaAntiga = dbAntes.prepare("SELECT id FROM clinics ORDER BY created_at LIMIT 1").get().id;
+    dbAntes.exec("PRAGMA foreign_keys = OFF");
+    for (const t of ["nps_detractor_events", "nps_detractors", "nps_responses", "nps_surveys", "nps_settings"]) dbAntes.exec(`DROP TABLE IF EXISTS ${t}`);
     await antes.fechar();
+    dbAntes.close();
     // A entrega sobe sobre o banco antigo; depois a gestão cria uma clínica nova.
-    const ctx = await criarAppNps({ db: openDatabase(arquivo) });
+    const dbDepois = openDatabase(arquivo);
+    const ctx = await criarAppNps({ db: dbDepois });
     try {
       const g = await ctx.entrar();
       const nova = await ctx.http("/api/admin/agency/clinics", { method: "POST", headers: g.H, body: JSON.stringify({ name: "Clínica Nova Depois" }) });
@@ -52,6 +56,11 @@ export default async function ({ test, assert, ajuda }) {
       }
     } finally {
       await ctx.fechar();
+      try {
+        dbDepois.close();
+      } catch {
+        /* já fechado */
+      }
       for (const f of [arquivo, `${arquivo}-wal`, `${arquivo}-shm`]) fs.rmSync(f, { force: true });
     }
   });
@@ -96,7 +105,7 @@ export default async function ({ test, assert, ajuda }) {
     const ctx = await criarAppNps();
     try {
       const gA = await ctx.entrar();
-      const clinicaA = gA.json?.clinic?.id || ctx.db.prepare("SELECT clinic_id FROM clinic_members WHERE user_id = ? LIMIT 1").get(gA.json?.user?.id)?.clinic_id;
+      const clinicaA = ctx.db.prepare("SELECT id FROM clinics ORDER BY created_at LIMIT 1").get()?.id;
       assert.ok(clinicaA, "clínica A");
       const b = await ctx.http("/api/admin/agency/clinics", { method: "POST", headers: gA.H, body: JSON.stringify({ name: "Clínica B" }) });
       assert.equal(b.status, 201, b.text);

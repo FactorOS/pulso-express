@@ -2997,6 +2997,7 @@ export interface NpsConfig {
   whatsappConectado: boolean;
   usuarioTemTelefone: boolean;
   updatedAt: string | null;
+  updatedByName?: string;
 }
 
 /** Corpo de API2. */
