@@ -394,6 +394,21 @@
    "criterio_ambiguo": true,
    "duvida_criterio": "CA35: 'as rotas do painel NPS da clínica A ... todos recebem 403'. Leitura 1: só a rota do painel (API4, /api/admin/nps/painel), que dá 403 aos quatro. Leitura 2: também a rota de comentários (API5, /api/admin/nps/comentarios), que dá 200 ao profissional da clínica A com as respostas das próprias consultas (RN34).",
    "defeito": null
+  },
+  {
+   "caso": "CT72",
+   "caso_teste_id": "cad4dbdd-2843-4f8b-a057-40b3990dbdc9",
+   "resultado": "bloqueado",
+   "observado": "Telas da gestão a 1280 px capturadas; a página da pesquisa /n/<token> no app de verificação não carregou em 30 s (page.goto, domcontentloaded), então pesquisa e agradecimento a 390 px não foram observados.",
+   "executado_em": "2026-12-17T09:46:05Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [],
+   "motivo_bloqueio": "A página pública da pesquisa (/n/<token>) não carregou em 30 s no app de verificação 127.0.0.1:4411 nesta passada; sem ela não há como observar pesquisa e agradecimento a 390 px.",
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
   }
  ]
 }
