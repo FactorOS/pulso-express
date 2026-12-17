@@ -1,0 +1,37 @@
+CT72 (RNF3) · execução após o desbloqueio · commit 9761d5e2a3ca774b9ce18424867704484ce5d775 (branch factor/pulso-nps-01-202612170413)
+executado_em: 2026-12-17T09:58:05Z
+
+Precondição restabelecida (resposta do PM ao bloqueio):
+$ git -C repos/pulso-express rev-parse HEAD
+9761d5e2a3ca774b9ce18424867704484ce5d775
+$ npm run build   -> ✓ built, build_exit=0 (dist/ novo, desta passada)
+$ PULSO_DB_PATH=/tmp/ct72/demo2/pulso.sqlite npm run demo   -> Pulso rodando em http://127.0.0.1:4320 (banco da demo novo, populado por ensureDemoNps)
+Token: pesquisa da demo com status enviada e expira_em 2026-12-20T13:58:17.428Z (no futuro); valor do token omitido.
+
+Chamada à API pública antes do navegador:
+$ curl -s -i http://127.0.0.1:4320/api/public/nps/<token>
+HTTP/1.1 200 OK
+Cache-Control: no-store
+Content-Type: application/json; charset=utf-8
+Content-Length: 929
+
+{"estado":"aberta","pacientePrimeiroNome":"Juliana","clinica":"Dra. Helena Vilar · Clínica Médica","profissional":"Dra. Camila Duarte","servico":"Consulta Clínica Completa","dataConsulta":"2026-12-13","horaConsulta":"07:58","validadeDias":7,"expiraEm":"2026-12-20T13:58:17.428Z","comentarioMax":1000,"opcoes":{"promotor":[{"codigo":"pontualidade","rotulo":"Pontualidade"},{"codigo":"atencao_profissional","rotulo":"Atenção do profissional"},{"codigo":"recepcao","rotulo":"Recepção"},{"codigo":"explicacoes_claras","rotulo":"Explicações claras"},{"codigo":"estrutura","rotulo":"Estrutura da clínica"}],"melhorar":[{"codigo":"tempo_espera","rotulo":"Tempo de espera"},{"codigo":"atencao_profissional","rotulo":"Atenção do profissional"},{"codigo":"recepcao","rotulo":"Recepção"},{"codigo":"explicacoes","rotulo":"Explicações"},{"codigo":"preco","rotulo":"Preço"},{"codigo":"agendamento","rotulo":"Agendamento"}]}}
+
+$ curl -s -o /dev/null -w '%{http_code} %{content_type}' http://127.0.0.1:4320/n/<token>
+200 text/html; charset=utf-8
+
+Navegador: Chromium /usr/bin/chromium-browser (--no-sandbox), playwright-core, sem fullPage.
+
+1280 px (sessão demo, POST /api/auth/demo-login -> 200):
+- painel: {"url": "/admin/nps", "innerWidth": 1280, "rolagemHorizontal": false, "chave": true, "selo": false}
+- raio-x: {"url": "/admin", "innerWidth": 1280, "rolagemHorizontal": false, "chave": true, "selo": false}
+- recuperacao-detratores: {"url": "/admin/radar", "innerWidth": 1280, "rolagemHorizontal": false, "chave": true, "selo": false}
+- configuracoes-nps: {"url": "/admin/configuracoes#nps", "innerWidth": 1280, "rolagemHorizontal": false, "chave": true, "selo": false}
+
+390 px (viewport 390x844, sem sessão):
+- page.goto http://127.0.0.1:4320/n/<token> (waitUntil domcontentloaded): HTTP 200 em 73 ms; botões de nota visíveis em 894 ms
+- pesquisa: {"url": "/n/<token>", "innerWidth": 390, "rolagemHorizontal": false, "botoes": 11, "enviar": true, "cabecalho": "HV Dra. Helena Vilar · Clínica Médica Pesquisa rápida · leva 20 segundos", "pergunta": "Juliana, de 0 a 10, quanto você recomendaria a clínica a um amigo?", "rodape": true, "marcas": false}
+- nota 10 clicada: {"enviar": true, "texto": "HV Dra. Helena Vilar · Clínica Médica Pesquisa rápida · leva 20 segundos Consulta de 13/12/2026 · Consulta Clínica Completa Juliana, de 0 a 10, quanto você recomendaria a clínica a um amigo? 0 1 2 3 4 5 6 7 8 9 10 0 · Nada provável 10 · Com certeza Que bom! O que você mais gostou? Pontualidade Atenç"}
+- Enviar avaliação -> agradecimento: {"innerWidth": 390, "rolagemHorizontal": false, "texto": "HV Dra. Helena Vilar · Clínica Médica Pesquisa enviada Obrigado, Juliana! Sua nota 10 já chegou para a equipe da Dra. Camila Duarte. Pode ajudar outros pacientes? Leva 1 minuto. Sua avaliação no Google ajuda quem está procurando um médico de confiança. Avaliar no Google Agora não", "google": true, "marcas": false}
+
+Console do navegador nas páginas do paciente: nenhuma mensagem

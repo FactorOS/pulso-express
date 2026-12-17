@@ -1,0 +1,34 @@
+Caso CT21 · reaproveitado da Fase 4 + passos executados na aplicação
+Comando: npm run build && npm test
+Repositorio: pulso-express · commit 9761d5e2a3ca774b9ce18424867704484ce5d775
+Saida completa: saidas/pulso-express-1.txt
+
+== Trecho literal da saida (linha do teste) ==
+  [OK] CA21 (RN14, RN15): comentário de 1.001 caracteres é recusado; o de script e negrito é gravado sem marcação [PRD₀ R9] (4ms)
+
+== Execução dos passos (Chromium headless /usr/bin/chromium-browser, app do commit 9761d5e2 com o preparo de scripts/nps-tests) ==
+POST nota 3 com comentário de 1001 caracteres -> 400 {"error":"O comentário pode ter até 1000 caracteres.","code":"COMMENT_TOO_LONG"}
+Banco nota 3: {"survey":{"status":"enviada"},"respostas":[]}
+Banco nota 4: {"survey":{"status":"respondida"},"respostas":[{"nota":4,"faixa":"detrator","opcoes_json":"[]","tam":13,"comentario":"alert(1) ruim"}]}
+Maior comentário gravado em nps_responses: [{"maior":13}]
+/admin/nps: comentário visível como texto literal: false · 'ruim' em <b>/<strong>: false · <script> com alert(1) no DOM: 0 · url /admin/nps · comentário 'alert(1) ruim' visível como texto: true
+/admin/dashboard: comentário visível como texto literal: false · 'ruim' em <b>/<strong>: false · <script> com alert(1) no DOM: 0 · url /admin/dashboard · comentário 'alert(1) ruim' visível como texto: true
+/admin/recuperacao: comentário visível como texto literal: false · 'ruim' em <b>/<strong>: false · <script> com alert(1) no DOM: 0 · url /admin/recuperacao · comentário 'alert(1) ruim' visível como texto: true
+Alertas abertos nas três telas: 0
+
+== Cenario do teste: scripts/nps-tests/parte-2-publico.mjs, linhas 181-195 ==
+ 181      await test("CA21 (RN14, RN15): comentário de 1.001 caracteres é recusado; o de script e negrito é gravado sem marcação", async () => {
+ 182        const a = pesquisaEnviada(db, { relogio, clinicId });
+ 183        const b = pesquisaEnviada(db, { relogio, clinicId });
+ 184        const longo = await post(a.token, { nota: 3, opcoes: [], comentario: "x".repeat(1001) });
+ 185        assert.equal(longo.status, 400);
+ 186        assert.equal(longo.json.code, "COMMENT_TOO_LONG");
+ 187        const html = await post(b.token, { nota: 4, opcoes: ["tempo_espera"], comentario: "<script>alert(1)</script><b>ruim</b>" });
+ 188        assert.equal(html.status, 201);
+ 189        const maior = db.prepare("SELECT MAX(length(comentario)) AS m FROM nps_responses").get().m || 0;
+ 190        assert.ok(maior <= 1000, "nenhum comentário gravado passa de 1.000 caracteres");
+ 191        const c = db.prepare("SELECT comentario FROM nps_responses WHERE survey_id = ?").get(b.id).comentario;
+ 192        assert.ok(!/[<>]/.test(c), `sem marcação gravada: ${c}`);
+ 193        assert.ok(c.includes("ruim"), "o texto do paciente fica");
+ 194        assert.equal(db.prepare("SELECT COUNT(*) AS n FROM nps_responses WHERE survey_id = ?").get(a.id).n, 0);
+ 195      });

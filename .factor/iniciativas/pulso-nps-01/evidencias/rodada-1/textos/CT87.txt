@@ -1,0 +1,60 @@
+CT87 · CP14 · clínica criada pela referência sobe na entrega sem perder dados
+Data: 2026-12-17T13:24:17Z
+Referência: commit 54512f25599871764be62deff2956544be70455b (git archive em /tmp/ref), npm run build, PORT=4330 PULSO_DB_PATH=/tmp/ref-db/pulso.sqlite node server/index.mjs --demo; POST /api/auth/demo-login -> 200 (grava a clínica demo e o dia demo)
+Entrega: commit 9761d5e2a3ca774b9ce18424867704484ce5d775 (/root/repos/pulso-express)
+
+$ python3 ct87.py /tmp/ref-db/pulso.sqlite /tmp/ct87/pulso.sqlite /tmp/ct87/antes.json copia   # cópia (sqlite backup) do banco da referência + contagem e amostra de cada tabela
+42 tabelas; linhas: {'clinics': 2, 'users': 1, 'patients': 20, 'appointments': 42} ; tabelas nps_*: []
+
+$ PORT=4340 PULSO_DB_PATH=/tmp/ct87/pulso.sqlite PULSO_DEMO_NPS=0 node server/index.mjs --demo   # entrega sobre o banco da referência (sem dados de exemplo do NPS)
+(node:14749) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Pulso rodando em http://127.0.0.1:4340
+
+$ python3 ct87.py /tmp/ct87/antes.json /tmp/ct87/pulso.sqlite x compara
+tabelas da referencia: 42; iguais: 42; diferentes: []
+tabelas novas na entrega: ['nps_detractor_events', 'nps_detractors', 'nps_responses', 'nps_settings', 'nps_surveys']
+ai_usage: linhas antes=0 depois=0 amostra=igual colunas_novas=[] -> igual
+anexos: linhas antes=0 depois=0 amostra=igual colunas_novas=[] -> igual
+api_keys: linhas antes=1 depois=1 amostra=igual colunas_novas=[] -> igual
+appointments: linhas antes=42 depois=42 amostra=igual colunas_novas=[] -> igual
+audit_log: linhas antes=1 depois=1 amostra=igual colunas_novas=[] -> igual
+bpa_contratos: linhas antes=0 depois=0 amostra=igual colunas_novas=[] -> igual
+bpa_fora: linhas antes=0 depois=0 amostra=igual colunas_novas=[] -> igual
+bpa_regras: linhas antes=0 depois=0 amostra=igual colunas_novas=[] -> igual
+bpa_remessas: linhas antes=0 depois=0 amostra=igual colunas_novas=['contract_id'] -> igual
+break_glass_access: linhas antes=0 depois=0 amostra=igual colunas_novas=[] -> igual
+clinic_ai: linhas antes=0 depois=0 amostra=igual colunas_novas=[] -> igual
+clinic_members: linhas antes=2 depois=2 amostra=igual colunas_novas=[] -> igual
+clinical_documents: linhas antes=0 depois=0 amostra=igual colunas_novas=[] -> igual
+clinical_notes: linhas antes=4 depois=4 amostra=igual colunas_novas=[] -> igual
+clinics: linhas antes=2 depois=2 amostra=igual colunas_novas=[] -> igual
+contracts: linhas antes=0 depois=0 amostra=igual colunas_novas=[] -> igual
+exames: linhas antes=0 depois=0 amostra=igual colunas_novas=[] -> igual
+patient_allergies: linhas antes=0 depois=0 amostra=igual colunas_novas=[] -> igual
+patient_consents: linhas antes=0 depois=0 amostra=igual colunas_novas=[] -> igual
+patient_medications: linhas antes=0 depois=0 amostra=igual colunas_novas=[] -> igual
+patient_problems: linhas antes=8 depois=8 amostra=igual colunas_novas=[] -> igual
+patients: linhas antes=20 depois=20 amostra=igual colunas_novas=[] -> igual
+professionals: linhas antes=5 depois=5 amostra=igual colunas_novas=[] -> igual
+proposals: linhas antes=4 depois=4 amostra=igual colunas_novas=[] -> igual
+pulso_config: linhas antes=1 depois=1 amostra=igual colunas_novas=[] -> igual
+recepcao_tarefas: linhas antes=0 depois=0 amostra=igual colunas_novas=[] -> igual
+recovery_actions: linhas antes=2 depois=2 amostra=igual colunas_novas=[] -> igual
+services: linhas antes=11 depois=11 amostra=igual colunas_novas=[] -> igual
+sessions: linhas antes=1 depois=1 amostra=igual colunas_novas=[] -> igual
+transactions: linhas antes=505 depois=505 amostra=igual colunas_novas=[] -> igual
+user_certificates: linhas antes=0 depois=0 amostra=igual colunas_novas=[] -> igual
+users: linhas antes=1 depois=1 amostra=igual colunas_novas=['phone'] -> igual
+wa_agent_status: linhas antes=0 depois=0 amostra=igual colunas_novas=[] -> igual
+wa_ai_agents: linhas antes=0 depois=0 amostra=igual colunas_novas=[] -> igual
+wa_connections: linhas antes=0 depois=0 amostra=igual colunas_novas=[] -> igual
+wa_contacts: linhas antes=0 depois=0 amostra=igual colunas_novas=[] -> igual
+wa_department_members: linhas antes=0 depois=0 amostra=igual colunas_novas=[] -> igual
+wa_departments: linhas antes=0 depois=0 amostra=igual colunas_novas=[] -> igual
+wa_messages: linhas antes=0 depois=0 amostra=igual colunas_novas=[] -> igual
+wa_team_settings: linhas antes=0 depois=0 amostra=igual colunas_novas=[] -> igual
+webhook_logs: linhas antes=1 depois=1 amostra=igual colunas_novas=[] -> igual
+webhooks: linhas antes=1 depois=1 amostra=igual colunas_novas=[] -> igual
+nps_settings: [{'clinic_id': 'cli_helena', 'ativo': 0, 'tempo_envio_min': 120, 'intervalo_dias': 90, 'validade_dias': 7, 'google_ativo': 0, 'google_link': '', 'quem_ve_comentarios': 'gestao_e_profissional', 'texto_mensagem': 'Olá {paciente}! Obrigado por vir hoje à consulta com {profissional}. Pode responder em 20 segundos? De 0 a 10, quanto você nos recomendaria? 👉 {link}', 'public_base_url': '', 'updated_at': '2026-12-17T13:24:03.087Z', 'updated_by': None}, {'clinic_id': 'cli_odontoprime', 'ativo': 0, 'tempo_envio_min': 120, 'intervalo_dias': 90, 'validade_dias': 7, 'google_ativo': 0, 'google_link': '', 'quem_ve_comentarios': 'gestao_e_profissional', 'texto_mensagem': 'Olá {paciente}! Obrigado por vir hoje à consulta com {profissional}. Pode responder em 20 segundos? De 0 a 10, quanto você nos recomendaria? 👉 {link}', 'public_base_url': '', 'updated_at': '2026-12-17T13:24:03.087Z', 'updated_by': None}]
+clinics: [('cli_helena', 'Dra. Helena Vilar · Clínica Médica'), ('cli_odontoprime', 'Instituto OdontoPrime')]

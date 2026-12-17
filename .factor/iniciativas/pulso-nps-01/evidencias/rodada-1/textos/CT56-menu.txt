@@ -1,0 +1,17 @@
+Ana (recepção) entra em /admin -> http://127.0.0.1:4421/admin/atendimentos
+Menu lateral (texto, href):
+Atendimentos -> /admin/atendimentos
+Agenda Blindada -> /admin/agenda
+Conversas -> /admin/conversas
+Pacientes -> /admin/pacientes
+CRM Kanban -> /admin/crm
+Detratores (NPS) -> /admin/detratores
+Contratos -> /admin/contratos
+Meu perfil -> /admin/perfil
+
+Item clicado: ["Detratores (NPS)","/admin/detratores"] -> http://127.0.0.1:4421/admin/detratores
+Abas lidas: ["Detratores (NPS) 1"]
+Texto da página:
+Detratores (NPS) Pacientes que deram nota de 0 a 6 na pesquisa: fale com cada um e registre o contato. Recalcular filas Detratores (NPS) 1 3 de 10 Maria Souza Retorno · Dr. Paulo · 16/12/2026 às 14:00 Novo “Esperei muito para ser atendida.” Respondeu há 3 horas WhatsApp Marcar como contatado Resolvido Contato com Maria Souza Nota 3 · Retorno · (11) 98765-4321 MENSAGEM PRONTA PARA O WHATSAPP Enviar pelo WhatsApp Copiar script ANOTAÇÃO DO CONTATO visível só para a equipe Marcar como contatado Resolvido 17/12 07:00 · Pesquisa NPS enviada pelo WhatsApp 17/12 07:00 · Respondeu nota 3 17/12 07:00 · Entrou na fila de Detratores
+
+Leitura: {"url0":"http://127.0.0.1:4421/admin/atendimentos","alvo":["Detratores (NPS)","/admin/detratores"],"url1":"http://127.0.0.1:4421/admin/detratores","abas":["Detratores (NPS) 1"],"temAbasExistentes":[["Anti-No-Show",false],["Orçamentos Parados",false],["Retornos Vencidos",false],["Histórico",false]],"detratores":true,"dinheiro":false,"reais":[],"prontuario":false}

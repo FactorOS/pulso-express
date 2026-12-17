@@ -1,0 +1,17 @@
+$ npm run build && npm test  (saida completa em saidas/pulso-express-1.txt; commit 9761d5e2a3ca774b9ce18424867704484ce5d775)
+  [OK] CA33 (NPS): NPS 60 nos últimos 30 dias e 30 nos 30 anteriores dão card 60 com variação de +30 pontos (625ms)
+
+Leitura da tela (Chromium 1280 px, app da entrega com o preparo de _parte-4-cenarios.mjs):
+{
+ "nps": [
+  "NPS do período 60 Zona de qualidade · +30 vs. período anterior"
+ ],
+ "distribuicao": [
+  "Distribuição das 10 respostas 70% Promotores (9–10) 20% Neutros (7–8) 10% Detratores (0–6)"
+ ],
+ "taxa": [
+  "Taxa de resposta 63% 10 de 16 pesquisas enviadas"
+ ],
+ "numero": "60",
+ "aviso": []
+}

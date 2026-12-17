@@ -1,0 +1,44 @@
+$ npm run build && npm test  (saida completa em saidas/pulso-express-1.txt; commit 9761d5e2a3ca774b9ce18424867704484ce5d775)
+  [OK] CA35 (NPS): gestão da clínica B, recepção, enfermagem e profissional da clínica A recebem 403 sem dados; a gestão da clínica A recebe os dados (3110ms)
+
+Chamadas à API da entrega (app de verificação 127.0.0.1:4411):
+GET /api/admin/nps/painel?periodo=30 (usuário gestaoB, X-Clinic-Id da clínica A, cookie de sessão real)
+-> HTTP 403
+-> corpo: {"error":"Voce nao tem acesso a esta clinica.","code":"CLINIC_FORBIDDEN"}
+
+GET /api/admin/nps/comentarios?filtro=todos&periodo=30 (usuário gestaoB, X-Clinic-Id da clínica A, cookie de sessão real)
+-> HTTP 403
+-> corpo: {"error":"Voce nao tem acesso a esta clinica.","code":"CLINIC_FORBIDDEN"}
+
+GET /api/admin/nps/painel?periodo=30 (usuário recepcao, X-Clinic-Id da clínica A, cookie de sessão real)
+-> HTTP 403
+-> corpo: {"error":"Seu acesso nesta clínica não inclui esta área.","code":"ROLE_FORBIDDEN"}
+
+GET /api/admin/nps/comentarios?filtro=todos&periodo=30 (usuário recepcao, X-Clinic-Id da clínica A, cookie de sessão real)
+-> HTTP 403
+-> corpo: {"error":"Os comentários do NPS não estão liberados para o seu acesso.","code":"NPS_COMMENTS_FORBIDDEN"}
+
+GET /api/admin/nps/painel?periodo=30 (usuário enfermagem, X-Clinic-Id da clínica A, cookie de sessão real)
+-> HTTP 403
+-> corpo: {"error":"Seu acesso nesta clínica não inclui esta área.","code":"ROLE_FORBIDDEN"}
+
+GET /api/admin/nps/comentarios?filtro=todos&periodo=30 (usuário enfermagem, X-Clinic-Id da clínica A, cookie de sessão real)
+-> HTTP 403
+-> corpo: {"error":"Seu acesso nesta clínica não inclui esta área.","code":"ROLE_FORBIDDEN"}
+
+GET /api/admin/nps/painel?periodo=30 (usuário profissional, X-Clinic-Id da clínica A, cookie de sessão real)
+-> HTTP 403
+-> corpo: {"error":"Seu acesso nesta clínica não inclui esta área.","code":"ROLE_FORBIDDEN"}
+
+GET /api/admin/nps/comentarios?filtro=todos&periodo=30 (usuário profissional, X-Clinic-Id da clínica A, cookie de sessão real)
+-> HTTP 200
+-> corpo: {"totais":{"todos":6,"detratores":1,"comComentario":1},"itens":[{"id":"rsp_p4_a9","nota":10,"faixa":"promotor","comentario":null,"opcoes":[],"pacienteAbreviado":"Paciente T.","servico":"Consulta","profissional":"Dr. A","respondidaEm":"2026-12-09T12:00:00.000Z"},{"id":"rsp_p4_ac","nota":10,"faixa":"p
+
+GET /api/admin/nps/painel?periodo=30 (usuário gestaoA, X-Clinic-Id da clínica A, cookie de sessão real)
+-> HTTP 200
+-> corpo: {"vazio":false,"npsAtivo":true,"periodo":{"inicio":"2026-11-17T13:00:00.001Z","fim":"2026-12-17T13:00:00.001Z","anteriorInicio":"2026-10-18T13:00:00.001Z","anteriorFim":"2026-11-17T13:00:00.001Z"},"nps":{"valor":60,"variacao":null,"respostas":10,"poucasRespostas":false,"classificacao":"qualidade"},"
+
+GET /api/admin/nps/comentarios?filtro=todos&periodo=30 (usuário gestaoA, X-Clinic-Id da clínica A, cookie de sessão real)
+-> HTTP 200
+-> corpo: {"totais":{"todos":10,"detratores":1,"comComentario":1},"itens":[{"id":"rsp_p4_a9","nota":10,"faixa":"promotor","comentario":null,"opcoes":[],"pacienteAbreviado":"Paciente T.","servico":"Consulta","profissional":"Dr. A","respondidaEm":"2026-12-09T12:00:00.000Z"},{"id":"rsp_p4_ac","nota":10,"faixa":"
+

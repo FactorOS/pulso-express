@@ -1,0 +1,6 @@
+$ npm run build && npm test   (commit 9761d5e2...; saida em saidas/pulso-express-1.txt)
+  [OK] CA48 (aceite, R29, RN27): com 3 Novo, 1 Contatado e 1 Resolvido o indicador mostra 3, e o dinheiro do card não muda (922ms)
+
+Entrega, fila vazia: DINHEIRO EM RISCO AGORA R$ 7.430,00 Faltas a evitar R$ 3.430,00 46% Orçamentos parados R$ 4.000,00 54% Retornos atrasados R$ 0,00 0% Detratores sem contato 0 de 0 pacientes
+Entrega, 3 Novo + 1 Contatado + 1 Resolvido: DINHEIRO EM RISCO AGORA R$ 7.430,00 Faltas a evitar R$ 3.430,00 46% Orçamentos parados R$ 4.000,00 54% Retornos atrasados R$ 0,00 0% Detratores sem contato 3 de 4 pacientes
+Referência 54512f2 (127.0.0.1:4330, demo): DINHEIRO EM RISCO AGORA R$ 7.430,00 Faltas a evitar R$ 3.430,00 46% Orçamentos parados R$ 4.000,00 54% Retornos atrasados R$ 0,00 0%

@@ -1,0 +1,21 @@
+$ npm run build && npm test   (commit 9761d5e2...; saida em saidas/pulso-express-1.txt)
+  [OK] CA44 (NPS, R21; API6): com 13 Novo e 1 Contatado, GET /api/admin/nps/resumo-raio-x devolve detratores.novos 13 e os 13 itens, sem o Contatado (19ms)
+  [OK] CA44 (NPS, R21; RN27, RN15): o chip mostra Detratores (13) e cada linha da lista mostra nota, serviço, trecho e WhatsApp, sem o Contatado [PRD₀ R9] (62ms)
+
+Tela: chip = Detratores 13
+linhas da lista (13):
+Nota 0 · Retorno · “Comentário do detrator 1”
+Nota 1 · Retorno · “Comentário do detrator 2”
+Nota 2 · Retorno · “Comentário do detrator 3”
+Nota 3 · Consulta Cardiológica Preventiva · “Comentário do detrator 4”
+Nota 4 · Bioimpedância + Plano Alimentar · “Comentário do detrator 5”
+Nota 5 · Consulta · “Comentário do detrator 6”
+Nota 6 · Consulta · “Comentário do detrator 7”
+Nota 0 · Consulta · “Comentário do detrator 8”
+Nota 1 · Consulta · “Comentário do detrator 9”
+Nota 2 · Consulta · “Comentário do detrator 10”
+Nota 3 · Consulta · “Comentário do detrator 11”
+Nota 4 · Retorno de Exames & Ajustes · “Comentário do detrator 12”
+Nota 5 · Consulta Clínica Completa · “Comentário do detrator 13”
+botões WhatsApp na tela: 13
+Aba: Detratores (NPS) 14; itens Novo na aba: 13 de 14

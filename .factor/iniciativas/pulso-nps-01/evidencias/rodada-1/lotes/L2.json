@@ -1,0 +1,492 @@
+{
+  "lote": "L2",
+  "volta": 0,
+  "casos": [
+    {
+      "caso": "CT15",
+      "caso_teste_id": "1274f13e-f108-4444-bbf3-85b8931cb49d",
+      "resultado": "reprovado",
+      "observado": "Página abre em /n/<token> sem login (sem campo de senha); cabeçalho 'CD · Clínica Demo · Pesquisa rápida · leva 20 segundos'; linha 'Consulta de 17/12/2026 · Retorno'; pergunta 'Maria, de 0 a 10, quanto você recomendaria a clínica a um amigo?'; 11 botões 0 a 10 (0-5 na 1ª linha, 6-10 na 2ª); sem marcas do protótipo. Conferência visual (getComputedStyle): T2-S01 cabeçalho 0-77 px, selo 40x40 em x 20, nome 15 px peso 800, subtítulo correto; T2-S02 linha da consulta rgb(31,86,255) 13 px, pergunta 24 px Plus Jakarta Sans; T2-S03 grade de 6 colunas, botões 52x48 (Especificação 50x48, dentro de 4 px), legendas '0 · Nada provável' e '10 · Com certeza'; T2-S05 botão Enviar avaliação 350x54, rgb(31,86,255), raio 14 px. Diferença: o rodapé ('... expira em 7 dias.') tem cor computada rgb(76,86,107) (#4c566b) e 11 px, onde a Especificação escreve 12 px #7a8396 (rgb(122,131,150)): a cor difere 46 a 45 por canal, acima da tolerância de 8; o tamanho (1 px) fica dentro da tolerância. Captura comparada com o Material 02-pesquisa-paciente.png: mesma disposição de cabeçalho, pergunta, grade, botão e rodapé.",
+      "executado_em": "2026-12-17T09:11:59Z",
+      "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+      "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+      "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT15.txt",
+          "descricao": "Comando, linha [OK]/[FAIL] da suíte, saída das chamadas e observações da execução"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT15.png",
+          "descricao": "Pesquisa aberta sem login a 390 px: cabeçalho Clínica Demo, consulta Retorno 17/12/2026, pergunta e 11 botões"
+        },
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT15-estilo.json",
+          "descricao": "getComputedStyle e getBoundingClientRect das seções T2-S01, T2-S02, T2-S03 e T2-S05"
+        }
+      ],
+      "motivo_bloqueio": null,
+      "criterio_ambiguo": false,
+      "duvida_criterio": null,
+      "defeito": {
+        "severidade": "alta",
+        "resultado_obtido": "Na pesquisa do paciente (T2-S05), o texto do rodapé 'Sua resposta vai só para a clínica. Este link vale para uma resposta e expira em 7 dias.' tem cor computada rgb(76, 86, 107) (#4c566b), não #7a8396 (rgb(122, 131, 150)) como a Especificação de tela escreve; diferença de 45 a 46 por canal, acima da tolerância de 8.",
+        "secao": "T2-S05"
+      }
+    },
+    {
+      "caso": "CT16",
+      "caso_teste_id": "078194f6-4034-4f5b-a5ff-7bf109dea7ab",
+      "resultado": "aprovado",
+      "observado": "Só com Tab, o foco passou pelos 11 botões na ordem 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10; a árvore de acessibilidade do Chromium lista os 11 botões com nome 'Nota N de 10'; com o foco na nota 8 (Shift+Tab), Enter marcou só a nota 8 (aria-pressed) e apareceu a pergunta seguinte 'O que podemos melhorar?'.",
+      "executado_em": "2026-12-17T09:12:01Z",
+      "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+      "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+      "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT16.txt",
+          "descricao": "Comando, linha [OK]/[FAIL] da suíte, saída das chamadas e observações da execução"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT16.png",
+          "descricao": "Nota Nota 8 de 10 acionada com Enter só pelo teclado: pergunta seguinte visível"
+        }
+      ],
+      "motivo_bloqueio": null,
+      "criterio_ambiguo": false,
+      "duvida_criterio": null,
+      "defeito": null
+    },
+    {
+      "caso": "CT73",
+      "caso_teste_id": "0cb9a8cb-0d7b-4678-9f04-442888bb2360",
+      "resultado": "aprovado",
+      "observado": "11 de 11 botões de nota alcançados só com Tab, na ordem 0 a 10; os 11 aparecem na árvore de acessibilidade com o número no nome ('Nota 0 de 10' a 'Nota 10 de 10'); em recargas separadas, a nota 8 com foco foi acionada por Enter e por espaço, ficando a única marcada e mostrando 'O que podemos melhorar?'.",
+      "executado_em": "2026-12-17T09:12:03Z",
+      "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+      "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+      "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT73.txt",
+          "descricao": "Comando, linha [OK]/[FAIL] da suíte, saída das chamadas e observações da execução"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT73.png",
+          "descricao": "Nota Nota 8 de 10 acionada com Enter só pelo teclado: pergunta seguinte visível"
+        },
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT73-arvore-ax.json",
+          "descricao": "Árvore de acessibilidade do Chromium (page.accessibility.snapshot) com os 11 botões de nota"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT73-espaco.png",
+          "descricao": "Recarga separada: Nota 8 de 10 acionada com espaço"
+        }
+      ],
+      "motivo_bloqueio": null,
+      "criterio_ambiguo": false,
+      "duvida_criterio": null,
+      "defeito": null
+    },
+    {
+      "caso": "CT18",
+      "caso_teste_id": "afd72ef8-613f-4e2c-b324-0470d2cc8e85",
+      "resultado": "aprovado",
+      "observado": "Nota 9: aparece 'Que bom! O que você mais gostou?'; nota 5: 'O que podemos melhorar?'. Em cada uma, duas opções ficaram marcadas juntas (Pontualidade e Recepção; Tempo de espera e Preço), o comentário mostra '0/1.000' com maxlength 1000, e Enviar avaliação com o comentário vazio levou a 'Obrigado, Maria!'; no banco, as duas pesquisas ficaram respondidas (nota 9 promotor e nota 5 detrator) com as duas opções e sem comentário.",
+      "executado_em": "2026-12-17T09:15:04Z",
+      "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+      "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+      "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT18.txt",
+          "descricao": "Comando, linha [OK]/[FAIL] da suíte, saída das chamadas e observações da execução"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT18-nota9.png",
+          "descricao": "Nota 9: pergunta da faixa, duas opções marcadas e comentário vazio com limite de 1.000"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT18-nota5.png",
+          "descricao": "Nota 5: pergunta da faixa, duas opções marcadas e comentário vazio com limite de 1.000"
+        }
+      ],
+      "motivo_bloqueio": null,
+      "criterio_ambiguo": false,
+      "duvida_criterio": null,
+      "defeito": null
+    },
+    {
+      "caso": "CT17",
+      "caso_teste_id": "5b0d1a22-d06e-45aa-8b0d-4069d5288a6d",
+      "resultado": "aprovado",
+      "observado": "Os dois links (/n/<token de 24 caracteres>) são diferentes e nenhum contém os ids conhecidos da pesquisa, da consulta, do paciente, da clínica ou do profissional; com o último caractere do token trocado, a API responde 404 'Link inválido. Confira se o endereço está completo.' (SURVEY_NOT_FOUND) e a página mostra só 'Link inválido · Não encontramos uma pesquisa neste endereço...', sem dados da pesquisa.",
+      "executado_em": "2026-12-17T09:14:38Z",
+      "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+      "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+      "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT17.txt",
+          "descricao": "Comando, linha [OK]/[FAIL] da suíte, saída das chamadas e observações da execução"
+        }
+      ],
+      "motivo_bloqueio": null,
+      "criterio_ambiguo": false,
+      "duvida_criterio": null,
+      "defeito": null
+    },
+    {
+      "caso": "CT19",
+      "caso_teste_id": "1e4fdb76-f277-415b-a707-55be6fca1c8a",
+      "resultado": "aprovado",
+      "observado": "Nota 9 com Pontualidade e 'Ótimo atendimento' enviada pela página a 390 px levou ao agradecimento; no banco a pesquisa ficou respondida com nota 9 (promotor), opção pontualidade e comentário 'Ótimo atendimento'; no painel Satisfação (NPS) da gestão a 1280 px, a resposta aparece nos comentários recentes ('“Ótimo atendimento”').",
+      "executado_em": "2026-12-17T09:16:54Z",
+      "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+      "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+      "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT19.txt",
+          "descricao": "Comando, linha [OK]/[FAIL] da suíte, saída das chamadas e observações da execução"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT19-agradecimento.png",
+          "descricao": "Agradecimento depois de enviar nota 9, Pontualidade e 'Ótimo atendimento'"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT19-painel.png",
+          "descricao": "Painel Satisfação (NPS) da gestão a 1280 px, comentários recentes com a resposta"
+        }
+      ],
+      "motivo_bloqueio": null,
+      "criterio_ambiguo": false,
+      "duvida_criterio": null,
+      "defeito": null
+    },
+    {
+      "caso": "CT20",
+      "caso_teste_id": "87d88efb-c64c-4ad0-a0ff-5d33e18816b8",
+      "resultado": "aprovado",
+      "observado": "Os quatro POST /api/public/nps/<token>/resposta (sem nota, nota 11, nota −1, nota 7.5) voltaram 400 'Escolha uma nota de 0 a 10.' (INVALID_SCORE); a pesquisa continuou com status enviada e sem linha em nps_responses.",
+      "executado_em": "2026-12-17T09:16:06Z",
+      "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+      "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+      "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT20.txt",
+          "descricao": "Comando, linha [OK]/[FAIL] da suíte, saída das chamadas e observações da execução"
+        }
+      ],
+      "motivo_bloqueio": null,
+      "criterio_ambiguo": false,
+      "duvida_criterio": null,
+      "defeito": null
+    },
+    {
+      "caso": "CT21",
+      "caso_teste_id": "b594a647-e765-44b0-a7a8-ef0ff047de67",
+      "resultado": "aprovado",
+      "observado": "A nota 3 com comentário de 1.001 caracteres foi recusada (400 'O comentário pode ter até 1000 caracteres.', COMMENT_TOO_LONG) e a pesquisa continuou enviada, sem resposta; o maior comentário gravado em nps_responses tem 17 caracteres. A nota 4 com '<script>alert(1)</script><b>ruim</b>' foi gravada sem marcação ('alert(1) ruim'). No painel Satisfação (NPS), no Raio-X do Dia e na Recuperação, aba Detratores (NPS), a 1280 px, o comentário aparece como texto 'alert(1) ruim', nenhum alerta abriu (0 diálogos), não há <script> com alert(1) no DOM e 'ruim' não está em <b>/<strong>.",
+      "executado_em": "2026-12-17T09:18:38Z",
+      "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+      "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+      "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT21.txt",
+          "descricao": "Comando, linha [OK]/[FAIL] da suíte, saída das chamadas e observações da execução"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT21-painel.png",
+          "descricao": "/admin/nps a 1280 px com o comentário da nota 4"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT21-raiox.png",
+          "descricao": "/admin/dashboard a 1280 px com o comentário da nota 4"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT21-detratores.png",
+          "descricao": "/admin/recuperacao a 1280 px com o comentário da nota 4"
+        }
+      ],
+      "motivo_bloqueio": null,
+      "criterio_ambiguo": false,
+      "duvida_criterio": null,
+      "defeito": null
+    },
+    {
+      "caso": "CT22",
+      "caso_teste_id": "09ac6279-502f-4bcb-b17a-6aefe63376b7",
+      "resultado": "aprovado",
+      "observado": "Depois da resposta nota 4 com 'Demorou muito' (201), o profissional responsável (Dra. Helena Vilar, demo 'clinico') abriu o paciente: GET /api/admin/patients/:id e GET /api/admin/appointments/:id devolveram 200 com corpo idêntico ao de antes da resposta e sem 'Demorou muito'; a tela do paciente (folha de rosto, Prontuário (0)) não mostra a nota nem o comentário.",
+      "executado_em": "2026-12-17T09:18:50Z",
+      "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+      "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+      "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT22.txt",
+          "descricao": "Comando, linha [OK]/[FAIL] da suíte, saída das chamadas e observações da execução"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT22-prontuario.png",
+          "descricao": "Prontuário do paciente aberto pelo profissional responsável depois da resposta nota 4"
+        }
+      ],
+      "motivo_bloqueio": null,
+      "criterio_ambiguo": false,
+      "duvida_criterio": null,
+      "defeito": null
+    },
+    {
+      "caso": "CT24",
+      "caso_teste_id": "bb0ca77a-66c2-4162-ba32-6c1ad27f11e0",
+      "resultado": "aprovado",
+      "observado": "Depois da resposta nota 9 pela página, o mesmo link reaberto a 390 px mostra 'Pesquisa já respondida · Esta pesquisa já recebeu uma resposta. Cada link vale para uma resposta só. Obrigado!', sem botões de nota (0); POST com nota 2 voltou 409 'Esta pesquisa já foi respondida.' (SURVEY_ALREADY_ANSWERED) e a resposta gravada continua com nota 9.",
+      "executado_em": "2026-12-17T09:20:44Z",
+      "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+      "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+      "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT24.txt",
+          "descricao": "Comando, linha [OK]/[FAIL] da suíte, saída das chamadas e observações da execução"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT24.png",
+          "descricao": "Mesmo link reaberto a 390 px depois da resposta nota 9: pesquisa já respondida, sem botões de nota"
+        }
+      ],
+      "motivo_bloqueio": null,
+      "criterio_ambiguo": false,
+      "duvida_criterio": null,
+      "defeito": null
+    },
+    {
+      "caso": "CT25",
+      "caso_teste_id": "b7d1b87c-577d-4f24-9478-91cdc3d0de49",
+      "resultado": "aprovado",
+      "observado": "Com validade de 7 dias, consulta em 07/12 e envio em 08/12 (servidor em 17/12/2026 15:00Z), a página a 390 px mostra 'Pesquisa encerrada · O prazo para responder esta pesquisa terminou...', sem botões de nota; POST com nota 8 voltou 410 'Esta pesquisa foi encerrada.' (SURVEY_EXPIRED) e a pesquisa continua enviada, sem resposta gravada.",
+      "executado_em": "2026-12-17T09:20:47Z",
+      "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+      "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+      "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT25.txt",
+          "descricao": "Comando, linha [OK]/[FAIL] da suíte, saída das chamadas e observações da execução"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT25.png",
+          "descricao": "Link com consulta há 10 dias e envio há 9 (validade 7): pesquisa encerrada, sem botões de nota"
+        }
+      ],
+      "motivo_bloqueio": null,
+      "criterio_ambiguo": false,
+      "duvida_criterio": null,
+      "defeito": null
+    },
+    {
+      "caso": "CT26",
+      "caso_teste_id": "f862cc7d-3058-40ba-9756-5ffb4f11c57f",
+      "resultado": "aprovado",
+      "observado": "Com um token que o sistema nunca gerou, a página a 390 px mostra 'Link inválido · Não encontramos uma pesquisa neste endereço. Confira se o link da mensagem foi aberto por inteiro.', texto diferente de 'Pesquisa encerrada' (CT25) e de 'Pesquisa já respondida' (CT24), sem nome de clínica, paciente, profissional ou serviço.",
+      "executado_em": "2026-12-17T09:20:48Z",
+      "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+      "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+      "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT26.txt",
+          "descricao": "Comando, linha [OK]/[FAIL] da suíte, saída das chamadas e observações da execução"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT26.png",
+          "descricao": "Token que o sistema nunca gerou a 390 px: link inválido"
+        }
+      ],
+      "motivo_bloqueio": null,
+      "criterio_ambiguo": false,
+      "duvida_criterio": null,
+      "defeito": null
+    },
+    {
+      "caso": "CT27",
+      "caso_teste_id": "07ca90bc-1d92-4ee3-a6d5-69cd385b469c",
+      "resultado": "aprovado",
+      "observado": "Nota 10: agradecimento 'Obrigado, Maria!' com o cartão 'Pode ajudar outros pacientes?' e o botão Avaliar no Google; nota 8: agradecimento simples, sem cartão nem botão; nota 4: 'Sentimos muito. A clínica vai entrar em contato com você em até 1 dia útil.', sem cartão nem botão. Conferência visual da nota 10 (getComputedStyle): T3-S01 cabeçalho 0-77 px com subtítulo 'Pesquisa enviada'; T3-S02 bloco do check 84x84 rgb(231,246,236) (#e7f6ec) com traço rgb(21,128,61) (#15803d), 'Obrigado, Maria!' centralizado; T3-S03 cartão x 24 a 366, 5 estrelas amarelas, título 'Pode ajudar outros pacientes?', botão Avaliar no Google rgb(31,86,255) x 45 a 345; T3-S04 'Agora não' sublinhado rgb(76,86,107) (#4c566b), fundo rgb(245,247,251). Diferenças dentro da tolerância (até 1 px). Captura igual ao Material 03-obrigado-google.png na disposição; o quadro laranja do protótipo não aparece.",
+      "executado_em": "2026-12-17T09:20:50Z",
+      "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+      "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+      "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT27.txt",
+          "descricao": "Comando, linha [OK]/[FAIL] da suíte, saída das chamadas e observações da execução"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT27-nota10.png",
+          "descricao": "Agradecimento depois da nota 10 a 390 px"
+        },
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT27-estilo.json",
+          "descricao": "getComputedStyle e getBoundingClientRect das seções T3-S01 a T3-S04 (nota 10)"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT27-nota8.png",
+          "descricao": "Agradecimento depois da nota 8 a 390 px"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT27-nota4.png",
+          "descricao": "Agradecimento depois da nota 4 a 390 px"
+        }
+      ],
+      "motivo_bloqueio": null,
+      "criterio_ambiguo": false,
+      "duvida_criterio": null,
+      "defeito": null
+    },
+    {
+      "caso": "CT28",
+      "caso_teste_id": "60252358-8ea9-4c51-9471-8a2ae91e58be",
+      "resultado": "aprovado",
+      "observado": "Na página de agradecimento da nota 10, o botão Avaliar no Google aponta para a rota do Pulso /api/public/nps/<token>/google, que responde 302 com Location https://g.page/r/clinica-demo-pulso/review (o link configurado); no Chromium o clique abriu o destino externo (URL final https://www.google.com/, para onde o g.page encaminha). google_cliques da pesquisa passou de 0 para 1.",
+      "executado_em": "2026-12-17T09:20:56Z",
+      "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+      "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+      "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT28.txt",
+          "descricao": "Comando, linha [OK]/[FAIL] da suíte, saída das chamadas e observações da execução"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT28-antes.png",
+          "descricao": "Agradecimento da nota 10 com o botão Avaliar no Google, antes do clique"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT28-destino.png",
+          "descricao": "Endereço aberto depois do clique (Google simulado pelo teste)"
+        }
+      ],
+      "motivo_bloqueio": null,
+      "criterio_ambiguo": false,
+      "duvida_criterio": null,
+      "defeito": null
+    },
+    {
+      "caso": "CT29",
+      "caso_teste_id": "4d9f3b0c-28b8-42ef-9119-721c109ee8bb",
+      "resultado": "aprovado",
+      "observado": "Clínica Dra. Helena Vilar com o pedido do Google desligado (google_ativo 0) e clínica Instituto OdontoPrime com o pedido ligado e link vazio (google_ativo 1, google_link ''): nas duas, nota 10 mostra o agradecimento 'Obrigado, Maria!' sem o botão Avaliar no Google (0 botões).",
+      "executado_em": "2026-12-17T09:20:59Z",
+      "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+      "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+      "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT29.txt",
+          "descricao": "Comando, linha [OK]/[FAIL] da suíte, saída das chamadas e observações da execução"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT29-desligado.png",
+          "descricao": "Agradecimento da nota 10 com o pedido do Google desligado"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT29-link-vazio.png",
+          "descricao": "Agradecimento da nota 10 com o pedido do Google ligado e link vazio"
+        }
+      ],
+      "motivo_bloqueio": null,
+      "criterio_ambiguo": false,
+      "duvida_criterio": null,
+      "defeito": null
+    },
+    {
+      "caso": "CT23",
+      "caso_teste_id": "ee6725c8-c09b-419c-bf9e-06087fb82323",
+      "resultado": "aprovado",
+      "observado": "Sem PULSO_PUBLIC_RATE_MAX (padrão da entrega), 21 POST /api/public/nps/<token>/resposta do mesmo IP em 0,1 s, cada um para uma pesquisa diferente: os 20 primeiros voltaram 201 e cada pesquisa ficou respondida com 1 resposta; o 21º voltou 429 'Muitas tentativas seguidas. Espere alguns minutos e tente de novo.' (RATE_LIMITED, Retry-After 900) e a pesquisa dele continuou enviada, sem resposta gravada.",
+      "executado_em": "2026-12-17T09:22:47Z",
+      "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+      "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+      "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT23.txt",
+          "descricao": "Comando, linha [OK]/[FAIL] da suíte, saída das chamadas e observações da execução"
+        }
+      ],
+      "motivo_bloqueio": null,
+      "criterio_ambiguo": false,
+      "duvida_criterio": null,
+      "defeito": null
+    },
+    {
+      "caso": "CT71",
+      "caso_teste_id": "71faab4c-6fbe-4f86-a4bb-fcc0785d5ace",
+      "resultado": "aprovado",
+      "observado": "Limite de 20 POST por IP a cada 15 min na rota de resposta: com o valor padrão (sem PULSO_PUBLIC_RATE_MAX), as 20 primeiras chamadas do mesmo IP foram aceitas (201, 20 respostas gravadas) e a 21ª, dentro da mesma janela, foi recusada com 429 RATE_LIMITED e Retry-After 900 s (15 min), sem gravar resposta.",
+      "executado_em": "2026-12-17T09:22:47Z",
+      "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+      "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+      "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT71.txt",
+          "descricao": "Comando, linha [OK]/[FAIL] da suíte, saída das chamadas e observações da execução"
+        }
+      ],
+      "motivo_bloqueio": null,
+      "criterio_ambiguo": false,
+      "duvida_criterio": null,
+      "defeito": null
+    }
+  ]
+}

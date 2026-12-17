@@ -1,0 +1,29 @@
+Caso CT5 (CA5) · reaproveitado da Fase 4
+Comando: npm run build && npm test
+Repositorio: pulso-express · commit 9761d5e2a3ca774b9ce18424867704484ce5d775
+Saida completa: saidas/pulso-express-1.txt
+
+== Trecho literal da saida (linha do teste) ==
+  [OK] CA5 (NPS): concluídas por PATCH /appointments/:id e por POST /fila/:id/finalizar, cada consulta tem exatamente uma pesquisa agendada 2 h depois (45ms)
+
+== Resumo da suite (contagem na saida) ==
+[OK]: 201 · [FAIL]: 8
+
+== Cenario do teste: scripts/nps-tests/parte1-g1-criacao.mjs, linhas 145-161 (commit 9761d5e2) ==
+ 145      await test("CA5 (NPS): concluídas por PATCH /appointments/:id e por POST /fila/:id/finalizar, cada consulta tem exatamente uma pesquisa agendada 2 h depois", async () => {
+ 146        c.configurarNpsClinica({ ativo: 1, tempo: 120 });
+ 147        const p1 = await c.paciente({ nome: "Eva Patch" });
+ 148        const p2 = await c.paciente({ nome: "Fábio Fila" });
+ 149        const a1 = await c.consulta(p1.id);
+ 150        const a2 = await c.consulta(p2.id);
+ 151        const t0 = rel.iso();
+ 152        assert.equal((await c.mudarStatus(a1.id, "completed", "patch")).status, 200);
+ 153        assert.equal((await c.mudarStatus(a2.id, "completed", "fila")).status, 200);
+ 154        for (const a of [a1, a2]) {
+ 155          const ps = c.pesquisasDa(a.id);
+ 156          assert.equal(ps.length, 1);
+ 157          assert.equal(ps[0].status, "agendada");
+ 158          assert.equal(ps[0].concluida_em, t0);
+ 159          assert.equal(new Date(ps[0].agendada_para).getTime() - new Date(t0).getTime(), 2 * 3600_000);
+ 160        }
+ 161      });

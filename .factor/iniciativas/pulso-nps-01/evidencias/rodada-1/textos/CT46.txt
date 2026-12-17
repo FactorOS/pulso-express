@@ -1,0 +1,6 @@
+$ npm run build && npm test   (commit 9761d5e2...; saida em saidas/pulso-express-1.txt)
+  [OK] CA46 (RN20, RN17): respostas 4 e 7 numa fila vazia: um item, o da nota 4, com status Novo; a nota 7 não entra (688ms)
+
+Preparo: fila antes = 0; POST /api/public/nps/<token>/resposta nota 4 -> 201; nota 7 -> 201
+Itens da aba (1):
+4 de 10 Paciente Nota Quatro Consulta · Dra. Helena Vilar · 17/12/2026 às 09:00 Novo Sem comentário. Respondeu há 0 minutos WhatsApp Marcar como contatado Resolvido

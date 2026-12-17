@@ -1,0 +1,14 @@
+$ npm run build && npm test   (commit 9761d5e2...; saida em saidas/pulso-express-1.txt)
+  [OK] RN32 e CA56 (rotas): a recepção recebe a fila sem dinheiro nem prontuário; Recuperação e prontuário dão 403 [PRD₀ R17] (5ms)
+  [OK] CA56 (aceite, tela, RN32): Ana vê só a aba Detratores (NPS), sem as outras filas, sem o card Dinheiro em risco e sem R$; o item não traz prontuário [PRD₀ R17] (2920ms)
+
+Tela (Ana, recepção, /admin/recuperacao -> http://127.0.0.1:4421/admin/atendimentos):
+Pulso Novidades · Dezembro de 2026 Pular para o painel Dentista Cardiologista Fisioterapeuta NOVIDADES · DEZEMBRO DE 2026 Ana,oPulsoficouespecialista Coração e arcada em 3D, BPA por prefeitura e auditoria do SUS. Leva um minuto para ver tudo. Próximo
+
+Leitura: {"url1":"http://127.0.0.1:4421/admin/atendimentos","abas":[["Anti-No-Show",false],["Orçamentos Parados",false],["Retornos Vencidos",false],["Histórico",false],["Detratores (NPS)",false]],"dinheiro":false,"reais":[],"prontuario":false}
+
+Chamadas com a sessão de Ana:
+GET /api/admin/recovery -> 403 {"error":"Seu acesso nesta clínica não inclui esta área.","code":"ROLE_FORBIDDEN"}
+GET /api/admin/patients/pat_01/export -> 403 {"error":"Seu acesso nesta clínica não inclui esta área.","code":"ROLE_FORBIDDEN"}
+GET /api/admin/patients/pat_01/problemas -> 403 {"error":"Seu acesso nesta clínica não inclui esta área.","code":"ROLE_FORBIDDEN"}
+GET /api/admin/nps/detratores -> 200 {"clinicaNome":"Dra. Helena Vilar · Clínica Médica","contagem":{"novos":1,"abertos":1},"semContato":1,"itens":[{"id":"npd_9a77c1a33a1c","status":"novo","atrasado":false,"nota":3,"comentario":"Esperei muito para ser atendida.","opcoes":["tempo_espera"],"servico":"Retorno","profissional":"Dr. Paulo","pacienteNome":"Maria Souza","pacientePrimeiroNome":"Maria","telefone":"5511987654321","consultaEm":"2026-12-16T17:00:00.000Z","respondidaEm":"2026-12-17T10:00:00.000Z","entrouEm":"2026-12-17T10:00:00.000Z","anotacao":null,"podeReabrir":false,"historico":[{"tipo":"enviada","de":null,"para":null,"usuario":null,"em":"2026-12-17T10:00:00.000Z"},{"tipo":"respondida","de":null,"para":null,"usuario":null

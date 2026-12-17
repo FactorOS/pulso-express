@@ -1,0 +1,39 @@
+Caso CT17 · reaproveitado da Fase 4 + passos executados na aplicação
+Comando: npm run build && npm test
+Repositorio: pulso-express · commit 9761d5e2a3ca774b9ce18424867704484ce5d775
+Saida completa: saidas/pulso-express-1.txt
+
+== Trecho literal da saida (linha do teste) ==
+  [OK] CA17 (RN10, API9): dois links diferentes, sem ids internos; um caractere trocado dá link inválido sem dados [PRD₀ R7] (365ms)
+
+== Execução dos passos (Chromium headless /usr/bin/chromium-browser, app do commit 9761d5e2 com o preparo de scripts/nps-tests) ==
+Links: http://127.0.0.1:4401/n/<token de 24> | http://127.0.0.1:4401/n/<token de 24> · tokens diferentes: true · tamanho 24/24
+Ids conhecidos (pesquisa, consulta, paciente, clínica, profissional): ["nps_p7_248fc387","apt_p7_248fc387","pac_p7_248fc387","cli_helena","prof_helena","nps_p7_4f27c16e","apt_p7_4f27c16e","pac_p7_4f27c16e","cli_helena","prof_helena"]
+Ids contidos em cada link: [[],[]]
+GET /api/public/nps/<token A> -> 200 {"estado":"aberta","pacientePrimeiroNome":"Maria","clinica":"Clínica Demo","profissional":"Dra. Helena Vilar","servico":"Retorno","dataConsulta":"2026-12-17","horaConsulta":"09:00","validadeDias":7,"e
+GET /api/public/nps/<token A com o último caractere trocado> -> 404 {"error":"Link inválido. Confira se o endereço está completo.","code":"SURVEY_NOT_FOUND"}
+Página /n/<token trocado>: "!\nLink inválido\n\nNão encontramos uma pesquisa neste endereço. Confira se o link da mensagem foi aberto por inteiro."
+
+== Cenario do teste: scripts/nps-tests/parte-2-publico.mjs, linhas 78-99 ==
+  78      await test("CA17 (RN10, API9): dois links diferentes, sem ids internos; um caractere trocado dá link inválido sem dados", async () => {
+  79        const a = pesquisaEnviada(db, { relogio, clinicId });
+  80        const b = pesquisaEnviada(db, { relogio, clinicId });
+  81        assert.notEqual(a.link, b.link, "os dois links são diferentes");
+  82        for (const p of [a, b]) {
+  83          assert.match(p.token, /^[A-Za-z0-9_-]{24}$/);
+  84          for (const id of [a.ap.id, a.ap.patient_id, a.ap.clinic_id, a.id, b.ap.id, b.ap.patient_id, b.id]) {
+  85            assert.ok(!p.link.includes(id), `o link ${p.link} não contém o id ${id}`);
+  86          }
+  87        }
+  88        const ok = await http(`/api/public/nps/${a.token}`);
+  89        assert.equal(ok.status, 200);
+  90        assert.equal(ok.json.estado, "aberta");
+  91        const ruim = await http(`/api/public/nps/${trocarUm(a.token)}`);
+  92        assert.equal(ruim.status, 404, "endereço com um caractere trocado");
+  93        assert.equal(ruim.json.code, "SURVEY_NOT_FOUND", "estado link inválido");
+  94        for (const campo of ["clinica", "pacientePrimeiroNome", "profissional", "servico", "opcoes", "dataConsulta"]) {
+  95          assert.ok(!(campo in ruim.json), `link inválido sem ${campo}`);
+  96        }
+  97        const clinica = db.prepare("SELECT name FROM clinics WHERE id = ?").get(clinicId).name;
+  98        assert.ok(!ruim.text.includes(clinica), "link inválido não mostra a clínica");
+  99      });

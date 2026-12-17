@@ -1,0 +1,10 @@
+# CT68 (CA68) · páginas públicas e limitador
+Comando (Fase 4, rodado uma vez no lote 1): npm run build && npm test
+repositorio: pulso-express (https://github.com/FactorOS/pulso-express)
+branch: factor/pulso-nps-01-202612170413
+commit: 9761d5e2a3ca774b9ce18424867704484ce5d775
+executado_em: 2026-12-17T08:59:04Z
+Saída completa: saidas/pulso-express-1.txt (201 [OK], 8 [FAIL])
+Teste: scripts/nps-tests/integracao.mjs
+Trecho literal da saída:
+  273:   [OK] CA68: /confirmar, /triagem e /p abrem e gravam como no commit 54512f2; dos 21 POST públicos somados (book, confirm, triage, proposal) só o 21º é recusado, com PULSO_PUBLIC_RATE_MAX não definido (1743ms)

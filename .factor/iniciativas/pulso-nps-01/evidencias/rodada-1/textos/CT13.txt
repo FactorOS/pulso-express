@@ -1,0 +1,29 @@
+Caso CT13 (CA13) · reaproveitado da Fase 4
+Comando: npm run build && npm test
+Repositorio: pulso-express · commit 9761d5e2a3ca774b9ce18424867704484ce5d775
+Saida completa: saidas/pulso-express-1.txt
+
+== Trecho literal da saida (linha do teste) ==
+  [OK] CA13 (NPS): com o WhatsApp desconectado, nenhuma mensagem chega e a pesquisa fica não enviada com motivo WhatsApp desconectado (20ms)
+
+== Resumo da suite (contagem na saida) ==
+[OK]: 201 · [FAIL]: 8
+
+== Cenario do teste: scripts/nps-tests/parte1-g2-envio.mjs, linhas 157-173 (commit 9761d5e2) ==
+ 157      await test("CA13 (NPS): com o WhatsApp desconectado, nenhuma mensagem chega e a pesquisa fica não enviada com motivo WhatsApp desconectado", async () => {
+ 158        rel.definir("2026-12-17T13:00:00.000Z");
+ 159        await c.desconectarWhatsApp();
+ 160        const st = await c.req("/api/admin/whatsapp/status");
+ 161        assert.equal(st.json.status, "disconnected", "getStatus devolve desconectado");
+ 162        const enviadosAntes = c.gateway().recebidos.length;
+ 163        const p = await c.paciente({ nome: "Desconectado" });
+ 164        const a = await c.consulta(p.id);
+ 165        assert.equal((await c.mudarStatus(a.id, "completed", "status")).status, 200);
+ 166        rel.avancar({ horas: 2 });
+ 167        await c.varrer();
+ 168        const [s] = c.pesquisasDa(a.id);
+ 169        assert.equal(s.status, "nao_enviada");
+ 170        assert.equal(s.motivo, "whatsapp_desconectado");
+ 171        assert.equal(c.mensagensNpsPara(p.phone).length, 0);
+ 172        assert.equal(c.gateway().recebidos.length, enviadosAntes, "nada saiu pelo gateway");
+ 173      });

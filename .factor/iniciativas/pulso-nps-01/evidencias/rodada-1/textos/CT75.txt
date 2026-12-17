@@ -1,0 +1,43 @@
+# CT75 (CP2) · PATCH /api/admin/appointments/:id
+Comando (Fase 4, rodado uma vez no lote 1): npm run build && npm test
+repositorio: pulso-express (https://github.com/FactorOS/pulso-express)
+branch: factor/pulso-nps-01-202612170413
+commit: 9761d5e2a3ca774b9ce18424867704484ce5d775
+executado_em: 2026-12-17T08:59:04Z
+Saída completa: saidas/pulso-express-1.txt (201 [OK], 8 [FAIL])
+Teste: scripts/nps-tests/parte1-g1-criacao.mjs
+Trecho literal da saída:
+  376:   [OK] CA7 (NPS): PATCH /appointments/:id e POST /fila/:id/finalizar devolvem o mesmo código e campos do commit 54512f2 e gravam os mesmos valores, com a criação da pesquisa forçada a falhar (1509ms)
+
+## Passos que o teste não cobre: /tmp/factor/h6.mjs (node, PULSO_DEMO=1), cada versão com createApp e banco :memory: semeado pela demo
+Referência: /tmp/ref (git archive 54512f2; cmp de server/index.mjs com git show 54512f2 igual). Entrega: /root/repos/pulso-express (9761d5e2).
+Na entrega, a criação da pesquisa forçada a falhar (configurarNps({ falharGancho: true })); log: '[pulso] NPS: pesquisa não criada: NPS_FALHA_FORCADA' (3 vezes).
+Webhook appointment.completed cadastrado por POST /api/admin/webhooks apontando para um receptor HTTP local.
+Chamadas: PATCH /api/admin/appointments/<id> {"status":"completed"}; depois PATCH {"notes":"Observação L6 sem mudar status"}
+Referência:
+{
+ "http": 200,
+ "campos": 59,
+ "appointment_status": "completed",
+ "consulta_status": "completed",
+ "last_visit_at_igual_inicio": true,
+ "stage_antes": "agendado",
+ "stage_depois": "avaliado",
+ "webhook_apos_patch_status": 1,
+ "patch_sem_status_http": 200,
+ "webhook_apos_patch_sem_status": 1
+}
+Entrega:
+{
+ "http": 200,
+ "campos": 59,
+ "appointment_status": "completed",
+ "consulta_status": "completed",
+ "last_visit_at_igual_inicio": true,
+ "stage_antes": "agendado",
+ "stage_depois": "avaliado",
+ "webhook_apos_patch_status": 1,
+ "patch_sem_status_http": 200,
+ "webhook_apos_patch_sem_status": 1
+}
+Campos da resposta iguais nas duas versões: True

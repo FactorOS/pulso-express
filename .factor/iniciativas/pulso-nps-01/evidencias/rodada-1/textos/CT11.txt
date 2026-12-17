@@ -1,0 +1,38 @@
+Caso CT11 (CA11) · reaproveitado da Fase 4
+Comando: npm run build && npm test
+Repositorio: pulso-express · commit 9761d5e2a3ca774b9ce18424867704484ce5d775
+Saida completa: saidas/pulso-express-1.txt
+
+== Trecho literal da saida (linha do teste) ==
+  [OK] CA11 (NPS): só A (último evento granted) recebe; B (granted e revoked), C (declined) e D (sem evento) ficam não enviada com motivo sem consentimento (67ms)
+
+== Resumo da suite (contagem na saida) ==
+[OK]: 201 · [FAIL]: 8
+
+== Cenario do teste: scripts/nps-tests/parte1-g2-envio.mjs, linhas 104-129 (commit 9761d5e2) ==
+ 104      await test("CA11 (NPS): só A (último evento granted) recebe; B (granted e revoked), C (declined) e D (sem evento) ficam não enviada com motivo sem consentimento", async () => {
+ 105        rel.definir("2026-12-17T13:00:00.000Z");
+ 106        c.configurarNpsClinica({ ativo: 1, tempo: 120 });
+ 107        const pac = {
+ 108          A: await c.paciente({ nome: "Paciente A", consentimentos: ["granted"] }),
+ 109          B: await c.paciente({ nome: "Paciente B", consentimentos: ["granted", "revoked"] }),
+ 110          C: await c.paciente({ nome: "Paciente C", consentimentos: ["declined"] }),
+ 111          D: await c.paciente({ nome: "Paciente D", consentimentos: [] }),
+ 112        };
+ 113        const ap = {};
+ 114        for (const k of Object.keys(pac)) {
+ 115          ap[k] = await c.consulta(pac[k].id);
+ 116          assert.equal((await c.mudarStatus(ap[k].id, "completed", "status")).status, 200);
+ 117          assert.equal(c.pesquisasDa(ap[k].id)[0].status, "agendada");
+ 118        }
+ 119        rel.avancar({ horas: 2 });
+ 120        await c.varrer();
+ 121        assert.equal(c.pesquisasDa(ap.A.id)[0].status, "enviada");
+ 122        assert.equal(c.mensagensNpsPara(pac.A.phone).length, 1);
+ 123        for (const k of ["B", "C", "D"]) {
+ 124          const [s] = c.pesquisasDa(ap[k].id);
+ 125          assert.equal(s.status, "nao_enviada", k);
+ 126          assert.equal(s.motivo, "sem_consentimento", k);
+ 127          assert.equal(c.mensagensNpsPara(pac[k].phone).length, 0, `${k} não recebe mensagem`);
+ 128        }
+ 129      });

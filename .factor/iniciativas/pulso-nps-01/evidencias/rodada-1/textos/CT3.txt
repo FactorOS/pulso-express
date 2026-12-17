@@ -1,0 +1,23 @@
+Caso CT3 (CA3) · reaproveitado da Fase 4
+Comando: npm run build && npm test
+Repositorio: pulso-express · commit 9761d5e2a3ca774b9ce18424867704484ce5d775
+Saida completa: saidas/pulso-express-1.txt
+
+== Trecho literal da saida (linha do teste) ==
+  [OK] CA3 (NPS): realizada → agendada → realizada continua com exatamente uma pesquisa ligada à consulta (25ms)
+
+== Resumo da suite (contagem na saida) ==
+[OK]: 201 · [FAIL]: 8
+
+== Cenario do teste: scripts/nps-tests/parte1-g1-criacao.mjs, linhas 121-131 (commit 9761d5e2) ==
+ 121      await test("CA3 (NPS): realizada → agendada → realizada continua com exatamente uma pesquisa ligada à consulta", async () => {
+ 122        const p = await c.paciente({ nome: "Carla Volta" });
+ 123        const a = await c.consulta(p.id);
+ 124        assert.equal((await c.mudarStatus(a.id, "completed", "status")).status, 200);
+ 125        assert.equal(c.pesquisasDa(a.id).length, 1);
+ 126        assert.equal((await c.mudarStatus(a.id, "scheduled", "status")).status, 200);
+ 127        assert.equal((await c.mudarStatus(a.id, "completed", "status")).status, 200);
+ 128        assert.equal((await c.mudarStatus(a.id, "scheduled", "patch")).status, 200);
+ 129        assert.equal((await c.mudarStatus(a.id, "completed", "patch")).status, 200);
+ 130        assert.equal(c.pesquisasDa(a.id).length, 1, "nenhuma segunda pesquisa");
+ 131      });

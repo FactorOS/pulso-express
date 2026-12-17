@@ -1,0 +1,43 @@
+Caso CT28 · reaproveitado da Fase 4 + passos executados na aplicação
+Comando: npm run build && npm test
+Repositorio: pulso-express · commit 9761d5e2a3ca774b9ce18424867704484ce5d775
+Saida completa: saidas/pulso-express-1.txt
+
+== Trecho literal da saida (linha do teste) ==
+  [OK] CA28 (RN19, API11): nota 10 com o pedido ligado e o link: o clique passa pela rota do Pulso, abre o link do Google e registra um clique (6ms)
+
+== Execução dos passos (Chromium headless /usr/bin/chromium-browser, app do commit 9761d5e2 com o preparo de scripts/nps-tests) ==
+Link do Google configurado: https://g.page/r/clinica-demo-pulso/review (a rede externa é simulada por context.route; o endereço pedido é o real)
+href do botão: /api/public/nps/<token>/google
+Navegações: ["http://127.0.0.1:4401/n/<token>"] · URL final: https://www.google.com/
+Cliques antes: [{"nota":10,"faixa":"promotor","google_cliques":0,"comentario":null}] · depois: [{"nota":10,"faixa":"promotor","google_cliques":1,"comentario":null}]
+Conferência do redirecionamento numa pesquisa igual: GET /api/public/nps/<token>/google -> 302 Location: https://g.page/r/clinica-demo-pulso/review
+
+== Cenario do teste: scripts/nps-tests/parte-2-publico.mjs, linhas 395-421 ==
+ 395      await test("CA28 (RN19, API11): nota 10 com o pedido ligado e o link: o clique passa pela rota do Pulso, abre o link do Google e registra um clique", async () => {
+ 396        const link = "https://g.page/r/clinica-demo/review";
+ 397        configurar(db, clinicId, { googleAtivo: true, googleLink: link });
+ 398        const a = pesquisaEnviada(db, { relogio, clinicId });
+ 399        const r = await post(a.token, { nota: 10, opcoes: [] });
+ 400        assert.equal(r.status, 201);
+ 401        assert.equal(r.json.googleDisponivel, true, "a página de agradecimento tem o botão");
+ 402        const g0 = await http(`/api/public/nps/${a.token}`);
+ 403        assert.equal(g0.json.resposta.googleDisponivel, true);
+ 404        const antes = db.prepare("SELECT google_cliques, google_clicado_em FROM nps_responses WHERE survey_id = ?").get(a.id);
+ 405        assert.equal(antes.google_cliques, 0, "nenhum clique registrado");
+ 406        const c = await http(`/api/public/nps/${a.token}/google`);
+ 407        assert.equal(c.status, 302, "rota do próprio Pulso redireciona");
+ 408        assert.equal(c.headers.get("location"), link, "abre o link do Google configurado pela clínica");
+ 409        const depois = db.prepare("SELECT google_cliques, google_clicado_em FROM nps_responses WHERE survey_id = ?").get(a.id);
+ 410        assert.equal(depois.google_cliques, 1, "a pesquisa passa a ter um clique registrado");
+ 411        assert.equal(depois.google_clicado_em, relogio.iso());
+ 412        relogio.avancar({ minutos: 5 });
+ 413        try {
+ 414          await http(`/api/public/nps/${a.token}/google`);
+ 415        } finally {
+ 416          relogio.avancar({ minutos: -5 });
+ 417        }
+ 418        const dois = db.prepare("SELECT google_cliques, google_clicado_em FROM nps_responses WHERE survey_id = ?").get(a.id);
+ 419        assert.equal(dois.google_cliques, 2);
+ 420        assert.equal(dois.google_clicado_em, relogio.iso(), "o primeiro clique fica gravado");
+ 421      });

@@ -1,0 +1,468 @@
+{
+ "lote": "L3",
+ "volta": 0,
+ "casos": [
+  {
+   "caso": "CT30",
+   "caso_teste_id": "0a7cb8aa-c9b7-44b6-990e-9d630f95b9cf",
+   "resultado": "reprovado",
+   "observado": "Teste CA30 [OK]. Tela: NPS 60 sem aviso poucas respostas, distribuição 70%/20%/10% (segmentos 306/87/44 px = 70/20/10% da barra de 439 px), taxa 63% (10 de 16); sem selo NOVO; cores, fontes e textos das linhas iguais (título 30px Plus Jakarta Sans; degradê #1f56ff a #123ad1; barra 14 px #15803d/#a3acbd/#d45a14; barra do mês corrente #1f56ff e demais #c9d6ff; cabeçalho Profissional | Respostas | Detratores | NPS; NPS da tabela #15803d; pílula ativa #0d1424 texto branco; quadrado de nota 40 px com as cores da faixa; selos). Fora da tolerância de 4 px: filtros Período x 892 a 1038 (esperado 916 a 1056), Profissional x 1046 a 1156 (1067 a 1170), Serviço x 1164 a 1252 (1181 a 1262); cards de y 105 a 271 (esperado 108 a 262) e Taxa x 1020 a 1252 (1027 a 1263); título x 280 (272); item Satisfação (NPS) do menu em y 550 a 588 (esperado 248 a 288, o menu real tem mais grupos acima); divisórias entre comentários com border-bottom 0px (esperado 1 px #edf0f5). Linha T1-S02-L4/L8 (altura da tinta) sem medida de tinta: número do NPS font-size 52px, percentual da taxa 40px. Card NPS sem variação (não há respostas no período anterior). Data dos comentários no formato 10/12, 12:00.",
+   "executado_em": "2026-12-17T09:29:47Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT30.txt",
+     "descricao": "Comando, trecho literal da saída da Fase 4 e leitura da tela"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT30.png",
+     "descricao": "Painel Satisfação (NPS) a 1280x1040, 30 dias (padrão), clínica com as 10 respostas e 16 enviadas de CA30: seções T1-S01 a T1-S04"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT30-comentarios.png",
+     "descricao": "Mesmo painel com os 4 comentários de CA39, para as linhas T1-S04-L5 (comentário entre aspas e meta)"
+    },
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT30-estilo.json",
+     "descricao": "getComputedStyle e getBoundingClientRect das seções T1-S01 a T1-S04"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/material-T1.png",
+     "descricao": "Material M2 01-painel-nps.png (commit 54512f2), para comparação"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": "DF_T1_POSICOES"
+  },
+  {
+   "caso": "CT32",
+   "caso_teste_id": "5d32b78b-0350-46fc-9477-8abfe890423a",
+   "resultado": "aprovado",
+   "observado": "Teste CA32 [OK]. Tela: 0 respostas NPS — (não 0); 1 resposta NPS 100 com poucas respostas; 9 respostas NPS 100 com poucas respostas; 10 respostas NPS 100 sem o aviso.",
+   "executado_em": "2026-12-17T09:29:51Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT32.txt",
+     "descricao": "Comando, trecho literal da saída da Fase 4 e leitura da tela"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT32-0-respostas.png",
+     "descricao": "Clínica com 0 resposta(s) de nota 10 nos últimos 30 dias: card NPS"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT32-1-respostas.png",
+     "descricao": "Clínica com 1 resposta(s) de nota 10 nos últimos 30 dias: card NPS"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT32-9-respostas.png",
+     "descricao": "Clínica com 9 resposta(s) de nota 10 nos últimos 30 dias: card NPS"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT32-10-respostas.png",
+     "descricao": "Clínica com 10 resposta(s) de nota 10 nos últimos 30 dias: card NPS"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
+  },
+  {
+   "caso": "CT33",
+   "caso_teste_id": "e7ad8915-c945-4886-ac9b-edb03b70bb74",
+   "resultado": "aprovado",
+   "observado": "Teste CA33 [OK]. Card NPS do período: 60, Zona de qualidade · +30 vs. período anterior.",
+   "executado_em": "2026-12-17T09:30:01Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT33.txt",
+     "descricao": "Comando, trecho literal da saída da Fase 4 e leitura da tela"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT33.png",
+     "descricao": "Card NPS do período de 30 dias com a variação em relação ao período anterior"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
+  },
+  {
+   "caso": "CT34",
+   "caso_teste_id": "b7815102-ca49-48ca-82e6-389575de13f4",
+   "resultado": "aprovado",
+   "observado": "Teste CA34 [OK]. Dr. A: NPS 67, 83% promotores, 0% neutros, 17% detratores. Retorno: NPS 50, 50%/50%/0%. Últimos 7 dias: NPS —.",
+   "executado_em": "2026-12-17T09:36:56Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT34.txt",
+     "descricao": "Comando, trecho literal da saída da Fase 4 e leitura da tela"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT34-dr-a.png",
+     "descricao": "Painel com o filtro Dr. A (um de cada vez)"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT34-retorno.png",
+     "descricao": "Painel com o filtro Retorno (um de cada vez)"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT34-7-dias.png",
+     "descricao": "Painel com o filtro Últimos 7 dias (um de cada vez)"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
+  },
+  {
+   "caso": "CT36",
+   "caso_teste_id": "546b88d4-53de-4410-b425-47c1dc6c8f89",
+   "resultado": "aprovado",
+   "observado": "Teste CA36 [OK]. Card Taxa de resposta: 63%, 10 de 16 pesquisas enviadas, linha 'Não enviadas: 4 (2 sem consentimento, 1 sem telefone válido, 1 WhatsApp desconectado)'; o texto 'aparecem no relatório' não aparece.",
+   "executado_em": "2026-12-17T09:37:05Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT36.txt",
+     "descricao": "Comando, trecho literal da saída da Fase 4 e leitura da tela"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT36.png",
+     "descricao": "Card Taxa de resposta no período de 30 dias com a linha de não enviadas por motivo"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
+  },
+  {
+   "caso": "CT37",
+   "caso_teste_id": "69c44b1c-c07d-4ff6-aa38-1e09ad468e8a",
+   "resultado": "aprovado",
+   "observado": "Teste CA37 [OK]. Gráfico com 6 colunas Jul a Dez: 50, 50, 50, 50, — (novembro, sem barra), 50; barra de dezembro #1f56ff, demais #c9d6ff.",
+   "executado_em": "2026-12-17T09:31:07Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT37.txt",
+     "descricao": "Comando, trecho literal da saída da Fase 4 e leitura da tela"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT37.png",
+     "descricao": "Gráfico NPS mês a mês de julho a dezembro de 2026"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
+  },
+  {
+   "caso": "CT38",
+   "caso_teste_id": "7a444fe8-a570-4432-b9a7-5c33d240fc1f",
+   "resultado": "aprovado",
+   "observado": "Teste CA38 [OK]. Tabela Profissional | Respostas | Detratores | NPS: Dr. A 6 1 67; Dr. B 4 0 50.",
+   "executado_em": "2026-12-17T09:31:09Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT38.txt",
+     "descricao": "Comando, trecho literal da saída da Fase 4 e leitura da tela"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT38.png",
+     "descricao": "Tabela Por profissional no período de 30 dias"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
+  },
+  {
+   "caso": "CT39",
+   "caso_teste_id": "0e0a043c-0232-43d6-986e-26e9e610453b",
+   "resultado": "reprovado",
+   "observado": "Teste CA39 [OK] (dois testes). Tela: Todos 10 itens; Detratores 1 (só a nota 3); Com comentário 4. A linha da nota 3 mostra 3, “Esperei muito”, Maria S. · Consulta · 10/12, 12:00 e o selo Detrator: a data aparece como 10/12, 12:00, sem o ano 2026 do esperado.",
+   "executado_em": "2026-12-17T09:37:09Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT39.txt",
+     "descricao": "Comando, trecho literal da saída da Fase 4 e leitura da tela"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT39-todos.png",
+     "descricao": "Comentários recentes com o filtro Todos"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT39-detratores.png",
+     "descricao": "Comentários recentes com o filtro Detratores"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT39-com-comentario.png",
+     "descricao": "Comentários recentes com o filtro Com comentário"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": true,
+   "duvida_criterio": "CA39: 'a de nota 3 mostra ... e 10/12/2026'. Leitura 1: a linha mostra a data 10/12/2026 escrita com o ano (dd/mm/aaaa). Leitura 2: a linha mostra a data de 10 de dezembro de 2026 em qualquer formato (a tela mostra 10/12, 12:00; T1-S04-L5 diz só {data}).",
+   "defeito": "DF_DATA_COMENTARIO"
+  },
+  {
+   "caso": "CT40",
+   "caso_teste_id": "a09ead60-0877-45dd-9a67-f7c4d88ae070",
+   "resultado": "aprovado",
+   "observado": "Teste CA40 [OK]. Estado vazio 'Ainda não há pesquisas de satisfação' com a explicação, sem cards nem números zerados; o atalho 'Configurar a Pesquisa de satisfação (NPS)' abre /admin/configuracoes#nps com a seção Pesquisa de satisfação (NPS) no topo.",
+   "executado_em": "2026-12-17T09:37:15Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT40.txt",
+     "descricao": "Comando, trecho literal da saída da Fase 4 e leitura da tela"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT40-vazio.png",
+     "descricao": "Painel Satisfação (NPS) de clínica sem nenhuma pesquisa: estado vazio"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT40-atalho.png",
+     "descricao": "Tela aberta pelo atalho do estado vazio"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
+  },
+  {
+   "caso": "CT41",
+   "caso_teste_id": "ddd6d610-900b-4fe8-8c32-c2b22646280e",
+   "resultado": "aprovado",
+   "observado": "Teste CA41 [OK]. Conta demo admin@pulso.clinic: grupo Pacientes com CRM Kanban, Recuperação e Satisfação (NPS), sem selo NOVO; o clique abre /admin/nps com o título Satisfação (NPS).",
+   "executado_em": "2026-12-17T09:32:16Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT41.txt",
+     "descricao": "Comando, trecho literal da saída da Fase 4 e leitura da tela"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT41-menu.png",
+     "descricao": "Menu lateral da gestão (conta demo) com o grupo Pacientes expandido"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT41-painel.png",
+     "descricao": "Tela aberta pelo clique em Satisfação (NPS)"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
+  },
+  {
+   "caso": "CT31",
+   "caso_teste_id": "a453a77c-bb3c-44d8-b875-7393a1254689",
+   "resultado": "aprovado",
+   "observado": "Teste CA31 [OK] (API4 14/12/12 ms). Três medidas no navegador: [480, 488, 478] ms até cards, gráfico, tabela e comentários renderizados, abaixo de 2 s, com 10.000 respostas.",
+   "executado_em": "2026-12-17T09:38:09Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT31.txt",
+     "descricao": "Comando, trecho literal da saída da Fase 4 e leitura da tela"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT31.png",
+     "descricao": "Painel com 10.000 respostas renderizado (cards, gráfico, tabela, comentários)"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
+  },
+  {
+   "caso": "CT70",
+   "caso_teste_id": "11bc661d-a76a-43e0-96ce-00ada9e74e28",
+   "resultado": "aprovado",
+   "observado": "Três medidas: 561, 509, 482 ms do início da navegação até cards, gráfico (6 meses), tabela (8 profissionais) e comentários (20) renderizados; até 2 s.",
+   "executado_em": "2026-12-17T09:38:06Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT70.txt",
+     "descricao": "Comando, trecho literal da saída da Fase 4 e leitura da tela"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT70.png",
+     "descricao": "Painel com 10.000 respostas renderizado na 3ª medida"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
+  },
+  {
+   "caso": "CT35",
+   "caso_teste_id": "061a0246-994d-4ca7-b2d9-9790a6bb02ae",
+   "resultado": "aprovado",
+   "observado": "Teste CA35 [OK]. GET /api/admin/nps/painel da clínica A: 403 sem dados para gestão da B, recepção, enfermagem e profissional; 200 com os dados para a gestão da A. GET /api/admin/nps/comentarios: 403 para gestão da B, recepção e enfermagem; 200 para o profissional da A (RN34: só as próprias consultas) e para a gestão da A.",
+   "executado_em": "2026-12-17T09:38:13Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT35.txt",
+     "descricao": "Comando, trecho literal da saída da Fase 4 e leitura da tela"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": true,
+   "duvida_criterio": "CA35: 'as rotas do painel NPS da clínica A ... todos recebem 403'. Leitura 1: só a rota do painel (API4, /api/admin/nps/painel), que dá 403 aos quatro. Leitura 2: também a rota de comentários (API5, /api/admin/nps/comentarios), que dá 200 ao profissional da clínica A com as respostas das próprias consultas (RN34).",
+   "defeito": null
+  },
+  {
+   "caso": "CT72",
+   "caso_teste_id": "cad4dbdd-2843-4f8b-a057-40b3990dbdc9",
+   "resultado": "bloqueado",
+   "observado": "Telas da gestão a 1280 px capturadas; a página da pesquisa /n/<token> no app de verificação não carregou em 30 s (page.goto, domcontentloaded), então pesquisa e agradecimento a 390 px não foram observados.",
+   "executado_em": "2026-12-17T09:46:05Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [],
+   "motivo_bloqueio": "A página pública da pesquisa (/n/<token>) não carregou em 30 s no app de verificação 127.0.0.1:4411 nesta passada; sem ela não há como observar pesquisa e agradecimento a 390 px.",
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
+  },
+  {
+   "caso": "CT72",
+   "caso_teste_id": "cad4dbdd-2843-4f8b-a057-40b3990dbdc9",
+   "resultado": "aprovado",
+   "observado": "Após o desbloqueio (build novo da 9761d5e2, npm run demo na 4320, token válido com GET /api/public/nps/<token> 200): a 1280 px, painel Satisfação (NPS), Raio-X do Dia, Recuperação (aba Detratores (NPS)) e Configurações (seção Pesquisa de satisfação (NPS)) abrem com innerWidth 1280, sem rolagem horizontal e sem selo NOVO. A 390 px, /n/<token> responde 200 e mostra os 11 botões de nota em 894 ms, com cabeçalho da clínica, consulta, pergunta, escala 0 · Nada provável / 10 · Com certeza, Enviar avaliação e rodapé; depois da nota 10 e do envio, o agradecimento 'Obrigado, Juliana!' com Avaliar no Google e Agora não; innerWidth 390, sem rolagem horizontal, sem as marcas do protótipo; console sem mensagens.",
+   "executado_em": "2026-12-17T09:58:05Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT72.txt",
+     "descricao": "Subida (build novo e npm run demo), chamada à API pública com 200, leituras de innerWidth e rolagem das 6 telas e console"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT72-painel-2.png",
+     "descricao": "Satisfação (NPS) no Chromium a 1280 px (npm run demo, build novo)"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT72-raio-x-2.png",
+     "descricao": "Raio-X do Dia no Chromium a 1280 px (npm run demo, build novo)"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT72-recuperacao-detratores-2.png",
+     "descricao": "Detratores no Chromium a 1280 px (npm run demo, build novo)"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT72-configuracoes-nps-2.png",
+     "descricao": "Pesquisa de satisfação (NPS) no Chromium a 1280 px (npm run demo, build novo)"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT72-pesquisa.png",
+     "descricao": "Pesquisa do paciente no Chromium a 390 px: cabeçalho da clínica, consulta, pergunta, 11 botões de nota, Enviar avaliação e rodapé"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT72-agradecimento.png",
+     "descricao": "Agradecimento depois da nota 10 no Chromium a 390 px, com o pedido de avaliação no Google"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null,
+   "retoma_bloqueado": true,
+   "evidencia_desbloqueio": "textos/CT72.txt: npm run build (build_exit=0) e npm run demo na 4320 com banco novo da demo; GET /api/public/nps/<token> HTTP 200 estado aberta; /n/<token> HTTP 200 e botões de nota em 894 ms"
+  }
+ ],
+ "retomadas": 1
+}

@@ -1,0 +1,25 @@
+Caso CT1 (CA1) · reaproveitado da Fase 4
+Comando: npm run build && npm test
+Repositorio: pulso-express · commit 9761d5e2a3ca774b9ce18424867704484ce5d775
+Saida completa: saidas/pulso-express-1.txt
+
+== Trecho literal da saida (linha do teste) ==
+  [OK] CA1 (NPS): consulta marcada como realizada às 10:00 por POST /status tem exatamente uma pesquisa agendada para 12:00 do mesmo dia (21ms)
+
+== Resumo da suite (contagem na saida) ==
+[OK]: 201 · [FAIL]: 8
+
+== Cenario do teste: scripts/nps-tests/parte1-g1-criacao.mjs, linhas 81-93 (commit 9761d5e2) ==
+  81      await test("CA1 (NPS): consulta marcada como realizada às 10:00 por POST /status tem exatamente uma pesquisa agendada para 12:00 do mesmo dia", async () => {
+  82        c.configurarNpsClinica({ ativo: 1, tempo: 120 });
+  83        const p = await c.paciente({ nome: "Maria Souza", consentimentos: ["granted"] });
+  84        const a = await c.consulta(p.id);
+  85        assert.equal(horaSp(rel.iso()), "10:00");
+  86        const r = await c.mudarStatus(a.id, "completed", "status");
+  87        assert.equal(r.status, 200);
+  88        const ps = c.pesquisasDa(a.id);
+  89        assert.equal(ps.length, 1, "exatamente uma pesquisa ligada à consulta");
+  90        assert.equal(ps[0].status, "agendada");
+  91        assert.equal(horaSp(ps[0].agendada_para), "12:00");
+  92        assert.equal(dataSp(ps[0].agendada_para), dataSp(rel.iso()), "mesmo dia");
+  93      });

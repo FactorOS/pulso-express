@@ -1,0 +1,88 @@
+{
+  "role": "WebArea",
+  "name": "Pesquisa de satisfação",
+  "children": [
+    {
+      "role": "text",
+      "name": "Clínica Demo"
+    },
+    {
+      "role": "text",
+      "name": "Pesquisa rápida · leva 20 segundos"
+    },
+    {
+      "role": "text",
+      "name": "Consulta de 17/12/2026 · Retorno"
+    },
+    {
+      "role": "heading",
+      "name": "Maria, de 0 a 10, quanto você recomendaria a clínica a um amigo?",
+      "level": 1
+    },
+    {
+      "role": "button",
+      "name": "Nota 0 de 10",
+      "pressed": false
+    },
+    {
+      "role": "button",
+      "name": "Nota 1 de 10",
+      "pressed": false
+    },
+    {
+      "role": "button",
+      "name": "Nota 2 de 10",
+      "pressed": false
+    },
+    {
+      "role": "button",
+      "name": "Nota 3 de 10",
+      "pressed": false
+    },
+    {
+      "role": "button",
+      "name": "Nota 4 de 10",
+      "pressed": false
+    },
+    {
+      "role": "button",
+      "name": "Nota 5 de 10",
+      "pressed": false
+    },
+    {
+      "role": "button",
+      "name": "Nota 6 de 10",
+      "pressed": false
+    },
+    {
+      "role": "button",
+      "name": "Nota 7 de 10",
+      "pressed": false
+    },
+    {
+      "role": "button",
+      "name": "Nota 8 de 10",
+      "pressed": false
+    },
+    {
+      "role": "button",
+      "name": "Nota 9 de 10",
+      "pressed": false
+    },
+    {
+      "role": "button",
+      "name": "Nota 10 de 10",
+      "focused": true,
+      "pressed": false
+    },
+    {
+      "role": "button",
+      "name": "Enviar avaliação",
+      "disabled": true
+    },
+    {
+      "role": "text",
+      "name": "Sua resposta vai só para a clínica. Este link vale para uma resposta e expira em 7 dias."
+    }
+  ]
+}

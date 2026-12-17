@@ -1,0 +1,42 @@
+Caso CT6 (CA6) · reaproveitado da Fase 4
+Comando: npm run build && npm test
+Repositorio: pulso-express · commit 9761d5e2a3ca774b9ce18424867704484ce5d775
+Saida completa: saidas/pulso-express-1.txt
+
+== Trecho literal da saida (linha do teste) ==
+  [OK] CA6 (NPS): com a criação da pesquisa forçada a falhar, POST /status responde 200 como hoje, grava completed, last_visit_at, promove no CRM e dispara appointment.completed (44ms)
+
+== Resumo da suite (contagem na saida) ==
+[OK]: 201 · [FAIL]: 8
+
+== Cenario do teste: scripts/nps-tests/parte1-g1-criacao.mjs, linhas 163-192 (commit 9761d5e2) ==
+ 163      await test("CA6 (NPS): com a criação da pesquisa forçada a falhar, POST /status responde 200 como hoje, grava completed, last_visit_at, promove no CRM e dispara appointment.completed", async () => {
+ 164        const receptor = await servidorLocal();
+ 165        try {
+ 166          const w = await c.req("/api/admin/webhooks", "POST", { name: "Teste", url: `${receptor.url}/hook`, events: ["appointment.completed"] });
+ 167          assert.equal(w.status, 201, w.text.slice(0, 200));
+ 168          const p = await c.paciente({ nome: "Gil Falha" });
+ 169          const a = await c.consulta(p.id);
+ 170          const antes = c.db.prepare("SELECT stage, last_visit_at FROM patients WHERE id = ?").get(p.id);
+ 171          const restaurar = c.envio.configurarNps({ falharGancho: true });
+ 172          let r;
+ 173          try {
+ 174            r = await c.mudarStatus(a.id, "completed", "status");
+ 175          } finally {
+ 176            restaurar();
+ 177          }
+ 178          assert.equal(r.status, 200);
+ 179          assert.equal(r.json.appointment.status, "completed");
+ 180          const ap = c.db.prepare("SELECT status FROM appointments WHERE id = ?").get(a.id);
+ 181          assert.equal(ap.status, "completed");
+ 182          const depois = c.db.prepare("SELECT stage, last_visit_at FROM patients WHERE id = ?").get(p.id);
+ 183          assert.equal(depois.last_visit_at, c.db.prepare("SELECT starts_at FROM appointments WHERE id = ?").get(a.id).starts_at);
+ 184          assert.notEqual(depois.last_visit_at, antes.last_visit_at);
+ 185          assert.equal(depois.stage, "avaliado", "promovido no CRM");
+ 186          const chegou = await esperar(() => receptor.recebidos.some((x) => x.json?.event === "appointment.completed" && x.json?.data?.appointmentId === a.id));
+ 187          assert.ok(chegou, "webhook appointment.completed disparado");
+ 188          assert.equal(c.pesquisasDa(a.id).length, 0, "a pesquisa falhou, a rota não");
+ 189        } finally {
+ 190          await receptor.fechar();
+ 191        }
+ 192      });

@@ -1,0 +1,654 @@
+{
+ "lote": "L4",
+ "volta": 0,
+ "casos": [
+  {
+   "caso": "CT43",
+   "caso_teste_id": "a81cb72c-ae0b-4e08-aa2e-ab22f2f3c56b",
+   "resultado": "reprovado",
+   "observado": "Teste CA43 [OK] na saída da Fase 4. Tela (Chromium 1280x1179): card Satisfação do mês com 10 respostas, NPS 60, +30 vs. mês anterior, NPS · zona de qualidade, 70% promotores 20% neutros 10% detratores, 3 detratores aguardando contato e Nota 0–6 aguardando contato; painel NPS com Dezembro de 2026 mostra NPS 60 e 70%/20%/10%, iguais ao card; chip Detratores 3. Abrir painel NPS abre /admin/nps. Ver na Recuperação abre /admin/radar?aba=detratores com a aba Anti-No-Show 24h selecionada e a lista Anti-No-Show, não a aba Detratores (NPS) (prints/CT43-ver-recuperacao.png). Medidas de T4 em textos/CT43-estilo.json: número do NPS x 934 a 985, y 680 a 724 (Especificação: tinta x 1000 a 1031, y 505 a 559).",
+   "executado_em": "2026-12-17T10:19:45Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT43.txt",
+     "descricao": "Comando e trecho literal da saída da Fase 4 (CA43) e leituras da tela"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT43.png",
+     "descricao": "Raio-X do Dia a 1280x1179 com o card Satisfação do mês, o chip Detratores e o alerta (T4-S01 a T4-S03)"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT43-ver-recuperacao.png",
+     "descricao": "Destino do atalho Ver na Recuperação"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT43-abrir-painel.png",
+     "descricao": "Destino do atalho Abrir painel NPS"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT43-painel-dezembro.png",
+     "descricao": "Painel NPS com o período Dezembro de 2026"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/material-T4.png",
+     "descricao": "Material M7 (04-raio-x-alterado.png, commit 54512f2), para comparar com prints/CT43.png"
+    },
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT43-estilo.json",
+     "descricao": "getComputedStyle e getBoundingClientRect das seções T4-S01 a T4-S03 e GET /api/admin/nps/resumo-raio-x"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": {
+    "severidade": "media",
+    "resultado_obtido": "No Raio-X do Dia, o atalho Ver na Recuperação do card Satisfação do mês abre /admin/radar?aba=detratores com a aba Anti-No-Show 24h selecionada e a lista Anti-No-Show; a aba Detratores (NPS) não fica aberta (prints/CT43-ver-recuperacao.png)."
+   }
+  },
+  {
+   "caso": "CT44",
+   "caso_teste_id": "5277d7d6-0e48-4da3-9162-0b985d5075f0",
+   "resultado": "aprovado",
+   "observado": "Testes CA44 [OK] (2) na saída da Fase 4. Raio-X do Dia: chip Detratores 13; a lista mostra 13 linhas, cada uma com nota, serviço, trecho do comentário entre aspas e botão WhatsApp (13 botões); o item Contatado (Já contatado) não aparece. Aba Detratores (NPS) da Recuperação: 13 itens Novo de 14 (o 14º é o Contatado), igual ao chip.",
+   "executado_em": "2026-12-17T10:26:34Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT44.txt",
+     "descricao": "Saída da Fase 4 (CA44) e leituras do chip, da lista e da aba"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT44.png",
+     "descricao": "Raio-X com o chip Detratores ativo e a lista"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT44-aba-detratores.png",
+     "descricao": "Aba Detratores (NPS) da Recuperação com os itens Novo"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
+  },
+  {
+   "caso": "CT46",
+   "caso_teste_id": "2a48dc44-5044-4c6a-b100-1c47662d1651",
+   "resultado": "aprovado",
+   "observado": "Teste CA46 [OK] na saída da Fase 4. Fila vazia antes (0); POST da resposta nota 4 e nota 7 devolveram 201. A aba Detratores (NPS) mostra 1 item: 4 de 10, Paciente Nota Quatro, Consulta, status Novo; a resposta de nota 7 (Paciente Nota Sete) não aparece.",
+   "executado_em": "2026-12-17T10:26:44Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT46.txt",
+     "descricao": "Saída da Fase 4 (CA46), chamadas de resposta e itens da aba"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT46.png",
+     "descricao": "Aba Detratores (NPS) depois das respostas de nota 4 e 7"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
+  },
+  {
+   "caso": "CT47",
+   "caso_teste_id": "17d7770b-0f0f-4531-86fb-dfdec3b7f9a4",
+   "resultado": "reprovado",
+   "observado": "Teste CA47 [OK] na saída da Fase 4. Tela (Chromium 1280x966): abas na ordem Anti-No-Show 24h 7, Orçamentos Parados 2, Retornos Vencidos 0, Detratores (NPS) 1, Histórico 2; item 4 de 10, Maria Souza, Retorno · Dr. Paulo · 16/12/2026 às 14:00, Novo, “Demorou muito”, Respondeu há 3 horas, botões WhatsApp (#1f56ff), Marcar como contatado (borda #d7dce6), Resolvido (#15803d, borda #b9e2c6). T5-S01: o indicador Detratores sem contato (fundo #fff3ea, número 1 de 1 pacientes #b5470c peso 750, rótulo #8f3a0a) é a quarta linha empilhada do card Dinheiro em risco agora, x 301 a 817, y 506 a 560 (516 x 54 px), como os três indicadores existentes, que também estão em linhas na referência 54512f2 (x 301 a 817); no Material e na Especificação (T5-S01-L1) os quatro indicadores são blocos lado a lado e o quarto fica em x 717 a 853, y 218 a 291 (137 x 74 px). T5-S02: barra branca x 280 a 1117, y 601 a 647; aba Detratores (NPS) com contorno marrom visível no print (border computada 0px; Especificação #b5470c). T5-S03: item x 280 a 864, y 667 a 847, borda 2px #1f56ff; quadrado da nota 52 px (x 300 a 352), fundo #fff3ea, borda #f3b48a, nota #b5470c; selo Novo x 794 a 844, fundo #fff3ea, texto #b5470c. T5-S04: painel x 880 a 1252 (372 px), y 667 a 1194, borda 2px #1f56ff; título Contato com Maria Souza e telefone (11) 98765-4321; caixa da mensagem #f4f6fa y 775 a 882; Enviar pelo WhatsApp (#1f56ff) e Copiar script; Anotação do contato · visível só para a equipe com o placeholder do exemplo; mensagem pronta igual ao modelo fixo (Olá Maria, aqui é da Dra. Helena Vilar · Clínica Médica. Vimos sua avaliação...). A tela fica deslocada 8 a 12 px na horizontal e cerca de 280 px para baixo em relação às medidas da Especificação, com o aviso de WhatsApp não conectado e o card de dinheiro em linhas, como na referência.",
+   "executado_em": "2026-12-17T10:27:33Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT47.txt",
+     "descricao": "Saída da Fase 4 (CA47), abas, item e mensagem pronta"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT47.png",
+     "descricao": "Recuperação a 1280x966, aba Detratores (NPS) com o item de Maria Souza e o painel de contato (T5-S01 a T5-S04)"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/material-T5.png",
+     "descricao": "Material M8 (05-recuperacao-detratores.png, commit 54512f2), para comparar com prints/CT47.png"
+    },
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT47-estilo.json",
+     "descricao": "getComputedStyle e getBoundingClientRect das seções T5-S01 a T5-S04"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT47-referencia-54512f2.png",
+     "descricao": "Recuperação na referência 54512f2 a 1280x966: card Dinheiro em risco agora com os indicadores existentes em linhas empilhadas"
+    },
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT47-complemento.json",
+     "descricao": "Cor do número e do rótulo do indicador, placeholder da anotação e posição dos indicadores da referência"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": true,
+   "duvida_criterio": "T5-S01-L1 (posição: quarto indicador do card Dinheiro em risco agora, x 717 a 853, y 218 a 291, 137 x 74 px) e resultado esperado do CT47 (cada seção igual às linhas e ao Material) contra o Setup (as telas existentes devem manter o visual atual do Pulso). Leitura 1: o card passa a ter os quatro indicadores em blocos lado a lado como no Material, e a linha empilhada é diferença visível (defeito). Leitura 2: o card existente mantém as linhas empilhadas da referência 54512f2 e o indicador novo entra como quarta linha no mesmo estilo, e só o conteúdo e as cores do indicador são cobrados. As mesmas leituras valem para os deslocamentos de posição das seções T5-S02 a T5-S04, que vêm do quadro existente da página.",
+   "defeito": {
+    "severidade": "alta",
+    "secao_tela_codigo": "T5-S01",
+    "resultado_obtido": "Na Recuperação (gestão, 1280 px), o indicador Detratores sem contato aparece como quarta linha empilhada do card Dinheiro em risco agora, com 516 x 54 px em x 301 a 817, y 506 a 560; no Material M8 os quatro indicadores ficam lado a lado e o de detratores é um bloco de 137 x 74 px em x 717 a 853, y 218 a 291 (prints/CT47.png, prints/material-T5.png, textos/CT47-complemento.json)."
+   }
+  },
+  {
+   "caso": "CT48",
+   "caso_teste_id": "9b3b07f0-8a6e-4c62-8954-8614381e1173",
+   "resultado": "aprovado",
+   "observado": "Teste CA48 [OK] na saída da Fase 4. Recuperação a 1280 px com 3 Novo, 1 Contatado e 1 Resolvido: o indicador Detratores sem contato mostra 3 de 4 pacientes; Dinheiro em risco agora R$ 7.430,00, Faltas a evitar R$ 3.430,00 (46%), Orçamentos parados R$ 4.000,00 (54%), Retornos atrasados R$ 0,00 (0%), os mesmos valores com a fila vazia (0 de 0 pacientes) e na referência 54512f2 (R$ 7.430,00, 3.430,00, 4.000,00, 0,00, sem o indicador).",
+   "executado_em": "2026-12-17T10:33:16Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT48.txt",
+     "descricao": "Saída da Fase 4 (CA48) e o texto do card antes, depois e na referência"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT48.png",
+     "descricao": "Card Dinheiro em risco agora com 3 Novo, 1 Contatado e 1 Resolvido na fila"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT48-referencia-54512f2.png",
+     "descricao": "Card Dinheiro em risco agora na referência 54512f2 (sem detratores)"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
+  },
+  {
+   "caso": "CT49",
+   "caso_teste_id": "d9737780-0f94-4eaa-8d07-e97a57104951",
+   "resultado": "aprovado",
+   "observado": "Teste CA49 [OK] na saída da Fase 4. Texto inicial de Maria Souza: 'Olá Maria, aqui é da Dra. Helena Vilar · Clínica Médica. Vimos sua avaliação da consulta e queremos entender o que aconteceu para melhorar. Podemos conversar?'; o de Ana Lima é igual com 'Olá Ana'; os dois com o nome da clínica de demonstração (Dra. Helena Vilar · Clínica Médica). Editado para '...Podemos conversar hoje?', Enviar pelo WhatsApp abriu https://wa.me/5511987654321?text= com o texto editado. wa_messages: 0 antes e 0 depois (nenhuma mensagem enviada pelo Pulso).",
+   "executado_em": "2026-12-17T10:33:29Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT49.txt",
+     "descricao": "Saída da Fase 4 (CA49), os textos, o endereço aberto e a contagem de wa_messages"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT49-maria-editado.png",
+     "descricao": "Painel de Maria Souza com o texto editado"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT49-endereco-aberto.png",
+     "descricao": "Endereço do WhatsApp aberto, escrito por cima da página só para o print"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT49-ana-inicial.png",
+     "descricao": "Painel de Ana Lima com o texto inicial"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
+  },
+  {
+   "caso": "CT50",
+   "caso_teste_id": "5ba9f195-7f25-4893-9e8d-a291619fd53e",
+   "resultado": "aprovado",
+   "observado": "Teste CA50 [OK] na saída da Fase 4. Item Novo (nota 4, Paciente Status); depois de Marcar como contatado e recarregar, o item mostra Contatado (banco: contatado); depois de Resolvido e recarregar, mostra Resolvido (banco: resolvido).",
+   "executado_em": "2026-12-17T10:33:39Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT50.txt",
+     "descricao": "Saída da Fase 4 (CA50) e o item depois de cada ação e recarga"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT50-contatado.png",
+     "descricao": "Item depois de Marcar como contatado e recarregar"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT50-resolvido.png",
+     "descricao": "Item depois de Resolvido e recarregar"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
+  },
+  {
+   "caso": "CT51",
+   "caso_teste_id": "0df187e1-1380-4dc6-81e9-4c4257268802",
+   "resultado": "aprovado",
+   "observado": "Teste CA51 [OK] na saída da Fase 4. A anotação 'Liguei, remarcamos para sexta' foi escrita no painel de Maria Souza; depois de recarregar, o campo mostra o mesmo texto (banco: mesma anotação). A paciente abrindo /n/<token> a 390 px vê 'Pesquisa já respondida. Esta pesquisa já recebeu uma resposta. Cada link vale para uma resposta só. Obrigado!', sem a anotação; GET /api/public/nps/<token> devolve 200 com estado respondida e sem anotação.",
+   "executado_em": "2026-12-17T10:33:55Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT51.txt",
+     "descricao": "Saída da Fase 4 (CA51), a anotação após recarregar e o texto da página da paciente"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT51-item.png",
+     "descricao": "Item de Maria Souza depois de recarregar, com a anotação"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT51-paciente.png",
+     "descricao": "Link da pesquisa já respondida aberto pela paciente a 390 px"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
+  },
+  {
+   "caso": "CT52",
+   "caso_teste_id": "481f974b-b54c-49dc-8670-ad75cd0a9115",
+   "resultado": "aprovado",
+   "observado": "Teste CA52 [OK] na saída da Fase 4. Item de Maria Souza (enviada 16/12 12:00, respondida nota 4 às 14:05); PATCH contatado por Ana às 15:10 e resolvido por Carlos às 16:00 devolveram 200. O painel do item na aba Detratores (NPS) mostra o histórico, nesta ordem: 16/12 12:00 · Pesquisa NPS enviada pelo WhatsApp; 16/12 14:05 · Respondeu nota 4; 16/12 14:05 · Entrou na fila de Detratores; 16/12 15:10 · Contatado por Ana; 16/12 16:00 · Resolvido por Carlos (lido do painel; o print mostra o item Resolvido e o topo do painel, o histórico fica abaixo da dobra e está em textos/CT52.txt).",
+   "executado_em": "2026-12-17T10:36:49Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT52.txt",
+     "descricao": "Saída da Fase 4 (CA52) e as linhas do histórico lidas na tela"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT52.png",
+     "descricao": "Painel do item com o histórico de eventos"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
+  },
+  {
+   "caso": "CT53",
+   "caso_teste_id": "54d52515-0d69-44ab-81e1-dd42ab909ada",
+   "resultado": "aprovado",
+   "observado": "Teste CA53 [OK] na saída da Fase 4. A auditoria (audit_log, action nps.detractor.status) tem 2 registros do item de CT52: novo -> contatado por Ana em 16/12 15:10 (user_id usr_demo_recepcao) e contatado -> resolvido por Carlos em 16/12 16:00 (user_id usr_admin).",
+   "executado_em": "2026-12-17T10:36:56Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT53.txt",
+     "descricao": "Saída da Fase 4 (CA53), a consulta à auditoria e os registros do item"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
+  },
+  {
+   "caso": "CT54",
+   "caso_teste_id": "16bf0f4a-fc25-40bf-8951-2690d69fd2d2",
+   "resultado": "aprovado",
+   "observado": "Suíte da Fase 4: [OK] CA54 (aceite, RN28) e [OK] CA54 na tela. Com o relógio em 17/12/2026 10:00, gestão e recepção veem a mesma ordem na aba Detratores (NPS): Paciente X (Novo, respondeu em 14/12) no topo com o selo Atrasado em âmbar (texto rgb(138, 90, 0), fundo rgb(255, 243, 207)); Paciente Y (Novo, respondeu hoje) e Paciente Z (Contatado) sem o selo. wa_messages 0 antes e 0 depois; a base não tem tabela notifications (nenhuma notificação).",
+   "executado_em": "2026-12-17T10:44:43Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT54.txt",
+     "descricao": "Saída da Fase 4 (CA54), a ordem e os selos para gestão e recepção e as contagens de mensagens"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT54-gestao.png",
+     "descricao": "Aba Detratores (NPS) vista pela gestao"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT54-recepcao.png",
+     "descricao": "Aba Detratores (NPS) vista pela recepcao"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
+  },
+  {
+   "caso": "CT55",
+   "caso_teste_id": "793b66de-6d51-4746-8b0a-8de69f2fbe4f",
+   "resultado": "aprovado",
+   "observado": "Suíte da Fase 4: [OK] CA55 (aceite, RN31). Ana (recepção) vê no item e no painel Maria Souza, nota 4, “Demorou muito”, Retorno · Dr. Paulo · 16/12/2026 às 14:00 e (11) 90000-0000. Enviar pelo WhatsApp abre https://wa.me/5511900000000?text=Olá Maria, aqui é da Dra. Helena Vilar · Clínica Médica. Vimos sua avaliação... Depois de Marcar como contatado, anotação Liguei, Resolvido e recarregar: item Resolvido, anotação Liguei e histórico com Contatado por Ana, Anotação salva por Ana e Resolvido por Ana.",
+   "executado_em": "2026-12-17T10:44:53Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT55.txt",
+     "descricao": "Saída da Fase 4 (CA55), os dados vistos por Ana, o endereço aberto e o item depois de recarregar"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT55-item.png",
+     "descricao": "Ana (recepção) vê o item de Maria Souza e o painel de contato"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT55-endereco-aberto.png",
+     "descricao": "Endereço do WhatsApp aberto, escrito por cima da página só para o print"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT55-recarregado.png",
+     "descricao": "Item depois de recarregar: Resolvido, anotação e histórico"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
+  },
+  {
+   "caso": "CT56",
+   "caso_teste_id": "d7eb1150-7608-4bce-9541-2e21bc5e5b44",
+   "resultado": "aprovado",
+   "observado": "Suíte da Fase 4: [OK] CA56 (aceite, tela, RN32) e [OK] RN32 e CA56 (rotas). Ana (recepção) abrindo /admin/recuperacao vai para /admin/atendimentos; no menu dela a Recuperação é o item Detratores (NPS) (/admin/detratores), que mostra só a aba Detratores (NPS): sem Anti-No-Show, Orçamentos Parados, Retornos Vencidos, Histórico, sem o card Dinheiro em risco e sem valor em R$; o item mostra nome, serviço, profissional, data, nota, comentário e telefone, sem dado de prontuário. Com a sessão de Ana, GET /api/admin/recovery 403, GET /api/admin/patients/<id>/export 403 e /problemas 403; GET /api/admin/nps/detratores 200.",
+   "executado_em": "2026-12-17T10:45:06Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT56.txt",
+     "descricao": "Saída da Fase 4 (CA56), o texto da página vista por Ana e as respostas das rotas"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT56.png",
+     "descricao": "Ana (recepção) abrindo a Recuperação"
+    },
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT56-menu.txt",
+     "descricao": "Menu de Ana (recepção), o item da Recuperação clicado e o texto da página aberta"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT56-menu-recuperacao.png",
+     "descricao": "Ana (recepção) depois de clicar no item do menu Detratores (NPS)"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
+  },
+  {
+   "caso": "CT82",
+   "caso_teste_id": "2be3324a-cdd5-4f4c-96fa-6c5e69d48580",
+   "resultado": "bloqueado",
+   "observado": "Raio-X do Dia nas duas demos: cinco chips existentes com as mesmas contagens (Todas 12, Sinal Pix 6, Recepção 4, Orçamentos 2, Retornos 0) e getComputedStyle igual nos 14 seletores; cartões com números diferentes (Caixa garantido R$ 4.670,00 de R$ 6.930,00, 32.8% com sinal Pix contra R$ 4.890,00 de R$ 7.150,00, 70%) e horários do dia demo deslocados, porque as bases não eram as mesmas.",
+   "executado_em": "2026-12-17T10:47:46Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT82.txt",
+     "descricao": "Cartões, chips existentes com seus itens e getComputedStyle nas duas versões, e a comparação"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT82-entrega.png",
+     "descricao": "Raio-X do Dia na entrega 9761d5e2 a 1280 px"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT82-referencia-54512f2.png",
+     "descricao": "Raio-X do Dia na referência 54512f2 a 1280 px"
+    }
+   ],
+   "motivo_bloqueio": "As duas demos comparadas não tinham a mesma base: a da entrega (4320, PULSO_DB_PATH /tmp/ct72/demo2) subiu em outro horário e já tinha uma consulta concluída por um caso anterior (01:57 Marcos Vinícius Prado), então os horários do dia demo ficaram deslocados (Camila Rocha 08:00 contra 08:30) e os números do caixa não são comparáveis; sem a mesma base não há como observar se o Raio-X mantém os números da referência.",
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
+  },
+  {
+   "caso": "CT84",
+   "caso_teste_id": "27e5aabe-08b4-43ef-9682-7c6d71b702b3",
+   "resultado": "bloqueado",
+   "observado": "Recuperação nas duas demos: abas Anti-No-Show 24h 7, Orçamentos Parados 2, Retornos Vencidos 0 e Histórico 2 nas duas, Detratores (NPS) 3 a mais na entrega; pills Faltas a evitar R$ 3.430,00, Orçamentos parados R$ 4.000,00, Retornos atrasados R$ 0,00 iguais; itens do Anti-No-Show com horários deslocados (08:00 contra 08:30) porque as bases não eram as mesmas.",
+   "executado_em": "2026-12-17T10:48:03Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT84.txt",
+     "descricao": "Card Dinheiro em risco, abas e itens de cada aba nas duas versões, e a comparação"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT84-entrega.png",
+     "descricao": "Recuperação na entrega 9761d5e2 a 1280 px"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT84-entrega-anti-no-show.png",
+     "descricao": "Aba Anti-No-Show na entrega 9761d5e2"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT84-entrega-orcamentos-parados.png",
+     "descricao": "Aba Orçamentos Parados na entrega 9761d5e2"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT84-entrega-retornos-vencidos.png",
+     "descricao": "Aba Retornos Vencidos na entrega 9761d5e2"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT84-entrega-historico.png",
+     "descricao": "Aba Histórico na entrega 9761d5e2"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT84-referencia-54512f2.png",
+     "descricao": "Recuperação na referência 54512f2 a 1280 px"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT84-referencia-54512f2-anti-no-show.png",
+     "descricao": "Aba Anti-No-Show na referência 54512f2"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT84-referencia-54512f2-orcamentos-parados.png",
+     "descricao": "Aba Orçamentos Parados na referência 54512f2"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT84-referencia-54512f2-retornos-vencidos.png",
+     "descricao": "Aba Retornos Vencidos na referência 54512f2"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT84-referencia-54512f2-historico.png",
+     "descricao": "Aba Histórico na referência 54512f2"
+    }
+   ],
+   "motivo_bloqueio": "As duas demos comparadas não tinham a mesma base (entrega na 4320 com dados de casos anteriores e subida em outro horário; referência na 4330): os itens da aba Anti-No-Show ficaram com horários deslocados (08:00 contra 08:30); sem a mesma base não há como observar se a Recuperação mantém os valores da referência.",
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
+  },
+  {
+   "caso": "CT82",
+   "caso_teste_id": "2be3324a-cdd5-4f4c-96fa-6c5e69d48580",
+   "resultado": "reprovado",
+   "observado": "Após o desbloqueio (as duas demos sobem juntas às 10:49:37Z com banco novo: entrega 9761d5e2 na 4340, referência 54512f2 na 4350): os cinco chips existentes mostram os mesmos números e itens (Todas 12, Sinal Pix 6, Recepção 4, Orçamentos 2, Retornos 0) e o getComputedStyle dos 14 seletores é igual. Os cartões mudam: na entrega, Caixa garantido hoje R$ 5.810,00 de R$ 8.070,00 previstos e 34.9% com sinal Pix (referência: R$ 5.570,00 de R$ 7.830,00 e 71%); Série real do caixa R$ 20.020,00 confirmado (14d) e No-show evitado (34.9% Pix) (referência: R$ 15.430,00 e 71% Pix); 17/12 R$ 5.810,00 19 consulta(s) contra R$ 5.570,00 18 consulta(s); a Agenda de hoje tem 19 horários, com 02:49 Marcos Vinícius Prado, Retorno de Exames & Ajustes, Concluída, que a referência não tem (18 horários). Dinheiro em risco R$ 7.430,00 e Falta evitada R$ 2.766,40 são iguais.",
+   "executado_em": "2026-12-17T10:50:04Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT82-2.txt",
+     "descricao": "Cartões, chips existentes com seus itens e getComputedStyle nas duas versões, e a comparação"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT82-entrega-2.png",
+     "descricao": "Raio-X do Dia na entrega 9761d5e2 a 1280 px"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT82-referencia-54512f2-2.png",
+     "descricao": "Raio-X do Dia na referência 54512f2 a 1280 px"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": {
+    "codigo": "DF9",
+    "severidade": "alta",
+    "resumo": "Raio-X do Dia da demo da entrega com uma consulta concluída a mais e Caixa garantido, % com sinal Pix e Série real do caixa diferentes da referência"
+   }
+  },
+  {
+   "caso": "CT84",
+   "caso_teste_id": "27e5aabe-08b4-43ef-9682-7c6d71b702b3",
+   "resultado": "aprovado",
+   "observado": "Após o desbloqueio (as duas demos sobem juntas às 10:49:37Z com banco novo: entrega na 4340, referência na 4350): as abas Anti-No-Show 24h 7, Orçamentos Parados 2, Retornos Vencidos 0 e Histórico 2 mostram os mesmos itens nas duas versões (Histórico: Mariana Albuquerque +R$ 680,00 e Ricardo Peixoto +R$ 2.400,00); o card Dinheiro em risco agora tem R$ 7.430,00, Faltas a evitar R$ 3.430,00 46%, Orçamentos parados R$ 4.000,00 54% e Retornos atrasados R$ 0,00 0% nas duas, e Recuperado pelo Radar R$ 3.080,00. A única aba a mais é Detratores (NPS) 3, com o indicador Detratores sem contato no card, no visual da página. O subtítulo passa de 'Três filas...' para 'Quatro filas ... e pacientes insatisfeitos na pesquisa NPS.'",
+   "executado_em": "2026-12-17T10:50:21Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT84-2.txt",
+     "descricao": "Card Dinheiro em risco, abas e itens de cada aba nas duas versões, e a comparação"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT84-entrega-2.png",
+     "descricao": "Recuperação na entrega 9761d5e2 a 1280 px"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT84-entrega-anti-no-show-2.png",
+     "descricao": "Aba Anti-No-Show na entrega 9761d5e2"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT84-entrega-orcamentos-parados-2.png",
+     "descricao": "Aba Orçamentos Parados na entrega 9761d5e2"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT84-entrega-retornos-vencidos-2.png",
+     "descricao": "Aba Retornos Vencidos na entrega 9761d5e2"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT84-entrega-historico-2.png",
+     "descricao": "Aba Histórico na entrega 9761d5e2"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT84-referencia-54512f2-2.png",
+     "descricao": "Recuperação na referência 54512f2 a 1280 px"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT84-referencia-54512f2-anti-no-show-2.png",
+     "descricao": "Aba Anti-No-Show na referência 54512f2"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT84-referencia-54512f2-orcamentos-parados-2.png",
+     "descricao": "Aba Orçamentos Parados na referência 54512f2"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT84-referencia-54512f2-retornos-vencidos-2.png",
+     "descricao": "Aba Retornos Vencidos na referência 54512f2"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT84-referencia-54512f2-historico-2.png",
+     "descricao": "Aba Histórico na referência 54512f2"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
+  }
+ ]
+}

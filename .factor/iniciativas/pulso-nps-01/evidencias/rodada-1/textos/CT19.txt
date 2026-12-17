@@ -1,0 +1,41 @@
+Caso CT19 · reaproveitado da Fase 4 + passos executados na aplicação
+Comando: npm run build && npm test
+Repositorio: pulso-express · commit 9761d5e2a3ca774b9ce18424867704484ce5d775
+Saida completa: saidas/pulso-express-1.txt
+
+== Trecho literal da saida (linha do teste) ==
+  [OK] CA19 (R7, RN17): nota 9 com pontualidade e "Ótimo atendimento" deixa a pesquisa respondida com tudo gravado e a resposta nos comentários do painel da gestão (437ms)
+
+== Execução dos passos (Chromium headless /usr/bin/chromium-browser, app do commit 9761d5e2 com o preparo de scripts/nps-tests) ==
+Banco depois do envio: {"survey":{"status":"respondida"},"respostas":[{"nota":9,"faixa":"promotor","opcoes_json":"[\"pontualidade\"]","tam":17,"comentario":"Ótimo atendimento"}]}
+demo-login gestão: 200
+Painel /admin/nps: comentário 'Ótimo atendimento' encontrado: true · item: "“Ótimo atendimento”"
+
+== Cenario do teste: scripts/nps-tests/parte-7-pesquisa.mjs, linhas 114-140 ==
+ 114      await test("CA19 (R7, RN17): nota 9 com pontualidade e \"Ótimo atendimento\" deixa a pesquisa respondida com tudo gravado e a resposta nos comentários do painel da gestão", async () => {
+ 115        const { token, surveyId } = prepararPesquisa(ctx.db, { paciente: "Maria Souza" });
+ 116        await abrirPesquisa(token);
+ 117        await pagina.clicar('[aria-label="Nota 9 de 10"]');
+ 118        await pagina.esperar(`[...document.querySelectorAll('.pnps-opcao')].some((b) => b.innerText === 'Pontualidade')`, { oque: "opção Pontualidade" });
+ 119        await pagina.avaliar(`[...document.querySelectorAll('.pnps-opcao')].find((b) => b.innerText === 'Pontualidade').click()`);
+ 120        await pagina.avaliar(`document.querySelector('.pnps-comentario textarea').focus()`);
+ 121        await pagina.digitar("Ótimo atendimento");
+ 122        await pagina.esperar(`document.querySelector('.pnps-contador').innerText.startsWith('17/')`, { oque: "contador com 17 caracteres" });
+ 123        await pagina.clicar(".pnps-enviar");
+ 124        await pagina.esperar(`document.body.innerText.includes('Obrigado')`, { oque: "agradecimento" });
+ 125        const s = ctx.db.prepare("SELECT status FROM nps_surveys WHERE id = ?").get(surveyId);
+ 126        assert.equal(s.status, "respondida", "pesquisa respondida");
+ 127        const r = ctx.db.prepare("SELECT id, nota, comentario, opcoes_json FROM nps_responses WHERE survey_id = ?").get(surveyId);
+ 128        assert.equal(r.nota, 9);
+ 129        assert.equal(r.comentario, "Ótimo atendimento");
+ 130        const pub = await ctx.http(`/api/public/nps/${token}`);
+ 131        const pontualidade = (pub.json?.opcoes?.promotor || []).find((o) => o.rotulo === "Pontualidade");
+ 132        assert.ok(pontualidade, "API9 traz a opção Pontualidade nas notas 9 e 10");
+ 133        assert.deepEqual(JSON.parse(r.opcoes_json), [pontualidade.codigo], "a opção pontualidade gravada");
+ 134        const gestao = await ctx.entrar();
+ 135        const c = await ctx.http("/api/admin/nps/comentarios?filtro=com_comentario", { headers: gestao.H });
+ 136        assert.equal(c.status, 200, "comentários do painel (API5) para a gestão");
+ 137        const item = (c.json?.itens || []).find((i) => i.id === r.id || i.comentario === "Ótimo atendimento");
+ 138        assert.ok(item, "a resposta aparece nos comentários do painel");
+ 139        assert.equal(item.nota, 9);
+ 140      });

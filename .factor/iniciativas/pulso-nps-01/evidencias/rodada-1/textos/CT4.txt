@@ -1,0 +1,23 @@
+Caso CT4 (CA4) · reaproveitado da Fase 4
+Comando: npm run build && npm test
+Repositorio: pulso-express · commit 9761d5e2a3ca774b9ce18424867704484ce5d775
+Saida completa: saidas/pulso-express-1.txt
+
+== Trecho literal da saida (linha do teste) ==
+  [OK] CA4 (NPS): com o NPS desligado, a recepção marca a consulta como realizada e nenhuma pesquisa é agendada (331ms)
+
+== Resumo da suite (contagem na saida) ==
+[OK]: 201 · [FAIL]: 8
+
+== Cenario do teste: scripts/nps-tests/parte1-g1-criacao.mjs, linhas 133-143 (commit 9761d5e2) ==
+ 133      await test("CA4 (NPS): com o NPS desligado, a recepção marca a consulta como realizada e nenhuma pesquisa é agendada", async () => {
+ 134        c.configurarNpsClinica({ ativo: 0 });
+ 135        const recepcao = await c.entrar("recepcao");
+ 136        assert.equal(recepcao.status, 200);
+ 137        const p = await c.paciente({ nome: "Davi Desligado" });
+ 138        const a = await c.consulta(p.id);
+ 139        const r = await c.mudarStatus(a.id, "completed", "status", recepcao.H);
+ 140        assert.equal(r.status, 200);
+ 141        assert.equal(c.pesquisasDa(a.id).length, 0);
+ 142        c.configurarNpsClinica({ ativo: 1 });
+ 143      });

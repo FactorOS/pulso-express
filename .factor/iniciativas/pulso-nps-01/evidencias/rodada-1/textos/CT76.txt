@@ -1,0 +1,118 @@
+# CT76 (CP3) · POST /api/admin/fila/:id/finalizar
+Comando (Fase 4, rodado uma vez no lote 1): npm run build && npm test
+repositorio: pulso-express (https://github.com/FactorOS/pulso-express)
+branch: factor/pulso-nps-01-202612170413
+commit: 9761d5e2a3ca774b9ce18424867704484ce5d775
+executado_em: 2026-12-17T08:59:04Z
+Saída completa: saidas/pulso-express-1.txt (201 [OK], 8 [FAIL])
+Teste: scripts/nps-tests/parte1-g1-criacao.mjs
+Trecho literal da saída:
+  376:   [OK] CA7 (NPS): PATCH /appointments/:id e POST /fila/:id/finalizar devolvem o mesmo código e campos do commit 54512f2 e gravam os mesmos valores, com a criação da pesquisa forçada a falhar (1509ms)
+
+## Passos que o teste não cobre: /tmp/factor/h6.mjs (node, PULSO_DEMO=1), cada versão com createApp e banco :memory: semeado pela demo
+Referência: /tmp/ref (git archive 54512f2; cmp de server/index.mjs com git show 54512f2 igual). Entrega: /root/repos/pulso-express (9761d5e2).
+Na entrega, a criação da pesquisa forçada a falhar (configurarNps({ falharGancho: true })); log: '[pulso] NPS: pesquisa não criada: NPS_FALHA_FORCADA' (3 vezes).
+Webhook appointment.completed cadastrado por POST /api/admin/webhooks apontando para um receptor HTTP local.
+Chamada: POST /api/admin/fila/<id>/finalizar {"tipo":"liberar"}
+Referência:
+{
+ "http": 200,
+ "campos": 28,
+ "item_normalizado": {
+  "allergies": "",
+  "arrivedAt": null,
+  "calledAt": null,
+  "calledRoom": "",
+  "channel": "admin",
+  "chiefComplaint": "",
+  "depositCents": 9000,
+  "depositStatus": "pending",
+  "desfecho": {
+   "retornoDias": null,
+   "tipo": "liberar"
+  },
+  "escuta": {},
+  "escutaFeita": false,
+  "finishedAt": "<instante>",
+  "id": "<id>",
+  "paidCents": 0,
+  "patient": {
+   "id": "<id>",
+   "name": "Paciente Fila L6",
+   "phone": "5511955556003"
+  },
+  "priceCents": 42000,
+  "professional": {
+   "id": "prof_helena",
+   "name": "Dra. Helena Vilar",
+   "room": "Consultório 01"
+  },
+  "risk": "",
+  "service": "Consulta Clínica Completa",
+  "startedAt": "<instante>",
+  "startsAt": "<instante>",
+  "status": "completed",
+  "time": "09:00",
+  "triageDone": false
+ },
+ "finished_at_preenchido": true,
+ "consulta_status": "completed",
+ "last_visit_at_igual_inicio": false,
+ "stage_antes": "agendado",
+ "stage_depois": "agendado",
+ "webhook_appointment_completed": 0,
+ "tarefas_antes": null,
+ "tarefas_depois": null
+}
+Entrega:
+{
+ "http": 200,
+ "campos": 28,
+ "item_normalizado": {
+  "allergies": "",
+  "arrivedAt": null,
+  "calledAt": null,
+  "calledRoom": "",
+  "channel": "admin",
+  "chiefComplaint": "",
+  "depositCents": 9000,
+  "depositStatus": "pending",
+  "desfecho": {
+   "retornoDias": null,
+   "tipo": "liberar"
+  },
+  "escuta": {},
+  "escutaFeita": false,
+  "finishedAt": "<instante>",
+  "id": "<id>",
+  "paidCents": 0,
+  "patient": {
+   "id": "<id>",
+   "name": "Paciente Fila L6",
+   "phone": "5511955556003"
+  },
+  "priceCents": 42000,
+  "professional": {
+   "id": "prof_helena",
+   "name": "Dra. Helena Vilar",
+   "room": "Consultório 01"
+  },
+  "risk": "",
+  "service": "Consulta Clínica Completa",
+  "startedAt": "<instante>",
+  "startsAt": "<instante>",
+  "status": "completed",
+  "time": "09:00",
+  "triageDone": false
+ },
+ "finished_at_preenchido": true,
+ "consulta_status": "completed",
+ "last_visit_at_igual_inicio": false,
+ "stage_antes": "agendado",
+ "stage_depois": "agendado",
+ "webhook_appointment_completed": 0,
+ "tarefas_antes": null,
+ "tarefas_depois": null
+}
+Campos e item normalizado iguais nas duas versões: True
+Tabela tasks: não existe com esse nome nas duas versões (contagem null nas duas); as tarefas da recepção ficam iguais pelo teste CA7, que compara consulta e paciente gravados.

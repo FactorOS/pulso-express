@@ -1,0 +1,196 @@
+$ cd /tmp/ref && npm test   # referência 54512f2 (git archive), 2026-12-17
+
+> pulso@1.0.0 test
+> node scripts/run-tests.mjs
+
+
+=== PULSO â€” SUITE DE TESTES AUTOMATIZADOS ===
+
+  [OK] NEWS2: limites da tabela, Escala 2, oxigênio suplementar e dados incompletos (1ms)
+(node:30150) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  [OK] Pix EMVCo: gera payload valido, CRC16 confere e QR Code PNG DataURL e gerado (35ms)
+  [OK] ICS RFC 5545: gera evento VCALENDAR valido com resumo e horarios (1ms)
+  [FAIL] DATASUS: base sus.sqlite indexada com SIGTAP, CID-10, CBOs e 5.722 municipios IBGE: Base sus.sqlite precisa estar indexada
+
+false !== true
+
+  [FAIL] DATASUS Diff: compara 202610 -> 202611 retornando novos, revogados, reajustes e regras: Expected values to be strictly equal:
++ actual - expected
+
++ null
+- undefined
+
+  [FAIL] DATASUS: serviço/classificação (S_PASRV) exigido pelo procedimento segura a glosa: Cannot read properties of undefined (reading 'competencia')
+  [FAIL] DATASUS Validador Anti-Glosa & Simulador de Edital de Prefeitura: Busca SIGTAP deveria retornar consultas
+  [OK] Parser DBF nativo: valida leitura de arquivo DBF dBase III sintetico (0ms)
+  [OK] Auth: bloqueia /api/admin sem sessao (401) e autentica via demo-login com HttpOnly (55ms)
+  [FAIL] Demo por função: recepção, enfermagem e médico entram com o acesso certo; dia demo, problemas e perfil: Expected values to be strictly equal:
+
+404 !== 200
+
+  [OK] Recepção recebe: gera Pix da consulta (QR + copia e cola), confirma, recebe em dinheiro e fecha o caixa do dia (93ms)
+  [OK] Fluxo E2E completo: Agendamento Publico -> Double-Booking 409 -> Confirmacao -> Triagem -> ICS -> Proposta -> Pix -> Metricas do Raio-X (96ms)
+  [OK] Isolamento Multi-Clinica: clonar clinica B nao vaza pacientes da clinica A (8ms)
+  [OK] API v1: cria chave pls_live_, autentica via Bearer e executa endpoints v1 (24ms)
+  [OK] Seguranca: usuario de outra clinica NAO acessa, lista, clona nem apaga a clinica A (667ms)
+  [OK] Seguranca: CSRF de outro site e bloqueado, mesma origem passa (4ms)
+  [OK] Seguranca: forca bruta trava a conta e X-Forwarded-For forjado nao burla o limite (3762ms)
+  [OK] Seguranca: senha antiga e re-hasheada (scrypt2 N=2^17) e cookie e HttpOnly+SameSite=Strict (721ms)
+  [OK] Seguranca: headers (CSP, nosniff, frame) e trocar senha derruba as outras sessoes (1346ms)
+  [OK] Seguranca: em producao o login demo some e a conta de senha publica e desativada (686ms)
+  [OK] WhatsApp: credenciais criptografadas no banco e segredo nunca volta para a tela (685ms)
+  [OK] WhatsApp: webhook exige token/assinatura, aceita Meta e gateways, ignora grupo e repeticao (32ms)
+  [OK] WhatsApp: outra clinica nao le conversas nem injeta mensagem com o proprio token (364ms)
+  [OK] WhatsApp: envio via gateway (WAHA), falha fica registrada e Pix sai com copia e cola valido (32ms)
+  [OK] IA: responde sozinha com dados da clinica, respeita regras de saude, passa para a equipe e pausa quando humano assume (321ms)
+  [OK] IA: intruso nao le nem troca a configuracao de IA de outra clinica (371ms)
+  [OK] IA (Claude 5.x): boas-vindas antes da IA nao vira prefill, max_tokens com folga, data no prompt, falha vai para a equipe (52ms)
+  [OK] Multiatendimento: equipe, setores, distribuicao, assumir, transferir, nota interna, finalizar e reabrir (2175ms)
+  [OK] Fase 3 ICP-Brasil/Selo: gera selo SHA-256 de documento A4 e verifica publicamente sem vazar PII (12ms)
+  [OK] Fase 2 Einstein: exame crítico com read-back (oculto à recepção) e trilha de override CDS na prescrição (10ms)
+  [OK] Fase 1 P0: imutabilidade + adendo CFM, consentimento triagem backend, sexo/CNS e auditoria /fila (35ms)
+  [OK] Especialidades: guarda Odontologia, Cardiologia e Fisioterapia no prontuário (8ms)
+  [OK] Prontuario: evolucao guarda o mapa do corpo e a receita (campo drug do painel) (12ms)
+  [OK] Equipes (PEC): recepcao -> escuta -> medico -> desfecho -> recepcao, exames com recado, cada um no seu quadrado (2078ms)
+  [OK] Configurações: dono cadastra, troca senha e apaga funcionário; recepção não mexe no WhatsApp; modo visitante (3744ms)
+  [OK] Anexos do atendimento: médico anexa foto/PDF, arquivo falso é barrado, recepção não vê, servido em caixa de areia (1382ms)
+  [OK] Serviços: código SUS (SIGTAP), apagar com histórico só desativa, médico novo ganha cadastro na agenda (1729ms)
+  [OK] Agentes de IA: triagem manda para o setor, agente do setor responde, passa para a equipe, pessoa assume (737ms)
+  [OK] Recuperação: manda pelo WhatsApp do Pulso, fica na conversa e no histórico; recuperado e dispensado gravam certo (395ms)
+  [OK] Relatórios e contratos: números do mês, pacote com parcelas e sessões, convênio com teto e cobrança, só a gestão (1172ms)
+  [FAIL] Radar SUS da clínica: preço SUS de cada serviço, código que saiu da tabela, preço que caiu, contrato × tabela, selo do menu, só a gestão: Provided value cannot be bound to SQLite parameter 1.
+  [OK] Testar atendimento: IA responde sozinha, manda para o setor certo e passa para a equipe em assunto de saúde (33ms)
+  [OK] Fotos: logo, capa, galeria e foto do profissional pela gestão; cada um troca a própria; só imagem de verdade; aparece no site (388ms)
+  [OK] IA: grava tokens e custo, respeita o teto do mês e o modelo de cada uso; recepção não usa o assistente (323ms)
+  [OK] Primeiro acesso: dono só com a clínica de exemplo cria a dele; demo e equipe nunca veem; exemplo não é alterado (1051ms)
+  [OK] Segurança: chave de API nasce só leitura e link de confirmação vence depois da consulta (14ms)
+  [OK] Segurança/rotas públicas: limite de gravações por IP (429) e lista de clínicas fechada sem demo (10ms)
+  [OK] Segurança/CORS: outra origem (até outra porta do próprio PC) não lê a API nem grava com a sessão (31ms)
+  [OK] Segurança/maiúsculas: /API/Admin sem sessão é 401 e a recepção não lê prontuário trocando a caixa da URL (361ms)
+  [OK] Segurança/SSRF: porteiro barra a rede interna em todos os jeitos de escrever; webhook de clínica não lê a rede interna (18ms)
+  [OK] Segurança/webhook do WhatsApp: sem token ou com token errado nada entra; mídia não escapa da pasta; outra clínica não abre a conversa (351ms)
+  [OK] Segurança/agendamento público: quem sabe o telefone não lê nem troca a ficha; triagem só soma alergia; link não usa Host forjado (23ms)
+  [OK] Segurança/recepção e equipe: salvar a ficha não devolve dado clínico; só o dono cria ou tira admin; TV com código (2684ms)
+  [OK] LGPD: gestão baixa os dados do paciente; remover arquiva quem tem prontuário e apaga quem nunca foi atendido; recepção não faz nenhum dos dois (368ms)
+  [FAIL] Fase 3 (SUS): CIAP-2 na evolução e exportação BPA-I com pendências/prontos, auditada: {"error":"Não foi possível verificar as regras SIGTAP/CBO agora. Tente novamente após sincronizar a base SUS.","code":"SUS_RULES_UNAVAILABLE"} (profRow=prof_helena; sessionProfessional=prof_helena; clinic=cli_helena)
+
+503 !== 201
+
+  [OK] Fase 3 — Escopo de visibilidade profissional (own) + break-glass auditado (695ms)
+  [OK] P1 #5 — Trilha de auditoria paginada e eventos break-glass (só gestão, sem expor segredos) (668ms)
+  [OK] P1 #11 — Consentimentos e preferências versionados (append-only, validação e exportação LGPD) (20ms)
+  [OK] SBIS/CFM NGS2 — Trilha de auditoria Hash Chain SHA-256, triggers append-only e detecção de adulteração (48ms)
+  [OK] SBIS/CFM NGS2 — 2FA/TOTP (RFC 6238), códigos reserva, bloqueio de sessão clínica (423) e política de timeout (3412ms)
+  [OK] Bloco 3 SBIS/CFM (P1 #7): alergias e medicamentos estruturados com proveniência, status sem exclusão, sync CDS e bloqueio à recepção (25ms)
+  [OK] Bloco 4 SBIS/CFM NGS2: Certificado Digital A1, assinatura criptográfica real, detecção de adulteração e bloqueio por perfil (131ms)
+  [OK] Bloco 5: Prescrição estruturada DCB/ANVISA e receitas controladas (C1, Antimicrobiano e Notificação A/B) (15ms)
+  [FAIL] Bloco 6 (P2 Demográfico APS/SUS): endereço estruturado, raça/cor, nacionalidade, responsável legal integrados a Receita Controlada e BPA-I: {"error":"Não foi possível verificar as regras SIGTAP/CBO agora. Tente novamente após sincronizar a base SUS.","code":"SUS_RULES_UNAVAILABLE"}
+
+503 !== 201
+
+  [OK] Segurança/token da API: só pelo cabeçalho, não entra no painel e tentativas erradas em sequência são limitadas (429) (33ms)
+
+Resultado: 57 passou, 8 falhou.
+
+DETALHE [DATASUS: base sus.sqlite indexada com SIGTAP, CID-10, CBOs e 5.722 municipios IBGE]: AssertionError [ERR_ASSERTION]: Base sus.sqlite precisa estar indexada
+
+false !== true
+
+    at file:///tmp/ref/scripts/run-tests.mjs:162:10
+    at test (file:///tmp/ref/scripts/run-tests.mjs:53:11)
+    at file:///tmp/ref/scripts/run-tests.mjs:160:7
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+DETALHE [DATASUS Diff: compara 202610 -> 202611 retornando novos, revogados, reajustes e regras]: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ null
+- undefined
+
+    at file:///tmp/ref/scripts/run-tests.mjs:179:10
+    at test (file:///tmp/ref/scripts/run-tests.mjs:53:11)
+    at file:///tmp/ref/scripts/run-tests.mjs:173:7
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: null,
+  expected: undefined,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+DETALHE [DATASUS: serviço/classificação (S_PASRV) exigido pelo procedimento segura a glosa]: TypeError: Cannot read properties of undefined (reading 'competencia')
+    at file:///tmp/ref/scripts/run-tests.mjs:191:52
+    at test (file:///tmp/ref/scripts/run-tests.mjs:53:11)
+    at file:///tmp/ref/scripts/run-tests.mjs:188:7
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+DETALHE [DATASUS Validador Anti-Glosa & Simulador de Edital de Prefeitura]: AssertionError [ERR_ASSERTION]: Busca SIGTAP deveria retornar consultas
+    at file:///tmp/ref/scripts/run-tests.mjs:207:10
+    at test (file:///tmp/ref/scripts/run-tests.mjs:53:11)
+    at file:///tmp/ref/scripts/run-tests.mjs:204:7
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+DETALHE [Demo por função: recepção, enfermagem e médico entram com o acesso certo; dia demo, problemas e perfil]: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+404 !== 200
+
+    at file:///tmp/ref/scripts/run-tests.mjs:378:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async test (file:///tmp/ref/scripts/run-tests.mjs:53:5)
+    at async file:///tmp/ref/scripts/run-tests.mjs:324:3 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 404,
+  expected: 200,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+DETALHE [Radar SUS da clínica: preço SUS de cada serviço, código que saiu da tabela, preço que caiu, contrato × tabela, selo do menu, só a gestão]: TypeError: Provided value cannot be bound to SQLite parameter 1.
+    at file:///tmp/ref/scripts/run-tests.mjs:2663:109
+    at test (file:///tmp/ref/scripts/run-tests.mjs:53:11)
+    at file:///tmp/ref/scripts/run-tests.mjs:2657:9
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5) {
+  code: 'ERR_INVALID_ARG_TYPE'
+}
+DETALHE [Fase 3 (SUS): CIAP-2 na evolução e exportação BPA-I com pendências/prontos, auditada]: AssertionError [ERR_ASSERTION]: {"error":"Não foi possível verificar as regras SIGTAP/CBO agora. Tente novamente após sincronizar a base SUS.","code":"SUS_RULES_UNAVAILABLE"} (profRow=prof_helena; sessionProfessional=prof_helena; clinic=cli_helena)
+
+503 !== 201
+
+    at file:///tmp/ref/scripts/run-tests.mjs:3309:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async test (file:///tmp/ref/scripts/run-tests.mjs:53:5)
+    at async file:///tmp/ref/scripts/run-tests.mjs:3188:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 503,
+  expected: 201,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+DETALHE [Bloco 6 (P2 Demográfico APS/SUS): endereço estruturado, raça/cor, nacionalidade, responsável legal integrados a Receita Controlada e BPA-I]: AssertionError [ERR_ASSERTION]: {"error":"Não foi possível verificar as regras SIGTAP/CBO agora. Tente novamente após sincronizar a base SUS.","code":"SUS_RULES_UNAVAILABLE"}
+
+503 !== 201
+
+    at file:///tmp/ref/scripts/run-tests.mjs:4584:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async test (file:///tmp/ref/scripts/run-tests.mjs:53:5)
+    at async file:///tmp/ref/scripts/run-tests.mjs:4478:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 503,
+  expected: 201,
+  operator: 'strictEqual',
+  diff: 'simple'
+}

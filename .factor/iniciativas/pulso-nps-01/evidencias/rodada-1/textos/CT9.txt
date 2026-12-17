@@ -1,0 +1,50 @@
+Caso CT9 (CA9) · reaproveitado da Fase 4
+Comando: npm run build && npm test
+Repositorio: pulso-express · commit 9761d5e2a3ca774b9ce18424867704484ce5d775
+Saida completa: saidas/pulso-express-1.txt
+
+== Trecho literal da saida (linha do teste) ==
+  [OK] CA9 (NPS): de 21:00 a 08:05, nenhuma mensagem de pesquisa sai entre 21:00 e 07:59; as pesquisas de 21:30 e de 07:30 passam a enviadas às 08:00 (954ms)
+
+== Resumo da suite (contagem na saida) ==
+[OK]: 201 · [FAIL]: 8
+
+== Cenario do teste: scripts/nps-tests/parte1-g3-prazos.mjs, linhas 67-104 (commit 9761d5e2) ==
+  67    await test("CA9 (NPS): de 21:00 a 08:05, nenhuma mensagem de pesquisa sai entre 21:00 e 07:59; as pesquisas de 21:30 e de 07:30 passam a enviadas às 08:00", async () => {
+  68      const rel = ajuda.criarRelogio("2026-12-17T10:30:00.000Z"); // 07:30 em America/Sao_Paulo
+  69      const c = await prepararParte1(ajuda, { relogio: rel });
+  70      try {
+  71        await c.conectarWhatsApp();
+  72        // Envio calculado para 07:30 do dia seguinte: concluída às 07:30 com tempo de 24 h.
+  73        c.configurarNpsClinica({ ativo: 1, tempo: 1440 });
+  74        const pb = await c.paciente({ nome: "Paciente 0730" });
+  75        const ab = await c.consulta(pb.id, { hora: "07:00" });
+  76        assert.equal((await c.mudarStatus(ab.id, "completed", "status")).status, 200);
+  77        // Envio calculado para 21:30: concluída às 19:30 com tempo de 2 h.
+  78        rel.definir("2026-12-17T22:30:00.000Z"); // 19:30
+  79        c.configurarNpsClinica({ ativo: 1, tempo: 120 });
+  80        const pa = await c.paciente({ nome: "Paciente 2130" });
+  81        const aa = await c.consulta(pa.id, { hora: "19:00" });
+  82        assert.equal((await c.mudarStatus(aa.id, "completed", "status")).status, 200);
+  83        const sa = c.pesquisasDa(aa.id)[0];
+  84        const sb = c.pesquisasDa(ab.id)[0];
+  85        assert.equal(new Date(sa.concluida_em).getTime() + 120 * 60_000, new Date("2026-12-18T00:30:00.000Z").getTime(), "calculado 21:30");
+  86        assert.equal(new Date(sb.concluida_em).getTime() + 1440 * 60_000, new Date("2026-12-18T10:30:00.000Z").getTime(), "calculado 07:30");
+  87        rel.definir("2026-12-18T00:00:00.000Z"); // 21:00
+  88        const fim = new Date("2026-12-18T11:05:00.000Z").getTime(); // 08:05
+  89        let enviadasAs = null;
+  90        while (rel.agora().getTime() <= fim) {
+  91          await c.varrer();
+  92          const hora = horaSp(rel.iso());
+  93          const msgs = c.mensagensNpsPara(pa.phone).length + c.mensagensNpsPara(pb.phone).length;
+  94          if (hora >= "21:00" || hora < "08:00") assert.equal(msgs, 0, `nenhuma mensagem às ${hora}`);
+  95          if (enviadasAs === null && c.pesquisasDa(aa.id)[0].status === "enviada" && c.pesquisasDa(ab.id)[0].status === "enviada") enviadasAs = hora;
+  96          rel.avancar({ minutos: 1 });
+  97        }
+  98        assert.equal(enviadasAs, "08:00", "as duas passam a enviadas às 08:00");
+  99        assert.equal(horaSp(c.pesquisasDa(aa.id)[0].enviada_em), "08:00");
+ 100        assert.equal(horaSp(c.pesquisasDa(ab.id)[0].enviada_em), "08:00");
+ 101      } finally {
+ 102        await c.fechar();
+ 103      }
+ 104    });

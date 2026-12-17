@@ -1,0 +1,26 @@
+# CT86 (CP13) · menu lateral por acesso nas duas versões
+Menu lateral no Chromium a 1280 px, demo da referência 54512f2 na porta 4330 e da entrega 9761d5e2 na 4320; login por /admin?demo (gestão) e /admin?demo=<recepcao|enfermagem|medico>, conferido por GET /api/auth/me.
+Commit testado: 9761d5e2a3ca774b9ce18424867704484ce5d775. Script: /tmp/factor/menu6.mjs (lista .fx-nav .fx-nav-group, na ordem).
+
+gestao:
+  referência: OPERAÇÃO: Raio-X do Dia, Atendimentos, Agenda Blindada, Conversas | PACIENTES: Pacientes, CRM Kanban, Recuperação | CAIXA & SUS: Financeiro & Pix, Serviços, Contratos, Relatórios, Radar SUS, BPA automático | CRESCIMENTO: Estúdio do Site, Agência & API, Pedágio | SISTEMA: Meu perfil, IA da clínica, Configurações
+  entrega:    OPERAÇÃO: Raio-X do Dia, Atendimentos, Agenda Blindada, Conversas | PACIENTES: Pacientes, CRM Kanban, Recuperação, Satisfação (NPS) | CAIXA & SUS: Financeiro & Pix, Serviços, Contratos, Relatórios, Radar SUS, BPA automático | CRESCIMENTO: Estúdio do Site, Agência & API, Pedágio | SISTEMA: Meu perfil, IA da clínica, Configurações
+  /api/auth/me ref: 200 {"authenticated":true,"locked":false,"lockedAt":null,"user":{"id":"usr_admin","name":"Dra. Helena Vilar Teste","emai
+  /api/auth/me entrega: 200 {"authenticated":true,"locked":false,"lockedAt":null,"user":{"id":"usr_admin","name":"Dra. Helena Vilar","email":"ad
+recepcao:
+  referência: (sem rótulo): Atendimentos, Agenda Blindada, Conversas | (sem rótulo): Pacientes, CRM Kanban | (sem rótulo): Contratos | (sem rótulo): Meu perfil
+  entrega:    (sem rótulo): Atendimentos, Agenda Blindada, Conversas | (sem rótulo): Pacientes, CRM Kanban, Detratores (NPS), Comentários NPS | (sem rótulo): Contratos | (sem rótulo): Meu perfil
+  /api/auth/me ref: 200 {"authenticated":true,"locked":false,"lockedAt":null,"user":{"id":"usr_demo_recepcao","name":"Rita Souza","email":"r
+  /api/auth/me entrega: 200 {"authenticated":true,"locked":false,"lockedAt":null,"user":{"id":"usr_demo_recepcao","name":"Rita Souza","email":"r
+enfermagem:
+  referência: (sem rótulo): Atendimentos, Agenda do dia | (sem rótulo): Pacientes, Consulta SUS | (sem rótulo): Meu perfil
+  entrega:    (sem rótulo): Atendimentos, Agenda do dia | (sem rótulo): Pacientes, Consulta SUS | (sem rótulo): Meu perfil
+  /api/auth/me ref: 200 {"authenticated":true,"locked":false,"lockedAt":null,"user":{"id":"usr_demo_enfermagem","name":"Enf. Lia Martins","e
+  /api/auth/me entrega: 200 {"authenticated":true,"locked":false,"lockedAt":null,"user":{"id":"usr_demo_enfermagem","name":"Enf. Lia Martins","e
+medico:
+  referência: (sem rótulo): Atendimentos, Minha agenda | (sem rótulo): Pacientes, Consulta SUS | (sem rótulo): Meu perfil
+  entrega:    (sem rótulo): Atendimentos, Minha agenda | (sem rótulo): Pacientes, Consulta SUS, Comentários NPS | (sem rótulo): Meu perfil
+  /api/auth/me ref: 200 {"authenticated":true,"locked":false,"lockedAt":null,"user":{"id":"usr_demo_medico","name":"Dr. Rafael Nogueira","em
+  /api/auth/me entrega: 200 {"authenticated":true,"locked":false,"lockedAt":null,"user":{"id":"usr_demo_medico","name":"Dr. Rafael Nogueira","em
+
+Diferenças (entrega menos referência): gestão + Satisfação (NPS) no grupo Pacientes; recepção + Detratores (NPS) e + Comentários NPS no grupo Pacientes; enfermagem nenhuma; profissional (medico) + Comentários NPS.

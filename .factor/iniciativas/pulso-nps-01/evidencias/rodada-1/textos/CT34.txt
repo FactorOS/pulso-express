@@ -1,0 +1,67 @@
+$ npm run build && npm test  (saida completa em saidas/pulso-express-1.txt; commit 9761d5e2a3ca774b9ce18424867704484ce5d775)
+  [OK] CA34 (NPS): filtro Dr. A dá NPS 67 (83%/0%/17%), serviço Retorno dá 50 (50%/50%/0%) e 7 dias dá — (629ms)
+
+Leitura da tela (Chromium 1280 px, app da entrega com o preparo de _parte-4-cenarios.mjs):
+{
+ "dr-a": {
+  "filtros": [
+   "Clínica CA30",
+   "Últimos 30 dias",
+   "Dr. A",
+   "Todos"
+  ],
+  "nps": [
+   "NPS do período 67 Zona de qualidade poucas respostas"
+  ],
+  "distribuicao": [
+   "Distribuição das 6 respostas 83% Promotores (9–10) 0% Neutros (7–8) 17% Detratores (0–6)"
+  ],
+  "taxa": [
+   "Taxa de resposta 50% 6 de 12 pesquisas enviadas"
+  ],
+  "numero": "67",
+  "aviso": [
+   "poucas respostas"
+  ]
+ },
+ "retorno": {
+  "filtros": [
+   "Clínica CA30",
+   "Últimos 30 dias",
+   "Todos (2)",
+   "Retorno"
+  ],
+  "nps": [
+   "NPS do período 50 Zona de aperfeiçoamento poucas respostas"
+  ],
+  "distribuicao": [
+   "Distribuição das 4 respostas 50% Promotores (9–10) 50% Neutros (7–8) 0% Detratores (0–6)"
+  ],
+  "taxa": [
+   "Taxa de resposta 100% 4 de 4 pesquisas enviadas"
+  ],
+  "numero": "50",
+  "aviso": [
+   "poucas respostas"
+  ]
+ },
+ "7-dias": {
+  "filtros": [
+   "Clínica CA30",
+   "Últimos 7 dias",
+   "Todos (2)",
+   "Todos"
+  ],
+  "nps": [
+   "NPS do período —"
+  ],
+  "distribuicao": [
+   "Distribuição das 0 respostas — Promotores (9–10) — Neutros (7–8) — Detratores (0–6)"
+  ],
+  "taxa": [
+   "Taxa de resposta 0% 0 de 2 pesquisas enviadas"
+  ],
+  "numero": "—",
+  "aviso": []
+ }
+}

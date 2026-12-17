@@ -1,0 +1,26 @@
+Caso CT20 · reaproveitado da Fase 4 + passos executados na aplicação
+Comando: npm run build && npm test
+Repositorio: pulso-express · commit 9761d5e2a3ca774b9ce18424867704484ce5d775
+Saida completa: saidas/pulso-express-1.txt
+
+== Trecho literal da saida (linha do teste) ==
+  [OK] CA20 (RN13): sem nota, nota 11, nota −1 e nota 7.5 são recusadas com erro de validação e a pesquisa continua não respondida [PRD₀ R9] (5ms)
+
+== Execução dos passos (Chromium headless /usr/bin/chromium-browser, app do commit 9761d5e2 com o preparo de scripts/nps-tests) ==
+POST /api/public/nps/<token>/resposta {"opcoes":[],"comentario":""} -> 400 {"error":"Escolha uma nota de 0 a 10.","code":"INVALID_SCORE"}
+POST /api/public/nps/<token>/resposta {"nota":11} -> 400 {"error":"Escolha uma nota de 0 a 10.","code":"INVALID_SCORE"}
+POST /api/public/nps/<token>/resposta {"nota":-1} -> 400 {"error":"Escolha uma nota de 0 a 10.","code":"INVALID_SCORE"}
+POST /api/public/nps/<token>/resposta {"nota":7.5} -> 400 {"error":"Escolha uma nota de 0 a 10.","code":"INVALID_SCORE"}
+Banco depois das quatro: {"survey":{"status":"enviada"},"respostas":[]}
+
+== Cenario do teste: scripts/nps-tests/parte-2-publico.mjs, linhas 165-174 ==
+ 165      await test("CA20 (RN13): sem nota, nota 11, nota −1 e nota 7.5 são recusadas com erro de validação e a pesquisa continua não respondida", async () => {
+ 166        const a = pesquisaEnviada(db, { relogio, clinicId });
+ 167        for (const corpo of [{ opcoes: [] }, { nota: 11 }, { nota: -1 }, { nota: 7.5 }]) {
+ 168          const r = await post(a.token, corpo);
+ 169          assert.equal(r.status, 400, JSON.stringify(corpo));
+ 170          assert.equal(r.json.code, "INVALID_SCORE", JSON.stringify(corpo));
+ 171        }
+ 172        assert.equal(db.prepare("SELECT status FROM nps_surveys WHERE id = ?").get(a.id).status, "enviada");
+ 173        assert.equal(db.prepare("SELECT COUNT(*) AS n FROM nps_responses WHERE survey_id = ?").get(a.id).n, 0, "sem nota gravada");
+ 174      });

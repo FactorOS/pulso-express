@@ -1,0 +1,31 @@
+CT85 · CP12 · 2026-12-17T13:34:40Z
+Suíte da Fase 4 (saidas/pulso-express-1.txt, linha 403; comando npm run build && npm test):
+  [OK] CA64: os blocos acessos, whatsapp, equipe e ia abrem pela âncora, mostram os mesmos campos de 54512f2 e salvam; a única diferença é o bloco Pesquisa de satisfação (NPS) (11608ms)
+
+Tela Configurações nas duas versões, Chromium 1280x720, sessão demo (cookie em arquivo):
+===== referência 54512f2 (4330)
+[acessos] pela âncora #acessos: {"aberto":true,"titulo":"Funcionários","campos":["select-one:Cadastro na agenda de Dra. Helena Vilar ","select-one:Timeout de inatividade clínica","checkbox:Exigir 2FA para equipe clínica","select-one:Consultório de qual profissional"],"botoes":["Cadastrar funcionário","Recepção","Enfermagem","Consultório","Gestão","Dados","Toda a clínica","Somente própria carteira (com ","Abrir trilha de auditoria","Recepção","Enfermagem","Consultório"]}
+[acessos] fechado e aberto pelo clique no título: aberto=true
+[whatsapp] pela âncora #whatsapp: {"aberto":true,"titulo":"WhatsApp da clínica","campos":[],"botoes":["QR Code (WhatsApp Web)\nLê o QR","API oficial da Meta\nNúmero ver","Evolution API\nServidor Evoluti","Z-API\nInstância contratada na ","UAZAPI\nInstância contratada na","WAHA\nServidor WAHA (WhatsApp H","Conectar com QR"]}
+[whatsapp] fechado e aberto pelo clique no título: aberto=true
+[equipe] pela âncora #equipe: {"aberto":true,"titulo":"Atendimento no WhatsApp","campos":["text:Nome","email:E-mail de login","password:Senha inicial (10+ caracteres)","select-one:Papel","checkbox:Distribuir conversas novas automaticamen","checkbox:Assinar mensagens com o nome de quem res","checkbox:Paciente voltou a escrever: a conversa v","tm-closing:Mensagem de despedida (opcional)"],"botoes":["Adicionar","Criar Recepção, Agendamento, F","Novo setor","Novo agente","Salvar regras"]}
+[equipe] fechado e aberto pelo clique no título: aberto=true
+[ia] pela âncora #ia: {"aberto":true,"titulo":"Assistente de IA","campos":[],"botoes":[]}
+[ia] fechado e aberto pelo clique no título: aberto=true
+blocos (details com id) da tela: ["acessos","whatsapp","equipe","ia"]
+===== entrega 9761d5e2 (4340)
+[acessos] pela âncora #acessos: {"aberto":true,"titulo":"Funcionários","campos":["select-one:Cadastro na agenda de Dra. Helena Vilar ","select-one:Timeout de inatividade clínica","checkbox:Exigir 2FA para equipe clínica","select-one:Consultório de qual profissional"],"botoes":["Cadastrar funcionário","Recepção","Enfermagem","Consultório","Gestão","Dados","Toda a clínica","Somente própria carteira (com ","Abrir trilha de auditoria","Recepção","Enfermagem","Consultório"]}
+[acessos] fechado e aberto pelo clique no título: aberto=true
+[whatsapp] pela âncora #whatsapp: {"aberto":true,"titulo":"WhatsApp da clínica","campos":[],"botoes":["QR Code (WhatsApp Web)\nLê o QR","API oficial da Meta\nNúmero ver","Evolution API\nServidor Evoluti","Z-API\nInstância contratada na ","UAZAPI\nInstância contratada na","WAHA\nServidor WAHA (WhatsApp H","Conectar com QR"]}
+[whatsapp] fechado e aberto pelo clique no título: aberto=true
+[equipe] pela âncora #equipe: {"aberto":true,"titulo":"Atendimento no WhatsApp","campos":["text:Nome","email:E-mail de login","password:Senha inicial (10+ caracteres)","select-one:Papel","checkbox:Distribuir conversas novas automaticamen","checkbox:Assinar mensagens com o nome de quem res","checkbox:Paciente voltou a escrever: a conversa v","tm-closing:Mensagem de despedida (opcional)"],"botoes":["Adicionar","Criar Recepção, Agendamento, F","Novo setor","Novo agente","Salvar regras"]}
+[equipe] fechado e aberto pelo clique no título: aberto=true
+[ia] pela âncora #ia: {"aberto":true,"titulo":"Assistente de IA","campos":["ai-provider:Provedor","ai-key:Chave de API","ai-model:Modelo","checkbox:Responder automaticamente","ai-wait:Esperar o paciente terminar (seg)","ai-pause:Pausa quando a equipe responde (h)","ai-cap:Limite de respostas por dia","ai-instr:Instruções da clínica para a IA","checkbox:Boas-vindas para quem escreve pela prime","textarea:Texto de boas-vindas","checkbox:Aviso fora do horário","time:Abre às","time:Fecha às","textarea:Texto fora do horário"],"botoes":["Salvar IA","Dom","Seg","Ter","Qua","Qui","Sex","Sáb","Adicionar palavra-chave","Salvar assistente"]}
+[ia] fechado e aberto pelo clique no título: aberto=true
+blocos (details com id) da tela: ["acessos","whatsapp","equipe","ia","nps"]
+===== comparação dos campos de cada bloco
+[acessos] campos iguais nas duas versões: true
+[whatsapp] campos iguais nas duas versões: true
+[equipe] campos iguais nas duas versões: true
+[ia] campos iguais nas duas versões: false
+Obs.: no bloco ia da referência a leitura dos campos foi feita antes de o bloco carregar (lista vazia); o print prints/CT64-ref-ia.png mostra Provedor, Chave de API, Modelo, Salvar IA, Responder automaticamente, Esperar, Pausa e Limite, os mesmos de prints/CT64-ia.png.

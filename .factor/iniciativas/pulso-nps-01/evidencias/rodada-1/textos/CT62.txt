@@ -1,0 +1,12 @@
+CT62 · CA62 · 2026-12-17T13:41:09Z
+Suíte da Fase 4 (saidas/pulso-express-1.txt; comando npm run build && npm test; commit 9761d5e2a3ca774b9ce18424867704484ce5d775):
+402:  [OK] CA62: os botões {paciente}, {profissional}, {clinica} e {link} inserem a variável, a prévia e o contador acompanham; sem {link} é recusado; 601 caracteres não salva; 600 com {link} salva e volta ao recarregar (7290ms)
+
+CT62 texto antes: "Olá {paciente}! Obrigado por vir hoje à consulta com {profissional}. Pode responder em 20 segundos? De 0 a 10, quanto você nos recomendaria? 👉 {link}"
+CT62 depois dos 4 botões: {"texto":"Olá {paciente}! Obrigado por vir hoje à consulta com {profissional}. Pode responder em 20 segundos? De 0 a 10, quanto você nos recomendaria? 👉 {link}{paciente}{profissional}{clinica}{link}","contador":"188 de 600 caracteres"}
+CT62 sem {link}: {"salvar_desabilitado":false,"valor_na_tela":37,"mensagens":"Link expira em | Link da página da clínica no Google | {link} | {link} é obrigatório. | 37 de 600 caracteres | Olá Mariana! Sem o link desta v
+CT62 sem {link} depois de recarregar: 150 caracteres, igual ao anterior=true, igual ao tentado=false
+CT62 601 caracteres: {"salvar_desabilitado":false,"valor_na_tela":601,"mensagens":"Link expira em | Link da página da clínica no Google | {link} | {link} é obrigatório. | 601 de 600 caracteres | O texto passa de 600 cara
+CT62 601 caracteres depois de recarregar: 150 caracteres, igual ao anterior=true, igual ao tentado=false
+CT62 600 caracteres: {"salvar_desabilitado":false,"valor_na_tela":600,"mensagens":"Link expira em | Link da página da clínica no Google | {link} | {link} é obrigatório. | 600 de 600 caracteres | Configuração salva. | Sal
+GET /api/admin/nps/configuracoes depois: texto salvo com 600 caracteres e {link}

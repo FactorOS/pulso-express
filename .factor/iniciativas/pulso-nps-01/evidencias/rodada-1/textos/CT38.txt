@@ -1,0 +1,16 @@
+$ npm run build && npm test  (saida completa em saidas/pulso-express-1.txt; commit 9761d5e2a3ca774b9ce18424867704484ce5d775)
+  [OK] CA38 (NPS): tabela por profissional com Dr. A 6 respostas, 1 detrator, NPS 67 e Dr. B 4 respostas, 0 detratores, NPS 50 (610ms)
+
+Leitura da tela (Chromium 1280 px, app da entrega com o preparo de _parte-4-cenarios.mjs):
+{
+ "cabecalho": [
+  "Profissional",
+  "Respostas",
+  "Detratores",
+  "NPS"
+ ],
+ "linhas": [
+  "Dr. A 6 1 67",
+  "Dr. B 4 0 50"
+ ]
+}

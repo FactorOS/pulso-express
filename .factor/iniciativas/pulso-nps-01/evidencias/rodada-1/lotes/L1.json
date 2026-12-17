@@ -1,0 +1,350 @@
+{
+  "lote": "L1",
+  "volta": 0,
+  "casos": [
+    {
+      "caso": "CT1",
+      "caso_teste_id": "d46709ca-08ba-4cf6-a273-983c03a201d3",
+      "resultado": "aprovado",
+      "observado": "Na saída de npm run build && npm test no commit 9761d5e2, o teste «CA1 (NPS): consulta marcada como realizada às 10:00 por POST /status…» aparece em [OK]. O teste marca a consulta como completed por POST /status às 10:00 (America/Sao_Paulo), com NPS ligado e tempo de 120 min, e confere exatamente uma linha em nps_surveys, status agendada e agendada_para 12:00 do mesmo dia.",
+      "executado_em": "2026-12-17T09:03:36Z",
+      "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+      "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+      "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT1.txt",
+          "descricao": "Comando, linha [OK] do teste CA1 na saída da suíte e o cenário do teste"
+        }
+      ],
+      "motivo_bloqueio": null,
+      "criterio_ambiguo": false,
+      "duvida_criterio": null,
+      "defeito": null
+    },
+    {
+      "caso": "CT2",
+      "caso_teste_id": "431b6051-d4e9-4bca-a83d-631452570cc3",
+      "resultado": "aprovado",
+      "observado": "O teste «CA2 (NPS): consultas cancelada, falta (no-show) e só agendada…» aparece em [OK]. O teste grava cancelled, no_show e mantém uma só agendada, avança o relógio 2 h 05 min, roda a varredura e confere 0 pesquisas em nps_surveys e 0 mensagens de pesquisa para os três pacientes.",
+      "executado_em": "2026-12-17T09:03:37Z",
+      "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+      "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+      "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT2.txt",
+          "descricao": "Comando, linha [OK] do teste CA2 na saída da suíte e o cenário do teste"
+        }
+      ],
+      "motivo_bloqueio": null,
+      "criterio_ambiguo": false,
+      "duvida_criterio": null,
+      "defeito": null
+    },
+    {
+      "caso": "CT3",
+      "caso_teste_id": "e5a3f83e-7670-4631-b890-942f6ae9f27b",
+      "resultado": "aprovado",
+      "observado": "O teste «CA3 (NPS): realizada → agendada → realizada continua com exatamente uma pesquisa…» aparece em [OK]. O teste faz completed → scheduled → completed por POST /status e de novo por PATCH, e confere 1 linha em nps_surveys para a consulta ao final.",
+      "executado_em": "2026-12-17T09:03:38Z",
+      "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+      "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+      "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT3.txt",
+          "descricao": "Comando, linha [OK] do teste CA3 na saída da suíte e o cenário do teste"
+        }
+      ],
+      "motivo_bloqueio": null,
+      "criterio_ambiguo": false,
+      "duvida_criterio": null,
+      "defeito": null
+    },
+    {
+      "caso": "CT4",
+      "caso_teste_id": "e2c5be80-8945-4a33-aff9-66adb74a2d32",
+      "resultado": "aprovado",
+      "observado": "O teste «CA4 (NPS): com o NPS desligado, a recepção marca a consulta como realizada…» aparece em [OK]. Com o NPS desligado, o usuário recepcao marca a consulta como completed por POST /status (200) e nps_surveys fica com 0 pesquisas para a consulta.",
+      "executado_em": "2026-12-17T09:03:39Z",
+      "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+      "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+      "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT4.txt",
+          "descricao": "Comando, linha [OK] do teste CA4 na saída da suíte e o cenário do teste"
+        }
+      ],
+      "motivo_bloqueio": null,
+      "criterio_ambiguo": false,
+      "duvida_criterio": null,
+      "defeito": null
+    },
+    {
+      "caso": "CT5",
+      "caso_teste_id": "449ab5df-87a3-4dd4-a80b-430025683978",
+      "resultado": "aprovado",
+      "observado": "O teste «CA5 (NPS): concluídas por PATCH /appointments/:id e por POST /fila/:id/finalizar…» aparece em [OK]. Uma consulta concluída por PATCH e outra por POST /fila/:id/finalizar têm cada uma 1 pesquisa, status agendada, agendada_para = conclusão + 2 h (7.200.000 ms).",
+      "executado_em": "2026-12-17T09:03:40Z",
+      "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+      "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+      "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT5.txt",
+          "descricao": "Comando, linha [OK] do teste CA5 na saída da suíte e o cenário do teste"
+        }
+      ],
+      "motivo_bloqueio": null,
+      "criterio_ambiguo": false,
+      "duvida_criterio": null,
+      "defeito": null
+    },
+    {
+      "caso": "CT6",
+      "caso_teste_id": "71bd6652-3d45-46c6-ad81-cd97cf899607",
+      "resultado": "aprovado",
+      "observado": "O teste «CA6 (NPS): com a criação da pesquisa forçada a falhar, POST /status responde 200…» aparece em [OK]. Com configurarNps({ falharGancho: true }), POST /status responde 200 com appointment.status completed, a consulta fica completed, last_visit_at muda para o starts_at da consulta, stage vira avaliado (CRM), o webhook appointment.completed chega ao receptor e nenhuma pesquisa é criada.",
+      "executado_em": "2026-12-17T09:03:42Z",
+      "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+      "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+      "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT6.txt",
+          "descricao": "Comando, linha [OK] do teste CA6 na saída da suíte e o cenário do teste"
+        }
+      ],
+      "motivo_bloqueio": null,
+      "criterio_ambiguo": false,
+      "duvida_criterio": null,
+      "defeito": null
+    },
+    {
+      "caso": "CT7",
+      "caso_teste_id": "1d227bef-f5c5-407f-9a0b-61d552400ca7",
+      "resultado": "aprovado",
+      "observado": "O teste «CA7 (NPS): PATCH /appointments/:id e POST /fila/:id/finalizar devolvem o mesmo código e campos do commit 54512f2…» aparece em [OK]. O teste sobe o servidor do commit 54512f2 (git archive em pasta temporária) e o da entrega com a criação da pesquisa forçada a falhar, conclui uma consulta por PATCH e outra por /fila/:id/finalizar e compara código HTTP, caminhos dos campos da resposta e valores normalizados gravados na consulta e no paciente: iguais, com status completed.",
+      "executado_em": "2026-12-17T09:03:43Z",
+      "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+      "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+      "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT7.txt",
+          "descricao": "Comando, linha [OK] do teste CA7 na saída da suíte e o cenário do teste (referência 54512f2 extraída por git archive)"
+        }
+      ],
+      "motivo_bloqueio": null,
+      "criterio_ambiguo": false,
+      "duvida_criterio": null,
+      "defeito": null
+    },
+    {
+      "caso": "CT8",
+      "caso_teste_id": "2c03c08d-f5f3-4cc8-b76f-361698ca6dc9",
+      "resultado": "aprovado",
+      "observado": "O teste «CA8 (NPS): às 12:00 a varredura envia…» aparece em [OK]. Às 12:00 a varredura deixa a pesquisa enviada (enviada_em 15:00Z) e a mensagem gravada é exatamente «Olá Maria Souza, como foi com Dr. Paulo na Clínica Demo? https://pulso.clinicademo.com.br/n/<token>», status sent, igual ao texto que saiu pelo gateway.",
+      "executado_em": "2026-12-17T09:03:44Z",
+      "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+      "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+      "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT8.txt",
+          "descricao": "Comando, linha [OK] do teste CA8 na saída da suíte e o cenário do teste"
+        }
+      ],
+      "motivo_bloqueio": null,
+      "criterio_ambiguo": false,
+      "duvida_criterio": null,
+      "defeito": null
+    },
+    {
+      "caso": "CT9",
+      "caso_teste_id": "3cfa7740-345d-46e7-b6ae-5f19f247774e",
+      "resultado": "aprovado",
+      "observado": "O teste «CA9 (NPS): de 21:00 a 08:05, nenhuma mensagem de pesquisa sai…» aparece em [OK]. Com envios calculados para 21:30 e 07:30 do dia seguinte, o relógio avança minuto a minuto de 21:00 a 08:05 com a varredura: 0 mensagens entre 21:00 e 07:59 e as duas pesquisas passam a enviadas às 08:00 (enviada_em 08:00).",
+      "executado_em": "2026-12-17T09:03:45Z",
+      "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+      "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+      "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT9.txt",
+          "descricao": "Comando, linha [OK] do teste CA9 na saída da suíte e o cenário do teste"
+        }
+      ],
+      "motivo_bloqueio": null,
+      "criterio_ambiguo": false,
+      "duvida_criterio": null,
+      "defeito": null
+    },
+    {
+      "caso": "CT10",
+      "caso_teste_id": "39b2f448-a39c-4f2a-a157-c426a89167b7",
+      "resultado": "aprovado",
+      "observado": "O teste «CA10 (NPS): com intervalo de 90 dias, A (recebeu há 30 dias) não recebe…» aparece em [OK]. Com intervalo de 90 dias, A (pesquisa enviada há 30 dias) não recebe mensagem nova e a nova pesquisa fica cancelada com motivo intervalo (não enviada); a nova pesquisa de B (última há 120 dias) fica enviada.",
+      "executado_em": "2026-12-17T09:03:46Z",
+      "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+      "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+      "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT10.txt",
+          "descricao": "Comando, linha [OK] do teste CA10 na saída da suíte e o cenário do teste"
+        }
+      ],
+      "motivo_bloqueio": null,
+      "criterio_ambiguo": false,
+      "duvida_criterio": null,
+      "defeito": null
+    },
+    {
+      "caso": "CT11",
+      "caso_teste_id": "b8079732-0c53-4d34-82c6-8a9d1bbe1aa5",
+      "resultado": "aprovado",
+      "observado": "O teste «CA11 (NPS): só A (último evento granted) recebe…» aparece em [OK]. Passadas 2 h, só a pesquisa de A fica enviada com 1 mensagem; B (granted e revoked), C (declined) e D (sem evento) ficam nao_enviada com motivo sem_consentimento e 0 mensagens.",
+      "executado_em": "2026-12-17T09:03:47Z",
+      "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+      "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+      "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT11.txt",
+          "descricao": "Comando, linha [OK] do teste CA11 na saída da suíte e o cenário do teste"
+        }
+      ],
+      "motivo_bloqueio": null,
+      "criterio_ambiguo": false,
+      "duvida_criterio": null,
+      "defeito": null
+    },
+    {
+      "caso": "CT12",
+      "caso_teste_id": "92af08c3-b58b-40fe-833c-68d22dca7112",
+      "resultado": "aprovado",
+      "observado": "O teste «CA12 (NPS): sem telefone cadastrado a pesquisa fica não enviada com motivo sem telefone válido…» aparece em [OK]. Sem telefone, a pesquisa fica nao_enviada com motivo sem_telefone_valido e nenhuma mensagem sai; logado como recepcao, as respostas de /api/admin/fila, /appointments, /whatsapp/conversations, /patients, /patients/:id e /nps/detratores não contêm o token, o link /n/<token> nem ação de envio manual, e não há rota de reenvio.",
+      "executado_em": "2026-12-17T09:03:48Z",
+      "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+      "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+      "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT12.txt",
+          "descricao": "Comando, linha [OK] do teste CA12 na saída da suíte e o cenário do teste"
+        }
+      ],
+      "motivo_bloqueio": null,
+      "criterio_ambiguo": false,
+      "duvida_criterio": null,
+      "defeito": null
+    },
+    {
+      "caso": "CT13",
+      "caso_teste_id": "83812a1f-02c6-4e68-be3c-478c7696228b",
+      "resultado": "aprovado",
+      "observado": "O teste «CA13 (NPS): com o WhatsApp desconectado, nenhuma mensagem chega…» aparece em [OK]. Com /api/admin/whatsapp/status devolvendo disconnected, passada a hora de envio a pesquisa fica nao_enviada com motivo whatsapp_desconectado, 0 mensagens para o paciente e nada sai pelo gateway.",
+      "executado_em": "2026-12-17T09:03:49Z",
+      "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+      "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+      "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT13.txt",
+          "descricao": "Comando, linha [OK] do teste CA13 na saída da suíte e o cenário do teste"
+        }
+      ],
+      "motivo_bloqueio": null,
+      "criterio_ambiguo": false,
+      "duvida_criterio": null,
+      "defeito": null
+    },
+    {
+      "caso": "CT14",
+      "caso_teste_id": "b00dad12-df26-4367-b41d-6e79d9a359e6",
+      "resultado": "aprovado",
+      "observado": "O teste «CA14: com duas pesquisas agendadas para daqui a 2 h, a gestão desliga e salva…» aparece em [OK]. Com duas pesquisas agendadas, PUT /api/admin/nps/configuracoes com ativo false responde 200; passadas 2 h 05 min e a varredura, as duas ficam canceladas, enviada_em nulo, e a contagem de mensagens de saída não muda.",
+      "executado_em": "2026-12-17T09:03:50Z",
+      "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+      "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+      "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT14.txt",
+          "descricao": "Comando, linha [OK] do teste CA14 na saída da suíte e o cenário do teste"
+        }
+      ],
+      "motivo_bloqueio": null,
+      "criterio_ambiguo": false,
+      "duvida_criterio": null,
+      "defeito": null
+    },
+    {
+      "caso": "CT69",
+      "caso_teste_id": "ed7d7214-3f8e-4d7e-8140-ee302114b85a",
+      "resultado": "aprovado",
+      "observado": "npm test no commit 54512f2 (git archive) deu 57 [OK] e 8 [FAIL]; npm run build && npm test na entrega 9761d5e2 deu 201 [OK] e 8 [FAIL]. As 57 linhas [OK] da referência aparecem, nome a nome, em [OK] na entrega (0 ausentes). Os 8 [FAIL] da entrega são os mesmos 8 da referência: 4 DATASUS, Radar SUS, Fase 3 (SUS), Bloco 6 (APS/SUS) e «Demo por função…», este também [FAIL] no commit 54512f2 sem sus.sqlite.",
+      "executado_em": "2026-12-17T09:06:37Z",
+      "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+      "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+      "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT69.txt",
+          "descricao": "Comparação nome a nome das 57 linhas [OK] da referência com a entrega e os [FAIL] da entrega"
+        },
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT69-referencia.txt",
+          "descricao": "Saída literal de npm test no commit de referência 54512f2"
+        }
+      ],
+      "motivo_bloqueio": null,
+      "criterio_ambiguo": false,
+      "duvida_criterio": null,
+      "defeito": null
+    },
+    {
+      "caso": "CT67",
+      "caso_teste_id": "a3a1a1bd-cee3-4232-ba7a-71ad6cbf8e49",
+      "resultado": "reprovado",
+      "observado": "Na saída da entrega há 144 testes novos em [OK] e nenhum teste novo em [FAIL]. Cada regra R1 a R19 tem ao menos uma linha [OK] com a marca [PRD₀ R<n>]. Mas 92 dos 144 nomes de testes novos não citam regra do PRD₀ com essa marca; entre eles, os de critério da criação e do envio da pesquisa, como «CA1 (NPS): consulta marcada como realizada às 10:00 por POST /status…», «CA8 (NPS): às 12:00 a varredura envia…» e «CA14: com duas pesquisas agendadas para daqui a 2 h…», que não trazem código R<n> nenhum.",
+      "executado_em": "2026-12-17T09:06:38Z",
+      "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+      "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+      "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT67.txt",
+          "descricao": "Testes novos, as linhas [OK] por regra R1 a R19 e os nomes sem citação de regra do PRD₀"
+        }
+      ],
+      "motivo_bloqueio": null,
+      "criterio_ambiguo": true,
+      "duvida_criterio": "CA67, trecho «O nome de cada teste novo cita a regra do PRD₀ que cobre (R1 a R19)». Leitura 1: todo teste novo precisa citar no nome uma regra R1 a R19 do PRD₀. Leitura 2: só os testes que cobrem uma regra do PRD₀ precisam citá-la; os de estrutura, ADR ou módulo comum (E1-E5, ADR4, ADR10) não. Além disso, o código R<n> sozinho é ambíguo na entrega: nomes como «CA41 (R34)», «E1-E5 (R38)» e «CA15 (R5)» usam R<n> de outra numeração (requisitos), enquanto outros usam a marca [PRD₀ R<n>]; não está dito qual forma de citar vale. Nas duas leituras há teste novo de regra do PRD₀ sem citação, como «CA1 (NPS): consulta marcada como realizada…» e «CA14: com duas pesquisas agendadas…».",
+      "defeito": {
+        "severidade": "media",
+        "resultado_obtido": "92 dos 144 testes novos em [OK] não citam no nome a regra do PRD₀ que cobrem (ex.: «CA1 (NPS): consulta marcada como realizada às 10:00 por POST /status…», «CA14: com duas pesquisas agendadas…» sem código R<n>); as 19 regras têm ao menos uma linha [OK] com [PRD₀ R<n>] e nenhum teste novo está em [FAIL]."
+      }
+    }
+  ]
+}

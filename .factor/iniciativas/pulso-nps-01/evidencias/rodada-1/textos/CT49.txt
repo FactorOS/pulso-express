@@ -1,0 +1,9 @@
+$ npm run build && npm test   (commit 9761d5e2...; saida em saidas/pulso-express-1.txt)
+  [OK] CA49 (aceite, RN44): os dois textos iniciais são o mesmo modelo com Clínica Demo; o WhatsApp abre com o texto editado de Maria; nada é enviado (3268ms)
+
+Texto inicial (Maria Souza): Olá Maria, aqui é da Dra. Helena Vilar · Clínica Médica. Vimos sua avaliação da consulta e queremos entender o que aconteceu para melhorar. Podemos conversar?
+Texto inicial (Ana Lima): Olá Ana, aqui é da Dra. Helena Vilar · Clínica Médica. Vimos sua avaliação da consulta e queremos entender o que aconteceu para melhorar. Podemos conversar?
+Iguais trocando o primeiro nome: true
+Texto editado (Maria): Olá Maria, aqui é da Dra. Helena Vilar · Clínica Médica. Vimos sua avaliação da consulta e queremos entender o que aconteceu para melhorar. Podemos conversar hoje?
+window.open antes do clique em Enviar: 0; depois: ["https://wa.me/5511987654321?text=Ol%C3%A1%20Maria%2C%20aqui%20%C3%A9%20da%20Dra.%20Helena%20Vilar%20%C2%B7%20Cl%C3%ADnica%20M%C3%A9dica.%20Vimos%20sua%20avalia%C3%A7%C3%A3o%20da%20consulta%20e%20queremos%20entender%20o%20que%20aconteceu%20para%20melhorar.%20Podemos%20conversar%20hoje%3F"]
+wa_messages antes: 0; depois: 0

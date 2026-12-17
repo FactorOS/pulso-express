@@ -1,0 +1,261 @@
+# CT89 (CP16) · gateway, Recuperação pelo WhatsApp, conversas e webhook
+Commit testado: 9761d5e2a3ca774b9ce18424867704484ce5d775; referência 54512f2 (/tmp/ref)
+
+## Passos que o teste não cobre: /tmp/factor/h6.mjs (node, PULSO_DEMO=1), cada versão com createApp e banco :memory: semeado pela demo
+Referência: /tmp/ref (git archive 54512f2; cmp de server/index.mjs com git show 54512f2 igual). Entrega: /root/repos/pulso-express (9761d5e2).
+Gateway Evolution falso: receptor HTTP local; PUT /api/admin/whatsapp/config {provider: evolution, fields: {url, instancia: teste, apiKey: chave-teste}} e POST /api/admin/whatsapp/provider {provider: evolution}.
+Passos: recovery-send (anti_noshow) para Paciente Radar L6; entrada no POST /api/public/whatsapp/cli_helena/webhook?token=<webhook_token> (formato Cloud API, texto 'Oi, quero remarcar'); leitura de wa_messages do contato; na entrega, varrerEnvios(db, wa) do NPS e repetição do envio e da entrada.
+Referência:
+{
+ "config": 200,
+ "provider": 200,
+ "recovery_send_1": {
+  "http": 201,
+  "campos": [
+   "action.appointmentId:null",
+   "action.channel:string",
+   "action.clinicId:string",
+   "action.createdAt:string",
+   "action.id:string",
+   "action.notes:string",
+   "action.patientId:string",
+   "action.patientName:string",
+   "action.patientPhone:string",
+   "action.potentialCents:number",
+   "action.proposalId:null",
+   "action.queueType:string",
+   "action.recoveredCents:number",
+   "action.resolvedAt:null",
+   "action.scriptUsed:string",
+   "action.status:string",
+   "conversationId:string",
+   "message.agentName:null",
+   "message.ai:boolean",
+   "message.author:string",
+   "message.body:string",
+   "message.createdAt:string",
+   "message.direction:string",
+   "message.error:null",
+   "message.eventKind:null",
+   "message.fromPhone:boolean",
+   "message.id:string",
+   "message.media:null",
+   "message.pix:null",
+   "message.rule:null",
+   "message.status:string"
+  ],
+  "gateway": [
+   {
+    "metodo": "POST",
+    "url": "/message/sendText/teste",
+    "corpo": {
+     "number": "5511955556004",
+     "text": "Olá, podemos remarcar?"
+    }
+   }
+  ]
+ },
+ "entrada_1": {
+  "http": 200,
+  "corpo": {
+   "ok": true,
+   "received": 1
+  }
+ },
+ "conversa_1": [
+  {
+   "direction": "event",
+   "body": "Dra. assumiu ao responder",
+   "status": "sent",
+   "author": ""
+  },
+  {
+   "direction": "out",
+   "body": "Olá, podemos remarcar?",
+   "status": "sent",
+   "author": "Dra. Helena Vilar"
+  },
+  {
+   "direction": "in",
+   "body": "Oi, quero remarcar",
+   "status": "received",
+   "author": ""
+  }
+ ],
+ "gateway_total": 1
+}
+Entrega:
+{
+ "config": 200,
+ "provider": 200,
+ "recovery_send_1": {
+  "http": 201,
+  "campos": [
+   "action.appointmentId:null",
+   "action.channel:string",
+   "action.clinicId:string",
+   "action.createdAt:string",
+   "action.id:string",
+   "action.notes:string",
+   "action.patientId:string",
+   "action.patientName:string",
+   "action.patientPhone:string",
+   "action.potentialCents:number",
+   "action.proposalId:null",
+   "action.queueType:string",
+   "action.recoveredCents:number",
+   "action.resolvedAt:null",
+   "action.scriptUsed:string",
+   "action.status:string",
+   "conversationId:string",
+   "message.agentName:null",
+   "message.ai:boolean",
+   "message.author:string",
+   "message.body:string",
+   "message.createdAt:string",
+   "message.direction:string",
+   "message.error:null",
+   "message.eventKind:null",
+   "message.fromPhone:boolean",
+   "message.id:string",
+   "message.media:null",
+   "message.pix:null",
+   "message.rule:null",
+   "message.status:string"
+  ],
+  "gateway": [
+   {
+    "metodo": "POST",
+    "url": "/message/sendText/teste",
+    "corpo": {
+     "number": "5511955556004",
+     "text": "Olá, podemos remarcar?"
+    }
+   }
+  ]
+ },
+ "entrada_1": {
+  "http": 200,
+  "corpo": {
+   "ok": true,
+   "received": 1
+  }
+ },
+ "conversa_1": [
+  {
+   "direction": "event",
+   "body": "Dra. assumiu ao responder",
+   "status": "sent",
+   "author": ""
+  },
+  {
+   "direction": "out",
+   "body": "Olá, podemos remarcar?",
+   "status": "sent",
+   "author": "Dra. Helena Vilar"
+  },
+  {
+   "direction": "in",
+   "body": "Oi, quero remarcar",
+   "status": "received",
+   "author": ""
+  }
+ ],
+ "varredura_nps": {
+  "ok": true,
+  "retorno": {
+   "canceladas": 0,
+   "enviadas": 0,
+   "naoEnviadas": 0,
+   "noturna": false,
+   "presas": 0,
+   "processadas": 0
+  }
+ },
+ "recovery_send_2": {
+  "http": 201,
+  "campos": [
+   "action.appointmentId:null",
+   "action.channel:string",
+   "action.clinicId:string",
+   "action.createdAt:string",
+   "action.id:string",
+   "action.notes:string",
+   "action.patientId:string",
+   "action.patientName:string",
+   "action.patientPhone:string",
+   "action.potentialCents:number",
+   "action.proposalId:null",
+   "action.queueType:string",
+   "action.recoveredCents:number",
+   "action.resolvedAt:null",
+   "action.scriptUsed:string",
+   "action.status:string",
+   "conversationId:string",
+   "message.agentName:null",
+   "message.ai:boolean",
+   "message.author:string",
+   "message.body:string",
+   "message.createdAt:string",
+   "message.direction:string",
+   "message.error:null",
+   "message.eventKind:null",
+   "message.fromPhone:boolean",
+   "message.id:string",
+   "message.media:null",
+   "message.pix:null",
+   "message.rule:null",
+   "message.status:string"
+  ],
+  "gateway": [
+   {
+    "metodo": "POST",
+    "url": "/message/sendText/teste",
+    "corpo": {
+     "number": "5511955556004",
+     "text": "Olá, podemos remarcar?"
+    }
+   }
+  ]
+ },
+ "entrada_2": {
+  "http": 200,
+  "corpo": {
+   "ok": true,
+   "received": 1
+  }
+ },
+ "conversa_2": [
+  {
+   "direction": "event",
+   "body": "Dra. assumiu ao responder",
+   "status": "sent",
+   "author": ""
+  },
+  {
+   "direction": "out",
+   "body": "Olá, podemos remarcar?",
+   "status": "sent",
+   "author": "Dra. Helena Vilar"
+  },
+  {
+   "direction": "in",
+   "body": "Oi, quero remarcar",
+   "status": "received",
+   "author": ""
+  },
+  {
+   "direction": "out",
+   "body": "Olá, podemos remarcar?",
+   "status": "sent",
+   "author": "Dra. Helena Vilar"
+  },
+  {
+   "direction": "in",
+   "body": "Mais uma dúvida",
+   "status": "received",
+   "author": ""
+  }
+ ],
+ "gateway_total": 2
+}

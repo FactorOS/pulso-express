@@ -1,0 +1,66 @@
+Caso CT7 (CA7) · reaproveitado da Fase 4
+Comando: npm run build && npm test
+Repositorio: pulso-express · commit 9761d5e2a3ca774b9ce18424867704484ce5d775
+Saida completa: saidas/pulso-express-1.txt
+
+== Trecho literal da saida (linha do teste) ==
+  [OK] CA7 (NPS): PATCH /appointments/:id e POST /fila/:id/finalizar devolvem o mesmo código e campos do commit 54512f2 e gravam os mesmos valores, com a criação da pesquisa forçada a falhar (1509ms)
+
+== Resumo da suite (contagem na saida) ==
+[OK]: 201 · [FAIL]: 8
+
+== Cenario do teste: scripts/nps-tests/parte1-g1-criacao.mjs, linhas 197-250 (commit 9761d5e2) ==
+ 197    await test("CA7 (NPS): PATCH /appointments/:id e POST /fila/:id/finalizar devolvem o mesmo código e campos do commit 54512f2 e gravam os mesmos valores, com a criação da pesquisa forçada a falhar", async () => {
+ 198      const ref = prepararReferencia(ajuda.RAIZ);
+ 199      const rodar = async (raiz, forcarFalha) => {
+ 200        const { createApp } = await import(pathToFileURL(path.join(raiz, "server", "index.mjs")).href);
+ 201        const { openDatabase } = await import(pathToFileURL(path.join(raiz, "server", "db.mjs")).href);
+ 202        const dir = fs.mkdtempSync(path.join(os.tmpdir(), "pulso-ca7-"));
+ 203        const db = openDatabase(":memory:");
+ 204        const { app } = createApp({ db, silent: true, whatsappDir: path.join(dir, "wa"), examesDir: path.join(dir, "ex"), midiaDir: path.join(dir, "mi") });
+ 205        const server = app.listen(0, "127.0.0.1");
+ 206        await new Promise((r) => server.once("listening", r));
+ 207        const base = `http://127.0.0.1:${server.address().port}`;
+ 208        const h = async (url, method = "GET", body, headers = {}) => {
+ 209          const res = await fetch(base + url, { method, headers: { "Content-Type": "application/json", ...headers }, ...(body ? { body: JSON.stringify(body) } : {}) });
+ 210          const text = await res.text();
+ 211          return { status: res.status, headers: res.headers, json: text ? JSON.parse(text) : null };
+ 212        };
+ 213        let restaurar = () => {};
+ 214        try {
+ 215          const login = await h("/api/auth/demo-login", "POST", {});
+ 216          const H = { Cookie: (login.headers.get("set-cookie") || "").split(";")[0] };
+ 217          const out = {};
+ 218          for (const [via, tel] of [["patch", "11955550001"], ["fila", "11955550002"]]) {
+ 219            const p = await h("/api/admin/patients", "POST", { name: `Paciente ${via}`, phone: tel }, H);
+ 220            await h(`/api/admin/patients/${p.json.patient.id}/consents`, "POST", { category: "communication_whatsapp", status: "granted" }, H);
+ 221            const a = await h("/api/admin/appointments", "POST", { professionalId: "prof_helena", serviceId: "srv_consulta_clinica", patientId: p.json.patient.id, startsAt: "2026-12-17T09:00:00-03:00", allowOverlap: true }, H);
+ 222            if (forcarFalha) {
+ 223              const env = await import(pathToFileURL(path.join(raiz, "server", "nps-envio.mjs")).href);
+ 224              restaurar = env.configurarNps({ falharGancho: true });
+ 225            }
+ 226            const r = via === "patch"
+ 227              ? await h(`/api/admin/appointments/${a.json.appointment.id}`, "PATCH", { status: "completed" }, H)
+ 228              : await h(`/api/admin/fila/${a.json.appointment.id}/finalizar`, "POST", { tipo: "liberar" }, H);
+ 229            restaurar();
+ 230            const ap = db.prepare("SELECT * FROM appointments WHERE id = ?").get(a.json.appointment.id);
+ 231            const pa = db.prepare("SELECT * FROM patients WHERE id = ?").get(p.json.patient.id);
+ 232            out[via] = { status: r.status, campos: caminhos(r.json), consulta: normalizar(ap), paciente: normalizar(pa), statusConsulta: ap.status };
+ 233          }
+ 234          return out;
+ 235        } finally {
+ 236          restaurar();
+ 237          await new Promise((r) => server.close(() => r()));
+ 238          db.close();
+ 239        }
+ 240      };
+ 241      const antes = await rodar(ref, false);
+ 242      const agora = await rodar(ajuda.RAIZ, true);
+ 243      for (const via of ["patch", "fila"]) {
+ 244        assert.equal(agora[via].status, antes[via].status, `${via}: código HTTP`);
+ 245        assert.deepEqual(agora[via].campos, antes[via].campos, `${via}: campos da resposta`);
+ 246        assert.deepEqual(agora[via].consulta, antes[via].consulta, `${via}: valores gravados na consulta`);
+ 247        assert.deepEqual(agora[via].paciente, antes[via].paciente, `${via}: valores gravados no paciente`);
+ 248        assert.equal(agora[via].statusConsulta, "completed");
+ 249      }
+ 250    });

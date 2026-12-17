@@ -1,0 +1,48 @@
+Caso CT10 (CA10) · reaproveitado da Fase 4
+Comando: npm run build && npm test
+Repositorio: pulso-express · commit 9761d5e2a3ca774b9ce18424867704484ce5d775
+Saida completa: saidas/pulso-express-1.txt
+
+== Trecho literal da saida (linha do teste) ==
+  [OK] CA10 (NPS): com intervalo de 90 dias, A (recebeu há 30 dias) não recebe e a nova pesquisa não fica enviada; B (recebeu há 120 dias) passa a enviada (786ms)
+
+== Resumo da suite (contagem na saida) ==
+[OK]: 201 · [FAIL]: 8
+
+== Cenario do teste: scripts/nps-tests/parte1-g3-prazos.mjs, linhas 106-141 (commit 9761d5e2) ==
+ 106    await test("CA10 (NPS): com intervalo de 90 dias, A (recebeu há 30 dias) não recebe e a nova pesquisa não fica enviada; B (recebeu há 120 dias) passa a enviada", async () => {
+ 107      const rel = ajuda.criarRelogio("2026-08-19T13:00:00.000Z"); // 120 dias antes de 17/12, 10:00
+ 108      const c = await prepararParte1(ajuda, { relogio: rel, nps: { intervalo: 90, tempo: 120 } });
+ 109      try {
+ 110        await c.conectarWhatsApp();
+ 111        const A = await c.paciente({ nome: "Paciente A" });
+ 112        const B = await c.paciente({ nome: "Paciente B" });
+ 113        const b1 = await c.consulta(B.id);
+ 114        await c.mudarStatus(b1.id, "completed");
+ 115        rel.avancar({ horas: 2 });
+ 116        await c.varrer();
+ 117        assert.equal(c.pesquisasDa(b1.id)[0].status, "enviada", "B recebeu há 120 dias");
+ 118        rel.definir("2026-11-17T13:00:00.000Z"); // 30 dias antes
+ 119        const a1 = await c.consulta(A.id);
+ 120        await c.mudarStatus(a1.id, "completed");
+ 121        rel.avancar({ horas: 2 });
+ 122        await c.varrer();
+ 123        assert.equal(c.pesquisasDa(a1.id)[0].status, "enviada", "A recebeu há 30 dias, não respondida");
+ 124        rel.definir("2026-12-17T13:00:00.000Z");
+ 125        const a2 = await c.consulta(A.id);
+ 126        const b2 = await c.consulta(B.id);
+ 127        await c.mudarStatus(a2.id, "completed");
+ 128        await c.mudarStatus(b2.id, "completed");
+ 129        const msgsA = c.mensagensNpsPara(A.phone).length;
+ 130        rel.avancar({ horas: 2 });
+ 131        await c.varrer();
+ 132        assert.equal(c.mensagensNpsPara(A.phone).length, msgsA, "nenhuma mensagem nova ao paciente A");
+ 133        const [sa] = c.pesquisasDa(a2.id);
+ 134        assert.notEqual(sa.status, "enviada");
+ 135        assert.equal(sa.status, "cancelada");
+ 136        assert.equal(sa.motivo, "intervalo");
+ 137        assert.equal(c.pesquisasDa(b2.id)[0].status, "enviada");
+ 138      } finally {
+ 139        await c.fechar();
+ 140      }
+ 141    });

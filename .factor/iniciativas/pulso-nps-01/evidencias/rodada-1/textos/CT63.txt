@@ -1,0 +1,9 @@
+CT63 · CA63 · 2026-12-17T13:36:17Z
+$ npm run build && npm test
+repositorio: pulso-express (https://github.com/FactorOS/pulso-express)
+branch: factor/pulso-nps-01-202612170413
+commit testado: 9761d5e2a3ca774b9ce18424867704484ce5d775
+Teste de scripts/nps-tests/parte3-configuracoes.mjs, trecho literal de saidas/pulso-express-1.txt (linha 399):
+  [OK] CA63: Enviar teste para meu WhatsApp manda o texto configurado ao telefone da gestão pelo WhatsApp da clínica; nenhum paciente recebe (718ms)
+
+Resumo da suíte: 201 [OK] e 8 [FAIL] (as 8 [FAIL] são de DATASUS/SUS da linha de base)

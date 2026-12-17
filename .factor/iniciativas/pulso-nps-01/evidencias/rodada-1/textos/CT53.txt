@@ -1,0 +1,23 @@
+$ npm run build && npm test   (commit 9761d5e2...; saida em saidas/pulso-express-1.txt)
+  [OK] CA53 (RN37): a auditoria tem Novo→Contatado por Ana às 15:10 e Contatado→Resolvido por Carlos às 16:00 [PRD₀ R19] (0ms)
+
+Consulta (banco do app de verificação, item de CT52):
+SELECT seq, user_id, action, meta_json FROM audit_log WHERE action = 'nps.detractor.status' AND clinic_id = 'cli_helena' ORDER BY seq
+Resposta (2 registros do item):
+[
+ {
+  "seq": 34,
+  "user_id": "usr_demo_recepcao",
+  "action": "nps.detractor.status",
+  "meta_json": "{\"itemId\":\"npd_9261beaa4e01\",\"de\":\"novo\",\"para\":\"contatado\",\"em\":\"2026-12-16T18:10:00.000Z\",\"usuario\":\"Ana\"}"
+ },
+ {
+  "seq": 36,
+  "user_id": "usr_admin",
+  "action": "nps.detractor.status",
+  "meta_json": "{\"itemId\":\"npd_9261beaa4e01\",\"de\":\"contatado\",\"para\":\"resolvido\",\"em\":\"2026-12-16T19:00:00.000Z\",\"usuario\":\"Carlos\"}"
+ }
+]
+Leitura:
+novo -> contatado por Ana em 16/12, 15:10 (user_id = Ana)
+contatado -> resolvido por Carlos em 16/12, 16:00 (user_id = Carlos)

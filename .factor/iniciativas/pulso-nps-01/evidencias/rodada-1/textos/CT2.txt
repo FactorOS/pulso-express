@@ -1,0 +1,37 @@
+Caso CT2 (CA2) · reaproveitado da Fase 4
+Comando: npm run build && npm test
+Repositorio: pulso-express · commit 9761d5e2a3ca774b9ce18424867704484ce5d775
+Saida completa: saidas/pulso-express-1.txt
+
+== Trecho literal da saida (linha do teste) ==
+  [OK] CA2 (NPS): consultas cancelada, falta (no-show) e só agendada não têm pesquisa nem mensagem de pesquisa, mesmo depois do tempo configurado (93ms)
+
+== Resumo da suite (contagem na saida) ==
+[OK]: 201 · [FAIL]: 8
+
+== Cenario do teste: scripts/nps-tests/parte1-g1-criacao.mjs, linhas 95-119 (commit 9761d5e2) ==
+  95      await test("CA2 (NPS): consultas cancelada, falta (no-show) e só agendada não têm pesquisa nem mensagem de pesquisa, mesmo depois do tempo configurado", async () => {
+  96        await c.conectarWhatsApp();
+  97        const casos = [];
+  98        for (const st of ["cancelled", "no_show", null]) {
+  99          const p = await c.paciente({ nome: `Paciente ${st || "agendada"}` });
+ 100          const a = await c.consulta(p.id);
+ 101          if (st) assert.equal((await c.mudarStatus(a.id, st, "status")).status, 200);
+ 102          casos.push({ p, a });
+ 103        }
+ 104        // Paciente com consentimento revogado e outro sem evento: pesquisa criada, mas nunca enviada.
+ 105        const rev = await c.paciente({ nome: "Paciente revogado", consentimentos: ["granted", "revoked"] });
+ 106        const sem = await c.paciente({ nome: "Paciente sem evento", consentimentos: [] });
+ 107        const ar = await c.consulta(rev.id);
+ 108        const as = await c.consulta(sem.id);
+ 109        await c.mudarStatus(ar.id, "completed", "status");
+ 110        await c.mudarStatus(as.id, "completed", "status");
+ 111        rel.avancar({ horas: 2, minutos: 5 });
+ 112        await c.varrer();
+ 113        for (const { p, a } of casos) {
+ 114          assert.equal(c.pesquisasDa(a.id).length, 0, `sem pesquisa: ${p.name}`);
+ 115          assert.equal(c.mensagensNpsPara(p.phone).length, 0, `sem mensagem: ${p.name}`);
+ 116        }
+ 117        for (const a of [ar, as]) assert.notEqual(c.pesquisasDa(a.id)[0]?.status, "enviada");
+ 118        rel.definir("2026-12-17T13:00:00.000Z");
+ 119      });

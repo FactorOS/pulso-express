@@ -1,0 +1,6 @@
+$ npm run build && npm test   (commit 9761d5e2...; saida em saidas/pulso-express-1.txt)
+  [OK] CA50 (aceite, RN33, RN37): a gestão marca Contatado e depois Resolvido; o status fica após recarregar [PRD₀ R15, R19] (11ms)
+
+Inicial: 4 de 10 Paciente Status Retorno · Dr. Paulo · 16/12/2026 às 14:00 Novo “Esperei muito para ser atendida.” Respondeu há 2 horas WhatsApp Marcar como contatado Resolvido
+Depois de Marcar como contatado e recarregar: 4 de 10 Paciente Status Retorno · Dr. Paulo · 16/12/2026 às 14:00 Contatado “Esperei muito para ser atendida.” Respondeu há 2 horas WhatsApp Contatado Resolvido (banco: {"status":"contatado"})
+Depois de Resolvido e recarregar: 4 de 10 Paciente Status Retorno · Dr. Paulo · 16/12/2026 às 14:00 Resolvido “Esperei muito para ser atendida.” Respondeu há 2 horas WhatsApp Marcar como contatado Resolvido (banco: {"status":"resolvido"})

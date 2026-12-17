@@ -1,0 +1,37 @@
+Caso CT15 · reaproveitado da Fase 4 + passos executados na aplicação
+Comando: npm run build && npm test
+Repositorio: pulso-express · commit 9761d5e2a3ca774b9ce18424867704484ce5d775
+Saida completa: saidas/pulso-express-1.txt
+
+== Trecho literal da saida (linha do teste) ==
+  [OK] CA15 (R5): o link abre sem login com Clínica Demo, Retorno e 17/12/2026, a pergunta para Maria e 11 botões de 0 a 10 (426ms)
+
+== Execução dos passos (Chromium headless /usr/bin/chromium-browser, app do commit 9761d5e2 com o preparo de scripts/nps-tests) ==
+GET http://127.0.0.1:4401/n/<token> sem sessão
+Leitura da página: {"url":"/n/gT-dcdC734s5fPqqPS77GdU8","senha":false,"cabecalho":"CD\nClínica Demo\nPesquisa rápida · leva 20 segundos","consulta":"Consulta de 17/12/2026 · Retorno","pergunta":"Maria, de 0 a 10, quanto você recomendaria a clínica a um amigo?","botoes":["0","1","2","3","4","5","6","7","8","9","10"],"marcasPrototipo":false,"rodape":"Sua resposta vai só para a clínica. Este link vale para uma resposta e expira em 7 dias."}
+
+== Cenario do teste: scripts/nps-tests/parte-7-pesquisa.mjs, linhas 27-50 ==
+  27      await test("CA15 (R5): o link abre sem login com Clínica Demo, Retorno e 17/12/2026, a pergunta para Maria e 11 botões de 0 a 10", async () => {
+  28        const { token } = prepararPesquisa(ctx.db, {
+  29          clinica: "Clínica Demo",
+  30          paciente: "Maria Souza",
+  31          servico: "Retorno",
+  32          consultaEm: "2026-12-17T12:00:00.000Z",
+  33        });
+  34        await abrirPesquisa(token);
+  35        const t = await pagina.avaliar(`(() => ({
+  36          url: location.pathname,
+  37          cabecalho: document.querySelector('.pnps-cabecalho')?.innerText || '',
+  38          consulta: document.querySelector('.pnps-consulta')?.innerText || '',
+  39          pergunta: document.querySelector('h1')?.innerText || '',
+  40          botoes: [...document.querySelectorAll('fieldset button')].map((b) => b.textContent.trim()),
+  41          senha: !!document.querySelector('input[type=password]'),
+  42        }))()`);
+  43        assert.equal(t.url, `/n/${token}`, "continua na página da pesquisa, sem ir para o login");
+  44        assert.equal(t.senha, false, "não pede login");
+  45        assert.match(t.cabecalho, /Clínica Demo/);
+  46        assert.match(t.consulta, /17\/12\/2026/);
+  47        assert.match(t.consulta, /Retorno/);
+  48        assert.equal(t.pergunta, "Maria, de 0 a 10, quanto você recomendaria a clínica a um amigo?");
+  49        assert.deepEqual(t.botoes, ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]);
+  50      });
