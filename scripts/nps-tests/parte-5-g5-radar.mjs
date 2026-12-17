@@ -33,9 +33,11 @@ async function servir(createApp, db, dir) {
     const r = await fetch(base + "/api/auth/demo-login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(como ? { as: como } : {}) });
     return { "Content-Type": "application/json", Cookie: (r.headers.get("set-cookie") || "").split(";")[0] };
   };
-  return { http, entrar, fechar: () => new Promise((r) => server.close(() => r())) };
+  return { base, http, entrar, fechar: () => new Promise((r) => server.close(() => r())) };
 }
 
+// O endereço da aplicação entra nos links de confirmação; cada versão ouve numa porta, então a porta vira BASE.
+const semPorta = (j, base) => JSON.parse(JSON.stringify(j).split(base).join("BASE").split(encodeURIComponent(base)).join("BASE"));
 const semHora = (j) => {
   const c = JSON.parse(JSON.stringify(j));
   delete c.generatedAt;
@@ -63,6 +65,8 @@ export default async function ({ test, assert, ajuda }) {
   // A base semeada pelo código de antes, fechada e copiada para a entrega.
   const dbSemente = velho.openDatabase(arqAntes);
   const semente = await servir(velhoApp.createApp, dbSemente, path.join(tmp, "s"));
+  // O dia demo (apt_demo_*, ids aleatórios) nasce no primeiro login: nasce aqui, antes da cópia, para as duas versões lerem o mesmo.
+  await semente.entrar();
   await semente.fechar();
   dbSemente.close();
   fs.copyFileSync(arqAntes, arqDepois);
@@ -81,6 +85,8 @@ export default async function ({ test, assert, ajuda }) {
     await test("CA57 (RN45): três filas, histórico, Dinheiro em risco e Recuperado pelo Radar iguais em 54512f2 e na entrega", async () => {
       const ra = await A.http("/api/admin/recovery", { headers: gA });
       const rb = await B.http("/api/admin/recovery", { headers: gB });
+      ra.json = semPorta(ra.json, A.base);
+      rb.json = semPorta(rb.json, B.base);
       assert.equal(ra.status, 200);
       assert.equal(rb.status, 200);
       const fila = (await B.http("/api/admin/nps/detratores", { headers: gB })).json;
