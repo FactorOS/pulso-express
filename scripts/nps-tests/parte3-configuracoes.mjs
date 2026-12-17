@@ -18,6 +18,14 @@ export default async function ({ test, assert, ajuda }) {
 
   // ------------------------------- G3.1 -------------------------------
   await test("RN42: clínica que já existia fica com o NPS desligado e a nova ligada; nas duas 2 h, 90 dias, 7 dias e Gestão e profissional avaliado", async () => {
+    // Integração: os dados de exemplo da demo (parte 6, CA66) ligam o NPS da clínica demo num banco em
+    // arquivo; aqui a clínica demo faz o papel de uma clínica real de antes da entrega, então ficam desligados.
+    const demoNpsAntes = process.env.PULSO_DEMO_NPS;
+    process.env.PULSO_DEMO_NPS = "0";
+    const restaurarDemoNps = () => {
+      if (demoNpsAntes === undefined) delete process.env.PULSO_DEMO_NPS;
+      else process.env.PULSO_DEMO_NPS = demoNpsAntes;
+    };
     const dir = path.join(RAIZ, "node_modules", ".cache", "nps-parte3");
     fs.mkdirSync(dir, { recursive: true });
     const arquivo = path.join(dir, `antiga-${process.pid}.sqlite`);
@@ -55,6 +63,7 @@ export default async function ({ test, assert, ajuda }) {
         assert.equal(c.textoMensagem, NPS_TEXTO_PADRAO);
       }
     } finally {
+      restaurarDemoNps();
       await ctx.fechar();
       try {
         dbDepois.close();

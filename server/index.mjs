@@ -5,7 +5,7 @@ import { createNpsConfigRouter } from "./routes-nps-config.mjs";
 import { createNpsPainelRouter } from "./routes-nps-painel.mjs";
 import { createNpsDetratoresRouter } from "./routes-nps-detratores.mjs";
 import { createNpsRaioxRouter } from "./routes-nps-raiox.mjs";
-import { iniciarVarreduraNps } from "./nps-envio.mjs";
+import { configurarNps, iniciarVarreduraNps } from "./nps-envio.mjs";
 import { ensureDemoNps } from "./nps-demo.mjs";
 import fs from "node:fs";
 import path from "node:path";
@@ -54,8 +54,12 @@ export function createApp({
   examesDir = process.env.PULSO_EXAMES_DIR || path.join(PROJECT_ROOT, "data", "exames"),
   midiaDir = process.env.PULSO_MIDIA_DIR || path.join(PROJECT_ROOT, "data", "midia"),
   // Relógio do NPS: os testes injetam a hora (R36); em produção é a hora do servidor.
-  agora = () => new Date(),
+  agora: agoraInjetado = null,
 } = {}) {
+  const agora = typeof agoraInjetado === "function" ? agoraInjetado : () => new Date();
+  // Integração: o relógio injetado vale também para o gancho e a varredura do envio (nps-envio.mjs),
+  // que guardam o relógio no módulo; sem a opção, nada muda (hora do servidor).
+  if (typeof agoraInjetado === "function") configurarNps({ agora: agoraInjetado });
   const db = providedDb || (dbPath ? openDatabase(dbPath) : getDb());
   if (autoSeed) {
     // A clinica de exemplo sempre e criada; o login demo (senha publica) so no modo demo.
