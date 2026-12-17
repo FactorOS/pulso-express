@@ -321,6 +321,30 @@
       "criterio_ambiguo": false,
       "duvida_criterio": null,
       "defeito": null
+    },
+    {
+      "caso": "CT67",
+      "caso_teste_id": "a3a1a1bd-cee3-4232-ba7a-71ad6cbf8e49",
+      "resultado": "reprovado",
+      "observado": "Na saída da entrega há 144 testes novos em [OK] e nenhum teste novo em [FAIL]. Cada regra R1 a R19 tem ao menos uma linha [OK] com a marca [PRD₀ R<n>]. Mas 92 dos 144 nomes de testes novos não citam regra do PRD₀ com essa marca; entre eles, os de critério da criação e do envio da pesquisa, como «CA1 (NPS): consulta marcada como realizada às 10:00 por POST /status…», «CA8 (NPS): às 12:00 a varredura envia…» e «CA14: com duas pesquisas agendadas para daqui a 2 h…», que não trazem código R<n> nenhum.",
+      "executado_em": "2026-12-17T09:06:38Z",
+      "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+      "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+      "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT67.txt",
+          "descricao": "Testes novos, as linhas [OK] por regra R1 a R19 e os nomes sem citação de regra do PRD₀"
+        }
+      ],
+      "motivo_bloqueio": null,
+      "criterio_ambiguo": true,
+      "duvida_criterio": "CA67, trecho «O nome de cada teste novo cita a regra do PRD₀ que cobre (R1 a R19)». Leitura 1: todo teste novo precisa citar no nome uma regra R1 a R19 do PRD₀. Leitura 2: só os testes que cobrem uma regra do PRD₀ precisam citá-la; os de estrutura, ADR ou módulo comum (E1-E5, ADR4, ADR10) não. Além disso, o código R<n> sozinho é ambíguo na entrega: nomes como «CA41 (R34)», «E1-E5 (R38)» e «CA15 (R5)» usam R<n> de outra numeração (requisitos), enquanto outros usam a marca [PRD₀ R<n>]; não está dito qual forma de citar vale. Nas duas leituras há teste novo de regra do PRD₀ sem citação, como «CA1 (NPS): consulta marcada como realizada…» e «CA14: com duas pesquisas agendadas…».",
+      "defeito": {
+        "severidade": "media",
+        "resultado_obtido": "92 dos 144 testes novos em [OK] não citam no nome a regra do PRD₀ que cobrem (ex.: «CA1 (NPS): consulta marcada como realizada às 10:00 por POST /status…», «CA14: com duas pesquisas agendadas…» sem código R<n>); as 19 regras têm ao menos uma linha [OK] com [PRD₀ R<n>] e nenhum teste novo está em [FAIL]."
+      }
     }
   ]
 }

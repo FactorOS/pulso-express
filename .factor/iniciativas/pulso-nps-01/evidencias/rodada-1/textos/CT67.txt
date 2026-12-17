@@ -1,0 +1,163 @@
+Caso CT67 (CA67) · nomes dos testes novos e as regras R1 a R19 do PRD₀
+$ npm run build && npm test no commit 9761d5e2a3ca774b9ce18424867704484ce5d775; saída completa em saidas/pulso-express-1.txt (resumo [OK]/[FAIL], não o código de saída)
+Teste novo = linha [OK]/[FAIL] da entrega cujo nome não está na saída do commit 54512f2 (textos/CT69-referencia.txt).
+
+Testes novos em [OK]: 144 · testes novos em [FAIL]: 0
+Testes novos cujo nome traz a marca [PRD₀ R<n>]: 52 · sem a marca: 92
+
+== Para cada regra R1 a R19, linhas [OK] com a marca [PRD₀ ...] que a citam ==
+R1: 1 linha(s)
+    [OK] RN1 (NPS): só consulta realizada (completed) gera pesquisa; cancelada, falta e agendada não [PRD₀ R1]
+R2: 2 linha(s)
+    [OK] E2 e E3 (RN2, RN11, RN14): uma pesquisa por consulta, uma resposta por pesquisa e faixa coerente com a nota [PRD₀ R2, R8, R9]
+    [OK] RN2 (NPS): no máximo uma pesquisa por consulta, mesmo que o status mude de realizada e volte [PRD₀ R2]
+R3: 2 linha(s)
+    [OK] RN4 (NPS): consentimento é o último evento communication_whatsapp granted; revoked, declined ou sem evento não consentem [PRD₀ R3]
+    [OK] RN41: o consentimento continua obrigatório mesmo quando o salvar pede para desligá-lo [PRD₀ R3]
+R4: 1 linha(s)
+    [OK] RN5 (NPS): pesquisa recebida (enviada) nos últimos N dias barra a nova; só agendada não conta; fora do intervalo envia [PRD₀ R4]
+R5: 2 linha(s)
+    [OK] RN6 (NPS): telefone válido tem 10 a 15 dígitos e é normalizado com 55; fora disso não há telefone válido [PRD₀ R5]
+    [OK] RN6 (NPS): sem telefone válido ou com WhatsApp desconectado, a pesquisa fica não enviada com o motivo e não é tentada de novo [PRD₀ R5]
+R6: 2 linha(s)
+    [OK] RN7 e D2 (módulo comum): cancelarAgendadas cancela só as agendadas da clínica, com motivo e data [PRD₀ R6]
+    [OK] RN7: desligar o NPS cancela as pesquisas agendadas na mesma transação do salvar [PRD₀ R6]
+R7: 3 linha(s)
+    [OK] CA17 (RN10, API9): dois links diferentes, sem ids internos; um caractere trocado dá link inválido sem dados [PRD₀ R7]
+    [OK] RN10 (unidade): só o token gerado abre a pesquisa; não enviada e token fora do formato dão link inválido [PRD₀ R7]
+    [OK] CA26 (R8, RN10): token que o sistema nunca gerou mostra link inválido, diferente de encerrada e de já respondida, sem nome de clínica, paciente ou serviço [PRD₀ R7]
+R8: 5 linha(s)
+    [OK] E2 e E3 (RN2, RN11, RN14): uma pesquisa por consulta, uma resposta por pesquisa e faixa coerente com a nota [PRD₀ R2, R8, R9]
+    [OK] CA25 (RN12): validade de 7 dias, consulta há 10 e envio há 9: pesquisa encerrada, API recusa a nota 8 e a pesquisa continua sem nota [PRD₀ R8]
+    [OK] RN12 (unidade): a validade conta do envio; aberta até expira_em, encerrada a partir dele [PRD₀ R8]
+R9: 11 linha(s)
+    [OK] E2 e E3 (RN2, RN11, RN14): uma pesquisa por consulta, uma resposta por pesquisa e faixa coerente com a nota [PRD₀ R2, R8, R9]
+    [OK] RN14 (módulo comum): faixa da nota de 0 a 10 [PRD₀ R9]
+    [OK] CA20 (RN13): sem nota, nota 11, nota −1 e nota 7.5 são recusadas com erro de validação e a pesquisa continua não respondida [PRD₀ R9]
+R10: 1 linha(s)
+    [OK] CA23 (RN16, RNF2): sem PULSO_PUBLIC_RATE_MAX, 21 respostas do mesmo IP em 15 min: 20 gravadas e a 21ª recusada pelo limitador [PRD₀ R10]
+R11: 5 linha(s)
+    [OK] RN22 (NPS): (promotores − detratores) ÷ respondidas × 100, inteiro; sem respostas null (—), nunca 0 [PRD₀ R11]
+    [OK] CA43 (NPS, R20; RN27, RN22): o card Satisfação do mês mostra NPS 60, +30, barra 70/20/10, 3 detratores com o subtítulo Nota 0–6 aguardando contato e os dois atalhos [PRD₀ R11]
+    [OK] CA30 (R12; RN22, RN23, RN25): painel de 30 dias com 16 enviadas e 10 respondidas mostra NPS 60, 70/20/10% e taxa de 63% (10 de 16) [PRD₀ R11, R13]
+R12: 1 linha(s)
+    [OK] RN24 (NPS): cada resposta conta só para o profissional e o serviço da consulta [PRD₀ R12]
+R13: 2 linha(s)
+    [OK] RN25 (NPS): taxa = respondidas ÷ enviadas pela data de envio; não enviadas fora do numerador e do denominador [PRD₀ R13]
+    [OK] CA30 (R12; RN22, RN23, RN25): painel de 30 dias com 16 enviadas e 10 respondidas mostra NPS 60, 70/20/10% e taxa de 63% (10 de 16) [PRD₀ R11, R13]
+R14: 1 linha(s)
+    [OK] RN29 (NPS): leituras do NPS da clínica B (painel, comentários, fila, contagem e configuração) não trazem nenhum dado da clínica A [PRD₀ R14]
+R15: 4 linha(s)
+    [OK] RN33: a gestão vê tudo, Recuperação inteira e pode reabrir o Resolvido; a recepção não reabre [PRD₀ R15]
+    [OK] CA50 (aceite, RN33, RN37): a gestão marca Contatado e depois Resolvido; o status fica após recarregar [PRD₀ R15, R19]
+    [OK] CA47 (aceite, RN33): a aba fica ao lado das outras e o item mostra nota, paciente, consulta, comentário, há quanto tempo e Novo [PRD₀ R15]
+R16: 1 linha(s)
+    [OK] RN34 (NPS): profissional vê só as respostas das próprias consultas, com nota, texto e nome abreviado, sem telefone [PRD₀ R16]
+R17: 6 linha(s)
+    [OK] CA58 (RN46, RN32): GET /api/admin/recovery dá 403 a recepção, enfermagem e profissional; Detratores dá 403 a enfermagem e profissional [PRD₀ R17]
+    [OK] RN32 e CA56 (rotas): a recepção recebe a fila sem dinheiro nem prontuário; Recuperação e prontuário dão 403 [PRD₀ R17]
+    [OK] RN31 (acesso): profissional e enfermagem não alcançam a fila (403) [PRD₀ R17]
+R18: 2 linha(s)
+    [OK] CA22 (RN36): nota 4 e "Demorou muito" não entram no prontuário; o registro da consulta fica igual [PRD₀ R18]
+    [OK] RN36 (unidade): gravarResposta só escreve nas tabelas do NPS [PRD₀ R18]
+R19: 4 linha(s)
+    [OK] CA50 (aceite, RN33, RN37): a gestão marca Contatado e depois Resolvido; o status fica após recarregar [PRD₀ R15, R19]
+    [OK] CA52 (aceite, RN37): o histórico mostra enviada, respondida, entrou na fila, contatado por Ana e resolvido por Carlos [PRD₀ R19]
+    [OK] CA53 (RN37): a auditoria tem Novo→Contatado por Ana às 15:10 e Contatado→Resolvido por Carlos às 16:00 [PRD₀ R19]
+
+== Os 92 testes novos em [OK] cujo nome não traz [PRD₀ R<n>] (literais) ==
+[OK] E1-E5 e E8 (NPS): tabelas, índices e users.phone existem no banco novo
+[OK] E4 e E5 (RN20, R26): item da fila só de 0 a 6, status válido e histórico que não se altera
+[OK] E1 (ADR17, RN42, RN40): banco que já existia sobe com o NPS desligado; clínica nova lê os padrões ligados
+[OK] E1-E5 (R38): apagar a clínica apaga todos os dados do NPS dela
+[OK] ADR4 (módulo comum): data e hora no fuso America/Sao_Paulo
+[OK] RN28 (ADR3, D3, módulo comum): Atrasado é Novo com mais de 24 horas úteis, de segunda a sexta no fuso
+[OK] ADR10 e ADR19 (módulo comum): ordem da fila e dos Novo
+[OK] RN46 (ADR20): rotas novas do NPS negadas por padrão fora da lista; gestão passa sem estar listada
+[OK] CA41 (R34): Satisfação (NPS) está no grupo Pacientes da gestão, sem selo NOVO, e o clique abre o painel
+[OK] CA42 (R46, D1): menu de 54512f2 preservado por acesso; a mais só Satisfação (NPS) na gestão e os itens do D1
+[OK] CA58 (front): radar e dashboard não aparecem em espaço novo; a recepção ganha só a seção detratores
+[OK] R5 (rota do paciente): /n/:token abre a pesquisa pública, fora do painel
+[OK] RN47: limite por IP só nos POST de book, confirm, triage e proposal, com contador compartilhado e PULSO_PUBLIC_RATE_MAX configurável (5 dá 429 no 6º POST; GET não conta)
+[OK] CA65 (NPS): gestão da clínica B recebe 403 no painel, na fila, na mudança de status e nas configurações da clínica A; painel e fila dela mostram só a B; item e configuração da A não mudam
+[OK] CA68: /confirmar, /triagem e /p abrem e gravam como no commit 54512f2; dos 21 POST públicos somados (book, confirm, triage, proposal) só o 21º é recusado, com PULSO_PUBLIC_RATE_MAX não definido
+[OK] API9: pesquisa aberta traz primeiro nome, clínica, profissional, serviço, data e hora no fuso, validade e opções do D7
+[OK] RN17 (unidade): faixa gravada e devolvida pela nota; opções só da lista da faixa
+[OK] CA46 (RN20, RN17): respostas 4 e 7 numa fila vazia: um item, o da nota 4, com status Novo; a nota 7 não entra
+[OK] RN20 (unidade): de 0 a 6 cria item Novo; de 7 a 10 não cria; item e resposta na mesma transação
+[OK] CA28 (RN19, API11): nota 10 com o pedido ligado e o link: o clique passa pela rota do Pulso, abre o link do Google e registra um clique
+[OK] CA29 (RN19): pedido desligado numa clínica e link vazio na outra: nota 10 sem o botão Avaliar no Google
+[OK] RN19 (unidade): botão só com nota 9 ou 10, pedido ligado e link configurado
+[OK] RN23 (NPS): aviso poucas respostas de 1 a 9 respostas; sem aviso com 0 ou com 10 ou mais
+[OK] CA32 (NPS): 0 respostas dá NPS — (não 0); 1 e 9 respostas dão 100 com poucas respostas; 10 dão 100 sem o aviso
+[OK] CA33 (NPS): NPS 60 nos últimos 30 dias e 30 nos 30 anteriores dão card 60 com variação de +30 pontos
+[OK] CA34 (NPS): filtro Dr. A dá NPS 67 (83%/0%/17%), serviço Retorno dá 50 (50%/50%/0%) e 7 dias dá —
+[OK] RN26 (NPS): não enviadas do período contadas por motivo; as de fora do período não entram
+[OK] CA36 (NPS): taxa continua 63% (10 de 16) com a linha de não enviadas 2 sem consentimento, 1 sem telefone válido e 1 WhatsApp desconectado
+[OK] CA37 (NPS): série mês a mês de julho a dezembro de 2026, com NPS 50 nos meses com resposta e novembro — (nunca 0)
+[OK] CA38 (NPS): tabela por profissional com Dr. A 6 respostas, 1 detrator, NPS 67 e Dr. B 4 respostas, 0 detratores, NPS 50
+[OK] RN35 (NPS): nome abreviado é o primeiro nome e a inicial do sobrenome, com ponto
+[OK] CA35 (NPS): gestão da clínica B, recepção, enfermagem e profissional da clínica A recebem 403 sem dados; a gestão da clínica A recebe os dados
+[OK] CA39 (NPS): filtros Todos (10), Detratores (só a nota 3) e Com comentário (4); a nota 3 mostra 3, Esperei muito, Maria S., Consulta e 10/12/2026
+[OK] CA39 (NPS): Carregar mais com cursor (respondida_em, id) não repete nem pula itens com a mesma data, e os totais valem em toda página
+[OK] CA31 (NPS, RNF1): com 10.000 respostas, API4 devolve cards, série, tabela por profissional e comentários numa ida, bem abaixo de 2 s
+[OK] RN28 (unidade): Novo há mais de 1 dia útil fica Atrasado; fim de semana não conta; Contatado nunca
+[OK] CA54 (aceite, RN28): gestão e recepção veem X no topo com Atrasado; Y e Z sem o selo; nenhuma notificação
+[OK] API7 (RN27; D9): contagem X de Y = Novo de Novo + Contatado; semContato = Novo; filtro por status
+[OK] CA51 (aceite, RN38): a anotação fica no item após recarregar e não aparece na página da paciente
+[OK] API8: corpo vazio e status desconhecido 400; item inexistente 404; modo visitante não grava
+[OK] CA48 (aceite, R29, RN27): com 3 Novo, 1 Contatado e 1 Resolvido o indicador mostra 3, e o dinheiro do card não muda
+[OK] CA54 (aceite, RN28): na tela, gestão e recepção veem X no topo com o selo âmbar Atrasado; Y e Z sem o selo; nenhuma notificação
+[OK] T5 (gestão): os rótulos novos da tela batem com a Especificação (aba, indicador, painel)
+[OK] RN44 (unidade): o mesmo modelo fixo para todo detrator, com primeiro nome e clínica; wa.me com o texto editado
+[OK] CA49 (aceite, RN44): os dois textos iniciais são o mesmo modelo com Clínica Demo; o WhatsApp abre com o texto editado de Maria; nada é enviado
+[OK] CA57 (RN45): três filas, histórico, Dinheiro em risco e Recuperado pelo Radar iguais em 54512f2 e na entrega
+[OK] CA57 (RN45): recovery-send dá 403 FORBIDDEN para a recepção e recusa a fila fora das três, nas duas versões
+[OK] RN27 (NPS, R20): o número do Raio-X conta todos os Novo, sem janela de 7 dias; Contatado e Resolvido não contam
+[OK] CA44 (NPS, R21; API6): com 13 Novo e 1 Contatado, GET /api/admin/nps/resumo-raio-x devolve detratores.novos 13 e os 13 itens, sem o Contatado
+[OK] API6 (NPS, RN46): só a gestão lê o resumo do Raio-X; recepção e profissional recebem 403
+[OK] API6 (NPS, D10): NPS do mês por respondida_em no fuso, variação contra o mês anterior e classificação por zona
+[OK] CA45 (NPS, R41): GET /api/admin/overview não muda e os cartões, os cinco chips e a lista de ações são os mesmos de 54512f2
+[OK] CA66 (NPS, R35; ADR18): na demo com banco em arquivo, o login grava os dados de exemplo e o Raio-X mostra NPS e detratores aguardando contato
+[OK] CA66 (NPS, ADR18): no banco em memória dos testes, o login demo não grava dados de exemplo do NPS
+[OK] CA15 (R5): o link abre sem login com Clínica Demo, Retorno e 17/12/2026, a pergunta para Maria e 11 botões de 0 a 10
+[OK] CA16 (R5, RNF4): só com Tab os 11 botões recebem foco de 0 a 10, cada um com o número no nome acessível, e Enter na nota 8 mostra a pergunta seguinte
+[OK] CA19 (R7, RN17): nota 9 com pontualidade e "Ótimo atendimento" deixa a pesquisa respondida com tudo gravado e a resposta nos comentários do painel da gestão
+[OK] RN21 (R6): pergunta seguinte de 9 a 10 "O que você mais gostou?" e de 0 a 8 "O que podemos melhorar?", com a lista de opções da faixa
+[OK] CA27 (R9, RN17, RN18, RN19): nota 10 vê Avaliar no Google, nota 8 o agradecimento simples sem botão e nota 4 o aviso de contato sem botão
+[OK] RN18 (R9): depois de enviar, 9 e 10 veem Avaliar no Google se configurado, 7 e 8 o simples e 0 a 6 o aviso de contato
+[OK] T1-S01 (D4): filtros Período, Profissional e Serviço, nessa ordem, com Últimos 30 dias por padrão
+[OK] T1-S04 (R17; RN23 nome abreviado): filtros Todos, Detratores e Com comentário com os totais do recorte inteiro, linhas e Carregar mais
+[OK] CA40 (R18): clínica sem nenhuma pesquisa mostra o estado vazio com a explicação, sem números zerados, e o atalho abre Configurações na seção Pesquisa de satisfação (NPS)
+[OK] RN9 (NPS): envio agendado para a conclusão + tempo configurado (30 min, 2 h, 24 h); na faixa 21h-8h vai às 8h seguintes
+[OK] RN3 (NPS): com o NPS desligado na clínica nenhuma pesquisa é agendada; ligado, agenda
+[OK] CA1 (NPS): consulta marcada como realizada às 10:00 por POST /status tem exatamente uma pesquisa agendada para 12:00 do mesmo dia
+[OK] CA2 (NPS): consultas cancelada, falta (no-show) e só agendada não têm pesquisa nem mensagem de pesquisa, mesmo depois do tempo configurado
+[OK] CA3 (NPS): realizada → agendada → realizada continua com exatamente uma pesquisa ligada à consulta
+[OK] CA4 (NPS): com o NPS desligado, a recepção marca a consulta como realizada e nenhuma pesquisa é agendada
+[OK] CA5 (NPS): concluídas por PATCH /appointments/:id e por POST /fila/:id/finalizar, cada consulta tem exatamente uma pesquisa agendada 2 h depois
+[OK] CA6 (NPS): com a criação da pesquisa forçada a falhar, POST /status responde 200 como hoje, grava completed, last_visit_at, promove no CRM e dispara appointment.completed
+[OK] CA7 (NPS): PATCH /appointments/:id e POST /fila/:id/finalizar devolvem o mesmo código e campos do commit 54512f2 e gravam os mesmos valores, com a criação da pesquisa forçada a falhar
+[OK] RN43 (NPS): {paciente}, {profissional}, {clinica} e {link} viram nome do paciente, do profissional, da clínica e o link único
+[OK] CA8 (NPS): às 12:00 a varredura envia: a pesquisa fica enviada e a mensagem gravada tem Maria Souza, Dr. Paulo, Clínica Demo e o endereço completo do link único
+[OK] CA11 (NPS): só A (último evento granted) recebe; B (granted e revoked), C (declined) e D (sem evento) ficam não enviada com motivo sem consentimento
+[OK] CA12 (NPS): sem telefone cadastrado a pesquisa fica não enviada com motivo sem telefone válido; a recepção não vê o link nem ação de envio manual
+[OK] CA13 (NPS): com o WhatsApp desconectado, nenhuma mensagem chega e a pesquisa fica não enviada com motivo WhatsApp desconectado
+[OK] RN8 (NPS): faixa noturna é 21:00 a 07:59 em America/Sao_Paulo e o envio vai às 08:00 seguintes
+[OK] RN8 (NPS): pesquisa vencida não sai na faixa noturna, mesmo atrasada; sai na varredura das 08:00
+[OK] CA9 (NPS): de 21:00 a 08:05, nenhuma mensagem de pesquisa sai entre 21:00 e 07:59; as pesquisas de 21:30 e de 07:30 passam a enviadas às 08:00
+[OK] CA10 (NPS): com intervalo de 90 dias, A (recebeu há 30 dias) não recebe e a nova pesquisa não fica enviada; B (recebeu há 120 dias) passa a enviada
+[OK] RN42: clínica que já existia fica com o NPS desligado e a nova ligada; nas duas 2 h, 90 dias, 7 dias e Gestão e profissional avaliado
+[OK] CA61: gestão da clínica B e recepção, enfermagem e profissional da A recebem 403 e a configuração da A não muda; a gestão da A lê e salva
+[OK] RN39: texto sem {link} é recusado com mensagem e o texto anterior continua valendo
+[OK] RN40: texto com {link} e 601 caracteres não é salvo; com {link} e 600 é salvo
+[OK] CA14: com duas pesquisas agendadas para daqui a 2 h, a gestão desliga e salva; passada a hora, as duas estão canceladas e nenhuma mensagem de pesquisa é enviada
+[OK] API12 e API13 (ADR8): Meu perfil lê e salva o telefone; inválido dá 400; sem o campo não muda
+[OK] CA63: Enviar teste para meu WhatsApp manda o texto configurado ao telefone da gestão pelo WhatsApp da clínica; nenhum paciente recebe
+[OK] CA59: a gestão muda os seis campos na tela, salva e, ao recarregar, vê os valores; consulta realizada às 10:00 agenda a pesquisa para 10:30
+[OK] CA60: na tela, a clínica antiga vem com o NPS desligado e a nova ligada, ambas com 2 h, 90 dias, 7 dias e Gestão e profissional avaliado; o consentimento vem marcado e travado com a explicação e continua obrigatório
+[OK] CA62: os botões {paciente}, {profissional}, {clinica} e {link} inserem a variável, a prévia e o contador acompanham; sem {link} é recusado; 601 caracteres não salva; 600 com {link} salva e volta ao recarregar
+[OK] CA64: os blocos acessos, whatsapp, equipe e ia abrem pela âncora, mostram os mesmos campos de 54512f2 e salvam; a única diferença é o bloco Pesquisa de satisfação (NPS)
+
+== Testes novos em [FAIL] ==
+(nenhum)
