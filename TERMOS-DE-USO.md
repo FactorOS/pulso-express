@@ -60,7 +60,7 @@ Estes termos podem ser atualizados junto com o projeto. A versão em vigor é a 
 
 ## 10. Contato
 
-Dúvidas: [@mongarde_ no X](https://x.com/mongarde_).
+Dúvidas: [@mongarde no X](https://x.com/mongarde).
 
 ---
 

@@ -31,7 +31,7 @@ Agenda com sinal no Pix, recepção com caixa, prontuário com corpo, coração 
 
 <a href="#instalação-rápida"><img src="https://img.shields.io/badge/%E2%AC%87%20Como%20instalar-1f56ff?style=for-the-badge" alt="Como instalar" height="44" /></a>
 &nbsp;
-<a href="https://x.com/mongarde_"><img src="https://img.shields.io/badge/Siga%20no%20X-000000?style=for-the-badge&logo=x&logoColor=white" alt="Seguir @mongarde_ no X" height="44" /></a>
+<a href="https://x.com/mongarde"><img src="https://img.shields.io/badge/Siga%20no%20X-000000?style=for-the-badge&logo=x&logoColor=white" alt="Seguir @mongarde no X" height="44" /></a>
 
 <br /><br />
 
@@ -43,7 +43,7 @@ Agenda com sinal no Pix, recepção com caixa, prontuário com corpo, coração 
 
 O Pulso é grátis. O pedágio não custa nada, só faz isso aqui antes de instalar:
 
-- [ ] [Seguir o @mongarde_ no X](https://x.com/mongarde_)
+- [ ] [Seguir o @mongarde no X](https://x.com/mongarde)
 - [ ] [Visitar o deidegraca.com.br](https://deidegraca.com.br)
 - [ ] ⭐ Dar uma estrela aqui no Pulso
 

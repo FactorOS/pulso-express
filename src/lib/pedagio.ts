@@ -4,7 +4,7 @@
  */
 export const PEDAGIO = {
   /** Seu usuário no X, sem o @. */
-  xUsuario: "mongarde_",
+  xUsuario: "mongarde",
   /** Seu site. */
   site: "https://deidegraca.com.br",
   /** Página do cafezinho (Pix, apoio). Se ficar vazio, usa o site. */
