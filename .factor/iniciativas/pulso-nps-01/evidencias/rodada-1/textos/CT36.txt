@@ -1,0 +1,21 @@
+$ npm run build && npm test  (saida completa em saidas/pulso-express-1.txt; commit 9761d5e2a3ca774b9ce18424867704484ce5d775)
+  [OK] CA36 (NPS): taxa continua 63% (10 de 16) com a linha de não enviadas 2 sem consentimento, 1 sem telefone válido e 1 WhatsApp desconectado (628ms)
+
+Leitura da tela (Chromium 1280 px, app da entrega com o preparo de _parte-4-cenarios.mjs):
+{
+ "nps": [
+  "NPS do período 60 Zona de qualidade"
+ ],
+ "distribuicao": [
+  "Distribuição das 10 respostas 70% Promotores (9–10) 20% Neutros (7–8) 10% Detratores (0–6)"
+ ],
+ "taxa": [
+  "Taxa de resposta 63% 10 de 16 pesquisas enviadas Não enviadas: 4 (2 sem consentimento, 1 sem telefone válido, 1 WhatsApp desconectado)"
+ ],
+ "numero": "60",
+ "aviso": [],
+ "naoEnviadas": [
+  "Não enviadas: 4 (2 sem consentimento, 1 sem telefone válido, 1 WhatsApp desconectado)"
+ ],
+ "aparecemNoRelatorio": false
+}

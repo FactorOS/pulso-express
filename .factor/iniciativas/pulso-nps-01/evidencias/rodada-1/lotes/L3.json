@@ -145,6 +145,32 @@
    "criterio_ambiguo": false,
    "duvida_criterio": null,
    "defeito": null
+  },
+  {
+   "caso": "CT36",
+   "caso_teste_id": "546b88d4-53de-4410-b425-47c1dc6c8f89",
+   "resultado": "aprovado",
+   "observado": "Teste CA36 [OK]. Card Taxa de resposta: 63%, 10 de 16 pesquisas enviadas, linha 'Não enviadas: 4 (2 sem consentimento, 1 sem telefone válido, 1 WhatsApp desconectado)'; o texto 'aparecem no relatório' não aparece.",
+   "executado_em": "2026-12-17T09:37:05Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT36.txt",
+     "descricao": "Comando, trecho literal da saída da Fase 4 e leitura da tela"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT36.png",
+     "descricao": "Card Taxa de resposta no período de 30 dias com a linha de não enviadas por motivo"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
   }
  ]
 }
