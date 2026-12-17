@@ -187,7 +187,7 @@ export const NpsConfigPanel: React.FC<{
                 Só para pacientes com consentimento de comunicação <span className="nps-lgpd">Exigido pela LGPD</span>
               </span>
               <span className="nps-hint" id="nps-lock-d">
-                Sempre ligado: a lei só permite mensagens a quem autorizou contato. Pacientes sem consentimento ficam de fora.
+                Sempre ligado: a lei só permite mensagens a quem autorizou contato. Pacientes sem consentimento ficam de fora e aparecem no relatório.
               </span>
             </span>
           </label>
