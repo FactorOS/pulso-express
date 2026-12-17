@@ -197,6 +197,27 @@
    "criterio_ambiguo": false,
    "duvida_criterio": null,
    "defeito": null
+  },
+  {
+   "caso": "CT75",
+   "caso_teste_id": "3b4cfe9e-8f69-46f6-9c36-12bcd58a1a0b",
+   "resultado": "aprovado",
+   "observado": "CA7 em [OK]. Nas duas versões, o PATCH com status completed devolveu 200 com os mesmos 59 caminhos de { appointment }, gravou last_visit_at, levou o paciente a avaliado no CRM e disparou 1 appointment.completed; o PATCH seguinte sem mudar o status devolveu 200 e o total de webhooks continuou 1. Na entrega, com a pesquisa forçada a falhar.",
+   "executado_em": "2026-12-17T13:54:25Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT75.txt",
+     "descricao": "Comando, commit, trecho literal da saída e chamadas/respostas desta passada"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
   }
  ]
 }
