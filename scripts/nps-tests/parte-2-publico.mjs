@@ -161,7 +161,185 @@ export default async function ({ test, assert, ajuda }) {
       }
       assert.equal((await http(`/api/public/nps/${a.token}`)).status, 200);
     });
-    // @@G2.2
+    // ------------------------------- G2.2 -------------------------------
+    await test("CA20 (RN13): sem nota, nota 11, nota −1 e nota 7.5 são recusadas com erro de validação e a pesquisa continua não respondida", async () => {
+      const a = pesquisaEnviada(db, { relogio, clinicId });
+      for (const corpo of [{ opcoes: [] }, { nota: 11 }, { nota: -1 }, { nota: 7.5 }]) {
+        const r = await post(a.token, corpo);
+        assert.equal(r.status, 400, JSON.stringify(corpo));
+        assert.equal(r.json.code, "INVALID_SCORE", JSON.stringify(corpo));
+      }
+      assert.equal(db.prepare("SELECT status FROM nps_surveys WHERE id = ?").get(a.id).status, "enviada");
+      assert.equal(db.prepare("SELECT COUNT(*) AS n FROM nps_responses WHERE survey_id = ?").get(a.id).n, 0, "sem nota gravada");
+    });
+
+    await test("RN13 (unidade): a nota é obrigatória e inteira de 0 a 10", async () => {
+      for (const n of [0, 1, 5, 6, 7, 8, 9, 10]) assert.equal(nps.validarNota(n), true, String(n));
+      for (const n of [undefined, null, "7", 7.5, -1, 11, NaN, Infinity, true, [7]]) assert.equal(nps.validarNota(n), false, String(n));
+    });
+
+    await test("CA21 (RN14, RN15): comentário de 1.001 caracteres é recusado; o de script e negrito é gravado sem marcação", async () => {
+      const a = pesquisaEnviada(db, { relogio, clinicId });
+      const b = pesquisaEnviada(db, { relogio, clinicId });
+      const longo = await post(a.token, { nota: 3, opcoes: [], comentario: "x".repeat(1001) });
+      assert.equal(longo.status, 400);
+      assert.equal(longo.json.code, "COMMENT_TOO_LONG");
+      const html = await post(b.token, { nota: 4, opcoes: ["tempo_espera"], comentario: "<script>alert(1)</script><b>ruim</b>" });
+      assert.equal(html.status, 201);
+      const maior = db.prepare("SELECT MAX(length(comentario)) AS m FROM nps_responses").get().m || 0;
+      assert.ok(maior <= 1000, "nenhum comentário gravado passa de 1.000 caracteres");
+      const c = db.prepare("SELECT comentario FROM nps_responses WHERE survey_id = ?").get(b.id).comentario;
+      assert.ok(!/[<>]/.test(c), `sem marcação gravada: ${c}`);
+      assert.ok(c.includes("ruim"), "o texto do paciente fica");
+      assert.equal(db.prepare("SELECT COUNT(*) AS n FROM nps_responses WHERE survey_id = ?").get(a.id).n, 0);
+    });
+
+    await test("RN14 (unidade): comentário opcional, até 1.000 caracteres", async () => {
+      assert.deepEqual(nps.tratarComentario(undefined), { valor: null });
+      assert.deepEqual(nps.tratarComentario("   "), { valor: null });
+      assert.equal(nps.tratarComentario("a".repeat(1000)).valor.length, 1000);
+      assert.deepEqual(nps.tratarComentario("a".repeat(1001)), { erro: "COMMENT_TOO_LONG" });
+      assert.equal(nps.tratarComentario("😀".repeat(1000)).valor.length, 2000, "1.000 caracteres mesmo fora do BMP");
+      assert.deepEqual(nps.tratarComentario({}), { erro: "INVALID_COMMENT" });
+      const a = pesquisaEnviada(db, { relogio, clinicId });
+      const r = await post(a.token, { nota: 8, opcoes: [] });
+      assert.equal(r.status, 201, "sem comentário é aceita");
+      assert.equal(db.prepare("SELECT comentario FROM nps_responses WHERE survey_id = ?").get(a.id).comentario, null);
+    });
+
+    await test("RN15 (unidade): HTML e script do comentário viram texto, sem tag", async () => {
+      assert.equal(nps.tratarComentario("<script>alert(1)</script><b>ruim</b>").valor, "alert(1) ruim");
+      assert.equal(nps.tratarComentario('<img src=x onerror="alert(1)">oi').valor, "oi");
+      assert.equal(nps.tratarComentario("nota < 5 e > 2").valor, "nota ‹ 5 e › 2");
+      assert.equal(nps.tratarComentario("linha 1\nlinha 2\u0007").valor, "linha 1\nlinha 2");
+    });
+
+    await test("CA22 (RN36): nota 4 e \"Demorou muito\" não entram no prontuário; o registro da consulta fica igual", async () => {
+      const a = pesquisaEnviada(db, { relogio, clinicId });
+      const gestao = await ctx.entrar();
+      const ler = async () => ({
+        pac: await http(`/api/admin/patients/${a.ap.patient_id}`, { headers: gestao.H }),
+        con: await http(`/api/admin/appointments/${a.ap.id}`, { headers: gestao.H }),
+      });
+      const fotografia = () => {
+        const tabelas = db
+          .prepare("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'nps_%' AND name NOT LIKE 'sqlite_%' ORDER BY name")
+          .all()
+          .map((t) => t.name);
+        const h = crypto.createHash("sha256");
+        for (const t of tabelas) h.update(t + JSON.stringify(db.prepare(`SELECT * FROM "${t}" ORDER BY rowid`).all()));
+        return h.digest("hex");
+      };
+      const antes = await ler();
+      assert.equal(antes.pac.status, 200);
+      const banco = fotografia();
+      const r = await post(a.token, { nota: 4, opcoes: [], comentario: "Demorou muito" });
+      assert.equal(r.status, 201);
+      assert.equal(fotografia(), banco, "nenhuma tabela fora do NPS (prontuário incluído) foi gravada pela resposta");
+      const depois = await ler();
+      for (const k of ["pac", "con"]) {
+        assert.ok(!depois[k].text.includes("Demorou muito"), `${k}: comentário fora do prontuário`);
+        assert.ok(!/nps|nota/i.test(Object.keys(depois[k].json || {}).join(",")), `${k}: sem campo de NPS`);
+        assert.equal(depois[k].status, antes[k].status);
+      }
+      assert.deepEqual(depois.pac.json.notes ?? null, antes.pac.json.notes ?? null, "evoluções do prontuário iguais");
+      assert.deepEqual(depois.con.json, antes.con.json, "registro da consulta igual ao de antes da resposta");
+    });
+
+    await test("RN36 (unidade): gravarResposta só escreve nas tabelas do NPS", async () => {
+      const a = pesquisaEnviada(db, { relogio, clinicId });
+      const antes = db.prepare("SELECT COUNT(*) AS n FROM nps_responses").get().n;
+      const contar = () =>
+        db
+          .prepare("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'nps_%' AND name NOT LIKE 'sqlite_%'")
+          .all()
+          .map((t) => `${t.name}:${db.prepare(`SELECT COUNT(*) AS n FROM "${t.name}"`).get().n}`)
+          .join("|");
+      const c0 = contar();
+      const r = nps.gravarResposta(db, nps.pesquisaPorToken(db, a.token), { nota: 2, opcoes: [], comentario: "x" }, { agora: relogio.agora });
+      assert.equal(r.ok, true);
+      assert.equal(contar(), c0);
+      assert.equal(db.prepare("SELECT COUNT(*) AS n FROM nps_responses").get().n, antes + 1);
+    });
+
+    await test("CA24 (RN11): respondida com 9, o link mostra já respondida e a API recusa a nota 2; a resposta continua 9", async () => {
+      const a = pesquisaEnviada(db, { relogio, clinicId });
+      const r1 = await post(a.token, { nota: 9, opcoes: ["pontualidade"] });
+      assert.equal(r1.status, 201);
+      const g = await http(`/api/public/nps/${a.token}`);
+      assert.equal(g.status, 200);
+      assert.equal(g.json.estado, "respondida", "mensagem de pesquisa já respondida");
+      assert.equal(g.json.resposta.nota, 9);
+      const r2 = await post(a.token, { nota: 2, opcoes: [] });
+      assert.equal(r2.status, 409);
+      assert.equal(r2.json.code, "SURVEY_ALREADY_ANSWERED");
+      const linhas = db.prepare("SELECT nota FROM nps_responses WHERE survey_id = ?").all(a.id);
+      assert.deepEqual(linhas.map((l) => l.nota), [9]);
+    });
+
+    await test("RN11 (unidade): duas respostas ao mesmo tempo gravam uma só", async () => {
+      const a = pesquisaEnviada(db, { relogio, clinicId });
+      const rs = await Promise.all([post(a.token, { nota: 10 }), post(a.token, { nota: 1 }), post(a.token, { nota: 5 })]);
+      assert.deepEqual(rs.map((r) => r.status).sort(), [201, 409, 409]);
+      assert.equal(db.prepare("SELECT COUNT(*) AS n FROM nps_responses WHERE survey_id = ?").get(a.id).n, 1);
+      const s = nps.pesquisaPorToken(db, a.token);
+      assert.deepEqual(nps.gravarResposta(db, s, { nota: 3, opcoes: [], comentario: null }, { agora: relogio.agora }), { erro: "SURVEY_ALREADY_ANSWERED" });
+    });
+
+    await test("RN17 (unidade): faixa gravada e devolvida pela nota; opções só da lista da faixa", async () => {
+      for (const [nota, faixa] of [[10, "promotor"], [9, "promotor"], [8, "neutro"], [7, "neutro"], [6, "detrator"], [0, "detrator"]]) {
+        const a = pesquisaEnviada(db, { relogio, clinicId });
+        const r = await post(a.token, { nota, opcoes: [] });
+        assert.equal(r.status, 201);
+        assert.equal(r.json.faixa, faixa);
+        assert.equal(db.prepare("SELECT faixa FROM nps_responses WHERE survey_id = ?").get(a.id).faixa, faixa);
+      }
+      const a = pesquisaEnviada(db, { relogio, clinicId });
+      assert.equal((await post(a.token, { nota: 10, opcoes: ["preco"] })).json.code, "INVALID_OPTION", "preço não é opção de 9 e 10");
+      assert.equal((await post(a.token, { nota: 3, opcoes: ["tempo_espera", "tempo_espera"] })).json.code, "INVALID_OPTION", "sem repetição");
+      assert.equal((await post(a.token, { nota: 3, opcoes: "preco" })).json.code, "INVALID_OPTION");
+      const ok = await post(a.token, { nota: 3, opcoes: ["tempo_espera", "preco"] });
+      assert.equal(ok.status, 201);
+      assert.deepEqual(JSON.parse(db.prepare("SELECT opcoes_json FROM nps_responses WHERE survey_id = ?").get(a.id).opcoes_json), ["tempo_espera", "preco"]);
+      assert.ok(typeof ok.json.pacientePrimeiroNome === "string" && ok.json.pacientePrimeiroNome.length > 0);
+      assert.ok(ok.json.clinica.length > 0);
+    });
+
+    await test("CA23 (RN16, RNF2): sem PULSO_PUBLIC_RATE_MAX, 21 respostas do mesmo IP em 15 min: 20 gravadas e a 21ª recusada pelo limitador", async () => {
+      const salvo = process.env.PULSO_PUBLIC_RATE_MAX;
+      delete process.env.PULSO_PUBLIC_RATE_MAX;
+      const outro = await criarAppNps({ relogio: criarRelogio("2026-12-17T13:00:00.000Z") });
+      try {
+        const cid = outro.db.prepare("SELECT clinic_id FROM appointments WHERE patient_id IS NOT NULL ORDER BY id LIMIT 1").get().clinic_id;
+        const ps = Array.from({ length: 21 }, () => pesquisaEnviada(outro.db, { relogio: outro.relogio, clinicId: cid }));
+        const st = [];
+        for (const p of ps) {
+          const r = await outro.http(`/api/public/nps/${p.token}/resposta`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ nota: 9, opcoes: [] }),
+          });
+          st.push(r.status);
+          if (st.length === 21) assert.equal(r.json.code, "RATE_LIMITED");
+        }
+        assert.deepEqual(st.slice(0, 20), Array(20).fill(201), "as 20 primeiras passam e são gravadas");
+        assert.equal(st[20], 429, "a 21ª é recusada pelo limitador");
+        const status = ps.map((p) => outro.db.prepare("SELECT status FROM nps_surveys WHERE id = ?").get(p.id).status);
+        assert.deepEqual(status.slice(0, 20), Array(20).fill("respondida"));
+        assert.equal(status[20], "enviada", "a pesquisa da 21ª continua não respondida");
+        // RN16 nos GET (ADR15): contador próprio de 120 por IP, sem somar com o das rotas que gravam.
+        const t = ps[0].token;
+        for (let i = 0; i < 120; i++) assert.equal((await outro.http(`/api/public/nps/${t}`)).status, 200, `GET ${i + 1}`);
+        const g = await outro.http(`/api/public/nps/${t}/google`);
+        assert.equal(g.status, 429);
+        assert.equal(g.json.code, "RATE_LIMITED");
+      } finally {
+        if (salvo === undefined) delete process.env.PULSO_PUBLIC_RATE_MAX;
+        else process.env.PULSO_PUBLIC_RATE_MAX = salvo;
+        await outro.fechar();
+      }
+    });
+    // @@G2.3
   } finally {
     await ctx.fechar();
   }

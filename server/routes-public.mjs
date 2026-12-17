@@ -460,7 +460,12 @@ function linkAindaVale(row) {
  * 20 a cada 15 min (PULSO_PUBLIC_RATE_MAX). Sem isso dava para encher a agenda de horários
  * falsos e disparar webhook e mensagem em laço. O webhook do WhatsApp não entra aqui.
  */
-const ROTAS_QUE_GRAVAM = [/^\/clinic\/[^/]+\/book\/?$/, /^\/(confirm|triage|proposal)\/[^/]+\/?$/];
+// A resposta da pesquisa de satisfação (NPS) entra na mesma lista e no mesmo contador (RN16; ADR15).
+const ROTAS_QUE_GRAVAM = [
+  /^\/clinic\/[^/]+\/book\/?$/,
+  /^\/(confirm|triage|proposal)\/[^/]+\/?$/,
+  /^\/nps\/[^/]+\/resposta\/?$/,
+];
 const JANELA_PUBLICA_MS = 15 * 60 * 1000;
 function criarLimitePublico() {
   const porIp = new Map();

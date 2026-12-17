@@ -10,7 +10,8 @@
  * não enviada) e token que o sistema não gerou respondem igual, 404 SURVEY_NOT_FOUND, sem dado.
  * A validade conta a partir do envio (D5): vale nps_surveys.expira_em, gravado no envio.
  */
-import { instante, lerConfigNps, dataNoFuso, horaNoFuso, NPS_COMENTARIO_MAX } from "./nps-comum.mjs";
+import { makeId } from "./db.mjs";
+import { instante, lerConfigNps, dataNoFuso, horaNoFuso, faixaDaNota, NPS_COMENTARIO_MAX } from "./nps-comum.mjs";
 
 /** Opções rápidas fechadas por faixa, na ordem do D7 (ADR9). */
 export const NPS_OPCOES = Object.freeze({
@@ -126,6 +127,111 @@ export function dadosDaPesquisa(db, survey, estado) {
   return corpo;
 }
 
+// ------------------------------ Resposta (API10) ------------------------------
+
+/** Nota obrigatória, inteira, de 0 a 10 (RN13). Número JSON; texto, fração e fora da faixa são recusados. */
+export function validarNota(nota) {
+  return typeof nota === "number" && Number.isInteger(nota) && nota >= 0 && nota <= 10;
+}
+
+/** Opções da faixa da nota (ADR9): 9 e 10 = promotor; 0 a 8 = melhorar. */
+export function opcoesDaNota(nota) {
+  return nota >= 9 ? NPS_OPCOES.promotor : NPS_OPCOES.melhorar;
+}
+
+/** Lista de códigos da faixa, sem repetição, vazia permitida (ADR9). Devolve a lista ou null. */
+export function validarOpcoes(nota, opcoes) {
+  if (opcoes === undefined || opcoes === null) return [];
+  if (!Array.isArray(opcoes)) return null;
+  const validas = new Set(opcoesDaNota(nota).map((o) => o.codigo));
+  const vistas = new Set();
+  for (const c of opcoes) {
+    if (typeof c !== "string" || !validas.has(c) || vistas.has(c)) return null;
+    vistas.add(c);
+  }
+  return [...vistas];
+}
+
+/**
+ * Comentário (RN14, RN15): opcional; mais de 1.000 caracteres é recusado (conta caracteres, não
+ * unidades UTF-16, como o length do SQLite). A marcação HTML é removida antes de gravar e os
+ * caracteres de controle saem: o que fica é texto, e nenhuma tela que o mostre interpreta tag.
+ * Devolve { valor } (string ou null) ou { erro }.
+ */
+export function tratarComentario(bruto) {
+  if (bruto === undefined || bruto === null) return { valor: null };
+  if (typeof bruto !== "string") return { erro: "INVALID_COMMENT" };
+  if (Array.from(bruto).length > NPS_COMENTARIO_MAX) return { erro: "COMMENT_TOO_LONG" };
+  const valor = bruto
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "")
+    .replace(/<\/?[A-Za-z!?][^<>]*>/g, " ")
+    .replace(/[<>]/g, (c) => (c === "<" ? "‹" : "›"))
+    .replace(/[ \t]{2,}/g, " ")
+    .trim();
+  return { valor: valor || null };
+}
+
+/** Item da fila de detratores (RN20). Preenchido no grupo G2.3; antes dele, nada é criado. */
+export function criarItemDetrator() {
+  return null;
+}
+
+/**
+ * Grava a resposta única (RN11): na mesma transação, UPDATE ... WHERE status = 'enviada' e no
+ * prazo, a resposta e, para 0 a 6, o item da fila com os eventos (RN20; ADR14). Nada vai para o
+ * prontuário (RN36): só nps_surveys, nps_responses, nps_detractors e nps_detractor_events.
+ * Devolve { ok: true, resposta } ou { erro: código }.
+ */
+export function gravarResposta(db, survey, { nota, opcoes, comentario }, { agora } = {}) {
+  const quando = instante(agora).toISOString();
+  const faixa = faixaDaNota(nota);
+  db.exec("BEGIN IMMEDIATE");
+  try {
+    const upd = db
+      .prepare(
+        `UPDATE nps_surveys SET status = 'respondida'
+          WHERE id = ? AND status = 'enviada' AND julianday(expira_em) > julianday(?)`,
+      )
+      .run(survey.id, quando);
+    if (Number(upd.changes) !== 1) {
+      db.exec("ROLLBACK");
+      const atual = db.prepare("SELECT status, expira_em, enviada_em FROM nps_surveys WHERE id = ?").get(survey.id);
+      const estado = estadoDaPesquisa(atual, quando);
+      return { erro: estado === "respondida" ? "SURVEY_ALREADY_ANSWERED" : estado === "encerrada" ? "SURVEY_EXPIRED" : "SURVEY_NOT_FOUND" };
+    }
+    const resposta = {
+      id: makeId("npsr"),
+      clinic_id: survey.clinic_id,
+      survey_id: survey.id,
+      patient_id: survey.patient_id,
+      professional_id: survey.prof_id ?? survey.professional_id ?? null,
+      service_id: survey.serv_id ?? survey.service_id ?? null,
+      nota,
+      faixa,
+      opcoes_json: JSON.stringify(opcoes),
+      comentario,
+      respondida_em: quando,
+    };
+    db.prepare(
+      `INSERT INTO nps_responses (id, clinic_id, survey_id, patient_id, professional_id, service_id, nota, faixa, opcoes_json, comentario, respondida_em)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    ).run(
+      resposta.id, resposta.clinic_id, resposta.survey_id, resposta.patient_id, resposta.professional_id,
+      resposta.service_id, nota, faixa, resposta.opcoes_json, comentario, quando,
+    );
+    const item = faixa === "detrator" ? criarItemDetrator(db, survey, resposta, quando) : null;
+    db.exec("COMMIT");
+    return { ok: true, resposta, item };
+  } catch (err) {
+    try {
+      db.exec("ROLLBACK");
+    } catch {
+      /* transação já encerrada */
+    }
+    throw err;
+  }
+}
+
 /**
  * Limitador próprio dos dois GET públicos da pesquisa (ADR15): contador por IP separado do das
  * rotas que gravam, 120 a cada 15 min (PULSO_PUBLIC_NPS_GET_MAX), 429 RATE_LIMITED.
@@ -166,6 +272,37 @@ export function registrarRotasNpsPublicas(router, db, { agora = () => new Date()
     if (estado === "invalida") return enviarErro(res, "SURVEY_NOT_FOUND");
     if (estado === "encerrada") return enviarErro(res, "SURVEY_EXPIRED", { estado: "encerrada", clinica: survey.clinica_nome || "" });
     return res.json(dadosDaPesquisa(db, survey, estado));
+  });
+
+  // API10: resposta única (RN11, RN13 a RN17, RN20, RN36). Passa antes pelo limitador das rotas
+  // que gravam (ROTAS_QUE_GRAVAM em routes-public.mjs; RN16).
+  router.post("/nps/:token/resposta", (req, res, next) => {
+    res.set("Cache-Control", "no-store");
+    try {
+      const survey = pesquisaPorToken(db, req.params.token);
+      const estado = estadoDaPesquisa(survey, agora);
+      if (estado === "invalida") return enviarErro(res, "SURVEY_NOT_FOUND");
+      if (estado === "respondida") return enviarErro(res, "SURVEY_ALREADY_ANSWERED");
+      if (estado === "encerrada") return enviarErro(res, "SURVEY_EXPIRED");
+      const corpo = req.body && typeof req.body === "object" ? req.body : {};
+      if (!validarNota(corpo.nota)) return enviarErro(res, "INVALID_SCORE");
+      const opcoes = validarOpcoes(corpo.nota, corpo.opcoes);
+      if (!opcoes) return enviarErro(res, "INVALID_OPTION");
+      const comentario = tratarComentario(corpo.comentario);
+      if (comentario.erro) return enviarErro(res, comentario.erro);
+      const r = gravarResposta(db, survey, { nota: corpo.nota, opcoes, comentario: comentario.valor }, { agora });
+      if (r.erro) return enviarErro(res, r.erro);
+      const config = lerConfigNps(db, survey.clinic_id);
+      return res.status(201).json({
+        ok: true,
+        faixa: r.resposta.faixa,
+        pacientePrimeiroNome: primeiroNome(survey.paciente_nome),
+        clinica: survey.clinica_nome || "",
+        googleDisponivel: googleDisponivel(config, r.resposta.nota),
+      });
+    } catch (err) {
+      return next(err);
+    }
   });
 
   return router;
