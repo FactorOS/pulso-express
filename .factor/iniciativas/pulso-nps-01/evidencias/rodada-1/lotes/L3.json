@@ -171,6 +171,32 @@
    "criterio_ambiguo": false,
    "duvida_criterio": null,
    "defeito": null
+  },
+  {
+   "caso": "CT37",
+   "caso_teste_id": "69c44b1c-c07d-4ff6-aa38-1e09ad468e8a",
+   "resultado": "aprovado",
+   "observado": "Teste CA37 [OK]. Gráfico com 6 colunas Jul a Dez: 50, 50, 50, 50, — (novembro, sem barra), 50; barra de dezembro #1f56ff, demais #c9d6ff.",
+   "executado_em": "2026-12-17T09:31:07Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT37.txt",
+     "descricao": "Comando, trecho literal da saída da Fase 4 e leitura da tela"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT37.png",
+     "descricao": "Gráfico NPS mês a mês de julho a dezembro de 2026"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
   }
  ]
 }

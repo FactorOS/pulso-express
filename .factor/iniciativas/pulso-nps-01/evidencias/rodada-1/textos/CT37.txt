@@ -1,0 +1,22 @@
+$ npm run build && npm test  (saida completa em saidas/pulso-express-1.txt; commit 9761d5e2a3ca774b9ce18424867704484ce5d775)
+  [OK] CA37 (NPS): série mês a mês de julho a dezembro de 2026, com NPS 50 nos meses com resposta e novembro — (nunca 0) (601ms)
+
+Leitura da tela (Chromium 1280 px, app da entrega com o preparo de _parte-4-cenarios.mjs):
+{
+ "colunas": [
+  "50",
+  "50",
+  "50",
+  "50",
+  "—",
+  "50"
+ ],
+ "barras": [
+  "105px rgb(201, 214, 255)",
+  "105px rgb(201, 214, 255)",
+  "105px rgb(201, 214, 255)",
+  "105px rgb(201, 214, 255)",
+  "sem barra",
+  "105px rgb(31, 86, 255)"
+ ]
+}
