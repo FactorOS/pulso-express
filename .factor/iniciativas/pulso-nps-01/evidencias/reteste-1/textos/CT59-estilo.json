@@ -1,0 +1,96 @@
+{
+ "bloco": {
+  "texto": "Pesquisa de satisfação (NPS)\nPergunta de 0 a 10 pelo WhatsApp depois que a consulta é marcada como realizada.\nAtiva\nEnvi",
+  "fontSize": "14px",
+  "fontWeight": "400",
+  "color": "rgb(13, 20, 36)",
+  "backgroundColor": "rgb(255, 255, 255)",
+  "border": "1px solid rgba(13, 20, 36, 0.07)",
+  "borderRadius": "24px",
+  "x": 280,
+  "x2": 1242,
+  "w": 962,
+  "h": 925
+ },
+ "titulo": null,
+ "selo": {
+  "texto": "Ativa",
+  "fontSize": "14px",
+  "fontWeight": "400",
+  "color": "rgb(13, 20, 36)",
+  "backgroundColor": "rgba(0, 0, 0, 0)",
+  "border": "0px none rgb(13, 20, 36)",
+  "borderRadius": "0px",
+  "x": 1139,
+  "x2": 1187,
+  "w": 49,
+  "h": 24
+ },
+ "interruptor": {
+  "texto": "Enviar pesquisa depois da consulta",
+  "fontSize": "14px",
+  "fontWeight": "400",
+  "color": "rgb(13, 20, 36)",
+  "backgroundColor": "rgba(0, 0, 0, 0)",
+  "border": "0px none rgb(13, 20, 36)",
+  "borderRadius": "0px",
+  "x": 687,
+  "x2": 731,
+  "w": 44,
+  "h": 26
+ },
+ "opcoesTempo": [
+  "30 min",
+  "2 horas",
+  "24 horas"
+ ],
+ "consentimento": {
+  "checked": true,
+  "disabled": true
+ },
+ "radioSelecionado": {
+  "texto": "Toda a equipe\nRecepção e todos os profissionais veem todos os comentários.",
+  "fontSize": "14px",
+  "fontWeight": "600",
+  "color": "rgb(13, 20, 36)",
+  "backgroundColor": "rgb(243, 246, 255)",
+  "border": "1px solid rgb(31, 86, 255)",
+  "borderRadius": "14px",
+  "x": 301,
+  "x2": 731,
+  "w": 430,
+  "h": 62
+ },
+ "variaveis": [
+  "{paciente}",
+  "{profissional}",
+  "{clinica}",
+  "{link}"
+ ],
+ "botaoTeste": {
+  "texto": "Enviar teste para meu WhatsApp",
+  "fontSize": "14px",
+  "fontWeight": "700",
+  "color": "rgb(21, 128, 61)",
+  "backgroundColor": "rgb(255, 255, 255)",
+  "border": "1px solid rgb(21, 128, 61)",
+  "borderRadius": "999px",
+  "x": 854,
+  "x2": 1132,
+  "w": 278,
+  "h": 40
+ },
+ "botaoSalvar": {
+  "texto": "Salvar",
+  "fontSize": "14px",
+  "fontWeight": "700",
+  "color": "rgb(255, 255, 255)",
+  "backgroundColor": "rgb(31, 86, 255)",
+  "border": "1px solid rgb(31, 86, 255)",
+  "borderRadius": "999px",
+  "x": 1142,
+  "x2": 1221,
+  "w": 79,
+  "h": 40
+ }
+}

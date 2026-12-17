@@ -1,0 +1,60 @@
+$ npm run build && npm test   (saída da Fase 4 no commit 7f1eff0985ce7cf8613b0794998c722977d5ffb3: saidas/pulso-express-1.txt)
+Resumo da suíte: 207 [OK] e 8 [FAIL] (as 8 [FAIL] são DATASUS/SUS, por falta de sus.sqlite)
+
+Trecho literal:
+  [OK] DF13 (CT59, CA59): a explicação do consentimento termina em 'ficam de fora e aparecem no relatório.' (435ms)
+  [OK] CA59: a gestão muda os seis campos na tela, salva e, ao recarregar, vê os valores; consulta realizada às 10:00 agenda a pesquisa para 10:30 (5922ms)
+
+Leitura no Chromium (1280 px) e por API, literal:
+{
+ "padrao": {
+  "ativo": true,
+  "tempo": "2 horas",
+  "intervalo": "90",
+  "validade": "7",
+  "google": false,
+  "googleLink": "",
+  "quemVe": "Gestão e profissional avaliadoCada profissional vê só o que falaram dele.",
+  "texto": "Olá {paciente}! Obrigado por vir hoje à consulta com {profissional}. Pode responder em 20 segundos? De 0 a 10, quanto você nos recomendaria? 👉 {link}",
+  "contador": [
+   "{link} é obrigatório.",
+   "149 de 600 caracteres"
+  ],
+  "previa": "Olá Mariana! Obrigado por vir hoje à consulta com a Dra. Helena. Pode responder em 20 segundos? De 0 a 10, quanto você nos recomendaria? 👉 127.0.0.1:35953/n/8F2K13:42",
+  "consent": [
+   true,
+   true
+  ],
+  "consentTxt": "Só para pacientes com consentimento de comunicação Exigido pela LGPDSempre ligado: a lei só permite mensagens a quem autorizou contato. Pacientes sem consentimento ficam de fora e aparecem no relatório.",
+  "selo": "Ativa"
+ },
+ "aviso": "Configuração salva.",
+ "salvo": {
+  "ativo": true,
+  "tempo": "30 min",
+  "intervalo": "60",
+  "validade": "14",
+  "google": true,
+  "googleLink": "https://g.page/r/CbVilarClinica/review",
+  "quemVe": "Toda a equipeRecepção e todos os profissionais veem todos os comentários.",
+  "texto": "Olá {paciente}! Obrigado por vir hoje à consulta com {profissional}. Pode responder em 20 segundos? De 0 a 10, quanto você nos recomendaria? 👉 {link}",
+  "contador": [
+   "{link} é obrigatório.",
+   "149 de 600 caracteres"
+  ],
+  "previa": "Olá Mariana! Obrigado por vir hoje à consulta com a Dra. Helena. Pode responder em 20 segundos? De 0 a 10, quanto você nos recomendaria? 👉 127.0.0.1:35953/n/8F2K13:42",
+  "consent": [
+   true,
+   true
+  ],
+  "consentTxt": "Só para pacientes com consentimento de comunicação Exigido pela LGPDSempre ligado: a lei só permite mensagens a quem autorizou contato. Pacientes sem consentimento ficam de fora e aparecem no relatório.",
+  "selo": "Ativa"
+ },
+ "relogioDaAplicacao": "2026-12-17T13:00:00.000Z",
+ "postStatus": 200,
+ "pesquisa": {
+  "status": "agendada",
+  "agendada_para": "2026-12-17T13:30:00.000Z"
+ },
+ "textoSecao": "Pesquisa de satisfação (NPS) Pergunta de 0 a 10 pelo WhatsApp depois que a consulta é marcada como realizada. Ativa Enviar pesquisa depois da consulta Dispara quando a recepção ou o profissional marca “Realizada”. Enviar pesquisa depois da consulta Enviar após Contado a partir da consulta realizada. 30 min 2 horas 24 horas Não enviar de novo para o mesmo paciente por Evita cansar quem vem toda semana. dias Link expira em Depois disso a página mostra “pesquisa encerrada”. dias Só para pacientes com consentimento de comunicação Exigido pela LGPD Sempre ligado: a lei só permite mensagens a quem autorizou contato. Pacientes sem consentimento ficam de fora e aparecem no relatório. Pedir avaliação no Google para notas 9 e 10 Mostra o botão “Avaliar no Google” na página de agradecimento. Pedir avaliação no Google para notas 9 e 10 Link da página da clínica no Google Quem vê os comentários Gestão e profissional avaliado Cada profissional vê só o que falaram dele. Toda a equipe Recepção e todos os profissionais veem todos os comentários. Texto da mensagem no WhatsApp Inserir variável: {paciente} {profissional} {clinica} {link} {link} é obrigatório. 149 de 600 caracteres Prévia Dra. Helena Vilar · Clínica Médica conta comercial HOJE Olá Mariana! Obrigado por vir hoje à consulta com a Dra. Helena. Pode responder em 20 segundos? De 0 a 10, quanto você nos recomendaria? 👉 127.0.0.1:35953/n/8F2K 13:42 Exemplo com Mariana A., consulta de hoje às 11:40 com a Dra. Helena. Última alteração: hoje, 10:00, por Dra. Helena Vilar. Cadastre seu telefone no seu perfil Enviar teste para meu WhatsApp Salvar"
+}

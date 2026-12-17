@@ -1,0 +1,64 @@
+$ npm run build && npm test   (saída da Fase 4 no commit 7f1eff0985ce7cf8613b0794998c722977d5ffb3: saidas/pulso-express-1.txt)
+Resumo da suíte: 207 [OK] e 8 [FAIL] (as 8 [FAIL] são DATASUS/SUS, por falta de sus.sqlite)
+
+Trecho literal:
+  [OK] DF7 (CT43, CA43): Ver na Recuperação abre a Recuperação já na aba Detratores (NPS) (3402ms)
+  [OK] CA43 (NPS, R20; RN27, RN22): o card Satisfação do mês mostra NPS 60, +30, barra 70/20/10, 3 detratores com o subtítulo Nota 0–6 aguardando contato e os dois atalhos [PRD₀ R11] (87ms)
+
+Leitura no Chromium (1280 px) e por API, literal:
+{
+ "resumo": {
+  "mes": {
+   "nps": 60,
+   "variacao": 30,
+   "respostas": 10,
+   "classificacao": "qualidade",
+   "distribuicao": {
+    "promotores": 7,
+    "neutros": 2,
+    "detratores": 1
+   }
+  },
+  "detratores": {
+   "novos": 3
+  }
+ },
+ "painelDezembro": {
+  "nps": {
+   "valor": 60,
+   "variacao": 30,
+   "respostas": 10,
+   "poucasRespostas": false,
+   "classificacao": "qualidade"
+  },
+  "chaves": [
+   "vazio",
+   "npsAtivo",
+   "periodo",
+   "nps",
+   "distribuicao",
+   "taxa",
+   "serie6Meses",
+   "porProfissional",
+   "comentarios"
+  ]
+ },
+ "card": "Satisfação do mês 10 respostas 60 +30 vs. mês anterior NPS · zona de qualidade 70% promotores 20% neutros 10% detratores 3 3 detratores aguardando contato Nota 0–6 aguardando contato Abrir painel NPS Ver na Recuperação",
+ "chips": [
+  "Todas 12",
+  "Sinal Pix 6",
+  "Recepção 4",
+  "Orçamentos 2",
+  "Retornos 0",
+  "Detratores 3"
+ ],
+ "verRec": {
+  "url": "/admin/radar?aba=detratores",
+  "aba": "Detratores (NPS)",
+  "lista": "3 de 10 Renata Guimarães Protocolo Metabólico & Nutrologia · Dr. Rafael Nogueira · 20/10/2026 às 09:00 Atrasado Novo Sem comentário. Respondeu há 57 dias WhatsApp Marcar como contatado Resolvido"
+ },
+ "abrir": {
+  "url": "/admin/nps",
+  "titulo": "Satisfação (NPS)"
+ }
+}

@@ -1,0 +1,101 @@
+{
+ "indicadores": [
+  {
+   "txt": "Faltas a evitar R$ 3.290,00 45%",
+   "x": 301,
+   "y": 320,
+   "w": 121,
+   "h": 128,
+   "bg": "rgb(243, 245, 249)"
+  },
+  {
+   "txt": "Orçamentos parados R$ 4.000,00 55%",
+   "x": 430,
+   "y": 320,
+   "w": 121,
+   "h": 128,
+   "bg": "rgb(243, 245, 249)"
+  },
+  {
+   "txt": "Retornos atrasados R$ 0,00 0%",
+   "x": 560,
+   "y": 320,
+   "w": 121,
+   "h": 128,
+   "bg": "rgb(243, 245, 249)"
+  },
+  {
+   "txt": "Detratores sem contato 1 de 1 pacientes",
+   "x": 689,
+   "y": 320,
+   "w": 121,
+   "h": 128,
+   "bg": "rgb(255, 243, 234)"
+  }
+ ],
+ "abaAtiva": {
+  "seletor": "button.nps-det-tab",
+  "texto": "Detratores (NPS)\n1",
+  "fontFamily": "\"Manrope Variable\", Manrope, system-ui, -apple-system, sans-serif",
+  "fontWeight": "650",
+  "fontSize": "13px",
+  "color": "rgb(13, 20, 36)",
+  "backgroundColor": "rgb(255, 255, 255)",
+  "border": "0px none rgb(13, 20, 36)",
+  "borderRadius": "999px",
+  "padding": "0px 14px",
+  "x": 832,
+  "y": 495,
+  "w": 161,
+  "h": 34
+ },
+ "item": {
+  "seletor": ".nps-det-item",
+  "texto": "4\nde 10\nMaria Souza\nRetorno · Dr. Paulo · 16/12/2026 às 14:00\nNovo\n\n“Demorou muito”\n\nRespondeu há 3 horas\nWhatsApp\nMarcar como contatado\nResolvido",
+  "fontFamily": "\"Manrope Variable\", Manrope, system-ui, -apple-system, sans-serif",
+  "fontWeight": "400",
+  "fontSize": "14px",
+  "color": "rgb(13, 20, 36)",
+  "backgroundColor": "rgb(255, 255, 255)",
+  "border": "2px solid rgb(31, 86, 255)",
+  "borderRadius": "22px",
+  "padding": "16px 18px",
+  "x": 280,
+  "y": 555,
+  "w": 574,
+  "h": 180
+ },
+ "nota": {
+  "seletor": ".nps-det-score",
+  "texto": "4\nde 10",
+  "fontFamily": "\"Manrope Variable\", Manrope, system-ui, -apple-system, sans-serif",
+  "fontWeight": "400",
+  "fontSize": "14px",
+  "color": "rgb(181, 71, 12)",
+  "backgroundColor": "rgb(255, 243, 234)",
+  "border": "1px solid rgb(243, 180, 138)",
+  "borderRadius": "14px",
+  "padding": "0px",
+  "x": 300,
+  "y": 573,
+  "w": 52,
+  "h": 52
+ },
+ "indicador": {
+  "seletor": ".nps-det-indicador",
+  "texto": "Detratores sem contato\n1 de 1 pacientes",
+  "fontFamily": "\"Manrope Variable\", Manrope, system-ui, -apple-system, sans-serif",
+  "fontWeight": "400",
+  "fontSize": "14px",
+  "color": "rgb(13, 20, 36)",
+  "backgroundColor": "rgb(255, 243, 234)",
+  "border": "0px none rgb(13, 20, 36)",
+  "borderRadius": "12px",
+  "padding": "9px 11px",
+  "x": 689,
+  "y": 320,
+  "w": 121,
+  "h": 128
+ },
+ "painelContato": null
+}

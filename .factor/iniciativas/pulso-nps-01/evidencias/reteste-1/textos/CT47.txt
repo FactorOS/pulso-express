@@ -1,0 +1,53 @@
+$ npm run build && npm test   (saída da Fase 4 no commit 7f1eff0985ce7cf8613b0794998c722977d5ffb3: saidas/pulso-express-1.txt)
+Resumo da suíte: 207 [OK] e 8 [FAIL] (as 8 [FAIL] são DATASUS/SUS, por falta de sus.sqlite)
+
+Trecho literal:
+  [OK] DF8 (CT47, T5-S01): os quatro indicadores do card Dinheiro em risco ficam lado a lado, numa linha, Detratores sem contato por último (694ms)
+  [OK] CA47 (aceite, RN33): a aba fica ao lado das outras e o item mostra nota, paciente, consulta, comentário, há quanto tempo e Novo [PRD₀ R15] (2785ms)
+
+Leitura no Chromium (1280 px) e por API, literal:
+{
+ "abas": [
+  "Anti-No-Show 24h",
+  "Orçamentos Parados",
+  "Retornos Vencidos",
+  "Detratores (NPS)",
+  "Histórico"
+ ],
+ "indicadores": [
+  {
+   "txt": "Faltas a evitar R$ 3.290,00 45%",
+   "x": 301,
+   "y": 320,
+   "w": 121,
+   "h": 128,
+   "bg": "rgb(243, 245, 249)"
+  },
+  {
+   "txt": "Orçamentos parados R$ 4.000,00 55%",
+   "x": 430,
+   "y": 320,
+   "w": 121,
+   "h": 128,
+   "bg": "rgb(243, 245, 249)"
+  },
+  {
+   "txt": "Retornos atrasados R$ 0,00 0%",
+   "x": 560,
+   "y": 320,
+   "w": 121,
+   "h": 128,
+   "bg": "rgb(243, 245, 249)"
+  },
+  {
+   "txt": "Detratores sem contato 1 de 1 pacientes",
+   "x": 689,
+   "y": 320,
+   "w": 121,
+   "h": 128,
+   "bg": "rgb(255, 243, 234)"
+  }
+ ],
+ "item": "4 de 10 Maria Souza Retorno · Dr. Paulo · 16/12/2026 às 14:00 Novo “Demorou muito” Respondeu há 3 horas WhatsApp Marcar como contatado Resolvido",
+ "painel": "Pulso HM Dra. Helena Vilar · Clínica Médica Clínica Médica, Check-up & Longevidade Dra. Helena Vilar · Clínica Médica Instituto OdontoPrime Buscar ⌘K Gestão Consultório Entrou como Dra. Helena Vilar OPERAÇÃO Raio-X do Dia Atendimentos Agenda Blindada Conversas PACIENTES Pacientes CRM Kanban Recuperação 12 Satisfação (NPS) CAIXA & SUS Financeiro & Pix Serviços Contratos Relatórios Radar SUS BPA automático CRESCIMENTO Estúdio do Site Agência & API Pedágio SISTEMA Meu perfil IA da clínica Configurações"
+}

@@ -1,0 +1,165 @@
+{
+ "lote": "L1",
+ "volta": 0,
+ "casos": [
+  {
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null,
+   "caso": "CT39",
+   "caso_teste_id": "0e0a043c-0232-43d6-986e-26e9e610453b",
+   "resultado": "aprovado",
+   "executado_em": "2026-12-17T18:08:30Z",
+   "observado": "Testes [OK] na suíte: DF6 (CT39, CA39) e os dois CA39 (NPS). No Chromium a 1280 px, painel Satisfação (NPS) da clínica de teste (assistente de configuração inicial concluído por POST /api/admin/primeiro-acesso/concluir, 200), período 30 dias: pílulas Todos 10, Detratores 1, Com comentário 4; Todos lista 10 respostas, Detratores só a de nota 3, Com comentário as 4 com comentário. A linha da nota 3 mostra 3, “Esperei muito”, Maria S. · Consulta · 10/12/2026, 12:00 e o selo Detrator: a data aparece com o ano (DF6 não se repete).",
+   "evidencias": [
+    {
+     "tipo": "print",
+     "caminho": "prints/CT39-todos.png",
+     "descricao": "Comentários recentes, filtro Todos (10)"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT39-detratores.png",
+     "descricao": "Filtro Detratores: só a nota 3 com 10/12/2026, 12:00"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT39-com-comentario.png",
+     "descricao": "Filtro Com comentário (4)"
+    },
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT39.txt",
+     "descricao": "Comando, trecho da suíte e listas lidas"
+    }
+   ]
+  },
+  {
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null,
+   "caso": "CT43",
+   "caso_teste_id": "a81cb72c-ae0b-4e08-aa2e-ab22f2f3c56b",
+   "resultado": "aprovado",
+   "executado_em": "2026-12-17T18:06:20Z",
+   "observado": "Testes [OK]: DF7 (CT43, CA43) e CA43 (NPS, R20). No Raio-X do Dia a 1280 px, o card Satisfação do mês mostra 10 respostas, 60, +30 vs. mês anterior, NPS · zona de qualidade, barra 70% promotores, 20% neutros, 10% detratores e o bloco 3 detratores aguardando contato com o subtítulo 'Nota 0–6 aguardando contato'; a API do painel com periodo=mes&mes=2026-12 dá NPS 60 e variação 30, igual ao card. Chips: Todas 12, Sinal Pix 6, Recepção 4, Orçamentos 2, Retornos 0 e Detratores 3. Ver na Recuperação abre /admin/radar?aba=detratores com a aba Detratores (NPS) selecionada (DF7 não se repete); Abrir painel NPS abre /admin/nps (Satisfação (NPS)). Conferência visual de T4-S01 a T4-S03 por getComputedStyle e getBoundingClientRect em textos/CT43-estilo.json: card, botão e link no visual atual do Pulso, sem selo NOVO nem contorno tracejado; nenhuma diferença notável sem medir em relação ao Material 04.",
+   "evidencias": [
+    {
+     "tipo": "print",
+     "caminho": "prints/CT43.png",
+     "descricao": "Raio-X do Dia, topo"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT43-card.png",
+     "descricao": "Card Satisfação do mês e chip Detratores 3"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT43-ver-recuperacao.png",
+     "descricao": "Ver na Recuperação abre a aba Detratores (NPS)"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT43-abrir-painel.png",
+     "descricao": "Abrir painel NPS abre /admin/nps"
+    },
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT43-estilo.json",
+     "descricao": "Estilos computados"
+    },
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT43.txt",
+     "descricao": "Comando, trecho da suíte e leituras"
+    }
+   ]
+  },
+  {
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null,
+   "caso": "CT47",
+   "caso_teste_id": "17d7770b-0f0f-4531-86fb-dfdec3b7f9a4",
+   "resultado": "aprovado",
+   "executado_em": "2026-12-17T18:06:40Z",
+   "observado": "Testes [OK]: DF8 (CT47, T5-S01) e CA47 (aceite, RN33). Na Recuperação a 1280 px, abas na ordem Anti-No-Show 24h, Orçamentos Parados, Retornos Vencidos, Detratores (NPS), Histórico. O item mostra 4 de 10, Maria Souza, Retorno · Dr. Paulo · 16/12/2026 às 14:00, Novo, “Demorou muito”, Respondeu há 3 horas, WhatsApp, Marcar como contatado, Resolvido. No card Dinheiro em risco agora os quatro indicadores ficam lado a lado numa linha (y 320; x 301, 430, 560, 689), Detratores sem contato por último com fundo rgb(255, 243, 234) e 1 de 1 pacientes (DF8 não se repete). Ressalva de tolerância: o bloco de detratores mede 121 x 128 px em x 689 (Material: 137 x 74 em x 717); a largura e a posição ficam dentro de 30 px e a altura acompanha a dos três indicadores existentes, no visual atual do Pulso (textos/CT47-estilo.json).",
+   "evidencias": [
+    {
+     "tipo": "print",
+     "caminho": "prints/CT47-dinheiro-em-risco.png",
+     "descricao": "Card Dinheiro em risco agora com os quatro indicadores lado a lado"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT47.png",
+     "descricao": "Aba Detratores (NPS) com o item de Maria Souza"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT47-contato.png",
+     "descricao": "Item depois do clique"
+    },
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT47-estilo.json",
+     "descricao": "Caixas e estilos computados"
+    },
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT47.txt",
+     "descricao": "Comando, trecho da suíte e leituras"
+    }
+   ]
+  },
+  {
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null,
+   "caso": "CT59",
+   "caso_teste_id": "01a9c83b-4b61-4499-ac9a-ecdd778be6b1",
+   "resultado": "aprovado",
+   "executado_em": "2026-12-17T18:07:15Z",
+   "observado": "Testes [OK] na branch integrada: DF13 (CT59, CA59) e CA59. Na tela, valores padrão: ligado, 2 horas, 90, 7, Google desligado, Gestão e profissional avaliado. Depois de mudar para ligado, 30 min, 60 dias, 14 dias, Google ligado com https://g.page/r/CbVilarClinica/review e Toda a equipe, salvar ('Configuração salva.') e recarregar, os seis campos mostram os valores salvos. Com o relógio da aplicação fixado em 2026-12-17T13:00:00Z (10:00 em São Paulo), POST /status completed respondeu 200 e a pesquisa ficou agendada com agendada_para 2026-12-17T13:30:00.000Z (10:30). A explicação do consentimento termina em 'Pacientes sem consentimento ficam de fora e aparecem no relatório.' (DF13 não se repete). Estilos (textos/CT59-estilo.json): bloco x 280 a 1242 (Especificação 272 a 1263, dentro de 30 px), interruptor 44 x 26, opções 30 min, 2 horas, 24 horas, consentimento marcado e desabilitado, rádio selecionado fundo rgb(243, 246, 255), Enviar teste para meu WhatsApp com borda rgb(21, 128, 61), Salvar rgb(31, 86, 255); variáveis {paciente}, {profissional}, {clinica}, {link} ({clinica} aceito pelo PM no DF12). Sem selo NOVO.",
+   "evidencias": [
+    {
+     "tipo": "print",
+     "caminho": "prints/CT59-padrao.png",
+     "descricao": "Seção NPS com os valores padrão"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT59-salvo.png",
+     "descricao": "Seis campos depois de salvar e recarregar"
+    },
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT59-estilo.json",
+     "descricao": "Estilos computados"
+    },
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT59.txt",
+     "descricao": "Comando, trecho da suíte, valores lidos e a pesquisa agendada"
+    }
+   ]
+  }
+ ]
+}
