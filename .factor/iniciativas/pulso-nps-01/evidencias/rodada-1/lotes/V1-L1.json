@@ -436,6 +436,51 @@
    "criterio_ambiguo": false,
    "duvida_criterio": null,
    "defeito": null
+  },
+  {
+   "caso": "CT59",
+   "caso_teste_id": "01a9c83b-4b61-4499-ac9a-ecdd778be6b1",
+   "resultado": "reprovado",
+   "observado": "Na tela, com o relógio da aplicação em 10:00 (2026-12-17T13:00Z): padrão 2 horas, 90, 7, Google desligado, Gestão e profissional avaliado; a gestão mudou os seis campos (ligado, 30 min, 60 dias, 14 dias, Google ligado com https://g.page/r/CbVilarClinica/review, Toda a equipe), salvou ('Configuração salva.') e, ao recarregar, viu os seis valores. Rodapé: 'Última alteração: hoje, 10:00, por Dra. Helena Vilar.' A consulta marcada como realizada às 10:00 (POST status completed -> 200, concluida_em 13:00Z) gerou nps_surveys agendada para 2026-12-17T13:30:00.000Z = 10:30 em São Paulo. Conferência visual com o Material 06: estrutura do bloco igual (cabeçalho com ícone, título, subtítulo e selo Ativa; coluna esquerda com os campos na mesma ordem; coluna direita com texto, variáveis, prévia do WhatsApp; rodapé com Enviar teste e Salvar), sem selo NOVO nem contorno vermelho; Salvar rgb(21,71,231) raio 999px, Enviar teste contorno verde rgb(21,128,61); blocos existentes em coluna (T6-S01-L1, fora da conferência). Diferenças de conteúdo em relação ao Material: a entrega tem a variável {clinica} entre {profissional} e {link} (o Material mostra só {paciente}, {profissional}, {link}); o texto do consentimento termina em 'ficam de fora.' (o Material: 'ficam de fora e aparecem no relatório.'); o emoji 👉 antes de {link} não aparece na captura (o texto da prévia vem com espaço no lugar). Nomes na prévia (Dra. Helena Vilar · Clínica Médica) são da clínica demo. Cor computada do Salvar rgb(21, 71, 231) contra #1f56ff (31, 86, 255) da Especificação T6-S05: diferença de 10, 15 e 24 nos canais, acima de 8.",
+   "executado_em": "2026-12-17T15:16:58Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "print",
+     "caminho": "prints/CT59-padrao-2.png",
+     "descricao": "Seção NPS com os valores padrão, antes da mudança"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT59-salvo-2.png",
+     "descricao": "Seção NPS recarregada com os seis valores salvos"
+    },
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT59-estilo-2.json",
+     "descricao": "getComputedStyle e caixas da seção NPS"
+    },
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT59-2.txt",
+     "descricao": "Saída do CA59, passos na tela, relógio 10:00 e agendamento às 10:30"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/material-T6.png",
+     "descricao": "Material 06-configuracoes-nps.png"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": [
+    "DF12",
+    "DF13",
+    "DF14"
+   ]
   }
  ]
 }

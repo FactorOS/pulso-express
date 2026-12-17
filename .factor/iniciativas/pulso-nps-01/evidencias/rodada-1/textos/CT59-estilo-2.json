@@ -1,0 +1,269 @@
+{
+ "bloco": [
+  280,
+  24,
+  962,
+  908
+ ],
+ "x2": 1242,
+ "btns": [
+  {
+   "t": "{paciente}",
+   "box": [
+    848,
+    164,
+    79,
+    28
+   ],
+   "bg": "rgb(238, 242, 255)",
+   "color": "rgb(31, 63, 184)",
+   "border": "1px solid rgb(201, 214, 255)",
+   "radius": "8px",
+   "fs": "12px",
+   "fw": "700"
+  },
+  {
+   "t": "{profissional}",
+   "box": [
+    934,
+    164,
+    98,
+    28
+   ],
+   "bg": "rgb(238, 242, 255)",
+   "color": "rgb(31, 63, 184)",
+   "border": "1px solid rgb(201, 214, 255)",
+   "radius": "8px",
+   "fs": "12px",
+   "fw": "700"
+  },
+  {
+   "t": "{clinica}",
+   "box": [
+    1038,
+    164,
+    66,
+    28
+   ],
+   "bg": "rgb(238, 242, 255)",
+   "color": "rgb(31, 63, 184)",
+   "border": "1px solid rgb(201, 214, 255)",
+   "radius": "8px",
+   "fs": "12px",
+   "fw": "700"
+  },
+  {
+   "t": "{link}",
+   "box": [
+    1110,
+    164,
+    50,
+    28
+   ],
+   "bg": "rgb(238, 242, 255)",
+   "color": "rgb(31, 63, 184)",
+   "border": "1px solid rgb(201, 214, 255)",
+   "radius": "8px",
+   "fs": "12px",
+   "fw": "700"
+  },
+  {
+   "t": "Enviar teste para meu WhatsApp",
+   "box": [
+    854,
+    871,
+    278,
+    40
+   ],
+   "bg": "rgb(255, 255, 255)",
+   "color": "rgb(21, 128, 61)",
+   "border": "1px solid rgb(21, 128, 61)",
+   "radius": "999px",
+   "fs": "14px",
+   "fw": "700"
+  },
+  {
+   "t": "Salvar",
+   "box": [
+    1142,
+    871,
+    79,
+    40
+   ],
+   "bg": "rgb(21, 71, 231)",
+   "color": "rgb(255, 255, 255)",
+   "border": "1px solid rgb(21, 71, 231)",
+   "radius": "999px",
+   "fs": "14px",
+   "fw": "700"
+  }
+ ],
+ "coloridos": [
+  {
+   "cls": "cfg-bloco-icon",
+   "t": "",
+   "box": [
+    301,
+    43,
+    40,
+    40
+   ],
+   "bg": "rgb(233, 239, 255)"
+  },
+  {
+   "cls": "cfg-pill ok nps-pill-on",
+   "t": "Ativa",
+   "box": [
+    1139,
+    51,
+    49,
+    24
+   ],
+   "bg": "rgb(231, 246, 236)"
+  },
+  {
+   "cls": "",
+   "t": "",
+   "box": [
+    687,
+    140,
+    44,
+    26
+   ],
+   "bg": "rgb(21, 128, 61)"
+  },
+  {
+   "cls": "nps-lock",
+   "t": "Só para pacientes com consenti",
+   "box": [
+    301,
+    403,
+    430,
+    103
+   ],
+   "bg": "rgb(245, 247, 251)"
+  },
+  {
+   "cls": "nps-lgpd",
+   "t": "Exigido pela LGPD",
+   "box": [
+    353,
+    438,
+    110,
+    21
+   ],
+   "bg": "rgb(227, 231, 239)"
+  },
+  {
+   "cls": "",
+   "t": "",
+   "box": [
+    687,
+    532,
+    44,
+    26
+   ],
+   "bg": "rgb(21, 128, 61)"
+  },
+  {
+   "cls": "nps-radio sel",
+   "t": "Toda a equipe\nRecepção e todos",
+   "box": [
+    301,
+    776,
+    430,
+    62
+   ],
+   "bg": "rgb(243, 246, 255)"
+  },
+  {
+   "cls": "nps-var",
+   "t": "{paciente}",
+   "box": [
+    848,
+    164,
+    79,
+    28
+   ],
+   "bg": "rgb(238, 242, 255)"
+  },
+  {
+   "cls": "nps-var",
+   "t": "{profissional}",
+   "box": [
+    934,
+    164,
+    98,
+    28
+   ],
+   "bg": "rgb(238, 242, 255)"
+  },
+  {
+   "cls": "nps-var",
+   "t": "{clinica}",
+   "box": [
+    1038,
+    164,
+    66,
+    28
+   ],
+   "bg": "rgb(238, 242, 255)"
+  },
+  {
+   "cls": "nps-var",
+   "t": "{link}",
+   "box": [
+    1110,
+    164,
+    50,
+    28
+   ],
+   "bg": "rgb(238, 242, 255)"
+  },
+  {
+   "cls": "nps-preview",
+   "t": "Dra. Helena Vilar · Clínica Mé",
+   "box": [
+    757,
+    421,
+    464,
+    218
+   ],
+   "bg": "rgb(239, 234, 226)"
+  },
+  {
+   "cls": "nps-wa-bar",
+   "t": "Dra. Helena Vilar · Clínica Mé",
+   "box": [
+    758,
+    422,
+    462,
+    61
+   ],
+   "bg": "rgb(7, 94, 84)"
+  },
+  {
+   "cls": "nps-bubble",
+   "t": "Olá Mariana! Obrigado por vir ",
+   "box": [
+    824,
+    527,
+    382,
+    93
+   ],
+   "bg": "rgb(220, 248, 198)"
+  },
+  {
+   "cls": "btn btn-primary",
+   "t": "Salvar",
+   "box": [
+    1142,
+    871,
+    79,
+    40
+   ],
+   "bg": "rgb(21, 71, 231)"
+  }
+ ],
+ "seloNovo": false
+}

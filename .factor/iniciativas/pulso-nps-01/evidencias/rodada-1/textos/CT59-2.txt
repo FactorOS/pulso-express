@@ -1,0 +1,19 @@
+# CT59 · V1-L1 · commit 9761d5e2a3ca774b9ce18424867704484ce5d775
+## Saída da Fase 4
+$ npm run build && npm test
+repositorio: pulso-express (https://github.com/FactorOS/pulso-express)
+branch: factor/pulso-nps-01-202612170413
+400:   [OK] CA59: a gestão muda os seis campos na tela, salva e, ao recarregar, vê os valores; consulta realizada às 10:00 agenda a pesquisa para 10:30 (5680ms)
+
+## Repetição na tela (Chromium 1280x900, /admin/configuracoes#nps)
+Preparo: criarAppNps de scripts/nps-tests/_ajuda.mjs com criarRelogio('2026-12-17T13:00:00.000Z'), o mesmo relógio do teste CA59 (10:00 em São Paulo); gestão por ctx.entrar(); Novidades marcadas como vistas.
+Padrão: {"tempo":"2 horas","intervalo":"90","validade":"7","google":"","sw":[{"rot":"Enviar pesquisa depois da consulta","on":true,"dis":false},{"rot":"Só para pacientes com consentimento de comunicação Exigido p","on":true,"dis":true},{"rot":"Pedir avaliação no Google para notas 9 e 10","on":false,"dis":false}],"radio":[{"t":"Gestão e profissional avaliado\nCada prof","on":true},{"t":"Toda a equipe\nRecepção e todos os profis","on":false}]}
+liga NPS: já ligado
+liga Google: clicado label
+Aviso após salvar: Configuração salva.
+Após recarregar: {"tempo":"30 min","intervalo":"60","validade":"14","google":"https://g.page/r/CbVilarClinica/review","sw":[{"rot":"Enviar pesquisa depois da consulta","on":true,"dis":false},{"rot":"Só para pacientes com consentimento de comunicação Exigido p","on":true,"dis":true},{"rot":"Pedir avaliação no Google para notas 9 e 10","on":true,"dis":false}],"radio":[{"t":"Gestão e profissional avaliado\nCada prof","on":false},{"t":"Toda a equipe\nRecepção e todos os profis","on":true}]}
+Relógio da aplicação: 2026-12-17T13:00:00.000Z (10:00 America/Sao_Paulo)
+POST /api/admin/appointments/apt_demo_2c3ed246a159db29/status {"status":"completed"} -> 200
+nps_surveys da consulta: {"status":"agendada","agendada_para":"2026-12-17T13:30:00.000Z","concluida_em":"2026-12-17T13:00:00.000Z"} -> agendada_para em SP: 17/12/2026, 10:30:00
+
+Conferência visual T6 (fora T6-S01-L1, ressalva aceita): leituras em textos/CT59-estilo-2.json; Material em prints/material-T6.png
