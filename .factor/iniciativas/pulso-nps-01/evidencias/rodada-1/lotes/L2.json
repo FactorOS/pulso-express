@@ -383,6 +383,37 @@
       "criterio_ambiguo": false,
       "duvida_criterio": null,
       "defeito": null
+    },
+    {
+      "caso": "CT28",
+      "caso_teste_id": "60252358-8ea9-4c51-9471-8a2ae91e58be",
+      "resultado": "aprovado",
+      "observado": "Na página de agradecimento da nota 10, o botão Avaliar no Google aponta para a rota do Pulso /api/public/nps/<token>/google, que responde 302 com Location https://g.page/r/clinica-demo-pulso/review (o link configurado); no Chromium o clique abriu o destino externo (URL final https://www.google.com/, para onde o g.page encaminha). google_cliques da pesquisa passou de 0 para 1.",
+      "executado_em": "2026-12-17T09:20:56Z",
+      "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+      "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+      "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT28.txt",
+          "descricao": "Comando, linha [OK]/[FAIL] da suíte, saída das chamadas e observações da execução"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT28-antes.png",
+          "descricao": "Agradecimento da nota 10 com o botão Avaliar no Google, antes do clique"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT28-destino.png",
+          "descricao": "Endereço aberto depois do clique (Google simulado pelo teste)"
+        }
+      ],
+      "motivo_bloqueio": null,
+      "criterio_ambiguo": false,
+      "duvida_criterio": null,
+      "defeito": null
     }
   ]
 }
