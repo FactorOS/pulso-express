@@ -11,8 +11,10 @@
  * profissional, comentário da pesquisa, contato e o histórico do item.
  */
 import express from "express";
+import crypto from "node:crypto";
 import { createActiveClinicMiddleware, createRequireAuth } from "./auth.mjs";
-import { NPS_ANOTACAO_MAX, ordenarFilaDetratores } from "./nps-comum.mjs";
+import { audit } from "./security.mjs";
+import { agoraIso, NPS_ANOTACAO_MAX, ordenarFilaDetratores } from "./nps-comum.mjs";
 
 export const STATUS_DETRATOR = Object.freeze(["novo", "contatado", "resolvido"]);
 
@@ -137,6 +139,94 @@ export function createNpsDetratoresRouter(db, { agora = () => new Date() } = {})
     const contagem = contarDetratores(db, clinicId);
     const itens = lerFilaDetratores(db, clinicId, { agora, status, gestao: ehGestao(req) });
     return res.json({ clinicaNome: req.clinic.name || "", contagem, semContato: contagem.novos, itens });
+  });
+
+  // Transições do D8 (ADR10). resolvido → contatado é a reabertura, só da gestão.
+  const TRANSICOES = new Set(["novo>contatado", "novo>resolvido", "contatado>resolvido", "resolvido>contatado"]);
+  const tipoDoEvento = (de, para) => (de === "resolvido" && para === "contatado" ? "reaberto" : para);
+  const novoId = (p) => `${p}_${crypto.randomBytes(8).toString("hex")}`;
+
+  // API8: muda o status e/ou grava a anotação. Item, evento e auditoria na mesma transação (RN37).
+  router.patch("/detratores/:id", (req, res) => {
+    const b = req.body && typeof req.body === "object" && !Array.isArray(req.body) ? req.body : {};
+    const temStatus = b.status !== undefined && b.status !== null;
+    const temAnotacao = b.anotacao !== undefined && b.anotacao !== null;
+    if (!temStatus && !temAnotacao) {
+      return res.status(400).json({ error: "Envie o status ou a anotação.", code: "EMPTY_BODY" });
+    }
+    const para = temStatus ? String(b.status) : null;
+    if (temStatus && !STATUS_DETRATOR.includes(para)) {
+      return res.status(400).json({ error: "Status desconhecido. Use contatado ou resolvido.", code: "INVALID_STATUS" });
+    }
+    if (temAnotacao && typeof b.anotacao !== "string") {
+      return res.status(400).json({ error: "A anotação precisa ser um texto.", code: "INVALID_NOTE" });
+    }
+    const anotacao = temAnotacao ? b.anotacao.trim() : null;
+    if (temAnotacao && anotacao.length > NPS_ANOTACAO_MAX) {
+      return res.status(400).json({ error: `A anotação vai até ${NPS_ANOTACAO_MAX} caracteres.`, code: "NOTE_TOO_LONG" });
+    }
+
+    const clinicId = req.clinic.id;
+    const atual = db.prepare("SELECT * FROM nps_detractors WHERE id = ? AND clinic_id = ?").get(String(req.params.id), clinicId);
+    if (!atual) return res.status(404).json({ error: "Item não encontrado.", code: "NOT_FOUND" });
+
+    const gestao = ehGestao(req);
+    const de = atual.status;
+    if (temStatus) {
+      if (de === "resolvido" && para === "contatado" && !gestao) {
+        return res.status(403).json({ error: "Só a gestão reabre um item resolvido.", code: "REOPEN_FORBIDDEN" });
+      }
+      if (de === para || !TRANSICOES.has(`${de}>${para}`)) {
+        return res.status(409).json({ error: "Essa mudança de status não é permitida.", code: "INVALID_TRANSITION", de, para });
+      }
+    }
+    const anotacaoMuda = temAnotacao && (anotacao || null) !== (atual.anotacao ?? null);
+
+    const quando = agoraIso(agora);
+    const usuarioId = req.user?.id || null;
+    const usuarioNome = req.user?.name || null;
+    const evento = db.prepare(
+      `INSERT INTO nps_detractor_events (id, clinic_id, detractor_id, tipo, de_status, para_status, user_id, user_name, created_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    );
+    const auditadas = () => Number(db.prepare("SELECT COUNT(*) AS n FROM audit_log").get().n);
+
+    db.exec("BEGIN IMMEDIATE");
+    try {
+      if (temStatus) {
+        db.prepare(
+          `UPDATE nps_detractors
+              SET status = ?,
+                  contatado_em = CASE WHEN ? = 'contatado' THEN ? ELSE contatado_em END,
+                  resolvido_em = CASE WHEN ? = 'resolvido' THEN ? ELSE resolvido_em END,
+                  updated_at = ?
+            WHERE id = ? AND clinic_id = ?`,
+        ).run(para, para, quando, para, quando, quando, atual.id, clinicId);
+        evento.run(novoId("nde"), clinicId, atual.id, tipoDoEvento(de, para), de, para, usuarioId, usuarioNome, quando);
+        const antes = auditadas();
+        audit(db, req, "nps.detractor.status", { meta: { itemId: atual.id, de, para, em: quando, usuario: usuarioNome } });
+        // Nenhuma mudança de status sem registro na auditoria (RN37): sem a linha, desfaz tudo.
+        if (auditadas() !== antes + 1) throw new Error("NPS_AUDITORIA_FALHOU");
+      }
+      if (anotacaoMuda) {
+        db.prepare("UPDATE nps_detractors SET anotacao = ?, updated_at = ? WHERE id = ? AND clinic_id = ?").run(anotacao || null, quando, atual.id, clinicId);
+        evento.run(novoId("nde"), clinicId, atual.id, "anotacao", null, null, usuarioId, usuarioNome, quando);
+        audit(db, req, "nps.detractor.note", { meta: { itemId: atual.id, em: quando, usuario: usuarioNome } });
+      }
+      db.exec("COMMIT");
+    } catch (err) {
+      try {
+        db.exec("ROLLBACK");
+      } catch {
+        /* já desfeita */
+      }
+      return res.status(500).json({ error: "Não foi possível salvar. Tente de novo.", code: "SAVE_FAILED", detail: String(err?.message || err).slice(0, 80) });
+    }
+
+    return res.json({
+      item: lerItemDetrator(db, clinicId, atual.id, { agora, gestao }),
+      contagem: contarDetratores(db, clinicId),
+    });
   });
 
   return router;
