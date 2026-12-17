@@ -8,17 +8,17 @@ Rodada 2 (reteste) · pasta reteste-1
 - **Iniciativa:** PULSO-NPS-01 (PULSO-NPS-01)
 - **Casos executados:** 21
 - **Aprovados:** 18
-- **Reprovados:** 0
-- **Bloqueados:** 3
-- **Defeitos:** 6 (0 em aberto)
+- **Reprovados:** 1
+- **Bloqueados:** 2
+- **Defeitos:** 7 (1 em aberto)
 - **Aceite do PM:** aguardando a decisão do PM
 
 **Critério de aprovação:** Todos os casos de aceite aprovados e nenhum Defeito aberto de severidade média, alta ou crítica.
 
 | Tipo | Total | Aprovados | Reprovados | Bloqueados |
 |---|---:|---:|---:|---:|
-| Critérios de aceite | 5 | 5 | 0 | 0 |
-| Regressão | 16 | 13 | 0 | 3 |
+| Critérios de aceite | 5 | 4 | 1 | 0 |
+| Regressão | 16 | 14 | 0 | 2 |
 
 **Versão testada**
 
@@ -125,7 +125,7 @@ Leitura no Chromium (1280 px) e por API, literal:
 - **Resultado:** Aprovado
 - **História:** H35 · Como gestão, quero o card Satisfação do mês no Raio-X do Dia, com NPS e variação, distribuição, detratores aguardando contato ("Nota 0–6 aguardando contato") e atalhos para a Recuperação e o painel.
 - **Resultado esperado:** O card Satisfação do mês mostra NPS 60, variação +30 e a barra 70/20/10, iguais ao painel filtrado pelo mês de dezembro; mostra 3 detratores com o subtítulo "Nota 0–6 aguardando contato"; os atalhos abrem a aba Detratores da Recuperação e o painel NPS; cada seção T4-S01 a T4-S03 é igual às linhas da Especificação e ao Material (tolerância: até 4 px, peso de fonte vizinho, cor com até 8 de diferença por canal).
-- **Observado:** Testes \[OK\]: DF7 (CT43, CA43) e CA43 (NPS, R20). No Raio-X do Dia a 1280 px, o card Satisfação do mês mostra 10 respostas, 60, +30 vs. mês anterior, NPS · zona de qualidade, barra 70% promotores, 20% neutros, 10% detratores e o bloco 3 detratores aguardando contato com o subtítulo 'Nota 0–6 aguardando contato'; a API do painel com periodo=mes&amp;mes=2026-12 dá NPS 60 e variação 30, igual ao card. Chips: Todas 12, Sinal Pix 6, Recepção 4, Orçamentos 2, Retornos 0 e Detratores 3. Ver na Recuperação abre /admin/radar?aba=detratores com a aba Detratores (NPS) selecionada (DF7 não se repete); Abrir painel NPS abre /admin/nps (Satisfação (NPS)). Conferência visual de T4-S01 a T4-S03 por getComputedStyle e getBoundingClientRect em textos/CT43-estilo.json: card, botão e link no visual atual do Pulso, sem selo NOVO nem contorno tracejado; nenhuma diferença notável sem medir em relação ao Material 04.
+- **Observado:** No Raio-X do Dia (gestão, 1280x720, entrega na porta 4325 com a massa de CA43 gravada por \_parte6-dados.mjs): o card Satisfação do mês mostra 10 respostas, 60, +30 vs. mês anterior, NPS · zona de qualidade, barra 70%/20%/10% e legenda 70% promotores 20% neutros 10% detratores; o painel filtrado por dezembro (GET /api/admin/nps/painel?periodo=mes&amp;mes=2026-12) dá NPS 60, variação 30, 7/2/1 (70/20/10). O alerta mostra 3 detratores aguardando contato, Nota 0–6 aguardando contato. Na Fila de ação imediata, os chips são Todas 12, Sinal Pix 6, Recepção 4, Orçamentos 2, Retornos 0, Detratores 3: o de Detratores é o último (quebra para a segunda linha), 34 px de altura, fundo rgb(255, 245, 246), sem selo NOVO. Ativado, lista 3 linhas (igual ao chip e aos 3 itens Novo), cada uma com nota, Nota {n} · serviço · trecho, selo Detrator, respondeu {quando} e botão WhatsApp; fundo rgb(255, 248, 245), quadrado da nota 32x32 rgb(255, 243, 234) com número rgb(181, 71, 12). Ver na Recuperação abre /admin/radar?aba=detratores com a aba Detratores (NPS) selecionada (o contador da aba mostra 4: Novo e Contatado); Abrir painel NPS abre /admin/nps (Satisfação (NPS)). Medidas do card e do alerta gravadas sem nulos. Ordem das linhas: respondidas em 20/10, 27/11 e ontem; a ordem da aba Detratores não foi comparada nesta execução. Teste CA43 em \[OK\] na suíte.
 - **Defeitos:** DF7
 
 **O que foi feito**
@@ -136,172 +136,202 @@ Leitura no Chromium (1280 px) e por API, literal:
 4. Conferir cada seção da Especificação (T4-S01 a T4-S03: card Satisfação do mês, chip e linha de detrator) com getComputedStyle e getBoundingClientRect, e que o resto da tela é o atual
 5. Clicar em Ver na Recuperação; voltar e clicar em Abrir painel NPS; tirar print de onde cada atalho abre
 
-**Evidência (print):** Raio-X do Dia, topo · [prints/CT43.png](prints/CT43.png)
-
-![Raio-X do Dia, topo](prints/CT43.png)
-
-**Evidência (print):** Card Satisfação do mês e chip Detratores 3 · [prints/CT43-card.png](prints/CT43-card.png)
-
-![Card Satisfação do mês e chip Detratores 3](prints/CT43-card.png)
-
-**Evidência (print):** Ver na Recuperação abre a aba Detratores (NPS) · [prints/CT43-ver-recuperacao.png](prints/CT43-ver-recuperacao.png)
-
-![Ver na Recuperação abre a aba Detratores (NPS)](prints/CT43-ver-recuperacao.png)
-
-**Evidência (print):** Abrir painel NPS abre /admin/nps · [prints/CT43-abrir-painel.png](prints/CT43-abrir-painel.png)
-
-![Abrir painel NPS abre /admin/nps](prints/CT43-abrir-painel.png)
-
-**Evidência (texto):** Estilos computados · [textos/CT43-estilo.json](textos/CT43-estilo.json)
+**Evidência (texto):** Medidas de T4-S01 a T4-S03 no Raio-X, comparações do chip e das linhas de detrator, destinos dos atalhos e painel de dezembro · [textos/CT43-estilo-2.json](textos/CT43-estilo-2.json)
 
 ```
 {
- "card": {
-  "seletor": ".raiox-nps-card",
-  "texto": "Satisfação do mês\n10 respostas\n60\n+30 vs. mês anterior\nNPS · zona de qualidade\n70% promotores\n20% neutros\n10% detratores\n3\n3 detratores aguardando contato\nNota 0–6 aguardando contato\nAbrir painel NPS\n",
-  "fontFamily": "\"Manrope Variable\", Manrope, system-ui, -apple-system, sans-serif",
-  "fontWeight": "400",
-  "fontSize": "14px",
-  "color": "rgb(13, 20, 36)",
-  "backgroundColor": "rgb(255, 255, 255)",
-  "border": "0px none rgb(13, 20, 36)",
-  "borderRadius": "28px",
-  "padding": "20px 22px",
-  "x": 902,
-  "y": 628,
-  "w": 340,
-  "h": 297
- },
- "valor": {
-  "seletor": "[data-testid=raiox-nps-valor]",
-  "texto": "60",
-  "fontFamily": "\"Plus Jakarta Sans Local\", \"Plus Jakarta Sans\", \"Manrope Variable\", Manrope, system-ui, -apple-system, sans-serif",
-  "fontWeight": "800",
-  "fontSize": "44px",
-  "color": "rgb(13, 20, 36)",
-  "backgroundColor": "rgba(0, 0, 0, 0)",
-  "border": "0px none rgb(13, 20, 36)",
-  "borderRadius": "0px",
-  "padding": "0px",
-  "x": 924,
-  "y": 680,
-  "w": 51,
-  "h": 44
- },
- "link": {
-  "seletor": ".raiox-nps-link",
-  "texto": "Abrir painel NPS",
-  "fontFamily": "\"Manrope Variable\", Manrope, system-ui, -apple-system, sans-serif",
-  "fontWeight": "700",
-  "fontSize": "13px",
-  "color": "rgb(31, 86, 255)",
-  "backgroundColor": "rgba(0, 0, 0, 0)",
-  "border": "0px none rgb(31, 86, 255)",
-  "borderRadius": "0px",
-  "padding": "0px",
-  "x": 924,
-  "y": 878,
-  "w": 116,
-  "h": 20
- },
- "botao": {
-  "seletor": ".raiox-nps-btn",
-  "texto": "Ver na Recuperação",
-  "fontFamily": "\"Manrope Variable\", Manrope, system-ui, -apple-system, sans-serif",
-  "fontWeight": "700",
-  "fontSize": "13px",
-  "color": "rgb(255, 255, 255)",
-  "backgroundColor": "rgb(31, 86, 255)",
-  "border": "0px none rgb(255, 255, 255)",
-  "borderRadius": "999px",
-  "padding": "0px 14px",
-  "x": 1067,
-  "y": 871,
-  "w": 153,
-  "h": 34
- },
- "chipDetratores": null
-}
-```
-
-**Evidência (texto):** Comando, trecho da suíte e leituras · [textos/CT43.txt](textos/CT43.txt)
-
-```
-$ npm run build && npm test   (saída da Fase 4 no commit 7f1eff0985ce7cf8613b0794998c722977d5ffb3: saidas/pulso-express-1.txt)
-Resumo da suíte: 207 [OK] e 8 [FAIL] (as 8 [FAIL] são DATASUS/SUS, por falta de sus.sqlite)
-
-Trecho literal:
-  [OK] DF7 (CT43, CA43): Ver na Recuperação abre a Recuperação já na aba Detratores (NPS) (3402ms)
-  [OK] CA43 (NPS, R20; RN27, RN22): o card Satisfação do mês mostra NPS 60, +30, barra 70/20/10, 3 detratores com o subtítulo Nota 0–6 aguardando contato e os dois atalhos [PRD₀ R11] (87ms)
-
-Leitura no Chromium (1280 px) e por API, literal:
-{
- "resumo": {
-  "mes": {
-   "nps": 60,
-   "variacao": 30,
-   "respostas": 10,
-   "classificacao": "qualidade",
-   "distribuicao": {
-    "promotores": 7,
-    "neutros": 2,
-    "detratores": 1
-   }
+ "caso": "CT43",
+ "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
+ "viewport": "1280x720",
+ "login": 200,
+ "medidas": {
+  "T4_S01_L1_card": {
+   "sel": "[data-testid=raiox-nps-card]",
+   "x": 912,
+   "y": 628,
+   "w": 340,
+   "h": 297,
+   "texto": "Satisfação do mês 10 respostas 60 +30 vs. mês anterior NPS · zona de qualidade 70% promotores 20% neutros 10% detratores 3 3 detratores aguardando contato Nota 0–6 aguardando contato Abrir painel NPS ",
+   "fonte": "\"Manrope Variable\"",
+   "peso": "400",
+   "tamanho": "14px",
+   "cor": "rgb(13, 20, 36)",
+   "fundo": "rgb(255, 255, 255)",
+   "borda": "0px rgb(13, 20, 36)",
+   "raio": "28px"
   },
-  "detratores": {
-   "novos": 3
-  }
- },
- "painelDezembro": {
-  "nps": {
-   "valor": 60,
-   "variacao": 30,
-   "respostas": 10,
-   "poucasRespostas": false,
-   "classificacao": "qualidade"
+  "T4_S01_L2_titulo": {
+   "sel": "[data-testid=raiox-nps-card] .bento-card-title",
+   "x": 934,
+   "y": 648,
+   "w": 138,
+   "h": 24,
+   "texto": "Satisfação do mês",
+   "fonte": "\"Manrope Variable\"",
+   "peso": "750",
+   "tamanho": "16px",
+   "cor": "rgb(13, 20, 36)",
+   "fundo": "rgba(0, 0, 0, 0)",
+   "borda": "0px rgb(13, 20, 36)",
+   "raio": "0px"
   },
-  "chaves": [
-   "vazio",
-   "npsAtivo",
-   "periodo",
-   "nps",
-   "distribuicao",
-   "taxa",
-   "serie6Meses",
-   "porProfissional",
-   "comentarios"
-  ]
- },
- "card": "Satisfação do mês 10 respostas 60 +30 vs. mês anterior NPS · zona de qualidade 70% promotores 20% neutros 10% detratores 3 3 detratores aguardando contato Nota 0–6 aguardando contato Abrir painel NPS Ver na Recuperação",
- "chips": [
-  "Todas 12",
-  "Sinal Pix 6",
-  "Recepção 4",
-  "Orçamentos 2",
-  "Retornos 0",
-  "Detratores 3"
- ],
- "verRec": {
-  "url": "/admin/radar?aba=detratores",
-  "aba": "Detratores (NPS)",
-  "lista": "3 de 10 Renata Guimarães Protocolo Metabólico & Nutrologia · Dr. Rafael Nogueira · 20/10/2026 às 09:00 Atrasado Novo Sem comentário. Respondeu há 57 dias WhatsApp Marcar como contatado Resolvido"
- },
- "abrir": {
-  "url": "/admin/nps",
-  "titulo": "Satisfação (NPS)"
- }
-}
+  "T4_S01_L2_contagem": {
+   "sel": "[data-testid=raiox-nps-card] .raiox-nps-respostas",
+   "x": 1161,
+   "y": 651,
+   "w": 69,
+   "h": 18,
+   "texto": "10 respostas",
+   "fonte": "\"Manrope Variable\"",
+   "peso": "400",
+   "tamanho": "12px",
+   "cor": "rgb(76, 86, 107)",
+   "fundo": "rgba(0, 0, 0, 0)",
+   "borda": "0px rgb(76, 86, 107)",
+   "raio": "0px"
+  },
+  "T4_S01_L3_numero": {
+   "sel": "[data-testid=raiox-nps-card] [data-testid=raiox-nps-valor]",
+   "x": 934,
+   "y": 680,
+   "w": 51,
+   "h": 44,
+   "texto": "60",
+   "fonte": "\"Plus Jakarta Sans Local\"",
+   "peso": "800",
+   "tamanho": "44px",
+   "cor": "rgb(13, 20, 36)",
+   "fundo": "rgba(0, 0, 0, 0)",
+   "borda": "0px rgb(13, 20, 36)",
+   "raio": "0px"
+  },
+  "T4_S01_L3_variacao": {
+   "sel": "[data-testid=raiox-nps-card] [data-testid=raiox-nps-variacao]",
+   "x": 995,
+   "y": 704,
+   "w": 134,
+   "h": 24,
+   "texto": "+30 vs. mês anterior",
+   "fonte": "\"Manrope Variable\"",
+   "peso": "800",
+   "tamanho": "12px",
+   "cor": "rgb(21, 128, 61)",
+   "fundo": "rgb(231, 246, 236)",
+   "borda": "0px rgb(21, 128, 61)",
+   "raio": "999px"
+  },
+  "T4_S01_L4_classificacao": {
+   "sel": "[data-testid=raiox-nps-card] [data-testid=raiox-nps-zona]",
+   "x": 934,
+   "y": 730,
+   "w": 296,
+   "h": 18,
+   "texto": "NPS · zona de qualidade",
+   "fonte": "\"Manrope Variable\"",
+   "peso": "400",
+   "tamanho": "12px",
+   "cor": "rgb(76, 86, 107)",
+   "fundo": "rgba(0, 0, 0, 0)",
+   "borda": "0px rgb(76, 86, 107)",
+   "raio": "0px"
+  },
+  "T4_S01_L5_barra": {
+   "sel": "[data-testid=raiox-nps-card] .raiox-nps-dist",
+   "x": 934,
+   "y": 760,
+   "w": 296,
+   "h": 10,
+   "texto": "",
+   "fonte": "\"Manrope Variable\"",
+   "peso": "400",
+   "tamanho": "14px",
+   "cor": "rgb(13, 20, 36)",
+   "fundo": "rgb(243, 245, 249)",
+   "borda": "0px rgb(13, 20, 36)",
+   "raio": "999px"
+  },
+  "T4_S01_L5_barra_larguras": [
+   "is-promotor 70% rgb(21, 128, 61)",
+   "is-neutro 20% rgb(163, 172, 189)",
+   "is-detrator 10% rgb(212, 90, 20)"
+  ],
+  "T4_S01_L5_legenda": {
+   "sel": "[data-testid=raiox-nps-card] [data-testid=raiox-nps-legenda]",
+   "x": 934,
+   "y": 778,
+   "w": 296,
+   "h": 20,
+   "texto": "70% promotores 20% neutros 10% detratores",
+   "fonte": "\"Manrope Variable\"",
+   "peso": "400",
+   "tamanho": "12px",
+   "cor": "rgb(76, 86, 107)",
+   "fundo": "rgba(0, 0, 0, 0)",
+   "borda": "0px rgb(76, 86, 107)",
+   "raio": "0px"
+  },
+  "T4_S03_L1_alerta": {
+   "sel": "[data-testid=raiox-nps-card] [data-testid=raiox-nps-alerta]",
+   "x": 934,
+   "y": 809,
+   "w": 296,
+   "h": 52,
+   "texto": "3 3 detratores aguardando contato Nota 0–6 aguardando contato",
+   "fonte": "\"Manrope Variable\"",
+   "peso": "400",
+   "tamanho": "14px",
+   "cor": "rgb(13, 20, 36)",
+   "fundo": "rgb(255, 243, 234)",
+   "borda": "0px rgb(13, 20, 36)",
+   "raio": "14px"
+  },
+  "T4_S03_L2_numero": {
+   "sel": "[data-testid=raiox-nps-card] .raiox-nps-alerta-n",
+   "x": 946,
+   "y": 820,
+   "w": 30,
+   "h": 30,
+   "texto": "3",
 ```
 
-### CT47 · CA47 · Aprovado
+_Mostrados os primeiros 4000 caracteres; o conteúdo completo está no arquivo._
+
+**Evidência (texto):** Linha \[OK\] do teste CA43 na suíte da Fase 4 · [textos/CT43-suite.txt](textos/CT43-suite.txt)
+
+```
+CT43 · trecho da suíte da Fase 4 (saidas/pulso-express-1.txt, npm run build && npm test, commit 7f1eff0)
+344:  [OK] CA43 (NPS, R20; RN27, RN22): o card Satisfação do mês mostra NPS 60, +30, barra 70/20/10, 3 detratores com o subtítulo Nota 0–6 aguardando contato e os dois atalhos [PRD₀ R11] (87ms)
+```
+
+**Evidência (print):** Card Satisfação do mês no Raio-X · [prints/CT43-card-2.png](prints/CT43-card-2.png)
+
+![Card Satisfação do mês no Raio-X](prints/CT43-card-2.png)
+
+**Evidência (print):** Fila de ação imediata com o chip Detratores 3 por último · [prints/CT43-chip.png](prints/CT43-chip.png)
+
+![Fila de ação imediata com o chip Detratores 3 por último](prints/CT43-chip.png)
+
+**Evidência (print):** Chip Detratores ativo com as três linhas de detrator no Raio-X · [prints/CT43-linha-detrator.png](prints/CT43-linha-detrator.png)
+
+![Chip Detratores ativo com as três linhas de detrator no Raio-X](prints/CT43-linha-detrator.png)
+
+**Evidência (print):** Destino do atalho Ver na Recuperação: aba Detratores (NPS) · [prints/CT43-ver-recuperacao-2.png](prints/CT43-ver-recuperacao-2.png)
+
+![Destino do atalho Ver na Recuperação: aba Detratores (NPS)](prints/CT43-ver-recuperacao-2.png)
+
+**Evidência (print):** Destino do atalho Abrir painel NPS · [prints/CT43-abrir-painel-2.png](prints/CT43-abrir-painel-2.png)
+
+![Destino do atalho Abrir painel NPS](prints/CT43-abrir-painel-2.png)
+
+### CT47 · CA47 · Reprovado
 
 **Requisito:** A aba aparece ao lado de Anti-No-Show, Orçamentos Parados e Retornos Vencidos; o item mostra nota 4 e Maria Souza, Retorno, Dr. Paulo e 16/12/2026, "Demorou muito", há quanto tempo respondeu (3 horas) e o status Novo; cada seção T5-S01 a T5-S04 é igual às linhas da Especificação e ao Material (tolerância: até 4 px, peso de fonte vizinho, cor com até 8 de diferença por canal).
 
-- **Resultado:** Aprovado
+- **Resultado:** Reprovado
 - **História:** H39 · Como gestão, quero a aba Detratores (NPS) ao lado das três filas, com os dados de cada item, e o indicador Detratores sem contato no card Dinheiro em risco.
 - **Resultado esperado:** A aba aparece ao lado de Anti-No-Show, Orçamentos Parados e Retornos Vencidos; o item mostra nota 4 e Maria Souza, Retorno, Dr. Paulo e 16/12/2026, "Demorou muito", há quanto tempo respondeu (3 horas) e o status Novo; cada seção T5-S01 a T5-S04 é igual às linhas da Especificação e ao Material (tolerância: até 4 px, peso de fonte vizinho, cor com até 8 de diferença por canal).
-- **Observado:** Testes \[OK\]: DF8 (CT47, T5-S01) e CA47 (aceite, RN33). Na Recuperação a 1280 px, abas na ordem Anti-No-Show 24h, Orçamentos Parados, Retornos Vencidos, Detratores (NPS), Histórico. O item mostra 4 de 10, Maria Souza, Retorno · Dr. Paulo · 16/12/2026 às 14:00, Novo, “Demorou muito”, Respondeu há 3 horas, WhatsApp, Marcar como contatado, Resolvido. No card Dinheiro em risco agora os quatro indicadores ficam lado a lado numa linha (y 320; x 301, 430, 560, 689), Detratores sem contato por último com fundo rgb(255, 243, 234) e 1 de 1 pacientes (DF8 não se repete). Ressalva de tolerância: o bloco de detratores mede 121 x 128 px em x 689 (Material: 137 x 74 em x 717); a largura e a posição ficam dentro de 30 px e a altura acompanha a dos três indicadores existentes, no visual atual do Pulso (textos/CT47-estilo.json).
-- **Defeitos:** DF8
+- **Observado:** Na Recuperação (gestão, 1280x720, entrega na porta 4326 com o item Novo de Maria Souza criado por criarDetrator de scripts/nps-tests/\_parte5.mjs), as abas são Anti-No-Show 24h, Orçamentos Parados, Retornos Vencidos, Detratores (NPS), Histórico; o item mostra 4 de 10, Maria Souza, Retorno · Dr. Paulo · 16/12/2026 às 14:00, Novo, “Demorou muito”, Respondeu há 3 horas. Os quatro indicadores do card Dinheiro em risco agora estão lado a lado (x 301, 432, 563, 694; y 246) e Detratores sem contato é o quarto, mas mede 123 x 128 px (x 694 a 816, y 246 a 373) contra 137 x 74 px (x 717 a 853, y 218 a 291) de T5-S01-L1: altura 54 px acima, além da tolerância de 30 px; largura -14, x -23 e y +28 ficam dentro da tolerância. Painel de contato: 372 px, x 880 a 1251 (esperado 892 a 1263, 12 px, ressalva), borda 2px rgb(31, 86, 255); título Contato com Maria Souza e (11) 98765-4321; mensagem pronta em caixa rgb(244, 246, 250); botões Enviar pelo WhatsApp e Copiar script; anotação com 'visível só para a equipe'. Teste CA47 em \[OK\] na suíte.
+- **Defeitos:** DF8, DF15
 
 **O que foi feito**
 
@@ -310,181 +340,203 @@ Leitura no Chromium (1280 px) e por API, literal:
 3. Ler a ordem das abas e os dados do item
 4. Conferir cada seção da Especificação (T5-S01 a T5-S04: abas, lista de detratores, itens com status e painel de contato) com getComputedStyle e getBoundingClientRect e comparar com as linhas e com o Material; mensagem pronta pelo modelo fixo (T5-S04-L6)
 
-**Evidência (print):** Card Dinheiro em risco agora com os quatro indicadores lado a lado · [prints/CT47-dinheiro-em-risco.png](prints/CT47-dinheiro-em-risco.png)
-
-![Card Dinheiro em risco agora com os quatro indicadores lado a lado](prints/CT47-dinheiro-em-risco.png)
-
-**Evidência (print):** Aba Detratores (NPS) com o item de Maria Souza · [prints/CT47.png](prints/CT47.png)
-
-![Aba Detratores (NPS) com o item de Maria Souza](prints/CT47.png)
-
-**Evidência (print):** Item depois do clique · [prints/CT47-contato.png](prints/CT47-contato.png)
-
-![Item depois do clique](prints/CT47-contato.png)
-
-**Evidência (texto):** Caixas e estilos computados · [textos/CT47-estilo.json](textos/CT47-estilo.json)
+**Evidência (texto):** getBoundingClientRect e getComputedStyle de T5-S01 a T5-S04, com a comparação de T5-S01-L1 e do painel · [textos/CT47-estilo-2.json](textos/CT47-estilo-2.json)
 
 ```
 {
- "indicadores": [
-  {
-   "txt": "Faltas a evitar R$ 3.290,00 45%",
-   "x": 301,
-   "y": 320,
-   "w": 121,
+ "caso": "CT47",
+ "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
+ "viewport": "1280x720",
+ "login": 200,
+ "medidas": {
+  "T5_S01_indicadores": [
+   {
+    "classe": "cpill t-ambar",
+    "texto": "Faltas a evitar R$ 3.430,00 46%",
+    "x": 301,
+    "y": 246,
+    "w": 123,
+    "h": 128
+   },
+   {
+    "classe": "cpill t-lilas",
+    "texto": "Orçamentos parados R$ 4.000,00 54%",
+    "x": 432,
+    "y": 246,
+    "w": 123,
+    "h": 128
+   },
+   {
+    "classe": "cpill t-agua",
+    "texto": "Retornos atrasados R$ 0,00 0%",
+    "x": 563,
+    "y": 246,
+    "w": 123,
+    "h": 128
+   },
+   {
+    "classe": "cpill nps-det-indicador",
+    "texto": "Detratores sem contato 1 de 1 pacientes",
+    "x": 694,
+    "y": 246,
+    "w": 123,
+    "h": 128
+   }
+  ],
+  "T5_S01_L1_indicador": {
+   "sel": ".nps-det-indicador",
+   "x": 694,
+   "y": 246,
+   "w": 123,
    "h": 128,
-   "bg": "rgb(243, 245, 249)"
+   "texto": "Detratores sem contato 1 de 1 pacientes",
+   "fonte": "\"Manrope Variable\"",
+   "peso": "400",
+   "tamanho": "14px",
+   "cor": "rgb(13, 20, 36)",
+   "fundo": "rgb(255, 243, 234)",
+   "borda": "0px none rgb(13, 20, 36)",
+   "bordaEsq": "0px rgb(13, 20, 36)",
+   "raio": "12px",
+   "padding": "9px 11px",
+   "gap": "6px 8px"
   },
-  {
-   "txt": "Orçamentos parados R$ 4.000,00 55%",
-   "x": 430,
-   "y": 320,
-   "w": 121,
-   "h": 128,
-   "bg": "rgb(243, 245, 249)"
+  "T5_S01_L1_comparacao": {
+   "esperado": "137 x 74 px, x 717 a 853, y 218 a 291",
+   "obtido": "123 x 128 px, x 694 a 816, y 246 a 373",
+   "dif_largura": -14,
+   "dif_altura": 54,
+   "dif_x": -23,
+   "dif_y": 28
   },
-  {
-   "txt": "Retornos atrasados R$ 0,00 0%",
-   "x": 560,
-   "y": 320,
-   "w": 121,
-   "h": 128,
-   "bg": "rgb(243, 245, 249)"
+  "T5_S02_abas": [
+   {
+    "texto": "Anti-No-Show 24h 7",
+    "selecionada": "true",
+    "x": 286,
+    "y": 421,
+    "w": 169,
+    "h": 34,
+    "cor": "rgb(13, 20, 36)",
+    "fundo": "rgb(255, 255, 255)",
+    "peso": "650"
+   },
+   {
+    "texto": "Orçamentos Parados 2",
+    "selecionada": "false",
+    "x": 461,
+    "y": 421,
+    "w": 186,
+    "h": 34,
+    "cor": "rgb(76, 86, 107)",
+    "fundo": "rgba(0, 0, 0, 0)",
+    "peso": "650"
+   },
+   {
+    "texto": "Retornos Vencidos 0",
+    "selecionada": "false",
+    "x": 653,
+    "y": 421,
+    "w": 173,
+    "h": 34,
+    "cor": "rgb(76, 86, 107)",
+    "fundo": "rgba(0, 0, 0, 0)",
+    "peso": "650"
+   },
+   {
+    "texto": "Detratores (NPS) 1",
+    "selecionada": "false",
+    "x": 832,
+    "y": 421,
+    "w": 161,
+    "h": 34,
+    "cor": "rgb(76, 86, 107)",
+    "fundo": "rgba(0, 0, 0, 0)",
+    "peso": "650"
+   },
+   {
+    "texto": "Histórico 2",
+    "selecionada": "false",
+    "x": 999,
+    "y": 421,
+    "w": 113,
+    "h": 34,
+    "cor": "rgb(76, 86, 107)",
+    "fundo": "rgba(0, 0, 0, 0)",
+    "peso": "650"
+   }
+  ],
+  "T5_S03_lista": {
+   "sel": ".nps-det-list",
+   "x": 280,
+   "y": 481,
+   "w": 584,
+   "h": 180,
+   "texto": "4 de 10 Maria Souza Retorno · Dr. Paulo · 16/12/2026 às 14:00 Novo “Demorou muito” Respondeu há 3 horas WhatsApp Marcar como contatado Resolvido",
+   "fonte": "\"Manrope Variable\"",
+   "peso": "400",
+   "tamanho": "14px",
+   "cor": "rgb(13, 20, 36)",
+   "fundo": "rgba(0, 0, 0, 0)",
+   "borda": "0px none rgb(13, 20, 36)",
+   "bordaEsq": "0px rgb(13, 20, 36)",
+   "raio": "0px",
+   "padding": "0px",
+   "gap": "12px"
   },
-  {
-   "txt": "Detratores sem contato 1 de 1 pacientes",
-   "x": 689,
-   "y": 320,
-   "w": 121,
-   "h": 128,
-   "bg": "rgb(255, 243, 234)"
-  }
- ],
- "abaAtiva": {
-  "seletor": "button.nps-det-tab",
-  "texto": "Detratores (NPS)\n1",
-  "fontFamily": "\"Manrope Variable\", Manrope, system-ui, -apple-system, sans-serif",
-  "fontWeight": "650",
-  "fontSize": "13px",
-  "color": "rgb(13, 20, 36)",
-  "backgroundColor": "rgb(255, 255, 255)",
-  "border": "0px none rgb(13, 20, 36)",
-  "borderRadius": "999px",
-  "padding": "0px 14px",
-  "x": 832,
-  "y": 495,
-  "w": 161,
-  "h": 34
- },
- "item": {
-  "seletor": ".nps-det-item",
-  "texto": "4\nde 10\nMaria Souza\nRetorno · Dr. Paulo · 16/12/2026 às 14:00\nNovo\n\n“Demorou muito”\n\nRespondeu há 3 horas\nWhatsApp\nMarcar como contatado\nResolvido",
-  "fontFamily": "\"Manrope Variable\", Manrope, system-ui, -apple-system, sans-serif",
-  "fontWeight": "400",
-  "fontSize": "14px",
-  "color": "rgb(13, 20, 36)",
-  "backgroundColor": "rgb(255, 255, 255)",
-  "border": "2px solid rgb(31, 86, 255)",
-  "borderRadius": "22px",
-  "padding": "16px 18px",
-  "x": 280,
-  "y": 555,
-  "w": 574,
-  "h": 180
- },
- "nota": {
-  "seletor": ".nps-det-score",
-  "texto": "4\nde 10",
-  "fontFamily": "\"Manrope Variable\", Manrope, system-ui, -apple-system, sans-serif",
-  "fontWeight": "400",
-  "fontSize": "14px",
-  "color": "rgb(181, 71, 12)",
-  "backgroundColor": "rgb(255, 243, 234)",
-  "border": "1px solid rgb(243, 180, 138)",
-  "borderRadius": "14px",
-  "padding": "0px",
-  "x": 300,
-  "y": 573,
-  "w": 52,
-  "h": 52
- },
- "indicador": {
-  "seletor": ".nps-det-indicador",
-  "texto": "Detratores sem contato\n1 de 1 pacientes",
-  "fontFamily": "\"Manrope Variable\", Manrope, system-ui, -apple-system, sans-serif",
-  "fontWeight": "400",
-  "fontSize": "14px",
-  "color": "rgb(13, 20, 36)",
-  "backgroundColor": "rgb(255, 243, 234)",
-  "border": "0px none rgb(13, 20, 36)",
-  "borderRadius": "12px",
-  "padding": "9px 11px",
-  "x": 689,
-  "y": 320,
-  "w": 121,
-  "h": 128
- },
- "painelContato": null
-}
+  "T5_S03_item": {
+   "sel": ".nps-det-item",
+   "x": 280,
+   "y": 481,
+   "w": 584,
+   "h": 180,
+   "texto": "4 de 10 Maria Souza Retorno · Dr. Paulo · 16/12/2026 às 14:00 Novo “Demorou muito” Respondeu há 3 horas WhatsApp Marcar como contatado Resolvido",
+   "fonte": "\"Manrope Variable\"",
+   "peso": "400",
+   "tamanho": "14px",
+   "cor": "rgb(13, 20, 36)",
+   "fundo": "rgb(255, 255, 255)",
+   "borda": "2px solid rgb(31, 86, 255)",
+   "bordaEsq": "2px rgb(31, 86, 255)",
+   "raio": "22px",
+   "padding": "16px 18px",
+   "gap": "14px"
+  },
+  "T5_S03-score": {
+   "sel": ".nps-det-item .nps-det-score",
+   "x": 300,
+   "y": 499,
+   "w": 52,
+   "h": 52,
+   "texto": "4 de 10",
+   "fonte": "\"Manrope Variable\"",
+   "peso": "400",
+   "tamanho": "14px",
+   "cor": "rgb(181, 71, 12)",
+   "fundo": "rgb(255, 243, 234)",
+   "borda": "1px solid rgb(243, 180, 138)",
+   "bordaEsq": "1px rgb(243, 180, 138)",
+   "raio": "14px",
+   "padding": "0px",
+   "gap": "norma
 ```
 
-**Evidência (texto):** Comando, trecho da suíte e leituras · [textos/CT47.txt](textos/CT47.txt)
+_Mostrados os primeiros 4000 caracteres; o conteúdo completo está no arquivo._
+
+**Evidência (texto):** Linha \[OK\] do teste CA47 na suíte da Fase 4 · [textos/CT47-suite.txt](textos/CT47-suite.txt)
 
 ```
-$ npm run build && npm test   (saída da Fase 4 no commit 7f1eff0985ce7cf8613b0794998c722977d5ffb3: saidas/pulso-express-1.txt)
-Resumo da suíte: 207 [OK] e 8 [FAIL] (as 8 [FAIL] são DATASUS/SUS, por falta de sus.sqlite)
-
-Trecho literal:
-  [OK] DF8 (CT47, T5-S01): os quatro indicadores do card Dinheiro em risco ficam lado a lado, numa linha, Detratores sem contato por último (694ms)
-  [OK] CA47 (aceite, RN33): a aba fica ao lado das outras e o item mostra nota, paciente, consulta, comentário, há quanto tempo e Novo [PRD₀ R15] (2785ms)
-
-Leitura no Chromium (1280 px) e por API, literal:
-{
- "abas": [
-  "Anti-No-Show 24h",
-  "Orçamentos Parados",
-  "Retornos Vencidos",
-  "Detratores (NPS)",
-  "Histórico"
- ],
- "indicadores": [
-  {
-   "txt": "Faltas a evitar R$ 3.290,00 45%",
-   "x": 301,
-   "y": 320,
-   "w": 121,
-   "h": 128,
-   "bg": "rgb(243, 245, 249)"
-  },
-  {
-   "txt": "Orçamentos parados R$ 4.000,00 55%",
-   "x": 430,
-   "y": 320,
-   "w": 121,
-   "h": 128,
-   "bg": "rgb(243, 245, 249)"
-  },
-  {
-   "txt": "Retornos atrasados R$ 0,00 0%",
-   "x": 560,
-   "y": 320,
-   "w": 121,
-   "h": 128,
-   "bg": "rgb(243, 245, 249)"
-  },
-  {
-   "txt": "Detratores sem contato 1 de 1 pacientes",
-   "x": 689,
-   "y": 320,
-   "w": 121,
-   "h": 128,
-   "bg": "rgb(255, 243, 234)"
-  }
- ],
- "item": "4 de 10 Maria Souza Retorno · Dr. Paulo · 16/12/2026 às 14:00 Novo “Demorou muito” Respondeu há 3 horas WhatsApp Marcar como contatado Resolvido",
- "painel": "Pulso HM Dra. Helena Vilar · Clínica Médica Clínica Médica, Check-up & Longevidade Dra. Helena Vilar · Clínica Médica Instituto OdontoPrime Buscar ⌘K Gestão Consultório Entrou como Dra. Helena Vilar OPERAÇÃO Raio-X do Dia Atendimentos Agenda Blindada Conversas PACIENTES Pacientes CRM Kanban Recuperação 12 Satisfação (NPS) CAIXA & SUS Financeiro & Pix Serviços Contratos Relatórios Radar SUS BPA automático CRESCIMENTO Estúdio do Site Agência & API Pedágio SISTEMA Meu perfil IA da clínica Configurações"
-}
+CT47 · trecho da suíte da Fase 4 (saidas/pulso-express-1.txt, npm run build && npm test, commit 7f1eff0)
+329:  [OK] CA47 (aceite, RN33): a aba fica ao lado das outras e o item mostra nota, paciente, consulta, comentário, há quanto tempo e Novo [PRD₀ R15] (2785ms)
 ```
+
+**Evidência (print):** Card Dinheiro em risco agora com os quatro indicadores; Detratores sem contato mais alto que o esperado · [prints/CT47-indicador.png](prints/CT47-indicador.png)
+
+![Card Dinheiro em risco agora com os quatro indicadores; Detratores sem contato mais alto que o esperado](prints/CT47-indicador.png)
+
+**Evidência (print):** Aba Detratores (NPS) com o item e o painel de contato aberto · [prints/CT47-aba-detratores.png](prints/CT47-aba-detratores.png)
+
+![Aba Detratores (NPS) com o item e o painel de contato aberto](prints/CT47-aba-detratores.png)
 
 ### CT59 · CA59 · Aprovado
 
@@ -493,7 +545,7 @@ Leitura no Chromium (1280 px) e por API, literal:
 - **Resultado:** Aprovado
 - **História:** H47 · Como gestão, quero configurar por clínica liga e desliga, tempo de envio, intervalo, validade do link, consentimento (obrigatório e travado), avaliação no Google com o link e quem vê os comentários, e ver os valores salvos e aplicados.
 - **Resultado esperado:** Após recarregar, os seis campos mostram os valores salvos (ligado, 30 min, 60 dias, 14 dias, pedido no Google ligado com o link, Toda a equipe); a pesquisa da consulta fica agendada para 10:30; cada seção T6-S01 (menos L1), T6-S02, T6-S03, T6-S04 e T6-S05 é igual às linhas da Especificação e ao Material (tolerância: até 4 px, peso de fonte vizinho, cor com até 8 de diferença por canal), sem o selo NOVO.
-- **Observado:** Testes \[OK\] na branch integrada: DF13 (CT59, CA59) e CA59. Na tela, valores padrão: ligado, 2 horas, 90, 7, Google desligado, Gestão e profissional avaliado. Depois de mudar para ligado, 30 min, 60 dias, 14 dias, Google ligado com https://g.page/r/CbVilarClinica/review e Toda a equipe, salvar ('Configuração salva.') e recarregar, os seis campos mostram os valores salvos. Com o relógio da aplicação fixado em 2026-12-17T13:00:00Z (10:00 em São Paulo), POST /status completed respondeu 200 e a pesquisa ficou agendada com agendada\_para 2026-12-17T13:30:00.000Z (10:30). A explicação do consentimento termina em 'Pacientes sem consentimento ficam de fora e aparecem no relatório.' (DF13 não se repete). Estilos (textos/CT59-estilo.json): bloco x 280 a 1242 (Especificação 272 a 1263, dentro de 30 px), interruptor 44 x 26, opções 30 min, 2 horas, 24 horas, consentimento marcado e desabilitado, rádio selecionado fundo rgb(243, 246, 255), Enviar teste para meu WhatsApp com borda rgb(21, 128, 61), Salvar rgb(31, 86, 255); variáveis {paciente}, {profissional}, {clinica}, {link} ({clinica} aceito pelo PM no DF12). Sem selo NOVO.
+- **Observado:** Em Configurações \> Pesquisa de satisfação (NPS) (gestão, 1280x720): ao abrir, ligado, 2 horas, 90 dias, 7 dias, Google ligado com link demo, Gestão e profissional avaliado. Mudados para ligado, 30 min, 60 dias, 14 dias, Google ligado com https://g.page/r/CT59-v1l1/review e Toda a equipe; Salvar fez PUT /api/admin/nps/configuracoes 200 e, após recarregar, os seis campos mostram esses valores. Agendamento às 10:30 para a consulta realizada às 10:00 com relógio fixado: teste CA59 em \[OK\] na suíte (não refeito no navegador). Medidas: bloco x 280 a 1251 (esperado 272 a 1263, 8 e 12 px, ressalva); título 'Pesquisa de satisfação (NPS)' e subtítulo 'Pergunta de 0 a 10 pelo WhatsApp…' (14px, 400); ícone rgb(233, 239, 255) contra #eef2ff (dif 5, ressalva); selo Ativa rgb(231, 246, 236) = #e7f6ec; interruptor 44 x 26 rgb(21, 128, 61) contra 42 x 26 #15803d; opções 30 min, 2 horas, 24 horas; consentimento marcado e desabilitado, explicação terminando em 'ficam de fora e aparecem no relatório.'; rádio selecionado rgb(243, 246, 255) = #f3f6ff; barra rgb(7, 94, 84) = #075e54, balão rgb(220, 248, 198) = #dcf8c6, variáveis rgb(238, 242, 255) = #eef2ff ({paciente}, {profissional}, {clinica}, {link}; {clinica} mantido por decisão do PM no DF12); rodapé com Enviar teste para meu WhatsApp (borda rgb(21, 128, 61)) e Salvar rgb(31, 86, 255) = #1f56ff. A parte inferior inteira aparece em prints/CT59-rodape.png. T6-S01-L1 (grade) fora, por decisão do PM. Fundo do chat da prévia não medido (elemento transparente); aparece bege no print.
 - **Defeitos:** DF13
 
 **O que foi feito**
@@ -503,180 +555,160 @@ Leitura no Chromium (1280 px) e por API, literal:
 3. Marcar uma consulta como realizada às 10:00 e ler a pesquisa criada (status e horário de envio)
 4. Conferir cada seção da Especificação: T6-S01 (L2 a L5: bloco NPS x 272 a 1263, título e subtítulo, ícone #eef2ff, selo Ativa #e7f6ec), T6-S02 regras de envio (interruptor 42 x 26 #15803d, opções 30 min, 2 horas, 24 horas), T6-S03 consentimento marcado e desabilitado com a explicação, Google, Quem vê os comentários (rádio selecionado #f3f6ff), T6-S04 editor e prévia (barra #075e54, fundo #efeae2, balão #dcf8c6, botões de variável #eef2ff), T6-S05 rodapé (Enviar teste para meu WhatsApp com borda #15803d e Salvar #1f56ff); ler com getComputedStyle e getBoundingClientRect e comparar com as linhas e com o Material
 
-**Evidência (print):** Seção NPS com os valores padrão · [prints/CT59-padrao.png](prints/CT59-padrao.png)
-
-![Seção NPS com os valores padrão](prints/CT59-padrao.png)
-
-**Evidência (print):** Seis campos depois de salvar e recarregar · [prints/CT59-salvo.png](prints/CT59-salvo.png)
-
-![Seis campos depois de salvar e recarregar](prints/CT59-salvo.png)
-
-**Evidência (texto):** Estilos computados · [textos/CT59-estilo.json](textos/CT59-estilo.json)
+**Evidência (texto):** Valores dos seis campos antes e depois de recarregar, PUT de gravação e medidas de T6-S01 a T6-S05 sem nulos · [textos/CT59-estilo-2.json](textos/CT59-estilo-2.json)
 
 ```
 {
- "bloco": {
-  "texto": "Pesquisa de satisfação (NPS)\nPergunta de 0 a 10 pelo WhatsApp depois que a consulta é marcada como realizada.\nAtiva\nEnvi",
-  "fontSize": "14px",
-  "fontWeight": "400",
-  "color": "rgb(13, 20, 36)",
-  "backgroundColor": "rgb(255, 255, 255)",
-  "border": "1px solid rgba(13, 20, 36, 0.07)",
-  "borderRadius": "24px",
-  "x": 280,
-  "x2": 1242,
-  "w": 962,
-  "h": 925
- },
- "titulo": null,
- "selo": {
-  "texto": "Ativa",
-  "fontSize": "14px",
-  "fontWeight": "400",
-  "color": "rgb(13, 20, 36)",
-  "backgroundColor": "rgba(0, 0, 0, 0)",
-  "border": "0px none rgb(13, 20, 36)",
-  "borderRadius": "0px",
-  "x": 1139,
-  "x2": 1187,
-  "w": 49,
-  "h": 24
- },
- "interruptor": {
-  "texto": "Enviar pesquisa depois da consulta",
-  "fontSize": "14px",
-  "fontWeight": "400",
-  "color": "rgb(13, 20, 36)",
-  "backgroundColor": "rgba(0, 0, 0, 0)",
-  "border": "0px none rgb(13, 20, 36)",
-  "borderRadius": "0px",
-  "x": 687,
-  "x2": 731,
-  "w": 44,
-  "h": 26
- },
- "opcoesTempo": [
-  "30 min",
-  "2 horas",
-  "24 horas"
+ "caso": "CT59",
+ "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
+ "viewport": "1280x720",
+ "login": 200,
+ "passos": [
+  "valores ao abrir: {\"ativo\":true,\"tempo\":\"120\",\"intervalo\":\"90\",\"validade\":\"7\",\"google\":true,\"link_google\":\"https://g.page/r/pulso-clinica-demo/review\",\"quem_ve\":\"gestao_e_profissional\"}",
+  "tempo 30 min -> 30",
+  "intervalo 60 dias -> input",
+  "validade 14 dias -> input",
+  "antes de salvar: {\"ativo\":true,\"tempo\":\"30\",\"intervalo\":\"60\",\"validade\":\"14\",\"google\":true,\"link_google\":\"https://g.page/r/CT59-v1l1/review\",\"quem_ve\":\"toda_equipe\"}",
+  "Salvar: PUT /api/admin/nps/configuracoes -> 200",
+  "após recarregar: {\"ativo\":true,\"tempo\":\"30\",\"intervalo\":\"60\",\"validade\":\"14\",\"google\":true,\"link_google\":\"https://g.page/r/CT59-v1l1/review\",\"quem_ve\":\"toda_equipe\"}"
  ],
- "consentimento": {
-  "checked": true,
-  "disabled": true
- },
- "radioSelecionado": {
-  "texto": "Toda a equipe\nRecepção e todos os profissionais veem todos os comentários.",
-  "fontSize": "14px",
-  "fontWeight": "600",
-  "color": "rgb(13, 20, 36)",
-  "backgroundColor": "rgb(243, 246, 255)",
-  "border": "1px solid rgb(31, 86, 255)",
-  "borderRadius": "14px",
-  "x": 301,
-  "x2": 731,
-  "w": 430,
-  "h": 62
- },
- "variaveis": [
-  "{paciente}",
-  "{profissional}",
-  "{clinica}",
-  "{link}"
- ],
- "botaoTeste": {
-  "texto": "Enviar teste para meu WhatsApp",
-  "fontSize": "14px",
-  "fontWeight": "700",
-  "color": "rgb(21, 128, 61)",
-  "backgroundColor": "rgb(255, 255, 255)",
-  "border": "1px solid rgb(21, 128, 61)",
-  "borderRadius": "999px",
-  "x": 854,
-  "x2": 1132,
-  "w": 278,
-  "h": 40
- },
- "botaoSalvar": {
-  "texto": "Salvar",
-  "fontSize": "14px",
-  "fontWeight": "700",
-  "color": "rgb(255, 255, 255)",
-  "backgroundColor": "rgb(31, 86, 255)",
-  "border": "1px solid rgb(31, 86, 255)",
-  "borderRadius": "999px",
-  "x": 1142,
-  "x2": 1221,
-  "w": 79,
-  "h": 40
- }
-}
-```
-
-**Evidência (texto):** Comando, trecho da suíte, valores lidos e a pesquisa agendada · [textos/CT59.txt](textos/CT59.txt)
-
-```
-$ npm run build && npm test   (saída da Fase 4 no commit 7f1eff0985ce7cf8613b0794998c722977d5ffb3: saidas/pulso-express-1.txt)
-Resumo da suíte: 207 [OK] e 8 [FAIL] (as 8 [FAIL] são DATASUS/SUS, por falta de sus.sqlite)
-
-Trecho literal:
-  [OK] DF13 (CT59, CA59): a explicação do consentimento termina em 'ficam de fora e aparecem no relatório.' (435ms)
-  [OK] CA59: a gestão muda os seis campos na tela, salva e, ao recarregar, vê os valores; consulta realizada às 10:00 agenda a pesquisa para 10:30 (5922ms)
-
-Leitura no Chromium (1280 px) e por API, literal:
-{
- "padrao": {
-  "ativo": true,
-  "tempo": "2 horas",
-  "intervalo": "90",
-  "validade": "7",
-  "google": false,
-  "googleLink": "",
-  "quemVe": "Gestão e profissional avaliadoCada profissional vê só o que falaram dele.",
-  "texto": "Olá {paciente}! Obrigado por vir hoje à consulta com {profissional}. Pode responder em 20 segundos? De 0 a 10, quanto você nos recomendaria? 👉 {link}",
-  "contador": [
-   "{link} é obrigatório.",
-   "149 de 600 caracteres"
+ "medidas": {
+  "T6_S01_L2_bloco": {
+   "sel": "#nps",
+   "x": 280,
+   "x2": 1251,
+   "y": 455,
+   "w": 972,
+   "h": 904,
+   "texto": "Pesquisa de satisfação (NPS) Pergunta de 0 a 10 pelo WhatsApp depois que a consulta é marcada como realizada. Ativa Enviar pesquisa depois da consulta Dispara quando a recepção ou o profissional marca “Realizada”. Enviar",
+   "fonte": "\"Manrope Variable\"",
+   "peso": "400",
+   "tamanho": "14px",
+   "cor": "rgb(13, 20, 36)",
+   "fundo": "rgb(255, 255, 255)",
+   "borda": "1px rgba(13, 20, 36, 0.07)",
+   "raio": "24px"
+  },
+  "T6_S01_L3_titulo": {
+   "sel": "#nps > summary strong",
+   "x": 357,
+   "x2": 1132,
+   "y": 472,
+   "w": 776,
+   "h": 23,
+   "texto": "Pesquisa de satisfação (NPS)",
+   "fonte": "\"Manrope Variable\"",
+   "peso": "600",
+   "tamanho": "15px",
+   "cor": "rgb(13, 20, 36)",
+   "fundo": "rgba(0, 0, 0, 0)",
+   "borda": "0px rgb(13, 20, 36)",
+   "raio": "0px"
+  },
+  "T6_S01_L3_subtitulo": {
+   "sel": "#nps > summary span (Pergunta de 0 a 10…)",
+   "x": 357,
+   "y": 472,
+   "w": 776,
+   "h": 44,
+   "texto": "Pesquisa de satisfação (NPS)Pergunta de 0 a 10 pelo WhatsApp depois que a consulta é marcada como realizada.",
+   "fonte": "\"Manrope Variable\"",
+   "peso": "400",
+   "tamanho": "14px",
+   "cor": "rgb(13, 20, 36)"
+  },
+  "T6_S01_L4_icone": {
+   "sel": "#nps > summary .cfg-bloco-icon",
+   "x": 301,
+   "x2": 340,
+   "y": 474,
+   "w": 40,
+   "h": 40,
+   "texto": "",
+   "fonte": "\"Manrope Variable\"",
+   "peso": "400",
+   "tamanho": "14px",
+   "cor": "rgb(31, 86, 255)",
+   "fundo": "rgb(233, 239, 255)",
+   "borda": "0px rgb(31, 86, 255)",
+   "raio": "12px"
+  },
+  "T6_S01_L5_selo": {
+   "sel": "#nps > summary .cfg-bloco-status",
+   "x": 1149,
+   "x2": 1196,
+   "y": 482,
+   "w": 49,
+   "h": 24,
+   "texto": "Ativa",
+   "fonte": "\"Manrope Variable\"",
+   "peso": "400",
+   "tamanho": "14px",
+   "cor": "rgb(13, 20, 36)",
+   "fundo": "rgba(0, 0, 0, 0)",
+   "borda": "0px rgb(13, 20, 36)",
+   "raio": "0px",
+   "fundo_pill_cfg": "rgb(231, 246, 236) (span.cfg-pill ok nps-pill-on)"
+  },
+  "T6_S01_summary_filhos": [
+   "svg. «» bg=rgba(0, 0, 0, 0) parentBg=rgb(233, 239, 255)",
+   "path. «» bg=rgba(0, 0, 0, 0) parentBg=rgba(0, 0, 0, 0)",
+   "strong. «Pesquisa de satisfação (NPS)» bg=rgba(0, 0, 0, 0) parentBg=rgba(0, 0, 0, 0)",
+   "span. «Pergunta de 0 a 10 pelo WhatsApp depois que a cons» bg=rgba(0, 0, 0, 0) parentBg=rgba(0, 0, 0, 0)",
+   "span.cfg-pill ok nps-pill-on «Ativa» bg=rgb(231, 246, 236) parentBg=rgba(0, 0, 0, 0)",
+   "svg. «» bg=rgba(0, 0, 0, 0) parentBg=rgba(0, 0, 0, 0)",
+   "path. «» bg=rgba(0, 0, 0, 0) parentBg=rgba(0, 0, 0, 0)"
   ],
-  "previa": "Olá Mariana! Obrigado por vir hoje à consulta com a Dra. Helena. Pode responder em 20 segundos? De 0 a 10, quanto você nos recomendaria? 👉 127.0.0.1:35953/n/8F2K13:42",
-  "consent": [
-   true,
-   true
-  ],
-  "consentTxt": "Só para pacientes com consentimento de comunicação Exigido pela LGPDSempre ligado: a lei só permite mensagens a quem autorizou contato. Pacientes sem consentimento ficam de fora e aparecem no relatório.",
-  "selo": "Ativa"
- },
- "aviso": "Configuração salva.",
- "salvo": {
-  "ativo": true,
-  "tempo": "30 min",
-  "intervalo": "60",
-  "validade": "14",
-  "google": true,
-  "googleLink": "https://g.page/r/CbVilarClinica/review",
-  "quemVe": "Toda a equipeRecepção e todos os profissionais veem todos os comentários.",
-  "texto": "Olá {paciente}! Obrigado por vir hoje à consulta com {profissional}. Pode responder em 20 segundos? De 0 a 10, quanto você nos recomendaria? 👉 {link}",
-  "contador": [
-   "{link} é obrigatório.",
-   "149 de 600 caracteres"
-  ],
-  "previa": "Olá Mariana! Obrigado por vir hoje à consulta com a Dra. Helena. Pode responder em 20 segundos? De 0 a 10, quanto você nos recomendaria? 👉 127.0.0.1:35953/n/8F2K13:42",
-  "consent": [
-   true,
-   true
-  ],
-  "consentTxt": "Só para pacientes com consentimento de comunicação Exigido pela LGPDSempre ligado: a lei só permite mensagens a quem autorizou contato. Pacientes sem consentimento ficam de fora e aparecem no relatório.",
-  "selo": "Ativa"
- },
- "relogioDaAplicacao": "2026-12-17T13:00:00.000Z",
- "postStatus": 200,
- "pesquisa": {
-  "status": "agendada",
-  "agendada_para": "2026-12-17T13:30:00.000Z"
- },
- "textoSecao": "Pesquisa de satisfação (NPS) Pergunta de 0 a 10 pelo WhatsApp depois que a consulta é marcada como realizada. Ativa Enviar pesquisa depois da consulta Dispara quando a recepção ou o profissional marca “Realizada”. Enviar pesquisa depois da consulta Enviar após Contado a partir da consulta realizada. 30 min 2 horas 24 horas Não enviar de novo para o mesmo paciente por Evita cansar quem vem toda semana. dias Link expira em Depois disso a página mostra “pesquisa encerrada”. dias Só para pacientes com consentimento de comunicação Exigido pela LGPD Sempre ligado: a lei só permite mensagens a quem autorizou contato. Pacientes sem consentimento ficam de fora e aparecem no relatório. Pedir avaliação no Google para notas 9 e 10 Mostra o botão “Avaliar no Google” na página de agradecimento. Pedir avaliação no Google para notas 9 e 10 Link da página da clínica no Google Quem vê os comentários Gestão e profissional avaliado Cada profissional vê só o que falaram dele. Toda a equipe Recepção e todos os profissionais veem todos os comentários. Texto da mensagem no WhatsApp Inserir variável: {paciente} {profissional} {clinica} {link} {link} é obrigatório. 149 de 600 caracteres Prévia Dra. Helena Vilar · Clínica Médica conta comercial HOJE Olá Mariana! Obrigado por vir hoje à consulta com a Dra. Helena. Pode responder em 20 segundos? De 0 a 10
+  "T6_S02_interruptor": {
+   "sel": ".nps-sw",
+   "x": 692,
+   "x2": 735,
+   "y": 571,
+   "w": 44,
+   "h": 26,
+   "texto": "Enviar pesquisa depois da consulta",
+   "fonte": "\"Manrope Variable\"",
+   "peso": "400",
+   "tamanho": "14px",
+   "cor": "rgb(13, 20, 36)",
+   "fundo": "rgba(0, 0, 0, 0)",
+   "borda": "0px rgb(13, 20, 36)",
+   "raio": "0px"
+  },
+  "T6_S02_interruptor_trilho": [
+   {
+    "tag": "LABEL",
+    "cls": "wa-switch nps-sw",
+    "w": 44,
+    "h": 26,
+    "bg": "rgba(0, 0, 0, 
 ```
 
 _Mostrados os primeiros 4000 caracteres; o conteúdo completo está no arquivo._
+
+**Evidência (texto):** Linhas \[OK\] de CA59 (10:00 agenda 10:30) e DF13 na suíte da Fase 4 · [textos/CT59-suite.txt](textos/CT59-suite.txt)
+
+```
+CT59 · trecho da suíte da Fase 4 (saidas/pulso-express-1.txt, npm run build && npm test, commit 7f1eff0)
+257:  [OK] DF13 (CT59, CA59): a explicação do consentimento termina em 'ficam de fora e aparecem no relatório.' (435ms)
+404:  [OK] CA59: a gestão muda os seis campos na tela, salva e, ao recarregar, vê os valores; consulta realizada às 10:00 agenda a pesquisa para 10:30 (5922ms)
+```
+
+**Evidência (print):** Seção NPS com os valores ao abrir · [prints/CT59-padrao-2.png](prints/CT59-padrao-2.png)
+
+![Seção NPS com os valores ao abrir](prints/CT59-padrao-2.png)
+
+**Evidência (print):** Seção NPS após salvar e recarregar · [prints/CT59-recarregado.png](prints/CT59-recarregado.png)
+
+![Seção NPS após salvar e recarregar](prints/CT59-recarregado.png)
+
+**Evidência (print):** Parte inferior: Quem vê os comentários, editor e prévia · [prints/CT59-inferior.png](prints/CT59-inferior.png)
+
+![Parte inferior: Quem vê os comentários, editor e prévia](prints/CT59-inferior.png)
+
+**Evidência (print):** Fim da seção: consentimento, Google, Quem vê os comentários com Toda a equipe, prévia e rodapé com os dois botões · [prints/CT59-rodape.png](prints/CT59-rodape.png)
+
+![Fim da seção: consentimento, Google, Quem vê os comentários com Toda a equipe, prévia e rodapé com os dois botões](prints/CT59-rodape.png)
 
 ### CT42 · CA42 · Aprovado
 
@@ -947,7 +979,7 @@ Chamadas HTTP e leituras no Chromium (entrega http://127.0.0.1:4320, referência
 - **Resultado:** Aprovado
 - **História:** H49 · Como gestão, quero o botão Enviar teste para meu WhatsApp, para ver a mensagem como o paciente a recebe.
 - **Resultado esperado:** A tela mantém os campos e ações da referência no visual atual e salva como antes; o Telefone salva e recarrega com o número válido; com número inválido mostra INVALID\_PHONE sem perder os outros campos.
-- **Observado:** Meu perfil a 1280 px: a entrega mantém os campos (Nome completo, E-mail de acesso, Especialidade, Registro, Sala, Tempo de cada consulta, Apresentação no site) e as ações (Trocar minha foto, Salvar alterações, Claro, Escuro, Ativar 2FA, Instalar certificado A1, Bloquear tela agora) da referência, na mesma ordem, com Telefone a mais ('Com DDD. É para onde vai o teste da pesquisa de satisfação (NPS).'). O salvamento do telefone válido e a recusa de 'abc' com 400 INVALID\_PHONE sem apagar o salvo estão no teste DF10 (CT78, API12) \[OK\] da suíte; DF10 não se repete.
+- **Observado:** No Chromium a 1280 px, Meu perfil tem na referência e na entrega os mesmos campos (Nome completo, E-mail de acesso desabilitado, Especialidade, Registro, Sala, Tempo de cada consulta, Apresentação no site) e as mesmas ações; a entrega acrescenta só o campo Telefone. Nas duas versões, o nome mudado para 'Dra. Helena Vilar Teste' salvou (PUT /api/admin/me/perfil 200) e continuou após recarregar. Na entrega, o Telefone (11) 91234-5678 salvou e, ao recarregar, mostrou 11912345678. Com 'abc', o PUT respondeu 400 {code: INVALID\_PHONE} e a tela mostrou 'Telefone inválido: use DDD e número, só com dígitos.'; nome e demais campos continuaram preenchidos, e ao recarregar o Telefone seguiu 11912345678. O nome original foi restaurado no fim.
 - **Defeitos:** DF10
 
 **O que foi feito**
@@ -957,70 +989,66 @@ Chamadas HTTP e leituras no Chromium (entrega http://127.0.0.1:4320, referência
 3. Na entrega, preencher o campo Telefone com um número válido, salvar e recarregar; tirar print
 4. Preencher o Telefone com um número inválido (abc) e salvar; ler a mensagem e conferir se os outros campos continuam preenchidos; tirar print
 
-**Evidência (print):** Print CT78-referencia · [prints/CT78-referencia.png](prints/CT78-referencia.png)
-
-![Print CT78-referencia](prints/CT78-referencia.png)
-
-**Evidência (print):** Print CT78-entrega · [prints/CT78-entrega.png](prints/CT78-entrega.png)
-
-![Print CT78-entrega](prints/CT78-entrega.png)
-
-**Evidência (texto):** Campos e ações lidos e trecho DF10 da suíte · [textos/CT78.txt](textos/CT78.txt)
+**Evidência (texto):** Campos, ações, chamadas PUT e valores lidos após recarregar nas duas versões; trecho do teste DF10 · [textos/CT78-tela.txt](textos/CT78-tela.txt)
 
 ```
+CT78 (CP5) · reteste-1 · V1-L1 · Chromium 1280x720 (playwright-core, /usr/bin/chromium-browser --no-sandbox)
+commit entrega 7f1eff0985ce7cf8613b0794998c722977d5ffb3 · referencia 54512f2 (:4321)
+script: /tmp/factor/v1/ct78.mjs
 
-Chamadas HTTP e leituras no Chromium (entrega http://127.0.0.1:4320, referência http://localhost:4321, demo-login por acesso), literal:
-{
- "CT78-referencia": {
-  "campos": [
-   "Nome completo",
-   "E-mail de acesso Para trocar o e-mail, fale com quem cuida da gestão.",
-   "Especialidade",
-   "Registro (CRM, COREN…)",
-   "Sala",
-   "Tempo de cada consulta 10 minutos 15 minutos 20 minutos 30 minutos 40 minutos 45 minutos 60 minutos",
-   "Apresentação no site 128/600 · Fale da sua formação e do que você cuida."
-  ],
-  "botoes": [
-   "Trocar minha foto",
-   "Painel\nCaixa e indicadores",
-   "Site e fotos\nLogo, capa e equipe",
-   "Configurações\nEquipe e acessos",
-   "Salvar alterações",
-   "Claro",
-   "Escuro",
-   "Ativar 2FA (App Autenticador)",
-   "Instalar certificado A1 (PEM)",
-   "Bloquear tela agora (Alt+L)"
-  ]
- },
- "CT78-entrega": {
-  "campos": [
-   "Nome completo",
-   "E-mail de acesso Para trocar o e-mail, fale com quem cuida da gestão.",
-   "Telefone Com DDD. É para onde vai o teste da pesquisa de satisfação (NPS).",
-   "Especialidade",
-   "Registro (CRM, COREN…)",
-   "Sala",
-   "Tempo de cada consulta 10 minutos 15 minutos 20 minutos 30 minutos 40 minutos 45 minutos 60 minutos",
-   "Apresentação no site 128/600 · Fale da sua formação e do que você cuida."
-  ],
-  "botoes": [
-   "Trocar minha foto",
-   "Painel\nCaixa e indicadores",
-   "Site e fotos\nLogo, capa e equipe",
-   "Configurações\nEquipe e acessos",
-   "Salvar alterações",
-   "Claro",
-   "Escuro",
-   "Ativar 2FA (App Autenticador)",
-   "Instalar certificado A1 (PEM)",
-   "Bloquear tela agora (Alt+L)"
-  ]
- }
-}
-  [OK] DF10 (CT78, API12): Meu perfil com Telefone abc responde 400 INVALID_PHONE e não apaga o telefone salvo (915ms)
+== referencia (http://localhost:4321) · POST /api/auth/demo-login -> 200 · GET /admin/meu-perfil ==
+campos: ["Nome completo = \"Dra. Helena Vilar\"","E-mail de acesso = \"admin@pulso.clinic\" (desabilitado)","Especialidade = \"Clínica Médica & Longevidade\"","Registro (CRM, COREN…) = \"CRM-SP 184.920 · RQE 88.210\"","Sala = \"Consultório 01\"","Tempo de cada consulta = \"30\"","Apresentação no site = \"Formada pela USP com residência no Hospital das Clínicas. Foco em check-up profundo, saúde metabólica e prevenção personalizada.\""]
+acoes: ["Trocar minha foto","Trocar minha foto","PainelCaixa e indicadores","Site e fotosLogo, capa e equipe","ConfiguraçõesEquipe e acessos","Salvar alterações","Claro","Escuro","Ativar 2FA (App Autenticador)","Instalar certificado A1 (PEM)","Bloquear tela agora (Alt+L)","Sair de todos os aparelhos"]
+nome: "Dra. Helena Vilar" -> "Dra. Helena Vilar Teste"; salvar: PUT /api/admin/me/perfil -> 200 {"clinicName":"Dra. Helena Vilar · Clínica Médica","memberSince":"2026-12-17T17:56:17.558Z","stats":{"hoje":8,"mes":5,"pacientes":5},"user":{"name":"Dra. Helena Vilar Teste","email":"admin@pulso.clini
+nome após recarregar: "Dra. Helena Vilar Teste"
+restaura nome original; salvar: PUT /api/admin/me/perfil -> 200 {"clinicName":"Dra. Helena Vilar · Clínica Médica","memberSince":"2026-12-17T17:56:17.558Z","stats":{"hoje":8,"mes":5,"pacientes":5},"user":{"name":"Dra. Helena Vilar","email":"admin@pulso.clinic","av
+
+== entrega (http://localhost:4320) · POST /api/auth/demo-login -> 200 · GET /admin/meu-perfil ==
+campos: ["Nome completo = \"Dra. Helena Vilar\"","E-mail de acesso = \"admin@pulso.clinic\" (desabilitado)","Telefone = \"11912345678\"","Especialidade = \"Clínica Médica & Longevidade\"","Registro (CRM, COREN…) = \"CRM-SP 184.920 · RQE 88.210\"","Sala = \"Consultório 01\"","Tempo de cada consulta = \"30\"","Apresentação no site = \"Formada pela USP com residência no Hospital das Clínicas. Foco em check-up profundo, saúde metabólica e prevenção personalizada.\""]
+acoes: ["Trocar minha foto","Trocar minha foto","PainelCaixa e indicadores","Site e fotosLogo, capa e equipe","ConfiguraçõesEquipe e acessos","Salvar alterações","Claro","Escuro","Ativar 2FA (App Autenticador)","Instalar certificado A1 (PEM)","Bloquear tela agora (Alt+L)","Sair de todos os aparelhos"]
+nome: "Dra. Helena Vilar" -> "Dra. Helena Vilar Teste"; salvar: PUT /api/admin/me/perfil -> 200 {"clinicName":"Dra. Helena Vilar · Clínica Médica","memberSince":"2026-12-17T17:56:03.470Z","stats":{"hoje":8,"mes":16,"pacientes":14},"user":{"name":"Dra. Helena Vilar Teste","email":"admin@pulso.cli
+nome após recarregar: "Dra. Helena Vilar Teste"
+telefone válido (11) 91234-5678; salvar: PUT /api/admin/me/perfil -> 200 {"clinicName":"Dra. Helena Vilar · Clínica Médica","memberSince":"2026-12-17T17:56:03.470Z","stats":{"hoje":8,"mes":16,"pacientes":14},"user":{"name":"Dra. Helena Vilar Teste","email":"admin@pulso.cli
+após recarregar: telefone = "11912345678" nome = "Dra. Helena Vilar Teste"
+telefone inválido abc; salvar: PUT /api/admin/me/perfil -> 400 {"error":"Telefone inválido: use DDD e número, só com dígitos.","code":"INVALID_PHONE"}
+mensagens na tela: []
+texto INVALID_PHONE na página: não · trecho: "Telefone inválido: use DDD e número, só com dígitos."
+campos após o erro (sem recarregar): ["Nome completo = \"Dra. Helena Vilar Teste\"","E-mail de acesso = \"admin@pulso.clinic\" (desabilitado)","Telefone = \"abc\"","Especialidade = \"Clínica Médica & Longevidade\"","Registro (CRM, COREN…) = \"CRM-SP 184.920 · RQE 88.210\"","Sala = \"Consultório 01\"","Tempo de cada consulta = \"30\"","Apresentação no site = \"Formada pela USP com residência no Hospital das Clínicas. Foco em check-up profundo, saúde metabólica e prevenção personali
 ```
+
+_Mostrados os primeiros 4000 caracteres; o conteúdo completo está no arquivo._
+
+**Evidência (print):** Referência: Seus dados · [prints/CT78-referencia-campos.png](prints/CT78-referencia-campos.png)
+
+![Referência: Seus dados](prints/CT78-referencia-campos.png)
+
+**Evidência (print):** Referência: nome alterado após recarregar · [prints/CT78-referencia-nome-recarregado.png](prints/CT78-referencia-nome-recarregado.png)
+
+![Referência: nome alterado após recarregar](prints/CT78-referencia-nome-recarregado.png)
+
+**Evidência (print):** Entrega: Seus dados com Telefone · [prints/CT78-entrega-campos.png](prints/CT78-entrega-campos.png)
+
+![Entrega: Seus dados com Telefone](prints/CT78-entrega-campos.png)
+
+**Evidência (print):** Entrega: nome alterado após recarregar · [prints/CT78-entrega-nome-recarregado.png](prints/CT78-entrega-nome-recarregado.png)
+
+![Entrega: nome alterado após recarregar](prints/CT78-entrega-nome-recarregado.png)
+
+**Evidência (print):** Entrega: Telefone 11912345678 após recarregar · [prints/CT78-entrega-telefone-recarregado.png](prints/CT78-entrega-telefone-recarregado.png)
+
+![Entrega: Telefone 11912345678 após recarregar](prints/CT78-entrega-telefone-recarregado.png)
+
+**Evidência (print):** Entrega: mensagem do telefone inválido com nome preenchido · [prints/CT78-entrega-mensagem-invalido.png](prints/CT78-entrega-mensagem-invalido.png)
+
+![Entrega: mensagem do telefone inválido com nome preenchido](prints/CT78-entrega-mensagem-invalido.png)
+
+**Evidência (print):** Entrega: campo com abc após salvar · [prints/CT78-entrega-telefone-invalido.png](prints/CT78-entrega-telefone-invalido.png)
+
+![Entrega: campo com abc após salvar](prints/CT78-entrega-telefone-invalido.png)
+
+**Evidência (print):** Entrega: após recarregar, telefone salvo antes continua · [prints/CT78-entrega-apos-invalido.png](prints/CT78-entrega-apos-invalido.png)
+
+![Entrega: após recarregar, telefone salvo antes continua](prints/CT78-entrega-apos-invalido.png)
 
 ### CT79 · CP6 · Aprovado
 
@@ -1115,14 +1143,13 @@ Trecho literal:
   [OK] CA68: /confirmar, /triagem e /p abrem e gravam como no commit 54512f2; dos 21 POST públicos somados (book, confirm, triage, proposal) só o 21º é recusado, com PULSO_PUBLIC_RATE_MAX não definido (2092ms)
 ```
 
-### CT81 · CP8 · Bloqueado
+### CT81 · CP8 · Aprovado
 
 **Requisito:** A resposta tem as mesmas chaves e valores da referência (a chave nova do NPS é a única a mais), immediateActions tem no máximo 12 itens e os cinco chips existentes são iguais.
 
-- **Resultado:** Bloqueado
+- **Resultado:** Aprovado
 - **Resultado esperado:** A resposta tem as mesmas chaves e valores da referência (a chave nova do NPS é a única a mais), immediateActions tem no máximo 12 itens e os cinco chips existentes são iguais.
-- **Observado:** CA45 \[OK\] na suíte. Overview nas duas demos: mesmas chaves, immediateActions 12 e 12; sobram diferenças que não mudam entre duas chamadas da mesma versão (kpis.noShowRatePct, today.total, today.completed, today.expectedRevenueCents, consultas do dia), porque as duas demos não sobem com a mesma massa de consultas do dia. Compensação pedida pelo PM: GET /api/admin/overview responde 200 na entrega e a forma do JSON (chaves e tipos) é igual à da referência, sem diferença de caminho; números não comparados.
-- **Motivo do bloqueio:** A precondição 'mesma base' não se cumpre: as demos da referência (4321) e da entrega (4320) do Ambiente têm massas diferentes no dia (today.total e today.completed diferem), e o Ambiente não traz uma base igual para as duas versões. Decisão do PM (resposta 27373d81-093f-427b-8bc9-00cd1c0d3e97): segue bloqueado no pacote; responsável PM (Italo), conferência na homologação.
+- **Observado:** Primeira tentativa com cada versão no próprio banco demo (:4320 e :4321) teve massa diferente (consultas de hoje com quantidade e ids distintos): impedimento. Restabelecida a mesma massa (cópia idêntica do banco, mesmo sha256, cada versão na porta 4324, uma de cada vez): GET /api/admin/overview tem as mesmas 9 chaves de topo e as mesmas 1724 folhas nas duas versões, nenhuma chave só na entrega nem só na referência; a única diferença de valor é generatedAt, que também muda entre duas chamadas da mesma versão. immediateActions tem 12 itens nas duas, com os mesmos kinds (2 stalled\_proposal, 6 pending\_deposit, 4 waiting\_room) na mesma ordem. Teste CA45 em \[OK\] na suíte da Fase 4.
 
 **O que foi feito**
 
@@ -1130,18 +1157,36 @@ Trecho literal:
 2. Chamar GET /api/admin/overview nas duas versões e comparar chave a chave
 3. Contar immediateActions e comparar os cinco chips existentes
 
-**Evidência (texto):** Comparação chave a chave e diferenças · [textos/CT81.txt](textos/CT81.txt)
+**Evidência (texto):** Tentativa com massa diferente, restabelecimento da mesma massa e comparação chave a chave do overview nas duas versões, com duas chamadas por versão · [textos/CT81-2.txt](textos/CT81-2.txt)
 
 ```
-$ npm run build && npm test   (saída da Fase 4 no commit 7f1eff0985ce7cf8613b0794998c722977d5ffb3: saidas/pulso-express-1.txt)
-Resumo da suíte: 207 [OK] e 8 [FAIL] (as 8 [FAIL] são DATASUS/SUS, por falta de sus.sqlite)
+CT81 (CP8) · reteste-1 · lote V1-L1
+commit testado (entrega): 7f1eff0985ce7cf8613b0794998c722977d5ffb3 · referencia: 54512f2 (servida de /tmp/ref)
+executado_em: 2026-12-17T18:37:04Z
 
-Trecho literal:
+== Suite da Fase 4 (saidas/pulso-express-1.txt, comando: npm run build && npm test, commit 7f1eff0) ==
   [OK] CA45 (NPS, R41): GET /api/admin/overview não muda e os cartões, os cinco chips e a lista de ações são os mesmos de 54512f2 (75ms)
 
-Chamadas HTTP e leituras no Chromium (entrega http://127.0.0.1:4320, referência http://localhost:4321, demo-login por acesso), literal:
+== Tentativa 1 (bloqueada): entrega em :4320 e referencia em :4321, cada uma com o proprio banco demo ==
+chamada: POST /api/auth/demo-login e GET /api/admin/overview (2x) em cada versao (script /tmp/factor/v1/ov.mjs)
+ "nOnlyE": 83,
+ "nOnlyR": 24,
+ "nDiff": 744,
+ "iaE": 12,
+ "iaR": 12,
+amostra de diferencas: today.total, today.completed, today.expectedRevenueCents, today.appointments[len], today.appointments[2].id ...
+conclusao: massa de dados diferente entre as versoes (quantidade e ids das consultas de hoje): impedimento, nao regressao.
+
+== Precondicao restabelecida: mesma massa nas duas versoes, mesma porta (4324), uma de cada vez ==
+massa: sha256 da copia da entrega 0fd616d745af3825 / da referencia 0fd616d745af3825
+ent login 200 overview ok
+ref login 200 overview ok
+banco: VACUUM INTO do pulso.sqlite da entrega -> massa/base.sqlite, copiado para massa/ent.sqlite e massa/ref.sqlite (mesmo sha256); PULSO_DB_PATH aponta cada versao para a sua copia; npm run demo (node server/index.mjs --demo)
+chamadas: POST /api/auth/demo-login -> 200; GET /api/admin/overview duas vezes seguidas em cada versao
+
+== Comparacao chave a chave, nos dois sentidos (saida literal) ==
 {
- "chavesEntrega": [
+ "chaves_topo_ent": [
   "clinic",
   "generatedAt",
   "kpis",
@@ -1152,7 +1197,7 @@ Chamadas HTTP e leituras no Chromium (entrega http://127.0.0.1:4320, referência
   "susSummary",
   "susClinicAlerts"
  ],
- "chavesReferencia": [
+ "chaves_topo_ref": [
   "clinic",
   "generatedAt",
   "kpis",
@@ -1163,209 +1208,31 @@ Chamadas HTTP e leituras no Chromium (entrega http://127.0.0.1:4320, referência
   "susSummary",
   "susClinicAlerts"
  ],
+ "folhas_ent": 1724,
+ "folhas_ref": 1724,
+ "so_na_entrega": [],
+ "so_na_referencia": [],
  "diferencas": [
-  ".kpis.depositProtectionRatePct",
-  ".kpis.noShowRatePct",
-  ".today.total",
-  ".today.completed",
-  ".today.expectedRevenueCents",
-  ".today.guaranteedCents",
-  ".today.appointments.0.confirmUrl",
-  ".today.appointments.0.triageUrl",
-  ".today.appointments.0.whatsappConfirmUrl",
-  ".today.appointments.1.confirmUrl",
-  ".today.appointments.1.triageUrl",
-  ".today.appointments.1.whatsappConfirmUrl",
-  ".today.appointments.2.title",
-  ".today.appointments.2.durationMin",
-  ".today.appointments.2.status",
-  ".today.appointments.2.priceCents",
-  ".today.appointments.2.depositCents",
-  ".today.appointments.2.depositStatus",
-  ".today.appointments.2.confirmPath",
-  ".today.appointments.2.triagePath",
-  ".today.appointments.2.confirmUrl",
-  ".today.appointments.2.triageUrl",
-  ".today.appointments.2.icsPath",
-  ".today.appointments.2.chiefComplaint",
-  ".today.appointments.2.patient.name",
-  ".today.appointments.2.patient.phone",
-  ".today.appointments.2.patient.email",
-  ".today.appointments.2.patient.stage",
-  ".today.appointments.2.professional.name",
-  ".today.appointments.2.professional.role",
-  ".today.appointments.2.professional.roomName",
-  ".today.appointments.2.professional.avatarUrl",
-  ".today.appointments.2.service.name",
-  ".today.appointments.2.service.category",
-  ".today.appointments.2.service.durationMin",
-  ".today.appointments.2.service.priceCents",
-  ".today.appointments.2.service.depositCents",
-  ".today.appointments.2.whatsappConfirmUrl",
-  ".today.appointments.3.title",
-  ".today.appointments.3.durationMin"
+  {
+   "chave": "generatedAt",
+   "entrega": "2026-12-17T18:36:31.001Z",
+   "referencia": "2026-12-17T18:36:33.149Z",
+   "muda_entre_2_chamadas_entrega": true,
+   "muda_entre_2_chamadas_referencia": true
+  }
  ],
- "volatilEntrega": [],
- "volatilReferencia": [],
- "naoExplicadas": [
-  ".kpis.depositProtectionRatePct",
-  ".kpis.noShowRatePct",
-  ".today.total",
-  ".today.completed",
-  ".today.expectedRevenueCents",
-  ".today.guaranteedCents",
-  ".today.appointments.0.confirmUrl",
-  ".today.appointments.0.triageUrl",
-  ".today.appointments.0.whatsappConfirmUrl",
-  ".today.appointments.1.confirmUrl",
-  ".today.appointments.1.triageUrl",
-  ".today.appointments.1.whatsappConfirmUrl",
-  ".today.appointments.2.title",
-  ".today.appointments.2.durationMin",
-  ".today.appointments.2.status",
-  ".today.appointments.2.priceCents",
-  ".today.appointments.2.depositCents",
-  ".today.appointments.2.depositStatus",
-  ".today.appointments.2.confirmPath",
-  ".today.appointments.2.triagePath",
-  ".today.appointments.2.confirmUrl",
-  ".today.appointments.2.triageUrl",
-  ".today.appointments.2.icsPath",
-  ".today.appointments.2.chiefComplaint",
-  ".today.appointments.2.patient.name",
-  ".today.appointments.2.patient.phone",
-  ".today.appointments.2.patient.email",
-  ".today.appointments.2.patient.stage",
-  ".today.appointments.2.professional.name",
-  ".today.appointments.2.professional.role"
- ],
- "immediateActions": {
-  "entrega": 12,
-  "referencia": 12
- }
+ "immediateActions_entrega": 12,
+ "immediateActions_referencia": 12,
+ "tipos_immediateActions_iguais": true,
+ "tipos": [
+  null
+ ]
 }
+
+== Chips (kind) das immediateActions ==
+entrega 12 itens {"stalled_proposal":2,"pending_deposit":6,"waiting_room":4}
+referencia 12 itens {"stalled_proposal":2,"pending_deposit":6,"waiting_room":4}
 ```
-
-**Evidência (texto):** Compensação do PM: overview 200 e mesma forma de JSON nas duas versões, sem comparar números · [textos/CT81-estrutura.txt](textos/CT81-estrutura.txt)
-
-```
-Compensação pedida pelo PM (resposta 27373d81, 17/12/2026): conferir que o Raio-X carrega sem erro na entrega e que a estrutura é a mesma da referência, sem comparar números.
-O caso continua BLOQUEADO: as demos 4320 (entrega 7f1eff0985ce7cf8613b0794998c722977d5ffb3) e 4321 (referência 54512f25599871764be62deff2956544be70455b) sobem com massas diferentes.
-Executado em 2026-12-17T18:21:15Z por /tmp/factor/comp.mjs (Chromium sem tela, 1280x720, sessão de gestão por POST /api/auth/demo-login).
-
-GET /api/admin/overview: entrega 200, referência 200 (login 200 e 200)
-Forma do JSON (chave:tipo), 185 caminhos na entrega e 185 na referência.
-Só na entrega: []
-Só na referência: []
-Caminhos (entrega):
-.clinic:object
-.clinic.address:string
-.clinic.avgTicketCents:number
-.clinic.city:string
-.clinic.clinicalIdleTimeoutMin:number
-.clinic.cnes:string
-.clinic.cnpj:string
-.clinic.depositPolicy:string
-.clinic.depositRequired:boolean
-.clinic.email:string
-.clinic.id:string
-.clinic.isDemo:boolean
-.clinic.keyType:string
-.clinic.logoUrl:string
-.clinic.name:string
-.clinic.palette:string
-.clinic.phone:string
-.clinic.pixConfigured:boolean
-.clinic.primaryColor:string
-.clinic.professionalScope:string
-.clinic.require2faClinical:boolean
-.clinic.slug:string
-.clinic.specialty:string
-.clinic.state:string
-.clinic.tagline:string
-.clinic.whatsapp:string
-.funnel:array
-.funnel[]
-.funnel[].count:number
-.funnel[].estimatedValueCents:number
-.funnel[].key:string
-.funnel[].label:string
-.generatedAt:string
-.immediateActions:array
-.immediateActions[]
-.immediateActions[].actionLabel:string
-.immediateActions[].appointmentId:null
-.immediateActions[].depositCents:number
-.immediateActions[].id:string
-.immediateActions[].kind:string
-.immediateActions[].linkPath:string
-.immediateActions[].patientId:string
-.immediateActions[].patientName:string
-.immediateActions[].patientPhone:string
-.immediateActions[].priority:string
-.immediateActions[].proposalId:string
-.immediateActions[].subtitle:string
-.immediateActions[].title:string
-.immediateActions[].valueCents:number
-.immediateActions[].whatsappUrl:string
-.kpis:object
-.kpis.actualNoShowCount:number
-.kpis.actualNoShowLossCents:number
-.kpis.depositProtectionRatePct:number
-.kpis.depositsPaid30dCents:number
-.kpis.futureConfirmedCents:number
-.kpis.futureConfirmedCount:number
-.kpis.guaranteedCashCents:number
-.kpis.moneyAtRiskBreakdown:object
-.kpis.moneyAtRiskBreakdown.overdueReturns:object
-.kpis.moneyAtRiskBreakdown.overdueReturns.cents:number
-.kpis.moneyAtRiskBreakdown.overdueReturns.count:number
-.kpis.moneyAtRiskBreakdown.stalledProposals:object
-.kpis.moneyAtRiskBreakdown.stalledProposals.cents:number
-.kpis.moneyAtRiskBreakdown.stalledProposals.count:number
-.kpis.moneyAtRiskBreakdown.unconfirmedAppointments:object
-.kpis.moneyAtRiskBreakdown.unconfirmedAppointments.cents:number
-.kpis.moneyAtRiskBreakdown.unconfirmedAppointments.count:number
-.kpis.moneyAtRiskCents:number
-.kpis.noShowAvoidedCents:number
-.kpis.noShowRatePct:number
-.kpis.pendingDepositsCents:number
-.kpis.protectedAppointmentsCount:number
-.kpis.protectedValueCents:number
-.kpis.received30dCents:number
-.kpis.recoveredTotalCents:number
-.series14d:array
-.series14d[]
-.series14d[].bookedValueCents:number
-.series14d[].completed:number
-.series14d[].confirmed:number
-.series14d[].confirmedCents:number
-.series14d[].date:string
-.series14d[].depositsPaidCents:number
-.series14d[].label:string
-.series14d[].noShow:number
-.series14d[].noShowAvoidedCents:number
-.series14d[].noShowLostCents:number
-.series14d[].revenuePaidCents:number
-.series14d[].scheduled:number
-.series14d[].total:number
-.susClinicAlerts:number
-.susSummary:object
-.susSummary.highlights:array
-.susSummary.highlights[]
-.susSummary.indexed:boolean
-.susSummary.latestCompetencia:null
-.susSummary.localPackages:array
-.susSummary.localPackages[]
-.susSummary.localPackagesCount:number
-.susSummary.municipiosCount:number
-.susSummary.newCount:number
-.susSummary.previousCompetencia:null
-.susSummary.priceChangesCount:number
-.susSummary.revokedCoun
-```
-
-_Mostrados os primeiros 4000 caracteres; o conteúdo completo está no arquivo._
 
 ### CT82 · CP9 · Bloqueado
 
@@ -1572,7 +1439,7 @@ _Mostrados os primeiros 4000 caracteres; o conteúdo completo está no arquivo._
 - **Resultado:** Aprovado
 - **História:** H50 · Como gestão, quero que os blocos acessos, whatsapp, equipe e ia de Configurações continuem funcionando como hoje (preservar).
 - **Resultado esperado:** Os blocos acessos, whatsapp, equipe e ia abrem pela âncora e pelo clique, mostram os mesmos campos da referência e salvam o valor mudado.
-- **Observado:** Configurações pela âncora nas duas versões: acessos (6 campos), whatsapp (0 campos de formulário, mesmas opções), equipe (12), ia (24), iguais à referência. Salvar e recarregar cada bloco coberto pelo CA64 \[OK\] da suíte.
+- **Observado:** Nas duas versões, cada bloco (acessos, whatsapp, equipe, ia) abre pela âncora /admin/configuracoes#\<bloco\> e pelo clique no título a partir da tela sem âncora, com os mesmos campos e botões na referência e na entrega. Na entrega, cada bloco salvou o valor mudado e o manteve após recarregar: acessos, 'Somente própria carteira' (PATCH /api/admin/clinic/visibility 200, botão ativo após recarregar; depois restaurado 'Toda a clínica'); whatsapp, Evolution API com URL https://evo.exemplo.com.br e instância clinica-v1l1 (PUT /api/admin/whatsapp/config 200, campos com esses valores após recarregar; configuração deixada assim); equipe, mensagem de encerramento com ' \[V1-L1\]' (PUT /api/admin/whatsapp/team/settings 200, lida após recarregar; restaurada); ia, Esperar o paciente terminar 8 -\> 15 (PUT /api/admin/whatsapp/ai/settings 200, 15 após recarregar; restaurado). Teste CA64 em \[OK\] na suíte.
 
 **O que foi feito**
 
@@ -1580,87 +1447,147 @@ _Mostrados os primeiros 4000 caracteres; o conteúdo completo está no arquivo._
 2. Abrir os blocos acessos, whatsapp, equipe e ia pela âncora e pelo clique nas duas versões; tirar print de cada
 3. Mudar um valor em cada bloco, salvar, recarregar e ler
 
-**Evidência (print):** Print CT85-referencia-acessos · [prints/CT85-referencia-acessos.png](prints/CT85-referencia-acessos.png)
-
-![Print CT85-referencia-acessos](prints/CT85-referencia-acessos.png)
-
-**Evidência (print):** Print CT85-entrega-acessos · [prints/CT85-entrega-acessos.png](prints/CT85-entrega-acessos.png)
-
-![Print CT85-entrega-acessos](prints/CT85-entrega-acessos.png)
-
-**Evidência (print):** Print CT85-referencia-whatsapp · [prints/CT85-referencia-whatsapp.png](prints/CT85-referencia-whatsapp.png)
-
-![Print CT85-referencia-whatsapp](prints/CT85-referencia-whatsapp.png)
-
-**Evidência (print):** Print CT85-entrega-whatsapp · [prints/CT85-entrega-whatsapp.png](prints/CT85-entrega-whatsapp.png)
-
-![Print CT85-entrega-whatsapp](prints/CT85-entrega-whatsapp.png)
-
-**Evidência (print):** Print CT85-referencia-equipe · [prints/CT85-referencia-equipe.png](prints/CT85-referencia-equipe.png)
-
-![Print CT85-referencia-equipe](prints/CT85-referencia-equipe.png)
-
-**Evidência (print):** Print CT85-entrega-equipe · [prints/CT85-entrega-equipe.png](prints/CT85-entrega-equipe.png)
-
-![Print CT85-entrega-equipe](prints/CT85-entrega-equipe.png)
-
-**Evidência (print):** Print CT85-referencia-ia · [prints/CT85-referencia-ia.png](prints/CT85-referencia-ia.png)
-
-![Print CT85-referencia-ia](prints/CT85-referencia-ia.png)
-
-**Evidência (print):** Print CT85-entrega-ia · [prints/CT85-entrega-ia.png](prints/CT85-entrega-ia.png)
-
-![Print CT85-entrega-ia](prints/CT85-entrega-ia.png)
-
-**Evidência (texto):** Texto CT85 · [textos/CT85.txt](textos/CT85.txt)
+**Evidência (texto):** Abertura por âncora e por clique, campos e botões dos quatro blocos nas duas versões; trecho do teste CA64 · [textos/CT85-blocos.txt](textos/CT85-blocos.txt)
 
 ```
-$ npm run build && npm test   (saída da Fase 4 no commit 7f1eff0985ce7cf8613b0794998c722977d5ffb3: saidas/pulso-express-1.txt)
-Resumo da suíte: 207 [OK] e 8 [FAIL] (as 8 [FAIL] são DATASUS/SUS, por falta de sus.sqlite)
+CT85 (CP12) · reteste-1 · V1-L1 · Chromium 1280x720
+commit entrega 7f1eff0985ce7cf8613b0794998c722977d5ffb3 · referencia 54512f2 (:4321)
+script: /tmp/factor/v1/ct85.mjs
 
-Trecho literal:
-  [OK] CA64: os blocos acessos, whatsapp, equipe e ia abrem pela âncora, mostram os mesmos campos de 54512f2 e salvam; a única diferença é o bloco Pesquisa de satisfação (NPS) (12267ms)
+== referencia (http://localhost:4321) · demo-login 200 ==
+[acessos] âncora /admin/configuracoes#acessos: blocos abertos = ["acessos"]
+[acessos] campos: ["select[select-one]","select[select-one]","select[select-one]","input[checkbox]","select[select-one]"]
+[acessos] botões: ["Cadastrar funcionário","Recepção","Enfermagem","Consultório","Gestão","Dados","Senha","Apagar","Recepção","Enfermagem","Consultório","Gestão","Dados","Recepção","Enfermagem","Consultório","Gestão","Senha","Apagar","Recepção","Enfermagem","Consultório","Gestão","Senha","Apagar","Toda a clínica","Somente própria carteira (com break-glas","Abrir trilha de auditoria","Recepção","Enfermagem","Consultório"]
+[acessos] clique no bloco (sem âncora): abertos antes [] depois ["acessos"]
+[whatsapp] âncora /admin/configuracoes#whatsapp: blocos abertos = ["acessos","whatsapp"]
+[whatsapp] campos: []
+[whatsapp] botões: ["QR Code (WhatsApp Web)Lê o QR com o celu","API oficial da MetaNúmero verificado na ","Evolution APIServidor Evolution API que ","Z-APIInstância contratada na Z-API.Risco","UAZAPIInstância contratada na UAZAPI.Ris","WAHAServidor WAHA (WhatsApp HTTP API) qu","Conectar com QR"]
+[whatsapp] clique no bloco (sem âncora): abertos antes [] depois ["whatsapp"]
+[equipe] âncora /admin/configuracoes#equipe: blocos abertos = ["whatsapp","equipe"]
+[equipe] campos: ["input[text] ph=\"Nome\"","input[email] ph=\"E-mail de login\"","input[password] ph=\"Senha inicial (10+ caracteres)\"","select[select-one]","input[checkbox]","input[checkbox]","input[checkbox]","textarea[textarea]#tm-closing"]
+[equipe] botões: ["","","","Adicionar","Criar Recepção, Agendamento, Financeiro,","Novo setor","Novo agente","Salvar regras"]
+[equipe] clique no bloco (sem âncora): abertos antes [] depois ["equipe"]
+[ia] âncora /admin/configuracoes#ia: blocos abertos = ["equipe","ia"]
+[ia] campos: ["select[select-one]#ai-provider","input[password]#ai-key ph=\"Cole a chave aqui\"","input[text]#ai-model ph=\"padrão do provedor\"","input[checkbox] (desab.)","input[number]#ai-wait","input[number]#ai-pause","input[number]#ai-cap","textarea[textarea]#ai-instr ph=\"Ex.: Atendemos Unimed e Bradesco. Estacionamento conveniado na rua de trás. Tratar todos por você.\"","input[checkbox]","textarea[textarea]","input[checkbox]","input[time]","input[time]","textarea[textarea]"]
+[ia] botões: ["Salvar IA","Dom","Seg","Ter","Qua","Qui","Sex","Sáb","Adicionar palavra-chave","Salvar assistente"]
+[ia] clique no bloco (sem âncora): abertos antes [] depois ["ia"]
 
-Chamadas HTTP e leituras no Chromium (entrega http://127.0.0.1:4320, referência http://localhost:4321, demo-login por acesso), literal:
-{
- "CT85-referencia": {
-  "acessos": {
-   "campos": 6,
-   "texto": "Funcionários Cadastrar, escolher a equipe, trocar senha, apagar e ver como cada equipe. Cada pessoa entra com o próprio login e trabalha no espaço da sua equipe. A recepção nunca abre prontuário. Cadastrar funcionário Dr. Rafael Nogueira medico@demo.pulso.clinic · Sem 2FA 2251-20 Médico cardiologist"
-  },
-  "whatsapp": {
-   "campos": 0,
-   "texto": "WhatsApp da clínica Conectar o número: QR Code, API oficial da Meta ou gateway. Desconectado WhatsApp · Desconectado QR Code (WhatsApp Web) Não oficial QR Code (WhatsApp Web) Lê o QR com o celular da clínica, como no WhatsApp Web. Grátis, mas não é oficial. Risco de bloqueio API oficial da Meta Núme"
-  },
-  "equipe": {
-   "campos": 12,
-   "texto": "Atendimento no WhatsApp Quem atende, setores, distribuição das conversas e assinatura. Pessoas que atendem Todo mundo aqui usa o mesmo WhatsApp da clínica, cada um com seu login. DR Dr. Rafael Nogueira medico@demo.pulso.clinic · Consultório Disponível 0 abertas DH Dra. Helena Vilar (você) admin@puls"
-  },
-  "ia": {
-   "campos": 24,
-   "texto": "Assistente de IA Responde pacientes no WhatsApp com os dados da clínica. Provedor de IA Use a chave da sua conta. O custo vai direto para o provedor, sem intermediário. Provedor — Escolha — Anthropic (Claude) OpenAI Google Gemini xAI Grok DeepSeek OpenRouter Ollama / compatível com OpenAI Chave de A"
-  }
- },
- "CT85-entrega": {
-  "acessos": {
-   "campos": 6,
-   "texto": "Funcionários Cadastrar, escolher a equipe, trocar senha, apagar e ver como cada equipe. Cada pessoa entra com o próprio login e trabalha no espaço da sua equipe. A recepção nunca abre prontuário. Cadastrar funcionário Dr. Rafael Nogueira medico@demo.pulso.clinic · Sem 2FA 2251-20 Médico cardiologist"
-  },
-  "whatsapp": {
-   "campos": 0,
-   "texto": "WhatsApp da clínica Conectar o número: QR Code, API oficial da Meta ou gateway. Desconectado WhatsApp · Desconectado QR Code (WhatsApp Web) Não oficial QR Code (WhatsApp Web) Lê o QR com o celular da clínica, como no WhatsApp Web. Grátis, mas não é oficial. Risco de bloqueio API oficial da Meta Núme"
-  },
-  "equipe": {
-   "campos": 12,
-   "texto": "Atendimento no WhatsApp Quem atende, setores, distribuição das conversas e assinatura. Pessoas que atendem Todo mundo aqui usa o mesmo WhatsApp da clínica, cada um com seu login. DR Dr. Rafael Nogueira medico@demo.pulso.clinic · Consultório Disponível 0 abertas DH Dra. Helena Vilar (você) admin@puls"
-  },
-  "ia": {
-   "campos": 24,
-   "texto": "Assistente de IA Responde pacientes no WhatsApp com os dados da clínica. Provedor de IA Use a chave da sua conta. O custo vai direto para o provedor, sem intermediário. Provedor — Escolha — Anthropic (Claude) OpenAI Google Gemini xAI Grok DeepSeek OpenRouter Ollama / compatível com OpenAI Chave de A"
-  }
- }
-}
+== entrega (http://localhost:4320) · demo-login 200 ==
+[acessos] âncora /admin/configuracoes#acessos: blocos abertos = ["acessos"]
+[acessos] campos: ["select[select-one]","select[select-one]","select[select-one]","input[checkbox]","select[select-one]"]
+[acessos] botões: ["Cadastrar funcionário","Recepção","Enfermagem","Consultório","Gestão","Dados","Senha","Apagar","Recepção","Enfermagem","Consultório","Gestão","Dados","Recepção","Enfermagem","Consultório","Gestão","Senha","Apagar","Recepção","Enfermagem","Consultório","Gestão","Senha","Apagar","Toda a clínica","Somente própria carteira (com break-glas","Abrir trilha de auditoria","Recepção","Enfermagem","Consultório"]
+[acessos] clique no bloco (sem âncora): abertos antes [] depois ["acessos"]
+[whatsapp] âncora /admin/configuracoes#whatsapp: blocos abertos = ["acessos","whatsapp"]
+[whatsapp] campos: []
+[whatsapp] botões: ["QR Code (WhatsApp Web)Lê o QR com o celu","API oficial da MetaNúmero verificado na ","Evolution APIServidor Evolution API que ","Z-APIInstância contratada na Z-API.Risco","UAZAPIInstância contratada na UAZAPI.Ris","WAHAServidor WAHA (WhatsApp HTTP API) qu","Conectar com QR"]
+[whatsapp] clique no bloco (sem âncora): abertos antes [] depois ["whatsapp"]
+[equipe] âncora /admin/configuracoes#equipe: blocos abertos = ["whatsapp","eq
 ```
+
+_Mostrados os primeiros 4000 caracteres; o conteúdo completo está no arquivo._
+
+**Evidência (texto):** Na entrega, valor mudado, chamada de gravação e valor lido após recarregar em cada bloco · [textos/CT85-persistencia.txt](textos/CT85-persistencia.txt)
+
+```
+CT85 (CP12) · persistência dos quatro blocos na entrega · Chromium 1280x720
+commit 7f1eff0985ce7cf8613b0794998c722977d5ffb3 · script /tmp/factor/v1/ct85b.mjs (cada recarga: about:blank e GET /admin/configuracoes#<bloco>)
+== entrega (http://localhost:4320) · demo-login 200 ==
+[acessos] antes: ["Toda a clínica [btn btn-sm btn-primary]","Somente própria carteira (com  [btn btn-sm btn-secondary]"]
+[acessos] clique em Somente própria carteira: PATCH /api/admin/clinic/visibility -> 200
+[acessos] após recarregar: ["Toda a clínica [btn btn-sm btn-secondary]","Somente própria carteira (com  [btn btn-sm btn-primary]"]
+[acessos] restaura Toda a clínica: PATCH /api/admin/clinic/visibility -> 200
+[whatsapp] botões com Evolution: ["QR Code (WhatsApp Web)Lê o QR ","API oficial da MetaNúmero veri","Evolution APIServidor Evolutio","Z-APIInstância contratada na Z","UAZAPIInstância contratada na ","WAHAServidor WAHA (WhatsApp HT","Salvar e usar esta conexão","Copiar","Gerar novo token"]
+[whatsapp] clico em: "Salvar e usar esta conexão"
+[whatsapp] gravação: PUT /api/admin/whatsapp/config -> 200
+[whatsapp] após recarregar: inputs ["wa-f-url=https://evo.exemplo.com.br","wa-f-instancia=clinica-v1l1","wa-f-apiKey=(senha)"] · texto do bloco contém clinica-v1l1: não · contém evo.exemplo.com.br: sim · trecho: "WhatsApp da clínica Conectar o número: QR Code, API oficial da Meta ou gateway. Conectado WhatsApp · Conectado Evolution API · Evolution API Não oficial QR Code (WhatsApp Web) Lê o QR com o celular da clínica, como no Wh"
+[equipe] #tm-closing "Atendimento finalizado. Se precisar de algo, é só chamar por" -> ...[V1-L1]; Salvar regras: PUT /api/admin/whatsapp/team/settings -> 200
+[equipe] após recarregar termina com [V1-L1]: sim "Atendimento finalizado. Se precisar de algo, é só chamar por aqui. 💙 [V1-L1]"
+[equipe] restaura: PUT /api/admin/whatsapp/team/settings -> 200
+[ia] #ai-wait 8 -> 15; Salvar assistente: PUT /api/admin/whatsapp/ai/settings -> 200
+[ia] após recarregar #ai-wait = 15 (igual ao salvo)
+[ia] restaura: PUT /api/admin/whatsapp/ai/settings -> 200
+prints: [["acessos",{"caminho":"prints/CT85-entrega-acessos-recarregado.png","bytes":48610}],["whatsapp",{"caminho":"prints/CT85-entrega-whatsapp-recarregado.png","bytes":37338}],["equipe",{"caminho":"prints/CT85-entrega-equipe-recarregado.png","bytes":35270}],["ia",{"caminho":"prints/CT85-entrega-ia-recarregado.png","bytes":37042}]]
+```
+
+**Evidência (print):** referencia: bloco acessos aberto pela âncora · [prints/CT85-referencia-acessos-ancora.png](prints/CT85-referencia-acessos-ancora.png)
+
+![referencia: bloco acessos aberto pela âncora](prints/CT85-referencia-acessos-ancora.png)
+
+**Evidência (print):** referencia: bloco acessos aberto pelo clique · [prints/CT85-referencia-acessos-clique.png](prints/CT85-referencia-acessos-clique.png)
+
+![referencia: bloco acessos aberto pelo clique](prints/CT85-referencia-acessos-clique.png)
+
+**Evidência (print):** referencia: bloco whatsapp aberto pela âncora · [prints/CT85-referencia-whatsapp-ancora.png](prints/CT85-referencia-whatsapp-ancora.png)
+
+![referencia: bloco whatsapp aberto pela âncora](prints/CT85-referencia-whatsapp-ancora.png)
+
+**Evidência (print):** referencia: bloco whatsapp aberto pelo clique · [prints/CT85-referencia-whatsapp-clique.png](prints/CT85-referencia-whatsapp-clique.png)
+
+![referencia: bloco whatsapp aberto pelo clique](prints/CT85-referencia-whatsapp-clique.png)
+
+**Evidência (print):** referencia: bloco equipe aberto pela âncora · [prints/CT85-referencia-equipe-ancora.png](prints/CT85-referencia-equipe-ancora.png)
+
+![referencia: bloco equipe aberto pela âncora](prints/CT85-referencia-equipe-ancora.png)
+
+**Evidência (print):** referencia: bloco equipe aberto pelo clique · [prints/CT85-referencia-equipe-clique.png](prints/CT85-referencia-equipe-clique.png)
+
+![referencia: bloco equipe aberto pelo clique](prints/CT85-referencia-equipe-clique.png)
+
+**Evidência (print):** referencia: bloco ia aberto pela âncora · [prints/CT85-referencia-ia-ancora.png](prints/CT85-referencia-ia-ancora.png)
+
+![referencia: bloco ia aberto pela âncora](prints/CT85-referencia-ia-ancora.png)
+
+**Evidência (print):** referencia: bloco ia aberto pelo clique · [prints/CT85-referencia-ia-clique.png](prints/CT85-referencia-ia-clique.png)
+
+![referencia: bloco ia aberto pelo clique](prints/CT85-referencia-ia-clique.png)
+
+**Evidência (print):** entrega: bloco acessos aberto pela âncora · [prints/CT85-entrega-acessos-ancora.png](prints/CT85-entrega-acessos-ancora.png)
+
+![entrega: bloco acessos aberto pela âncora](prints/CT85-entrega-acessos-ancora.png)
+
+**Evidência (print):** entrega: bloco acessos aberto pelo clique · [prints/CT85-entrega-acessos-clique.png](prints/CT85-entrega-acessos-clique.png)
+
+![entrega: bloco acessos aberto pelo clique](prints/CT85-entrega-acessos-clique.png)
+
+**Evidência (print):** entrega: bloco whatsapp aberto pela âncora · [prints/CT85-entrega-whatsapp-ancora.png](prints/CT85-entrega-whatsapp-ancora.png)
+
+![entrega: bloco whatsapp aberto pela âncora](prints/CT85-entrega-whatsapp-ancora.png)
+
+**Evidência (print):** entrega: bloco whatsapp aberto pelo clique · [prints/CT85-entrega-whatsapp-clique.png](prints/CT85-entrega-whatsapp-clique.png)
+
+![entrega: bloco whatsapp aberto pelo clique](prints/CT85-entrega-whatsapp-clique.png)
+
+**Evidência (print):** entrega: bloco equipe aberto pela âncora · [prints/CT85-entrega-equipe-ancora.png](prints/CT85-entrega-equipe-ancora.png)
+
+![entrega: bloco equipe aberto pela âncora](prints/CT85-entrega-equipe-ancora.png)
+
+**Evidência (print):** entrega: bloco equipe aberto pelo clique · [prints/CT85-entrega-equipe-clique.png](prints/CT85-entrega-equipe-clique.png)
+
+![entrega: bloco equipe aberto pelo clique](prints/CT85-entrega-equipe-clique.png)
+
+**Evidência (print):** entrega: bloco ia aberto pela âncora · [prints/CT85-entrega-ia-ancora.png](prints/CT85-entrega-ia-ancora.png)
+
+![entrega: bloco ia aberto pela âncora](prints/CT85-entrega-ia-ancora.png)
+
+**Evidência (print):** entrega: bloco ia aberto pelo clique · [prints/CT85-entrega-ia-clique.png](prints/CT85-entrega-ia-clique.png)
+
+![entrega: bloco ia aberto pelo clique](prints/CT85-entrega-ia-clique.png)
+
+**Evidência (print):** entrega: bloco acessos após salvar e recarregar · [prints/CT85-entrega-acessos-recarregado.png](prints/CT85-entrega-acessos-recarregado.png)
+
+![entrega: bloco acessos após salvar e recarregar](prints/CT85-entrega-acessos-recarregado.png)
+
+**Evidência (print):** entrega: bloco whatsapp após salvar e recarregar · [prints/CT85-entrega-whatsapp-recarregado.png](prints/CT85-entrega-whatsapp-recarregado.png)
+
+![entrega: bloco whatsapp após salvar e recarregar](prints/CT85-entrega-whatsapp-recarregado.png)
+
+**Evidência (print):** entrega: bloco equipe após salvar e recarregar · [prints/CT85-entrega-equipe-recarregado.png](prints/CT85-entrega-equipe-recarregado.png)
+
+![entrega: bloco equipe após salvar e recarregar](prints/CT85-entrega-equipe-recarregado.png)
+
+**Evidência (print):** entrega: bloco ia após salvar e recarregar · [prints/CT85-entrega-ia-recarregado.png](prints/CT85-entrega-ia-recarregado.png)
+
+![entrega: bloco ia após salvar e recarregar](prints/CT85-entrega-ia-recarregado.png)
 
 ### CT86 · CP13 · Aprovado
 
@@ -1841,11 +1768,12 @@ _Sem evidência: o caso não chegou a ser observado._
 ## Defeitos
 
 - **DF6** · severidade Alta · Verificado · caso CT39: Obtido na versão 9761d5e2 (rodada-1, evidências daquela rodada): Em Comentários recentes, a linha da nota 3 mostra 3, “Esperei muito”, Maria S. · Consulta · 10/12, 12:00 e o selo Detrator: a data aparece como 10/12, 12:00, sem o ano 2026 que o resultado esperado escreve (10/12/2026). Os filtros mostram Todos 10, Detratores 1 e Com comentário 4 (prints/CT39-todos.png, prints/CT39-detratores.png, prints/CT39-com-comentario.png). O critério admite duas leituras (registradas na execução). Reteste em 7f1eff0: caso aprovado, defeito verificado.
-- **DF7** · severidade Média · Verificado · caso CT43: Obtido na versão 9761d5e2 (rodada-1, evidências daquela rodada): No Raio-X do Dia, o atalho Ver na Recuperação do card Satisfação do mês abre /admin/radar?aba=detratores com a aba Anti-No-Show 24h selecionada e a lista Anti-No-Show; a aba Detratores (NPS) não fica aberta (prints/CT43-ver-recuperacao.png). O atalho Abrir painel NPS abre /admin/nps. Reteste em 7f1eff0: caso aprovado, defeito verificado.
-- **DF8** · severidade Alta · Verificado · caso CT47: Obtido na versão 9761d5e2 (rodada-1, evidências daquela rodada): Na Recuperação (gestão, 1280 px), o indicador Detratores sem contato aparece como quarta linha empilhada do card Dinheiro em risco agora, com 516 x 54 px em x 301 a 817, y 506 a 560; no Material M8 os quatro indicadores ficam lado a lado e o de detratores é um bloco de 137 x 74 px em x 717 a 853, y 218 a 291. Fundo #fff3ea, número 1 de 1 pacientes em #b5470c e texto conferem (prints/CT47.png, prints/material-T5.png, textos/CT47-complemento.json). O critério admite duas leituras (registradas na execução). Reteste em 7f1eff0: caso aprovado, defeito verificado.
-- **DF10** · severidade Alta · Verificado · caso CT78: Obtido na versão 9761d5e2 (rodada-1, evidências daquela rodada): Com Telefone abc, a tela mostra 'Perfil salvo.' e nenhuma mensagem INVALID\_PHONE; o campo Telefone fica vazio e, depois de recarregar, o telefone salvo antes (11912345678) não aparece mais. Nome, e-mail, especialidade, registro e consultório continuam preenchidos. PUT /api/admin/me/perfil com phone 'abc' responde 200 com phone vazio (prints/CT78-invalido.png, textos/CT78.txt). Reteste em 7f1eff0: caso aprovado, defeito verificado.
+- **DF7** · severidade Média · Verificado · caso CT43: Obtido na versão 9761d5e2 (rodada-1, evidências daquela rodada): No Raio-X do Dia, o atalho Ver na Recuperação do card Satisfação do mês abre /admin/radar?aba=detratores com a aba Anti-No-Show 24h selecionada e a lista Anti-No-Show; a aba Detratores (NPS) não fica aberta (prints/CT43-ver-recuperacao.png). O atalho Abrir painel NPS abre /admin/nps. Reteste em 7f1eff0 (lote V1-L1): defeito verificado.
+- **DF8** · severidade Alta · Verificado · caso CT47: Obtido na versão 9761d5e2 (rodada-1, evidências daquela rodada): Na Recuperação (gestão, 1280 px), o indicador Detratores sem contato aparece como quarta linha empilhada do card Dinheiro em risco agora, com 516 x 54 px em x 301 a 817, y 506 a 560; no Material M8 os quatro indicadores ficam lado a lado e o de detratores é um bloco de 137 x 74 px em x 717 a 853, y 218 a 291. Fundo #fff3ea, número 1 de 1 pacientes em #b5470c e texto conferem (prints/CT47.png, prints/material-T5.png, textos/CT47-complemento.json). O critério admite duas leituras (registradas na execução). Reteste em 7f1eff0 (lote V1-L1): defeito verificado.
+- **DF10** · severidade Alta · Verificado · caso CT78: Obtido na versão 9761d5e2 (rodada-1, evidências daquela rodada): Com Telefone abc, a tela mostra 'Perfil salvo.' e nenhuma mensagem INVALID\_PHONE; o campo Telefone fica vazio e, depois de recarregar, o telefone salvo antes (11912345678) não aparece mais. Nome, e-mail, especialidade, registro e consultório continuam preenchidos. PUT /api/admin/me/perfil com phone 'abc' responde 200 com phone vazio (prints/CT78-invalido.png, textos/CT78.txt). Reteste em 7f1eff0 (lote V1-L1): defeito verificado.
 - **DF11** · severidade Alta · Verificado · caso CT42: Obtido na versão 9761d5e2 (rodada-1, evidências daquela rodada): Grupos e itens de 54512f2 continuam na mesma ordem nos quatro acessos, e a gestão ganha só Satisfação (NPS) no grupo Pacientes. Mas a recepção (Rita Souza) também ganha Detratores (NPS) e Comentários NPS no grupo Pacientes (referência: Pacientes, CRM Kanban; entrega: Pacientes, CRM Kanban, Detratores (NPS), Comentários NPS) e o profissional (Dr. Rafael Nogueira) ganha Comentários NPS; a enfermagem fica igual (textos/CT42.txt; prints/CT42-ref-recepcao.png e prints/CT42-entrega-recepcao.png; prints/CT42-ref-medico.png e prints/CT42-entrega-medico.png). O critério admite duas leituras (registradas na execução). Reteste em 7f1eff0: caso aprovado, defeito verificado.
-- **DF13** · severidade Alta · Verificado · caso CT59: Obtido na versão 9761d5e2 (rodada-1, evidências daquela rodada): A explicação do consentimento termina em 'Pacientes sem consentimento ficam de fora.'; no Material 06 termina em 'Pacientes sem consentimento ficam de fora e aparecem no relatório.' (prints/CT59-salvo-2.png, prints/material-T6.png). Reteste em 7f1eff0: caso aprovado, defeito verificado.
+- **DF13** · severidade Alta · Verificado · caso CT59: Obtido na versão 9761d5e2 (rodada-1, evidências daquela rodada): A explicação do consentimento termina em 'Pacientes sem consentimento ficam de fora.'; no Material 06 termina em 'Pacientes sem consentimento ficam de fora e aparecem no relatório.' (prints/CT59-salvo-2.png, prints/material-T6.png). Reteste em 7f1eff0 (lote V1-L1): defeito verificado.
+- **DF15** · severidade Alta · Aberto · caso CT47: Na Recuperação (gestão, 1280 px), os quatro indicadores do card Dinheiro em risco agora ficam lado a lado e Detratores sem contato é o quarto, mas mede 123 x 128 px (x 694 a 816, y 246 a 373); T5-S01-L1 da Especificação escreve 137 x 74 px (x 717 a 853, y 218 a 291): a altura tem 54 px a mais. Os outros três indicadores também têm 123 x 128 px (textos/CT47-estilo-2.json; prints/CT47-indicador.png).
 
 ## Aceite do PM
 
