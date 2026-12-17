@@ -1,0 +1,42 @@
+Caso CT18 · reaproveitado da Fase 4 + passos executados na aplicação
+Comando: npm run build && npm test
+Repositorio: pulso-express · commit 9761d5e2a3ca774b9ce18424867704484ce5d775
+Saida completa: saidas/pulso-express-1.txt
+
+== Trecho literal da saida (linha do teste) ==
+  [OK] CA18 (R6, RN21, RN14): nota 9 mostra "O que você mais gostou?", nota 5 "O que podemos melhorar?"; duas opções marcadas juntas; limite de 1.000 no comentário; envio com comentário vazio [PRD₀ R9] (824ms)
+
+== Execução dos passos (Chromium headless /usr/bin/chromium-browser, app do commit 9761d5e2 com o preparo de scripts/nps-tests) ==
+Nota 9: {"titulo":"Que bom! O que você mais gostou?","marcadas":["Pontualidade","Recepção"],"maxlength":1000,"contador":"Comentário (opcional)\n0/1.000","comentario":""} · após Enviar: "Obrigado, Maria!" · banco: {"survey":{"status":"respondida"},"respostas":[{"nota":9,"faixa":"promotor","opcoes_json":"[\"pontualidade\",\"recepcao\"]","tam":null,"comentario":null}]}
+Nota 5: {"titulo":"O que podemos melhorar?","marcadas":["Tempo de espera","Preço"],"maxlength":1000,"contador":"Comentário (opcional)\n0/1.000","comentario":""} · após Enviar: "Obrigado, Maria!" · banco: {"survey":{"status":"respondida"},"respostas":[{"nota":5,"faixa":"detrator","opcoes_json":"[\"tempo_espera\",\"preco\"]","tam":null,"comentario":null}]}
+
+== Cenario do teste: scripts/nps-tests/parte-7-pesquisa.mjs, linhas 84-112 ==
+  84      await test("CA18 (R6, RN21, RN14): nota 9 mostra \"O que você mais gostou?\", nota 5 \"O que podemos melhorar?\"; duas opções marcadas juntas; limite de 1.000 no comentário; envio com comentário vazio", async () => {
+  85        for (const [nota, pergunta] of [
+  86          [9, "O que você mais gostou?"],
+  87          [5, "O que podemos melhorar?"],
+  88        ]) {
+  89          const { token, surveyId } = prepararPesquisa(ctx.db, { paciente: "Maria Souza" });
+  90          await abrirPesquisa(token);
+  91          await pagina.clicar(`[aria-label="Nota ${nota} de 10"]`);
+  92          await pagina.esperar(`document.querySelector('.pnps-cartao-titulo')?.innerText.includes(${JSON.stringify(pergunta)})`, { oque: `pergunta da nota ${nota}` });
+  93          await pagina.clicar(".pnps-opcao:nth-of-type(1)");
+  94          await pagina.clicar(".pnps-opcao:nth-of-type(2)");
+  95          const marcadas = await pagina.avaliar(`[...document.querySelectorAll('.pnps-opcao[aria-pressed="true"]')].length`);
+  96          assert.equal(marcadas, 2, `nota ${nota}: as duas opções marcadas ao mesmo tempo`);
+  97          const campo = await pagina.avaliar(`(() => {
+  98            const t = document.querySelector('.pnps-comentario textarea');
+  99            return { max: t.maxLength, valor: t.value, contador: document.querySelector('.pnps-contador').innerText };
+ 100          })()`);
+ 101          assert.equal(campo.max, 1000, "o campo aceita até 1.000 caracteres");
+ 102          assert.equal(campo.valor, "", "comentário vazio");
+ 103          assert.match(campo.contador, /1\.000/, "o campo mostra o limite de 1.000 caracteres");
+ 104          await pagina.clicar(".pnps-enviar");
+ 105          await pagina.esperar(`document.body.innerText.includes('Obrigado')`, { oque: `agradecimento após enviar a nota ${nota} sem comentário` });
+ 106          const r = ctx.db.prepare("SELECT nota, comentario, opcoes_json FROM nps_responses WHERE survey_id = ?").get(surveyId);
+ 107          assert.ok(r, "resposta gravada");
+ 108          assert.equal(r.nota, nota);
+ 109          assert.ok(!r.comentario, "sem comentário");
+ 110          assert.equal(JSON.parse(r.opcoes_json).length, 2, "as duas opções gravadas");
+ 111        }
+ 112      });

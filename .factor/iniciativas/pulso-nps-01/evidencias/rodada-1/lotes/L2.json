@@ -98,6 +98,37 @@
       "criterio_ambiguo": false,
       "duvida_criterio": null,
       "defeito": null
+    },
+    {
+      "caso": "CT18",
+      "caso_teste_id": "afd72ef8-613f-4e2c-b324-0470d2cc8e85",
+      "resultado": "aprovado",
+      "observado": "Nota 9: aparece 'Que bom! O que você mais gostou?'; nota 5: 'O que podemos melhorar?'. Em cada uma, duas opções ficaram marcadas juntas (Pontualidade e Recepção; Tempo de espera e Preço), o comentário mostra '0/1.000' com maxlength 1000, e Enviar avaliação com o comentário vazio levou a 'Obrigado, Maria!'; no banco, as duas pesquisas ficaram respondidas (nota 9 promotor e nota 5 detrator) com as duas opções e sem comentário.",
+      "executado_em": "2026-12-17T09:15:04Z",
+      "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+      "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+      "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT18.txt",
+          "descricao": "Comando, linha [OK]/[FAIL] da suíte, saída das chamadas e observações da execução"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT18-nota9.png",
+          "descricao": "Nota 9: pergunta da faixa, duas opções marcadas e comentário vazio com limite de 1.000"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT18-nota5.png",
+          "descricao": "Nota 5: pergunta da faixa, duas opções marcadas e comentário vazio com limite de 1.000"
+        }
+      ],
+      "motivo_bloqueio": null,
+      "criterio_ambiguo": false,
+      "duvida_criterio": null,
+      "defeito": null
     }
   ]
 }
