@@ -202,6 +202,42 @@
       "criterio_ambiguo": false,
       "duvida_criterio": null,
       "defeito": null
+    },
+    {
+      "caso": "CT21",
+      "caso_teste_id": "b594a647-e765-44b0-a7a8-ef0ff047de67",
+      "resultado": "aprovado",
+      "observado": "A nota 3 com comentário de 1.001 caracteres foi recusada (400 'O comentário pode ter até 1000 caracteres.', COMMENT_TOO_LONG) e a pesquisa continuou enviada, sem resposta; o maior comentário gravado em nps_responses tem 17 caracteres. A nota 4 com '<script>alert(1)</script><b>ruim</b>' foi gravada sem marcação ('alert(1) ruim'). No painel Satisfação (NPS), no Raio-X do Dia e na Recuperação, aba Detratores (NPS), a 1280 px, o comentário aparece como texto 'alert(1) ruim', nenhum alerta abriu (0 diálogos), não há <script> com alert(1) no DOM e 'ruim' não está em <b>/<strong>.",
+      "executado_em": "2026-12-17T09:18:38Z",
+      "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+      "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+      "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT21.txt",
+          "descricao": "Comando, linha [OK]/[FAIL] da suíte, saída das chamadas e observações da execução"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT21-painel.png",
+          "descricao": "/admin/nps a 1280 px com o comentário da nota 4"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT21-raiox.png",
+          "descricao": "/admin/dashboard a 1280 px com o comentário da nota 4"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT21-detratores.png",
+          "descricao": "/admin/recuperacao a 1280 px com o comentário da nota 4"
+        }
+      ],
+      "motivo_bloqueio": null,
+      "criterio_ambiguo": false,
+      "duvida_criterio": null,
+      "defeito": null
     }
   ]
 }
