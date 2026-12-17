@@ -127,6 +127,27 @@
       "criterio_ambiguo": false,
       "duvida_criterio": null,
       "defeito": null
+    },
+    {
+      "caso": "CT7",
+      "caso_teste_id": "1d227bef-f5c5-407f-9a0b-61d552400ca7",
+      "resultado": "aprovado",
+      "observado": "O teste «CA7 (NPS): PATCH /appointments/:id e POST /fila/:id/finalizar devolvem o mesmo código e campos do commit 54512f2…» aparece em [OK]. O teste sobe o servidor do commit 54512f2 (git archive em pasta temporária) e o da entrega com a criação da pesquisa forçada a falhar, conclui uma consulta por PATCH e outra por /fila/:id/finalizar e compara código HTTP, caminhos dos campos da resposta e valores normalizados gravados na consulta e no paciente: iguais, com status completed.",
+      "executado_em": "2026-12-17T09:03:43Z",
+      "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+      "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+      "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT7.txt",
+          "descricao": "Comando, linha [OK] do teste CA7 na saída da suíte e o cenário do teste (referência 54512f2 extraída por git archive)"
+        }
+      ],
+      "motivo_bloqueio": null,
+      "criterio_ambiguo": false,
+      "duvida_criterio": null,
+      "defeito": null
     }
   ]
 }
