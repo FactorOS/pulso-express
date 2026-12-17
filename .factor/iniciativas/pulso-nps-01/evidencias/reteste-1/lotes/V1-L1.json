@@ -254,6 +254,57 @@
     "secao": "T5-S01",
     "resumo": "Indicador Detratores sem contato com 128 px de altura contra 74 px de T5-S01-L1"
    }
+  },
+  {
+   "caso": "CT43",
+   "caso_teste_id": "a81cb72c-ae0b-4e08-aa2e-ab22f2f3c56b",
+   "resultado": "aprovado",
+   "observado": "No Raio-X do Dia (gestão, 1280x720, entrega na porta 4325 com a massa de CA43 gravada por _parte6-dados.mjs): o card Satisfação do mês mostra 10 respostas, 60, +30 vs. mês anterior, NPS · zona de qualidade, barra 70%/20%/10% e legenda 70% promotores 20% neutros 10% detratores; o painel filtrado por dezembro (GET /api/admin/nps/painel?periodo=mes&mes=2026-12) dá NPS 60, variação 30, 7/2/1 (70/20/10). O alerta mostra 3 detratores aguardando contato, Nota 0–6 aguardando contato. Na Fila de ação imediata, os chips são Todas 12, Sinal Pix 6, Recepção 4, Orçamentos 2, Retornos 0, Detratores 3: o de Detratores é o último (quebra para a segunda linha), 34 px de altura, fundo rgb(255, 245, 246), sem selo NOVO. Ativado, lista 3 linhas (igual ao chip e aos 3 itens Novo), cada uma com nota, Nota {n} · serviço · trecho, selo Detrator, respondeu {quando} e botão WhatsApp; fundo rgb(255, 248, 245), quadrado da nota 32x32 rgb(255, 243, 234) com número rgb(181, 71, 12). Ver na Recuperação abre /admin/radar?aba=detratores com a aba Detratores (NPS) selecionada (o contador da aba mostra 4: Novo e Contatado); Abrir painel NPS abre /admin/nps (Satisfação (NPS)). Medidas do card e do alerta gravadas sem nulos. Ordem das linhas: respondidas em 20/10, 27/11 e ontem; a ordem da aba Detratores não foi comparada nesta execução. Teste CA43 em [OK] na suíte.",
+   "executado_em": "2026-12-17T18:48:49Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT43-estilo-2.json",
+     "descricao": "Medidas de T4-S01 a T4-S03 no Raio-X, comparações do chip e das linhas de detrator, destinos dos atalhos e painel de dezembro"
+    },
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT43-suite.txt",
+     "descricao": "Linha [OK] do teste CA43 na suíte da Fase 4"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT43-card-2.png",
+     "descricao": "Card Satisfação do mês no Raio-X"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT43-chip.png",
+     "descricao": "Fila de ação imediata com o chip Detratores 3 por último"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT43-linha-detrator.png",
+     "descricao": "Chip Detratores ativo com as três linhas de detrator no Raio-X"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT43-ver-recuperacao-2.png",
+     "descricao": "Destino do atalho Ver na Recuperação: aba Detratores (NPS)"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT43-abrir-painel-2.png",
+     "descricao": "Destino do atalho Abrir painel NPS"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
   }
  ]
 }

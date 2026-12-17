@@ -1,0 +1,2 @@
+CT43 · trecho da suíte da Fase 4 (saidas/pulso-express-1.txt, npm run build && npm test, commit 7f1eff0)
+344:  [OK] CA43 (NPS, R20; RN27, RN22): o card Satisfação do mês mostra NPS 60, +30, barra 70/20/10, 3 detratores com o subtítulo Nota 0–6 aguardando contato e os dois atalhos [PRD₀ R11] (87ms)

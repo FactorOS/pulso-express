@@ -1,0 +1,486 @@
+{
+ "caso": "CT43",
+ "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
+ "viewport": "1280x720",
+ "login": 200,
+ "medidas": {
+  "T4_S01_L1_card": {
+   "sel": "[data-testid=raiox-nps-card]",
+   "x": 912,
+   "y": 628,
+   "w": 340,
+   "h": 297,
+   "texto": "Satisfação do mês 10 respostas 60 +30 vs. mês anterior NPS · zona de qualidade 70% promotores 20% neutros 10% detratores 3 3 detratores aguardando contato Nota 0–6 aguardando contato Abrir painel NPS ",
+   "fonte": "\"Manrope Variable\"",
+   "peso": "400",
+   "tamanho": "14px",
+   "cor": "rgb(13, 20, 36)",
+   "fundo": "rgb(255, 255, 255)",
+   "borda": "0px rgb(13, 20, 36)",
+   "raio": "28px"
+  },
+  "T4_S01_L2_titulo": {
+   "sel": "[data-testid=raiox-nps-card] .bento-card-title",
+   "x": 934,
+   "y": 648,
+   "w": 138,
+   "h": 24,
+   "texto": "Satisfação do mês",
+   "fonte": "\"Manrope Variable\"",
+   "peso": "750",
+   "tamanho": "16px",
+   "cor": "rgb(13, 20, 36)",
+   "fundo": "rgba(0, 0, 0, 0)",
+   "borda": "0px rgb(13, 20, 36)",
+   "raio": "0px"
+  },
+  "T4_S01_L2_contagem": {
+   "sel": "[data-testid=raiox-nps-card] .raiox-nps-respostas",
+   "x": 1161,
+   "y": 651,
+   "w": 69,
+   "h": 18,
+   "texto": "10 respostas",
+   "fonte": "\"Manrope Variable\"",
+   "peso": "400",
+   "tamanho": "12px",
+   "cor": "rgb(76, 86, 107)",
+   "fundo": "rgba(0, 0, 0, 0)",
+   "borda": "0px rgb(76, 86, 107)",
+   "raio": "0px"
+  },
+  "T4_S01_L3_numero": {
+   "sel": "[data-testid=raiox-nps-card] [data-testid=raiox-nps-valor]",
+   "x": 934,
+   "y": 680,
+   "w": 51,
+   "h": 44,
+   "texto": "60",
+   "fonte": "\"Plus Jakarta Sans Local\"",
+   "peso": "800",
+   "tamanho": "44px",
+   "cor": "rgb(13, 20, 36)",
+   "fundo": "rgba(0, 0, 0, 0)",
+   "borda": "0px rgb(13, 20, 36)",
+   "raio": "0px"
+  },
+  "T4_S01_L3_variacao": {
+   "sel": "[data-testid=raiox-nps-card] [data-testid=raiox-nps-variacao]",
+   "x": 995,
+   "y": 704,
+   "w": 134,
+   "h": 24,
+   "texto": "+30 vs. mês anterior",
+   "fonte": "\"Manrope Variable\"",
+   "peso": "800",
+   "tamanho": "12px",
+   "cor": "rgb(21, 128, 61)",
+   "fundo": "rgb(231, 246, 236)",
+   "borda": "0px rgb(21, 128, 61)",
+   "raio": "999px"
+  },
+  "T4_S01_L4_classificacao": {
+   "sel": "[data-testid=raiox-nps-card] [data-testid=raiox-nps-zona]",
+   "x": 934,
+   "y": 730,
+   "w": 296,
+   "h": 18,
+   "texto": "NPS · zona de qualidade",
+   "fonte": "\"Manrope Variable\"",
+   "peso": "400",
+   "tamanho": "12px",
+   "cor": "rgb(76, 86, 107)",
+   "fundo": "rgba(0, 0, 0, 0)",
+   "borda": "0px rgb(76, 86, 107)",
+   "raio": "0px"
+  },
+  "T4_S01_L5_barra": {
+   "sel": "[data-testid=raiox-nps-card] .raiox-nps-dist",
+   "x": 934,
+   "y": 760,
+   "w": 296,
+   "h": 10,
+   "texto": "",
+   "fonte": "\"Manrope Variable\"",
+   "peso": "400",
+   "tamanho": "14px",
+   "cor": "rgb(13, 20, 36)",
+   "fundo": "rgb(243, 245, 249)",
+   "borda": "0px rgb(13, 20, 36)",
+   "raio": "999px"
+  },
+  "T4_S01_L5_barra_larguras": [
+   "is-promotor 70% rgb(21, 128, 61)",
+   "is-neutro 20% rgb(163, 172, 189)",
+   "is-detrator 10% rgb(212, 90, 20)"
+  ],
+  "T4_S01_L5_legenda": {
+   "sel": "[data-testid=raiox-nps-card] [data-testid=raiox-nps-legenda]",
+   "x": 934,
+   "y": 778,
+   "w": 296,
+   "h": 20,
+   "texto": "70% promotores 20% neutros 10% detratores",
+   "fonte": "\"Manrope Variable\"",
+   "peso": "400",
+   "tamanho": "12px",
+   "cor": "rgb(76, 86, 107)",
+   "fundo": "rgba(0, 0, 0, 0)",
+   "borda": "0px rgb(76, 86, 107)",
+   "raio": "0px"
+  },
+  "T4_S03_L1_alerta": {
+   "sel": "[data-testid=raiox-nps-card] [data-testid=raiox-nps-alerta]",
+   "x": 934,
+   "y": 809,
+   "w": 296,
+   "h": 52,
+   "texto": "3 3 detratores aguardando contato Nota 0–6 aguardando contato",
+   "fonte": "\"Manrope Variable\"",
+   "peso": "400",
+   "tamanho": "14px",
+   "cor": "rgb(13, 20, 36)",
+   "fundo": "rgb(255, 243, 234)",
+   "borda": "0px rgb(13, 20, 36)",
+   "raio": "14px"
+  },
+  "T4_S03_L2_numero": {
+   "sel": "[data-testid=raiox-nps-card] .raiox-nps-alerta-n",
+   "x": 946,
+   "y": 820,
+   "w": 30,
+   "h": 30,
+   "texto": "3",
+   "fonte": "\"Manrope Variable\"",
+   "peso": "800",
+   "tamanho": "14px",
+   "cor": "rgb(181, 71, 12)",
+   "fundo": "rgb(255, 255, 255)",
+   "borda": "0px rgb(181, 71, 12)",
+   "raio": "9px"
+  },
+  "T4_S03_L3_texto": {
+   "sel": "[data-testid=raiox-nps-card] .raiox-nps-alerta-tx",
+   "x": 986,
+   "y": 819,
+   "w": 232,
+   "h": 32,
+   "texto": "3 detratores aguardando contato Nota 0–6 aguardando contato",
+   "fonte": "\"Manrope Variable\"",
+   "peso": "700",
+   "tamanho": "13px",
+   "cor": "rgb(124, 46, 5)",
+   "fundo": "rgba(0, 0, 0, 0)",
+   "borda": "0px rgb(124, 46, 5)",
+   "raio": "0px"
+  },
+  "T4_S03_L4_botao_ver": {
+   "sel": "[data-testid=raiox-nps-card] .raiox-nps-btn",
+   "x": 1077,
+   "y": 871,
+   "w": 153,
+   "h": 34,
+   "texto": "Ver na Recuperação",
+   "fonte": "\"Manrope Variable\"",
+   "peso": "700",
+   "tamanho": "13px",
+   "cor": "rgb(255, 255, 255)",
+   "fundo": "rgb(31, 86, 255)",
+   "borda": "0px rgb(255, 255, 255)",
+   "raio": "999px"
+  },
+  "T4_S03_L5_link_painel": {
+   "sel": "[data-testid=raiox-nps-card] .raiox-nps-link",
+   "x": 934,
+   "y": 878,
+   "w": 116,
+   "h": 20,
+   "texto": "Abrir painel NPS",
+   "fonte": "\"Manrope Variable\"",
+   "peso": "700",
+   "tamanho": "13px",
+   "cor": "rgb(31, 86, 255)",
+   "fundo": "rgba(0, 0, 0, 0)",
+   "borda": "0px rgb(31, 86, 255)",
+   "raio": "0px"
+  },
+  "T4_S02_L1_chips_em_ordem": [
+   {
+    "texto": "Todas 12",
+    "classe": "bento-filter-pill is-active",
+    "x": 302,
+    "y": 909,
+    "w": 82,
+    "h": 34,
+    "fundo": "rgb(31, 86, 255)",
+    "cor": "rgb(255, 255, 255)",
+    "selo_novo": false
+   },
+   {
+    "texto": "Sinal Pix 6",
+    "classe": "bento-filter-pill",
+    "x": 392,
+    "y": 909,
+    "w": 92,
+    "h": 34,
+    "fundo": "rgb(243, 245, 249)",
+    "cor": "rgb(76, 86, 107)",
+    "selo_novo": false
+   },
+   {
+    "texto": "Recepção 4",
+    "classe": "bento-filter-pill",
+    "x": 492,
+    "y": 909,
+    "w": 101,
+    "h": 34,
+    "fundo": "rgb(243, 245, 249)",
+    "cor": "rgb(76, 86, 107)",
+    "selo_novo": false
+   },
+   {
+    "texto": "Orçamentos 2",
+    "classe": "bento-filter-pill",
+    "x": 602,
+    "y": 909,
+    "w": 115,
+    "h": 34,
+    "fundo": "rgb(243, 245, 249)",
+    "cor": "rgb(76, 86, 107)",
+    "selo_novo": false
+   },
+   {
+    "texto": "Retornos 0",
+    "classe": "bento-filter-pill",
+    "x": 725,
+    "y": 909,
+    "w": 97,
+    "h": 34,
+    "fundo": "rgb(243, 245, 249)",
+    "cor": "rgb(76, 86, 107)",
+    "selo_novo": false
+   },
+   {
+    "texto": "Detratores 3",
+    "classe": "bento-filter-pill is-det",
+    "x": 302,
+    "y": 951,
+    "w": 107,
+    "h": 34,
+    "fundo": "rgb(255, 245, 246)",
+    "cor": "rgb(76, 86, 107)",
+    "selo_novo": false
+   }
+  ],
+  "T4_S02_chip_detratores": {
+   "texto": "Detratores 3",
+   "classe": "bento-filter-pill is-det",
+   "x": 302,
+   "y": 951,
+   "w": 107,
+   "h": 34,
+   "fundo": "rgb(255, 245, 246)",
+   "cor": "rgb(76, 86, 107)",
+   "selo_novo": false
+  },
+  "T4_S02_L4_L5_linhas": [
+   {
+    "texto": "3 Renata Nota 3 · Protocolo Metabólico & Nutrologia Detrator respondeu 20/10, 12:00 WhatsApp",
+    "x": 302,
+    "y": 999,
+    "w": 568,
+    "h": 64,
+    "fundo": "rgb(255, 248, 245)",
+    "nota_w": 32,
+    "nota_h": 32,
+    "nota_fundo": "rgb(255, 243, 234)",
+    "nota_cor": "rgb(181, 71, 12)",
+    "botoes": [
+     "WhatsApp"
+    ]
+   },
+   {
+    "texto": "2 Juliana Nota 2 · Consulta Clínica Completa · “Ninguém retornou” Detrator respondeu 27/11, 15:45 WhatsApp",
+    "x": 302,
+    "y": 1067,
+    "w": 568,
+    "h": 64,
+    "fundo": "rgb(255, 248, 245)",
+    "nota_w": 32,
+    "nota_h": 32,
+    "nota_fundo": "rgb(255, 243, 234)",
+    "nota_cor": "rgb(181, 71, 12)",
+    "botoes": [
+     "WhatsApp"
+    ]
+   },
+   {
+    "texto": "5 André Nota 5 · Consulta Cardiológica Preventiva · “Esperei 40 minutos” Detrator respondeu ontem, 18:10 WhatsApp",
+    "x": 302,
+    "y": 1136,
+    "w": 568,
+    "h": 64,
+    "fundo": "rgb(255, 248, 245)",
+    "nota_w": 32,
+    "nota_h": 32,
+    "nota_fundo": "rgb(255, 243, 234)",
+    "nota_cor": "rgb(181, 71, 12)",
+    "botoes": [
+     "WhatsApp"
+    ]
+   }
+  ],
+  "atalho_ver_recuperacao": {
+   "url": "http://localhost:4325/admin/radar?aba=detratores",
+   "aba_selecionada": [
+    "Detratores (NPS) 4"
+   ],
+   "itens": 11
+  },
+  "atalho_abrir_painel": {
+   "url": "http://localhost:4325/admin/nps",
+   "titulo": "Satisfação (NPS)"
+  },
+  "painel_dezembro": {
+   "chamada": "GET /api/admin/nps/painel?periodo=mes&mes=2026-12",
+   "nps": {
+    "valor": 60,
+    "variacao": 30,
+    "respostas": 10,
+    "poucasRespostas": false,
+    "classificacao": "qualidade"
+   },
+   "distribuicao": {
+    "promotores": 7,
+    "neutros": 2,
+    "detratores": 1,
+    "pctPromotores": 70,
+    "pctNeutros": 20,
+    "pctDetratores": 10
+   }
+  }
+ },
+ "comparacoes": [
+  {
+   "linha": "T4-S02-L1",
+   "campo": "ultimo",
+   "esperado": true,
+   "obtido": true,
+   "confere": true
+  },
+  {
+   "linha": "T4-S02-L2",
+   "campo": "h",
+   "esperado": 34,
+   "obtido": 34,
+   "dif": 0,
+   "confere": true
+  },
+  {
+   "linha": "T4-S02-L2",
+   "campo": "fundo",
+   "esperado": "#fff5f6 (rgb(255, 245, 246))",
+   "obtido": "rgb(255, 245, 246)",
+   "dif_max_canal": 0,
+   "confere": true
+  },
+  {
+   "linha": "T4-S02-L3",
+   "campo": "texto e selo",
+   "esperado": "Detratores {n}, sem selo NOVO",
+   "obtido": "Detratores 3 (sem NOVO)",
+   "confere": true
+  },
+  {
+   "linha": "T4-S02-L6",
+   "campo": "linhas com o chip ativo",
+   "esperado": "n do chip (3) e 3 itens Novo",
+   "obtido": 3,
+   "confere": true
+  },
+  {
+   "linha": "T4-S02-L5",
+   "campo": "fundo",
+   "esperado": "#fff8f5 (rgb(255, 248, 245))",
+   "obtido": "rgb(255, 248, 245)",
+   "dif_max_canal": 0,
+   "confere": true
+  },
+  {
+   "linha": "T4-S02-L5",
+   "campo": "nota_w",
+   "esperado": 32,
+   "obtido": 32,
+   "dif": 0,
+   "confere": true
+  },
+  {
+   "linha": "T4-S02-L5",
+   "campo": "nota_h",
+   "esperado": 32,
+   "obtido": 32,
+   "dif": 0,
+   "confere": true
+  },
+  {
+   "linha": "T4-S02-L5",
+   "campo": "nota_fundo",
+   "esperado": "#fff3ea (rgb(255, 243, 234))",
+   "obtido": "rgb(255, 243, 234)",
+   "dif_max_canal": 0,
+   "confere": true
+  },
+  {
+   "linha": "T4-S02-L5",
+   "campo": "nota_cor",
+   "esperado": "#b5470c (rgb(181, 71, 12))",
+   "obtido": "rgb(181, 71, 12)",
+   "dif_max_canal": 0,
+   "confere": true
+  },
+  {
+   "linha": "T4-S02-L4",
+   "campo": "conteúdo da linha",
+   "esperado": "Nota {n} · {serviço} · “{trecho}”, selo Detrator, respondeu {quando}, botão WhatsApp",
+   "obtido": "3 Renata Nota 3 · Protocolo Metabólico & Nutrologia Detrator respondeu 20/10, 12:00 WhatsApp",
+   "confere": true
+  },
+  {
+   "linha": "T4-S02-L4",
+   "campo": "conteúdo da linha",
+   "esperado": "Nota {n} · {serviço} · “{trecho}”, selo Detrator, respondeu {quando}, botão WhatsApp",
+   "obtido": "2 Juliana Nota 2 · Consulta Clínica Completa · “Ninguém retornou” Detrator respondeu 27/11, 15:45 WhatsApp",
+   "confere": true
+  },
+  {
+   "linha": "T4-S02-L4",
+   "campo": "conteúdo da linha",
+   "esperado": "Nota {n} · {serviço} · “{trecho}”, selo Detrator, respondeu {quando}, botão WhatsApp",
+   "obtido": "5 André Nota 5 · Consulta Cardiológica Preventiva · “Esperei 40 minutos” Detrator respondeu ontem, 18:10 WhatsApp",
+   "confere": true
+  }
+ ],
+ "prints": [
+  {
+   "caminho": "prints/CT43-card-2.png",
+   "bytes": 74702
+  },
+  {
+   "caminho": "prints/CT43-chip.png",
+   "bytes": 74999
+  },
+  {
+   "caminho": "prints/CT43-linha-detrator.png",
+   "bytes": 57738
+  },
+  {
+   "caminho": "prints/CT43-ver-recuperacao-2.png",
+   "bytes": 53731
+  },
+  {
+   "caminho": "prints/CT43-abrir-painel-2.png",
+   "bytes": 44236
+  }
+ ],
+ "nulos": []
+}
