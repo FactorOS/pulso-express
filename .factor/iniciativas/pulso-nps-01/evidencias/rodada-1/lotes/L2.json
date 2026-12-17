@@ -264,6 +264,32 @@
       "criterio_ambiguo": false,
       "duvida_criterio": null,
       "defeito": null
+    },
+    {
+      "caso": "CT24",
+      "caso_teste_id": "bb0ca77a-66c2-4162-ba32-6c1ad27f11e0",
+      "resultado": "aprovado",
+      "observado": "Depois da resposta nota 9 pela página, o mesmo link reaberto a 390 px mostra 'Pesquisa já respondida · Esta pesquisa já recebeu uma resposta. Cada link vale para uma resposta só. Obrigado!', sem botões de nota (0); POST com nota 2 voltou 409 'Esta pesquisa já foi respondida.' (SURVEY_ALREADY_ANSWERED) e a resposta gravada continua com nota 9.",
+      "executado_em": "2026-12-17T09:20:44Z",
+      "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+      "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+      "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT24.txt",
+          "descricao": "Comando, linha [OK]/[FAIL] da suíte, saída das chamadas e observações da execução"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT24.png",
+          "descricao": "Mesmo link reaberto a 390 px depois da resposta nota 9: pesquisa já respondida, sem botões de nota"
+        }
+      ],
+      "motivo_bloqueio": null,
+      "criterio_ambiguo": false,
+      "duvida_criterio": null,
+      "defeito": null
     }
   ]
 }

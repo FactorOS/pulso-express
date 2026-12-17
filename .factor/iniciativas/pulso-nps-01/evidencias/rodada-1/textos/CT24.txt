@@ -1,0 +1,28 @@
+Caso CT24 · reaproveitado da Fase 4 + passos executados na aplicação
+Comando: npm run build && npm test
+Repositorio: pulso-express · commit 9761d5e2a3ca774b9ce18424867704484ce5d775
+Saida completa: saidas/pulso-express-1.txt
+
+== Trecho literal da saida (linha do teste) ==
+  [OK] CA24 (RN11): respondida com 9, o link mostra já respondida e a API recusa a nota 2; a resposta continua 9 [PRD₀ R8] (4ms)
+
+== Execução dos passos (Chromium headless /usr/bin/chromium-browser, app do commit 9761d5e2 com o preparo de scripts/nps-tests) ==
+Resposta nota 9 pela página; link reaberto: "HV\nDra. Helena Vilar · Clínica Médica\nPesquisa de satisfação\n✓\nPesquisa já respondida\n\nEsta pesquisa já recebeu uma resposta. Cada link vale para uma resposta só. Obrigado!" · botões de nota: 0
+POST nota 2 -> 409 {"error":"Esta pesquisa já foi respondida. Obrigado!","code":"SURVEY_ALREADY_ANSWERED"}
+Banco: {"survey":{"status":"respondida"},"respostas":[{"nota":9,"faixa":"promotor","google_cliques":0,"comentario":null}]}
+
+== Cenario do teste: scripts/nps-tests/parte-2-publico.mjs, linhas 267-280 ==
+ 267      await test("CA24 (RN11): respondida com 9, o link mostra já respondida e a API recusa a nota 2; a resposta continua 9", async () => {
+ 268        const a = pesquisaEnviada(db, { relogio, clinicId });
+ 269        const r1 = await post(a.token, { nota: 9, opcoes: ["pontualidade"] });
+ 270        assert.equal(r1.status, 201);
+ 271        const g = await http(`/api/public/nps/${a.token}`);
+ 272        assert.equal(g.status, 200);
+ 273        assert.equal(g.json.estado, "respondida", "mensagem de pesquisa já respondida");
+ 274        assert.equal(g.json.resposta.nota, 9);
+ 275        const r2 = await post(a.token, { nota: 2, opcoes: [] });
+ 276        assert.equal(r2.status, 409);
+ 277        assert.equal(r2.json.code, "SURVEY_ALREADY_ANSWERED");
+ 278        const linhas = db.prepare("SELECT nota FROM nps_responses WHERE survey_id = ?").all(a.id);
+ 279        assert.deepEqual(linhas.map((l) => l.nota), [9]);
+ 280      });
