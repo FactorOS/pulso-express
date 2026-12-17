@@ -1,0 +1,28 @@
+Caso CT25 · reaproveitado da Fase 4 + passos executados na aplicação
+Comando: npm run build && npm test
+Repositorio: pulso-express · commit 9761d5e2a3ca774b9ce18424867704484ce5d775
+Saida completa: saidas/pulso-express-1.txt
+
+== Trecho literal da saida (linha do teste) ==
+  [OK] CA25 (RN12): validade de 7 dias, consulta há 10 e envio há 9: pesquisa encerrada, API recusa a nota 8 e a pesquisa continua sem nota [PRD₀ R8] (3ms)
+
+== Execução dos passos (Chromium headless /usr/bin/chromium-browser, app do commit 9761d5e2 com o preparo de scripts/nps-tests) ==
+Agora do servidor 2026-12-17T15:00Z; consulta 2026-12-07T15:00Z, enviada 2026-12-08T15:00Z, validade 7 dias
+Página: "!\nPesquisa encerrada\n\nO prazo para responder esta pesquisa terminou. Obrigado pelo interesse em avaliar o atendimento." · botões de nota: 0
+POST nota 8 -> 410 {"error":"Esta pesquisa foi encerrada.","code":"SURVEY_EXPIRED"}
+Banco: {"survey":{"status":"enviada"},"respostas":[]}
+
+== Cenario do teste: scripts/nps-tests/parte-2-publico.mjs, linhas 136-148 ==
+ 136      await test("CA25 (RN12): validade de 7 dias, consulta há 10 e envio há 9: pesquisa encerrada, API recusa a nota 8 e a pesquisa continua sem nota", async () => {
+ 137        const a = pesquisaEnviada(db, { relogio, clinicId, diasConsulta: 10, diasEnvio: 9, validade: 7 });
+ 138        const g = await http(`/api/public/nps/${a.token}`);
+ 139        assert.equal(g.status, 410);
+ 140        assert.equal(g.json.code, "SURVEY_EXPIRED");
+ 141        assert.equal(g.json.estado, "encerrada", "a página mostra pesquisa encerrada");
+ 142        assert.ok(!("opcoes" in g.json), "sem os botões de nota");
+ 143        const p = await post(a.token, { nota: 8, opcoes: [] });
+ 144        assert.equal(p.status, 410, "a API recusa a resposta");
+ 145        assert.equal(p.json.code, "SURVEY_EXPIRED");
+ 146        assert.equal(db.prepare("SELECT COUNT(*) AS n FROM nps_responses WHERE survey_id = ?").get(a.id).n, 0, "sem nota");
+ 147        assert.equal(db.prepare("SELECT status FROM nps_surveys WHERE id = ?").get(a.id).status, "enviada");
+ 148      });

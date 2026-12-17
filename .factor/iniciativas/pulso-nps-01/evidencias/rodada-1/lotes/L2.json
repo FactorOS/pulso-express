@@ -290,6 +290,32 @@
       "criterio_ambiguo": false,
       "duvida_criterio": null,
       "defeito": null
+    },
+    {
+      "caso": "CT25",
+      "caso_teste_id": "b7d1b87c-577d-4f24-9478-91cdc3d0de49",
+      "resultado": "aprovado",
+      "observado": "Com validade de 7 dias, consulta em 07/12 e envio em 08/12 (servidor em 17/12/2026 15:00Z), a página a 390 px mostra 'Pesquisa encerrada · O prazo para responder esta pesquisa terminou...', sem botões de nota; POST com nota 8 voltou 410 'Esta pesquisa foi encerrada.' (SURVEY_EXPIRED) e a pesquisa continua enviada, sem resposta gravada.",
+      "executado_em": "2026-12-17T09:20:47Z",
+      "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+      "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+      "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT25.txt",
+          "descricao": "Comando, linha [OK]/[FAIL] da suíte, saída das chamadas e observações da execução"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT25.png",
+          "descricao": "Link com consulta há 10 dias e envio há 9 (validade 7): pesquisa encerrada, sem botões de nota"
+        }
+      ],
+      "motivo_bloqueio": null,
+      "criterio_ambiguo": false,
+      "duvida_criterio": null,
+      "defeito": null
     }
   ]
 }
