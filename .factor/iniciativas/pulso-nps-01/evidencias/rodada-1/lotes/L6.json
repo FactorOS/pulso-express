@@ -239,6 +239,27 @@
    "criterio_ambiguo": false,
    "duvida_criterio": null,
    "defeito": null
+  },
+  {
+   "caso": "CT79",
+   "caso_teste_id": "1eafb666-b847-4222-b123-6d6bda6c5f4c",
+   "resultado": "aprovado",
+   "observado": "CA58 em [OK]. GET /api/admin/recovery 403 à recepção, enfermagem e profissional nas duas versões; a recepção recebe 403 em overview e no prontuário (notas) nas duas; isAllowedByAccess nega recurso sem regra à recepção (false) e libera à gestão (true) nas duas versões, mudando só /api/admin/nps/detratores para a recepção na entrega.",
+   "executado_em": "2026-12-17T13:54:28Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT79.txt",
+     "descricao": "Comando, commit, trecho literal da saída e chamadas/respostas desta passada"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
   }
  ]
 }
