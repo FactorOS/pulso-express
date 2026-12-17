@@ -1,0 +1,36 @@
+Caso CT8 (CA8) · reaproveitado da Fase 4
+Comando: npm run build && npm test
+Repositorio: pulso-express · commit 9761d5e2a3ca774b9ce18424867704484ce5d775
+Saida completa: saidas/pulso-express-1.txt
+
+== Trecho literal da saida (linha do teste) ==
+  [OK] CA8 (NPS): às 12:00 a varredura envia: a pesquisa fica enviada e a mensagem gravada tem Maria Souza, Dr. Paulo, Clínica Demo e o endereço completo do link único (24ms)
+
+== Resumo da suite (contagem na saida) ==
+[OK]: 201 · [FAIL]: 8
+
+== Cenario do teste: scripts/nps-tests/parte1-g2-envio.mjs, linhas 79-102 (commit 9761d5e2) ==
+  79      await test("CA8 (NPS): às 12:00 a varredura envia: a pesquisa fica enviada e a mensagem gravada tem Maria Souza, Dr. Paulo, Clínica Demo e o endereço completo do link único", async () => {
+  80        const texto = "Olá {paciente}, como foi com {profissional} na {clinica}? {link}";
+  81        c.configurarNpsClinica({ ativo: 1, tempo: 120, texto, base: "https://pulso.clinicademo.com.br" });
+  82        c.db.prepare("UPDATE clinics SET name = 'Clínica Demo' WHERE id = ?").run(c.clinicId);
+  83        c.db.prepare("UPDATE professionals SET name = 'Dr. Paulo' WHERE id = 'prof_helena'").run();
+  84        const gw = await c.conectarWhatsApp();
+  85        const p = await c.paciente({ nome: "Maria Souza" });
+  86        const a = await c.consulta(p.id);
+  87        assert.equal((await c.mudarStatus(a.id, "completed", "status")).status, 200);
+  88        rel.definir("2026-12-17T15:00:00.000Z"); // 12:00
+  89        await c.varrer();
+  90        const [s] = c.pesquisasDa(a.id);
+  91        assert.equal(s.status, "enviada");
+  92        assert.equal(s.enviada_em, "2026-12-17T15:00:00.000Z");
+  93        assert.ok(s.expira_em, "validade contada do envio");
+  94        const msgs = c.mensagensNpsPara(p.phone);
+  95        assert.equal(msgs.length, 1);
+  96        const link = `https://pulso.clinicademo.com.br/n/${s.token}`;
+  97        assert.equal(msgs[0].body, `Olá Maria Souza, como foi com Dr. Paulo na Clínica Demo? ${link}`);
+  98        assert.equal(msgs[0].status, "sent");
+  99        assert.equal(gw.recebidos.at(-1).json.text, msgs[0].body, "o texto que saiu pelo WhatsApp");
+ 100        assert.equal(gw.recebidos.at(-1).json.number, p.phone);
+ 101        assert.equal(s.wa_message_id, msgs[0].id);
+ 102      });
