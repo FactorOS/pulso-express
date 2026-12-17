@@ -201,6 +201,218 @@
      "descricao": "Linha da suíte e leituras dos blocos nas duas versões"
     }
    ]
+  },
+  {
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null,
+   "caso": "CT61",
+   "caso_teste_id": "a7de52a6-876e-4c86-bfc0-364f63ec2809",
+   "resultado": "aprovado",
+   "observado": "Teste CA61 de scripts/nps-tests/parte3-configuracoes.mjs em [OK] na suíte da Fase 4 (commit 9761d5e2).",
+   "executado_em": "2026-12-17T13:41:09Z",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT61.txt",
+     "descricao": "Comando e linha [OK] do teste CA61"
+    }
+   ]
+  },
+  {
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null,
+   "caso": "CT63",
+   "caso_teste_id": "7ad2eb01-9e18-4d47-bf67-dac4533fb913",
+   "resultado": "aprovado",
+   "observado": "Teste CA63 de scripts/nps-tests/parte3-configuracoes.mjs em [OK] na suíte da Fase 4 (commit 9761d5e2).",
+   "executado_em": "2026-12-17T13:41:09Z",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT63.txt",
+     "descricao": "Comando e linha [OK] do teste CA63"
+    }
+   ]
+  },
+  {
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null,
+   "caso": "CT65",
+   "caso_teste_id": "bebad34d-4545-4d75-8930-5819bafb9062",
+   "resultado": "aprovado",
+   "observado": "Teste CA65 de scripts/nps-tests/integracao.mjs em [OK] na suíte da Fase 4 (commit 9761d5e2).",
+   "executado_em": "2026-12-17T13:41:09Z",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT65.txt",
+     "descricao": "Comando e linha [OK] do teste CA65"
+    }
+   ]
+  },
+  {
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null,
+   "caso": "CT66",
+   "caso_teste_id": "88abdff1-cf19-46b2-ba87-5d433f69abf0",
+   "resultado": "aprovado",
+   "observado": "Suíte: os dois testes CA66 de parte-6-raiox.mjs em [OK]. Demo na 4320: painel Satisfação (NPS) com período e dados, sem estado vazio; card Satisfação do mês do Raio-X com 21 respostas, NPS 48, 62% promotores, 24% neutros, 14% detratores e '2 detratores aguardando contato'; Recuperação mostra a fila 'Detratores sem contato' com 2 de 3 pacientes.",
+   "executado_em": "2026-12-17T13:41:09Z",
+   "evidencias": [
+    {
+     "tipo": "print",
+     "caminho": "prints/CT66-painel.png",
+     "descricao": "Painel NPS da demo"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT66-raiox.png",
+     "descricao": "Card Satisfação do mês no Raio-X"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT66-detratores.png",
+     "descricao": "Recuperação com a fila de detratores"
+    },
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT66.txt",
+     "descricao": "Linha da suíte e leituras da tela"
+    }
+   ]
+  },
+  {
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null,
+   "caso": "CT59",
+   "caso_teste_id": "01a9c83b-4b61-4499-ac9a-ecdd778be6b1",
+   "resultado": "aprovado",
+   "observado": "Suíte: teste CA59 de parte3-tela.mjs em [OK] na branch integrada. Na tela: mudados ligado, 30 min, 60 dias, 14 dias, Google ligado com https://g.page/r/pulso-qa-ct59/review e Toda a equipe; 'Configuração salva.'; depois de recarregar os seis campos mostram esses valores e o GET confirma 30/60/14. Consulta apt_today_03 (10:00) marcada como realizada às 13:38:02Z: pesquisa status agendada com agendada_para 14:08:02Z, 30 min depois da marcação (o equivalente a 10:00 -> 10:30). Valores computados (textos/CT59-estilo.json): bloco x 280 a 1252 (esperado 272 a 1263, ressalva dentro de 30 px); ícone rgb(233,239,255) (esperado #eef2ff, ressalva até 8 por canal); interruptor 44x26 rgb(21,128,61) (esperado 42x26 #15803d, ressalva 2 px); opções 30 min, 2 horas, 24 horas; consentimento marcado e desabilitado com a explicação; rádio selecionado rgb(243,246,255) = #f3f6ff; barra da prévia #075e54, fundo #efeae2, balão #dcf8c6, botão de variável #eef2ff; Enviar teste com borda #15803d e Salvar #1f56ff; sem selo NOVO. O fundo do selo Ativa não foi lido pelo script (elemento interno transparente); no print aparece verde claro.",
+   "executado_em": "2026-12-17T13:41:09Z",
+   "evidencias": [
+    {
+     "tipo": "print",
+     "caminho": "prints/CT59-padrao.png",
+     "descricao": "Seção NPS com os valores padrão"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT59-salvo.png",
+     "descricao": "Seção NPS depois de salvar e recarregar"
+    },
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT59.txt",
+     "descricao": "Linha da suíte, campos depois de recarregar, consulta marcada e pesquisa agendada"
+    },
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT59-estilo.json",
+     "descricao": "Valores computados de T6-S01 a T6-S05"
+    }
+   ]
+  },
+  {
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null,
+   "caso": "CT62",
+   "caso_teste_id": "17e7a13f-d596-4016-9346-fbe8395f480f",
+   "resultado": "aprovado",
+   "observado": "Suíte: teste CA62 de parte3-tela.mjs em [OK]. Na tela: os botões {paciente}, {profissional}, {clinica} e {link} inseriram as quatro variáveis no fim do texto, com contador e prévia acompanhando. Texto sem {link}: mensagem '{link} é obrigatório.' e, ao recarregar, ficou o texto anterior (150 caracteres). Texto de 601 caracteres: contador '601 de 600 caracteres' e 'O texto passa de 600 cara...'; ao recarregar, ficou o anterior. Texto de 600 com {link}: 'Configuração salva.'; o GET seguinte devolve o texto de 600 caracteres com {link} (o recarregar da tela não foi capturado por tempo).",
+   "executado_em": "2026-12-17T13:41:09Z",
+   "evidencias": [
+    {
+     "tipo": "print",
+     "caminho": "prints/CT62-botoes.png",
+     "descricao": "Editor depois dos quatro botões, com prévia e contador"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT62-sem-link.png",
+     "descricao": "Mensagem de {link} obrigatório"
+    },
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT62.txt",
+     "descricao": "Linha da suíte e leituras da tela"
+    }
+   ]
+  },
+  {
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": "Telefone inválido 'abc' salvo como 'Perfil salvo.' sem INVALID_PHONE, apagando o telefone salvo",
+   "caso": "CT78",
+   "caso_teste_id": "faba573c-0f4b-482d-9c0e-af6cd94d9ced",
+   "resultado": "reprovado",
+   "observado": "Meu perfil abre nas duas versões com os mesmos campos (foto, Nome completo, E-mail de acesso, Especialidade, Registro, Consultório) e a entrega acrescenta Telefone. Nome mudado e salvo: 'Perfil salvo.' e o valor volta ao recarregar. Telefone (11) 91234-5678: 'Perfil salvo.' e recarrega como 11912345678. Telefone 'abc' e Salvar alterações: mensagem 'Perfil salvo.', nenhuma mensagem INVALID_PHONE; o campo Telefone fica vazio e, ao recarregar, o telefone salvo antes (11912345678) não aparece mais; os outros campos continuam preenchidos. Pela API, PUT phone 'abc' também respondeu 200 com phone vazio.",
+   "executado_em": "2026-12-17T13:41:09Z",
+   "evidencias": [
+    {
+     "tipo": "print",
+     "caminho": "prints/CT78-ref.png",
+     "descricao": "Meu perfil na referência"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT78-entrega.png",
+     "descricao": "Meu perfil na entrega, com Telefone"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT78-valido.png",
+     "descricao": "Telefone válido depois de recarregar"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT78-invalido.png",
+     "descricao": "Depois de salvar 'abc': Perfil salvo e Telefone vazio"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT78-telefone.png",
+     "descricao": "Telefone salvo pela API e recarregado"
+    },
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT78.txt",
+     "descricao": "Leituras da tela e das chamadas"
+    }
+   ]
   }
  ]
 }

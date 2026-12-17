@@ -1,0 +1,9 @@
+CT65 · CA65 · 2026-12-17T13:36:17Z
+$ npm run build && npm test
+repositorio: pulso-express (https://github.com/FactorOS/pulso-express)
+branch: factor/pulso-nps-01-202612170413
+commit testado: 9761d5e2a3ca774b9ce18424867704484ce5d775
+Teste de scripts/nps-tests/integracao.mjs, trecho literal de saidas/pulso-express-1.txt (linha 272):
+  [OK] CA65 (NPS): gestão da clínica B recebe 403 no painel, na fila, na mudança de status e nas configurações da clínica A; painel e fila dela mostram só a B; item e configuração da A não mudam (16ms)
+
+Resumo da suíte: 201 [OK] e 8 [FAIL] (as 8 [FAIL] são de DATASUS/SUS da linha de base)
