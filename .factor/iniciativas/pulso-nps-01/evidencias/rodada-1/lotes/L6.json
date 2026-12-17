@@ -281,6 +281,27 @@
    "criterio_ambiguo": false,
    "duvida_criterio": null,
    "defeito": null
+  },
+  {
+   "caso": "CT81",
+   "caso_teste_id": "587dc483-8664-4b01-a07a-21fed8d77257",
+   "resultado": "aprovado",
+   "observado": "CA45 em [OK]. Overview nas duas versões com as mesmas 9 chaves de topo e os mesmos 75 caminhos (a entrega não acrescenta chave nenhuma, nem de NPS), immediateActions com 12 itens nas duas e valores iguais fora ids, tokens e portas; os cinco chips existentes iguais no teste CA45.",
+   "executado_em": "2026-12-17T13:54:30Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT81.txt",
+     "descricao": "Comando, commit, trecho literal da saída e chamadas/respostas desta passada"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
   }
  ]
 }
