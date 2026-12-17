@@ -55,6 +55,63 @@
     "severidade": "media",
     "resultado_obtido": "No Raio-X do Dia, o atalho Ver na Recuperação do card Satisfação do mês abre /admin/radar?aba=detratores com a aba Anti-No-Show 24h selecionada e a lista Anti-No-Show; a aba Detratores (NPS) não fica aberta (prints/CT43-ver-recuperacao.png)."
    }
+  },
+  {
+   "caso": "CT44",
+   "caso_teste_id": "5277d7d6-0e48-4da3-9162-0b985d5075f0",
+   "resultado": "aprovado",
+   "observado": "Testes CA44 [OK] (2) na saída da Fase 4. Raio-X do Dia: chip Detratores 13; a lista mostra 13 linhas, cada uma com nota, serviço, trecho do comentário entre aspas e botão WhatsApp (13 botões); o item Contatado (Já contatado) não aparece. Aba Detratores (NPS) da Recuperação: 13 itens Novo de 14 (o 14º é o Contatado), igual ao chip.",
+   "executado_em": "2026-12-17T10:26:34Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT44.txt",
+     "descricao": "Saída da Fase 4 (CA44) e leituras do chip, da lista e da aba"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT44.png",
+     "descricao": "Raio-X com o chip Detratores ativo e a lista"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT44-aba-detratores.png",
+     "descricao": "Aba Detratores (NPS) da Recuperação com os itens Novo"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
+  },
+  {
+   "caso": "CT46",
+   "caso_teste_id": "2a48dc44-5044-4c6a-b100-1c47662d1651",
+   "resultado": "aprovado",
+   "observado": "Teste CA46 [OK] na saída da Fase 4. Fila vazia antes (0); POST da resposta nota 4 e nota 7 devolveram 201. A aba Detratores (NPS) mostra 1 item: 4 de 10, Paciente Nota Quatro, Consulta, status Novo; a resposta de nota 7 (Paciente Nota Sete) não aparece.",
+   "executado_em": "2026-12-17T10:26:44Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT46.txt",
+     "descricao": "Saída da Fase 4 (CA46), chamadas de resposta e itens da aba"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT46.png",
+     "descricao": "Aba Detratores (NPS) depois das respostas de nota 4 e 7"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
   }
  ]
 }
