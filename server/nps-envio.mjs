@@ -153,7 +153,7 @@ export function montarMensagem(texto, { paciente = "", profissional = "", clinic
   return String(texto || "").replace(/\{(paciente|profissional|clinica|link)\}/g, (m) => String(valores[m] ?? ""));
 }
 
-// ----------------------- Elegibilidade no envio (RN4, RN6; ADR7) -----------------------
+// ----------------------- Elegibilidade no envio (RN4, RN5, RN6; ADR7) -----------------------
 /** Tem consentimento quando o último evento communication_whatsapp é granted (RN4). */
 export function temConsentimento(db, clinicId, patientId) {
   const ultimo = db
@@ -168,6 +168,17 @@ export function telefoneValido(phone) {
   const digitos = String(phone || "").replace(/\D/g, "");
   if (digitos.length < 10 || digitos.length > 15) return null;
   return normalizePhoneDigits(digitos);
+}
+
+/** Outra pesquisa do paciente recebida (enviada_em) nos últimos N dias, respondida ou não (RN5). */
+export function recebeuNoIntervalo(db, { clinicId, patientId, surveyId, agora, intervaloDias }) {
+  const desde = new Date(instante(agora).getTime() - Number(intervaloDias) * 86_400_000).toISOString();
+  return Boolean(
+    db
+      .prepare(`SELECT 1 FROM nps_surveys WHERE clinic_id = ? AND patient_id = ? AND id != ?
+        AND enviada_em IS NOT NULL AND enviada_em > ? LIMIT 1`)
+      .get(clinicId, patientId, surveyId, desde),
+  );
 }
 
 // ----------------------- Varredura (ADR12) -----------------------
@@ -232,6 +243,10 @@ async function enviarUma(db, wa, s, quando) {
     marcarNaoEnviada(db, s.id, "sem_telefone_valido", iso);
     return "nao_enviada";
   }
+  if (recebeuNoIntervalo(db, { clinicId: s.clinic_id, patientId: s.patient_id, surveyId: s.id, agora: quando, intervaloDias: config.intervaloDias })) {
+    marcarCancelada(db, s.id, "intervalo", iso);
+    return "cancelada";
+  }
   let conectado = false;
   try {
     conectado = wa?.getStatus?.(s.clinic_id)?.status === "connected";
@@ -267,13 +282,17 @@ async function enviarUma(db, wa, s, quando) {
 }
 
 /**
- * Uma passada da varredura (ADR12). Cada pesquisa
+ * Uma passada da varredura (ADR12). Nada sai entre 21:00 e 07:59 no fuso (RN8). Cada pesquisa
  * agendada vencida é reivindicada por UPDATE condicional (no máximo uma tentativa) e enviada
  * ou fechada com o motivo, sem nova tentativa (RN6).
  */
 export async function varrerEnvios(db, wa, agora = agoraNps()) {
   const quando = instante(agora);
   const resultado = { presas: resolverPresas(db, quando), processadas: 0, enviadas: 0, naoEnviadas: 0, canceladas: 0, noturna: false };
+  if (naFaixaNoturna(quando)) {
+    resultado.noturna = true;
+    return resultado;
+  }
   const vencidas = db
     .prepare("SELECT * FROM nps_surveys WHERE status = 'agendada' AND agendada_para <= ? ORDER BY agendada_para, created_at")
     .all(quando.toISOString());
