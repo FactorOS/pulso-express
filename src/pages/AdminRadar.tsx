@@ -11,7 +11,8 @@ import {
   Send,
   XCircle,
 } from "lucide-react";
-import { api, ApiError, formatCurrency, formatDateBr, type AdminContextResponse } from "../lib/api";
+import { api, ApiError, formatCurrency, formatDateBr, type AdminContextResponse, type NpsFilaDetratores } from "../lib/api";
+import { AdminRadarDetratores } from "./AdminRadarDetratores";
 import { navigate } from "../lib/router";
 
 interface RecoveryItem {
@@ -76,24 +77,29 @@ const QUEUE_LABEL: Record<string, string> = {
   overdue_return: "Retorno vencido",
 };
 
-type RadarTab = "antiNoshow" | "stalledProposals" | "overdueReturns" | "history";
+type RadarTab = "antiNoshow" | "stalledProposals" | "overdueReturns" | "detratores" | "history";
 
 export const AdminRadar: React.FC<{
   context: AdminContextResponse | null;
   onRefreshContext?: () => void;
   /** Só a aba Detratores (NPS), na seção detratores do espaço da recepção (D1; ADR1). */
   somenteDetratores?: boolean;
-}> = ({ context, onRefreshContext }) => {
+}> = ({ context, onRefreshContext, somenteDetratores = false }) => {
   const [data, setData] = useState<RecoveryPayload | null>(null);
   const [loading, setLoading] = useState(true);
-  const [tab, setTab] = useState<RadarTab>("antiNoshow");
+  const [tab, setTab] = useState<RadarTab>(somenteDetratores ? "detratores" : "antiNoshow");
   const [scripts, setScripts] = useState<Record<string, string>>({});
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [notice, setNotice] = useState<{ tone: "ok" | "err"; text: string; conversationId?: string } | null>(null);
   const [waOnline, setWaOnline] = useState<boolean | null>(null);
+  // Aba Detratores (NPS): fila de API7, com a contagem X de Y do indicador (D9).
+  const [fila, setFila] = useState<NpsFilaDetratores | null>(null);
+  const [filaCarregando, setFilaCarregando] = useState(true);
+  const [filaErro, setFilaErro] = useState<string | null>(null);
 
   useEffect(() => {
+    if (somenteDetratores) return;
     api.whatsapp
       .status()
       .then((st) => setWaOnline(st.status === "connected"))
@@ -120,8 +126,25 @@ export const AdminRadar: React.FC<{
   }, []);
 
   useEffect(() => {
-    loadRadar();
-  }, [loadRadar, context?.clinic?.id]);
+    // A recepção não alcança as filas de dinheiro (D1): só a fila de detratores.
+    if (!somenteDetratores) loadRadar();
+  }, [loadRadar, context?.clinic?.id, somenteDetratores]);
+
+  const loadFila = useCallback(async () => {
+    setFilaCarregando(true);
+    try {
+      setFila(await api.nps.detratores());
+      setFilaErro(null);
+    } catch (e) {
+      setFilaErro(e instanceof ApiError ? e.message : "Não foi possível carregar a fila de detratores.");
+    } finally {
+      setFilaCarregando(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    loadFila();
+  }, [loadFila, context?.clinic?.id]);
 
   const handleCopy = (item: RecoveryItem) => {
     const text = scripts[item.id] ?? item.scriptText ?? item.script ?? "";
@@ -202,14 +225,31 @@ export const AdminRadar: React.FC<{
     <div className="radar-page">
       <div className="page-head">
         <div>
-          <span className="page-eyebrow">Radar de recuperação · Dinheiro na mesa</span>
-          <h1 className="page-title">Radar de recuperação</h1>
-          <p className="page-sub">
-            Três filas ordenadas pelo maior retorno imediato: sinal pendente antes da falta, orçamentos parados e retornos vencidos.
-          </p>
+          {somenteDetratores ? (
+            <>
+              <span className="page-eyebrow">Recuperação · Pesquisa de satisfação</span>
+              <h1 className="page-title">Detratores (NPS)</h1>
+              <p className="page-sub">Pacientes que deram nota de 0 a 6 na pesquisa: fale com cada um e registre o contato.</p>
+            </>
+          ) : (
+            <>
+              <span className="page-eyebrow">Radar de recuperação · Dinheiro na mesa</span>
+              <h1 className="page-title">Radar de recuperação</h1>
+              <p className="page-sub">
+                Quatro filas ordenadas pelo maior retorno imediato: sinal pendente antes da falta, orçamentos parados, retornos vencidos e pacientes insatisfeitos na pesquisa NPS.
+              </p>
+            </>
+          )}
         </div>
         <div className="page-actions">
-          <button type="button" className="btn btn-secondary" onClick={loadRadar}>
+          <button
+            type="button"
+            className="btn btn-secondary"
+            onClick={() => {
+              if (!somenteDetratores) loadRadar();
+              loadFila();
+            }}
+          >
             <RefreshCw size={15} /> Recalcular filas
           </button>
         </div>
@@ -226,7 +266,7 @@ export const AdminRadar: React.FC<{
         </div>
       )}
 
-      {waOnline === false && (
+      {!somenteDetratores && waOnline === false && (
         <div className="radar-notice radar-notice-warn" role="status">
           <span>O WhatsApp da clínica não está conectado: a mensagem fica na conversa como não enviada até você conectar.</span>
           <button type="button" className="btn btn-ghost btn-sm" onClick={() => navigate("/admin/configuracoes#whatsapp")}>
@@ -235,6 +275,7 @@ export const AdminRadar: React.FC<{
         </div>
       )}
 
+      {!somenteDetratores && (
       <div className="radar-impact-grid">
         <div className="panel" style={{ padding: 20 }}>
           <div className="page-eyebrow">Dinheiro em risco agora</div>
@@ -260,6 +301,15 @@ export const AdminRadar: React.FC<{
                 </div>
               );
             })}
+            <div className="cpill nps-det-indicador" data-indicador="detratores-sem-contato">
+              <ClinicIcon name="chat" tone="rosa" size={38} />
+              <span className="cpill-main">
+                <span className="cpill-label">Detratores sem contato</span>
+                <strong className="cpill-val">
+                  {fila?.contagem.novos ?? 0} de {fila?.contagem.abertos ?? 0} pacientes
+                </strong>
+              </span>
+            </div>
           </div>
         </div>
 
@@ -276,8 +326,11 @@ export const AdminRadar: React.FC<{
           </div>
         </div>
       </div>
+      )}
 
       <div className="seg-tabs" role="tablist">
+        {!somenteDetratores && (
+        <>
         <button
           type="button"
           role="tab"
@@ -308,6 +361,19 @@ export const AdminRadar: React.FC<{
           Retornos Vencidos
           <span className="seg-tab-count">{summary?.overdueReturnsCount || 0}</span>
         </button>
+        </>
+        )}
+        <button
+          type="button"
+          role="tab"
+          aria-selected={tab === "detratores"}
+          className={`seg-tab nps-det-tab${tab === "detratores" ? " is-active" : ""}`}
+          onClick={() => setTab("detratores")}
+        >
+          Detratores (NPS)
+          <span className="seg-tab-count">{fila?.contagem.abertos ?? 0}</span>
+        </button>
+        {!somenteDetratores && (
         <button
           type="button"
           role="tab"
@@ -318,9 +384,22 @@ export const AdminRadar: React.FC<{
           Histórico
           <span className="seg-tab-count">{historyItems.length}</span>
         </button>
+        )}
       </div>
 
-      {loading && !data ? (
+      {tab === "detratores" ? (
+        <AdminRadarDetratores
+          fila={fila}
+          carregando={filaCarregando}
+          erro={filaErro}
+          gestao={!somenteDetratores}
+          onMudou={(r) =>
+            setFila((atual) =>
+              atual ? { ...atual, contagem: r.contagem, semContato: r.contagem.novos, itens: atual.itens.map((i) => (i.id === r.item.id ? r.item : i)) } : atual,
+            )
+          }
+        />
+      ) : loading && !data ? (
         <div className="panel" style={{ padding: 24, color: "var(--tinta-2)" }}>
           Analisando oportunidades de recuperação...
         </div>
