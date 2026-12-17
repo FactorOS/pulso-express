@@ -1,0 +1,46 @@
+
+=== NPS: 2 arquivo(s) em scripts/nps-tests ===
+
+(node:11886) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  [OK] E1-E5 e E8 (NPS): tabelas, índices e users.phone existem no banco novo (0ms)
+  [OK] E2 e E3 (RN2, RN11, RN14): uma pesquisa por consulta, uma resposta por pesquisa e faixa coerente com a nota (1ms)
+  [OK] E4 e E5 (RN20, R26): item da fila só de 0 a 6, status válido e histórico que não se altera (1ms)
+  [OK] E1 (ADR17, RN42, RN40): banco que já existia sobe com o NPS desligado; clínica nova lê os padrões ligados (45ms)
+  [OK] E1-E5 (R38): apagar a clínica apaga todos os dados do NPS dela (3ms)
+  [OK] RN14 (módulo comum): faixa da nota de 0 a 10 (1ms)
+  [OK] ADR4 (módulo comum): data e hora no fuso America/Sao_Paulo (0ms)
+  [OK] RN28 (ADR3, D3, módulo comum): Atrasado é Novo com mais de 24 horas úteis, de segunda a sexta no fuso (1ms)
+  [OK] ADR10 e ADR19 (módulo comum): ordem da fila e dos Novo (1ms)
+  [OK] RN7 e D2 (módulo comum): cancelarAgendadas cancela só as agendadas da clínica, com motivo e data (1153ms)
+  [OK] RN46 (ADR20): rotas novas do NPS negadas por padrão fora da lista; gestão passa sem estar listada (3ms)
+  [OK] CA58 (RN46, RN32): GET /api/admin/recovery dá 403 a recepção, enfermagem e profissional; Detratores dá 403 a enfermagem e profissional (2423ms)
+  [OK] CA41 (R34): Satisfação (NPS) está no grupo Pacientes da gestão, sem selo NOVO, e o clique abre o painel (1ms)
+  [OK] CA42 (R46, D1): menu de 54512f2 preservado por acesso; a mais só Satisfação (NPS) na gestão e os itens do D1 (1ms)
+  [OK] CA58 (front): radar e dashboard não aparecem em espaço novo; a recepção ganha só a seção detratores (0ms)
+  [OK] R5 (rota do paciente): /n/:token abre a pesquisa pública, fora do painel (0ms)
+  [OK] CA17 (RN10, API9): dois links diferentes, sem ids internos; um caractere trocado dá link inválido sem dados (50ms)
+  [OK] RN10 (unidade): só o token gerado abre a pesquisa; não enviada e token fora do formato dão link inválido (6ms)
+  [OK] API9: pesquisa aberta traz primeiro nome, clínica, profissional, serviço, data e hora no fuso, validade e opções do D7 (2ms)
+  [OK] CA25 (RN12): validade de 7 dias, consulta há 10 e envio há 9: pesquisa encerrada, API recusa a nota 8 e a pesquisa continua sem nota (4ms)
+  [OK] RN12 (unidade): a validade conta do envio; aberta até expira_em, encerrada a partir dele (4ms)
+  [OK] CA20 (RN13): sem nota, nota 11, nota −1 e nota 7.5 são recusadas com erro de validação e a pesquisa continua não respondida (7ms)
+  [OK] RN13 (unidade): a nota é obrigatória e inteira de 0 a 10 (1ms)
+  [OK] CA21 (RN14, RN15): comentário de 1.001 caracteres é recusado; o de script e negrito é gravado sem marcação (5ms)
+  [OK] RN14 (unidade): comentário opcional, até 1.000 caracteres (3ms)
+  [OK] RN15 (unidade): HTML e script do comentário viram texto, sem tag (0ms)
+  [OK] CA22 (RN36): nota 4 e "Demorou muito" não entram no prontuário; o registro da consulta fica igual (67ms)
+  [OK] RN36 (unidade): gravarResposta só escreve nas tabelas do NPS (2ms)
+  [OK] CA24 (RN11): respondida com 9, o link mostra já respondida e a API recusa a nota 2; a resposta continua 9 (6ms)
+  [OK] RN11 (unidade): duas respostas ao mesmo tempo gravam uma só (7ms)
+  [OK] RN17 (unidade): faixa gravada e devolvida pela nota; opções só da lista da faixa (27ms)
+  [OK] CA23 (RN16, RNF2): sem PULSO_PUBLIC_RATE_MAX, 21 respostas do mesmo IP em 15 min: 20 gravadas e a 21ª recusada pelo limitador (1310ms)
+  [OK] CA46 (RN20, RN17): respostas 4 e 7 numa fila vazia: um item, o da nota 4, com status Novo; a nota 7 não entra (754ms)
+  [OK] RN20 (unidade): de 0 a 6 cria item Novo; de 7 a 10 não cria; item e resposta na mesma transação (7ms)
+  [OK] CA28 (RN19, API11): nota 10 com o pedido ligado e o link: o clique passa pela rota do Pulso, abre o link do Google e registra um clique (7ms)
+  [OK] CA29 (RN19): pedido desligado numa clínica e link vazio na outra: nota 10 sem o botão Avaliar no Google (10ms)
+  [OK] RN19 (unidade): botão só com nota 9 ou 10, pedido ligado e link configurado (5ms)
+
+Resultado: 37 passou, 0 falhou.
+
+exit=0
