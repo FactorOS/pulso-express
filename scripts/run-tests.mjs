@@ -42,6 +42,7 @@ import { backfillClinicMembers, hashPassword, openDatabase } from "../server/db.
 import { hardenInstallation } from "../server/auth.mjs";
 import { origemPublica, verifyAuditChain, audit, auditFieldPaths, isDemoEnabled, LEGACY_DEMO_PASSWORD } from "../server/security.mjs";
 import crypto from "node:crypto";
+import { rodarTestesNps } from "./nps-tests/_carregador.mjs";
 
 let passed = 0;
 let failed = 0;
@@ -4628,6 +4629,9 @@ try {
   }
   try { fs.rmSync(tmpWaDir, { recursive: true, force: true }); } catch {}
 }
+
+// NPS (PULSO-NPS-01, R36): cada parte põe os testes em scripts/nps-tests/<arquivo>.mjs.
+await rodarTestesNps({ test });
 
 console.log(`\nResultado: ${passed} passou, ${failed} falhou.\n`);
 if (failed > 0) {
