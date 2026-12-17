@@ -99,6 +99,12 @@
   clear: both;
 }
 
+.pnps-pagina h1,
+.pnps-pagina h2 {
+  /* o Pulso balanceia títulos (clinical.css); aqui a quebra segue o print */
+  text-wrap: wrap;
+}
+
 .pnps-pergunta {
   margin: 0;
   font-family: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", "Manrope Variable", sans-serif;
@@ -230,7 +236,7 @@
 .pnps-comentario textarea {
   font: inherit;
   font-size: 14px;
-  font-weight: 400;
+  font-weight: 700;
   line-height: normal;
   color: #0d1424;
   border: 1px solid #d7dce6;
