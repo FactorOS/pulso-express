@@ -1,0 +1,60 @@
+$ npm run build && npm test  (saida completa em saidas/pulso-express-1.txt; commit 9761d5e2a3ca774b9ce18424867704484ce5d775)
+  [OK] CA41 (R34): Satisfação (NPS) está no grupo Pacientes da gestão, sem selo NOVO, e o clique abre o painel (1ms)
+
+Leitura da tela (Chromium 1280 px, app da entrega com o preparo de _parte-4-cenarios.mjs):
+{
+ "login": 200,
+ "conta": "admin@pulso.clinic",
+ "menu": {
+  "itens": [
+   "Pulso",
+   "Buscar⌘K",
+   "Gestão",
+   "Consultório",
+   "Raio-X do Dia",
+   "Atendimentos",
+   "Agenda Blindada",
+   "Conversas",
+   "Pacientes",
+   "CRM Kanban",
+   "Recuperação11",
+   "Satisfação (NPS)",
+   "Financeiro & Pix",
+   "Serviços",
+   "Contratos",
+   "Relatórios",
+   "Radar SUS",
+   "BPA automático",
+   "Estúdio do Site",
+   "Agência & API",
+   "Pedágio",
+   "Meu perfil",
+   "IA da clínica",
+   "Configurações",
+   "01:08Marcos Vinícius PradoRetorno de Exames & AjustesConcluída",
+   "07:00Renata GuimarãesConsulta Cardiológica PreventivaConfirmada",
+   "07:15Marcos Vinícius PradoRetorno de Exames & AjustesConfirmada",
+   "07:30Camila RochaConsulta Clínica CompletaA confirmar",
+   "08:00Beatriz VasconcelosBioimpedância + Plano AlimentarA confirmar",
+   "Abrir Agenda Blindada",
+   "Abrir painel NPS",
+   "Ver na Recuperação",
+   "Ajustar sinal Pix no site",
+   "CRM",
+   "Lead do Site (2)R$ 1.140,00",
+   "Agendado (3)R$ 1.590,00",
+   "Confirmado (Pix) (3)R$ 1.460,00",
+   "Avaliado (2)R$ 4.000,00",
+   "Em Tratamento (1)R$ 2.400,00",
+   "Retorno VIP (3)R$ 1.370,00"
+  ],
+  "item": "Satisfação (NPS)",
+  "seloNovo": false,
+  "grupoDoItem": "Pulso | HM | Dra. Helena Vilar · Clínica Médica | Clínica Médica, Check-up & Longevidade | Dra. Helena Vilar · Clínica Médica | Instituto OdontoPrime | Buscar | ⌘K"
+ },
+ "depois": {
+  "url": "/admin/nps",
+  "titulo": "Satisfação (NPS)",
+  "painel": true
+ }
+}

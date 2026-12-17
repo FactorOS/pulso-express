@@ -290,6 +290,37 @@
    "criterio_ambiguo": false,
    "duvida_criterio": null,
    "defeito": null
+  },
+  {
+   "caso": "CT41",
+   "caso_teste_id": "ddd6d610-900b-4fe8-8c32-c2b22646280e",
+   "resultado": "aprovado",
+   "observado": "Teste CA41 [OK]. Conta demo admin@pulso.clinic: grupo Pacientes com CRM Kanban, Recuperação e Satisfação (NPS), sem selo NOVO; o clique abre /admin/nps com o título Satisfação (NPS).",
+   "executado_em": "2026-12-17T09:32:16Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT41.txt",
+     "descricao": "Comando, trecho literal da saída da Fase 4 e leitura da tela"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT41-menu.png",
+     "descricao": "Menu lateral da gestão (conta demo) com o grupo Pacientes expandido"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT41-painel.png",
+     "descricao": "Tela aberta pelo clique em Satisfação (NPS)"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
   }
  ]
 }
