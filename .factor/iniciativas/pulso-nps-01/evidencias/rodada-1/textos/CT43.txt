@@ -1,0 +1,9 @@
+$ npm run build && npm test   (commit 9761d5e2a3ca774b9ce18424867704484ce5d775; saida completa em saidas/pulso-express-1.txt)
+  [OK] CA43 (NPS, R20; RN27, RN22): o card Satisfação do mês mostra NPS 60, +30, barra 70/20/10, 3 detratores com o subtítulo Nota 0–6 aguardando contato e os dois atalhos [PRD₀ R11] (76ms)
+
+Tela (Chromium 1280 px): card = ["Satisfação do mês 10 respostas 60 +30 vs. mês anterior NPS · zona de qualidade 70% promotores 20% neutros 10% detratores 3 3 detratores aguardando contato Nota 0–6 aguardando contato Abrir painel NPS Ver na Recuperação"]
+chip = Detratores 3
+Ver na Recuperação -> http://127.0.0.1:4421/admin/radar?aba=detratores aba selecionada ["Anti-No-Show 24h 7"]
+Abrir painel NPS -> http://127.0.0.1:4421/admin/nps
+Painel com Dezembro de 2026: {"nps":["NPS do período 60 Zona de qualidade · +30 vs. mês anterior"],"distribuicao":["Distribuição das 10 respostas 70% Promotores (9–10) 20% Neutros (7–8) 10% Detratores (0–6)"]}
+opções do período: ["Últimos 7 dias","Últimos 30 dias","Últimos 90 dias","Dezembro de 2026","Novembro de 2026","Outubro de 2026","Setembro de 2026","Agosto de 2026","Julho de 2026"]
