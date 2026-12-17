@@ -87,7 +87,12 @@ export const AdminRadar: React.FC<{
 }> = ({ context, onRefreshContext, somenteDetratores = false }) => {
   const [data, setData] = useState<RecoveryPayload | null>(null);
   const [loading, setLoading] = useState(true);
-  const [tab, setTab] = useState<RadarTab>(somenteDetratores ? "detratores" : "antiNoshow");
+  // ?aba=detratores (atalho Ver na Recuperação do Raio-X do Dia) abre direto a aba Detratores (NPS).
+  const [tab, setTab] = useState<RadarTab>(() => {
+    if (somenteDetratores) return "detratores";
+    const aba = typeof window !== "undefined" ? new URLSearchParams(window.location.search).get("aba") : null;
+    return aba === "detratores" ? "detratores" : "antiNoshow";
+  });
   const [scripts, setScripts] = useState<Record<string, string>>({});
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
