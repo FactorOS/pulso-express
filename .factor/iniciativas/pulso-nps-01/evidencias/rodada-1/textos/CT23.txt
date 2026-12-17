@@ -1,0 +1,69 @@
+Caso CT23 · reaproveitado da Fase 4 + passos executados na aplicação
+Comando: npm run build && npm test
+Repositorio: pulso-express · commit 9761d5e2a3ca774b9ce18424867704484ce5d775
+Saida completa: saidas/pulso-express-1.txt
+
+== Trecho literal da saida (linha do teste) ==
+  [OK] CA23 (RN16, RNF2): sem PULSO_PUBLIC_RATE_MAX, 21 respostas do mesmo IP em 15 min: 20 gravadas e a 21ª recusada pelo limitador [PRD₀ R10] (855ms)
+
+== Execução dos passos (Chromium headless /usr/bin/chromium-browser, app do commit 9761d5e2 com o preparo de scripts/nps-tests) ==
+Observação do preparo: uma primeira tentativa usou o servidor com PULSO_PUBLIC_RATE_MAX=100000, valor que scripts/nps-tests/_ajuda.mjs define para os testes; as 21 passaram por isso. O servidor foi reiniciado sem a variável (valor padrão da entrega, como no teste CA23) e as 21 chamadas abaixo são as que valem.
+PULSO_PUBLIC_RATE_MAX no processo do servidor: não definido (removido antes do app subir, como no teste CA23) · servidor novo (nenhum POST público antes)
+POST 1/21 -> 201 {"ok":true,"faixa":"promotor","pacientePrimeiroNome":"Paciente","clinica":"Dra. Helena Vilar · Clínica Médica","googleDisponivel":false} · Retry-After: null · pesquisa: respondida, respostas: 1
+POST 2/21 -> 201 {"ok":true,"faixa":"promotor","pacientePrimeiroNome":"Paciente","clinica":"Dra. Helena Vilar · Clínica Médica","googleDisponivel":false} · Retry-After: null · pesquisa: respondida, respostas: 1
+POST 3/21 -> 201 {"ok":true,"faixa":"promotor","pacientePrimeiroNome":"Paciente","clinica":"Dra. Helena Vilar · Clínica Médica","googleDisponivel":false} · Retry-After: null · pesquisa: respondida, respostas: 1
+POST 4/21 -> 201 {"ok":true,"faixa":"promotor","pacientePrimeiroNome":"Paciente","clinica":"Dra. Helena Vilar · Clínica Médica","googleDisponivel":false} · Retry-After: null · pesquisa: respondida, respostas: 1
+POST 5/21 -> 201 {"ok":true,"faixa":"promotor","pacientePrimeiroNome":"Paciente","clinica":"Dra. Helena Vilar · Clínica Médica","googleDisponivel":false} · Retry-After: null · pesquisa: respondida, respostas: 1
+POST 6/21 -> 201 {"ok":true,"faixa":"promotor","pacientePrimeiroNome":"Paciente","clinica":"Dra. Helena Vilar · Clínica Médica","googleDisponivel":false} · Retry-After: null · pesquisa: respondida, respostas: 1
+POST 7/21 -> 201 {"ok":true,"faixa":"promotor","pacientePrimeiroNome":"Paciente","clinica":"Dra. Helena Vilar · Clínica Médica","googleDisponivel":false} · Retry-After: null · pesquisa: respondida, respostas: 1
+POST 8/21 -> 201 {"ok":true,"faixa":"promotor","pacientePrimeiroNome":"Paciente","clinica":"Dra. Helena Vilar · Clínica Médica","googleDisponivel":false} · Retry-After: null · pesquisa: respondida, respostas: 1
+POST 9/21 -> 201 {"ok":true,"faixa":"promotor","pacientePrimeiroNome":"Paciente","clinica":"Dra. Helena Vilar · Clínica Médica","googleDisponivel":false} · Retry-After: null · pesquisa: respondida, respostas: 1
+POST 10/21 -> 201 {"ok":true,"faixa":"promotor","pacientePrimeiroNome":"Paciente","clinica":"Dra. Helena Vilar · Clínica Médica","googleDisponivel":false} · Retry-After: null · pesquisa: respondida, respostas: 1
+POST 11/21 -> 201 {"ok":true,"faixa":"promotor","pacientePrimeiroNome":"Paciente","clinica":"Dra. Helena Vilar · Clínica Médica","googleDisponivel":false} · Retry-After: null · pesquisa: respondida, respostas: 1
+POST 12/21 -> 201 {"ok":true,"faixa":"promotor","pacientePrimeiroNome":"Paciente","clinica":"Dra. Helena Vilar · Clínica Médica","googleDisponivel":false} · Retry-After: null · pesquisa: respondida, respostas: 1
+POST 13/21 -> 201 {"ok":true,"faixa":"promotor","pacientePrimeiroNome":"Paciente","clinica":"Dra. Helena Vilar · Clínica Médica","googleDisponivel":false} · Retry-After: null · pesquisa: respondida, respostas: 1
+POST 14/21 -> 201 {"ok":true,"faixa":"promotor","pacientePrimeiroNome":"Paciente","clinica":"Dra. Helena Vilar · Clínica Médica","googleDisponivel":false} · Retry-After: null · pesquisa: respondida, respostas: 1
+POST 15/21 -> 201 {"ok":true,"faixa":"promotor","pacientePrimeiroNome":"Paciente","clinica":"Dra. Helena Vilar · Clínica Médica","googleDisponivel":false} · Retry-After: null · pesquisa: respondida, respostas: 1
+POST 16/21 -> 201 {"ok":true,"faixa":"promotor","pacientePrimeiroNome":"Paciente","clinica":"Dra. Helena Vilar · Clínica Médica","googleDisponivel":false} · Retry-After: null · pesquisa: respondida, respostas: 1
+POST 17/21 -> 201 {"ok":true,"faixa":"promotor","pacientePrimeiroNome":"Paciente","clinica":"Dra. Helena Vilar · Clínica Médica","googleDisponivel":false} · Retry-After: null · pesquisa: respondida, respostas: 1
+POST 18/21 -> 201 {"ok":true,"faixa":"promotor","pacientePrimeiroNome":"Paciente","clinica":"Dra. Helena Vilar · Clínica Médica","googleDisponivel":false} · Retry-After: null · pesquisa: respondida, respostas: 1
+POST 19/21 -> 201 {"ok":true,"faixa":"promotor","pacientePrimeiroNome":"Paciente","clinica":"Dra. Helena Vilar · Clínica Médica","googleDisponivel":false} · Retry-After: null · pesquisa: respondida, respostas: 1
+POST 20/21 -> 201 {"ok":true,"faixa":"promotor","pacientePrimeiroNome":"Paciente","clinica":"Dra. Helena Vilar · Clínica Médica","googleDisponivel":false} · Retry-After: null · pesquisa: respondida, respostas: 1
+POST 21/21 -> 429 {"error":"Muitas tentativas seguidas. Espere alguns minutos e tente de novo.","code":"RATE_LIMITED"} · Retry-After: 900 · pesquisa: enviada, respostas: 0
+21 POST do mesmo IP (127.0.0.1) em 0.1 s
+
+== Cenario do teste: scripts/nps-tests/parte-2-publico.mjs, linhas 310-343 ==
+ 310      await test("CA23 (RN16, RNF2): sem PULSO_PUBLIC_RATE_MAX, 21 respostas do mesmo IP em 15 min: 20 gravadas e a 21ª recusada pelo limitador", async () => {
+ 311        const salvo = process.env.PULSO_PUBLIC_RATE_MAX;
+ 312        delete process.env.PULSO_PUBLIC_RATE_MAX;
+ 313        const outro = await criarAppNps({ relogio: criarRelogio("2026-12-17T13:00:00.000Z") });
+ 314        try {
+ 315          const cid = outro.db.prepare("SELECT clinic_id FROM appointments WHERE patient_id IS NOT NULL ORDER BY id LIMIT 1").get().clinic_id;
+ 316          const ps = Array.from({ length: 21 }, () => pesquisaEnviada(outro.db, { relogio: outro.relogio, clinicId: cid }));
+ 317          const st = [];
+ 318          for (const p of ps) {
+ 319            const r = await outro.http(`/api/public/nps/${p.token}/resposta`, {
+ 320              method: "POST",
+ 321              headers: { "Content-Type": "application/json" },
+ 322              body: JSON.stringify({ nota: 9, opcoes: [] }),
+ 323            });
+ 324            st.push(r.status);
+ 325            if (st.length === 21) assert.equal(r.json.code, "RATE_LIMITED");
+ 326          }
+ 327          assert.deepEqual(st.slice(0, 20), Array(20).fill(201), "as 20 primeiras passam e são gravadas");
+ 328          assert.equal(st[20], 429, "a 21ª é recusada pelo limitador");
+ 329          const status = ps.map((p) => outro.db.prepare("SELECT status FROM nps_surveys WHERE id = ?").get(p.id).status);
+ 330          assert.deepEqual(status.slice(0, 20), Array(20).fill("respondida"));
+ 331          assert.equal(status[20], "enviada", "a pesquisa da 21ª continua não respondida");
+ 332          // RN16 nos GET (ADR15): contador próprio de 120 por IP, sem somar com o das rotas que gravam.
+ 333          const t = ps[0].token;
+ 334          for (let i = 0; i < 120; i++) assert.equal((await outro.http(`/api/public/nps/${t}`)).status, 200, `GET ${i + 1}`);
+ 335          const g = await outro.http(`/api/public/nps/${t}/google`);
+ 336          assert.equal(g.status, 429);
+ 337          assert.equal(g.json.code, "RATE_LIMITED");
+ 338        } finally {
+ 339          if (salvo === undefined) delete process.env.PULSO_PUBLIC_RATE_MAX;
+ 340          else process.env.PULSO_PUBLIC_RATE_MAX = salvo;
+ 341          await outro.fechar();
+ 342        }
+ 343      });

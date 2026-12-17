@@ -445,6 +445,27 @@
       "criterio_ambiguo": false,
       "duvida_criterio": null,
       "defeito": null
+    },
+    {
+      "caso": "CT23",
+      "caso_teste_id": "ee6725c8-c09b-419c-bf9e-06087fb82323",
+      "resultado": "aprovado",
+      "observado": "Sem PULSO_PUBLIC_RATE_MAX (padrão da entrega), 21 POST /api/public/nps/<token>/resposta do mesmo IP em 0,1 s, cada um para uma pesquisa diferente: os 20 primeiros voltaram 201 e cada pesquisa ficou respondida com 1 resposta; o 21º voltou 429 'Muitas tentativas seguidas. Espere alguns minutos e tente de novo.' (RATE_LIMITED, Retry-After 900) e a pesquisa dele continuou enviada, sem resposta gravada.",
+      "executado_em": "2026-12-17T09:22:47Z",
+      "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+      "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+      "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT23.txt",
+          "descricao": "Comando, linha [OK]/[FAIL] da suíte, saída das chamadas e observações da execução"
+        }
+      ],
+      "motivo_bloqueio": null,
+      "criterio_ambiguo": false,
+      "duvida_criterio": null,
+      "defeito": null
     }
   ]
 }
