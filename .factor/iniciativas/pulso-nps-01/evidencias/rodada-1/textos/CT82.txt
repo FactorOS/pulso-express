@@ -1,0 +1,433 @@
+Raio-X do Dia (/admin), gestão (demo-login), Chromium 1280 px
+Entrega 9761d5e2: npm run demo em 127.0.0.1:4320 (/repos/pulso-express)
+Referência 54512f2: git archive em /tmp/ref, npm run build, demo em 127.0.0.1:4330
+
+Comparação: {
+ "cardsIguais": false,
+ "chipsEntrega": [
+  "Todas 12",
+  "Sinal Pix 6",
+  "Recepção 4",
+  "Orçamentos 2",
+  "Retornos 0",
+  "Detratores 2"
+ ],
+ "chipsRef": [
+  "Todas 12",
+  "Sinal Pix 6",
+  "Recepção 4",
+  "Orçamentos 2",
+  "Retornos 0"
+ ],
+ "chipsIguais": [
+  [
+   "Todas 12",
+   true
+  ],
+  [
+   "Sinal Pix 6",
+   false
+  ],
+  [
+   "Recepção 4",
+   false
+  ],
+  [
+   "Orçamentos 2",
+   true
+  ],
+  [
+   "Retornos 0",
+   true
+  ]
+ ],
+ "estiloDif": []
+}
+
+== Entrega: cartões ==
+Caixa garantido hoje R$ 4.670,00 de R$ 6.930,00 previstos 32.8% com sinal Pix 12 ações Dinheiro em risco R$ 7.430,00 Recuperado: R$ 3.080,00 Falta evitada (30 dias) R$ 2.447,20 Sinais Pix: R$ 330,00 +0 novos Mudanças na tabela SUS 0 0 revogados · 0 reajustes
+Série real do caixa 7d 14d 30d R$ 18.880,00 Confirmado (14d) R$ 2.329,60 No-show evitado (32.8% Pix) 17/12 R$ 4.670,00 17 consulta(s) 04/12 06/12 08/12 10/12 12/12 14/12 16/12 17/12
+Série real do caixa 7d 14d 30d
+Série real do caixa
+
+Série real do caixa
+7d 14d 30d
+7d
+14d
+30d
+R$ 18.880,00 Confirmado (14d) R$ 2.329,60 No-show evitado (32.8% Pix) 17/12 R$ 4.670,00 17 consulta(s)
+R$ 18.880,00 Confirmado (14d)
+
+R$ 18.880,00
+Confirmado (14d)
+R$ 2.329,60 No-show evitado (32.8% Pix)
+
+R$ 2.329,60
+No-show evitado (32.8% Pix)
+17/12 R$ 4.670,00 17 consulta(s)
+17/12
+R$ 4.670,00
+17 consulta(s)
+Fila de ação imediata Priorizada por urgência e dinheiro em jogo agora Ver tudo no Radar Todas 12 Sinal Pix 6 Recepção 4 Orçamentos 2 Retornos 0 Detratores 2 BV Beatriz Vasconcelos Programa Metabólico & Energia 90 Dias (visualizou e nao fechou) R$ 2.150,00 Sinal R$ 350,00 WhatsApp TS Thiago Sampaio Protocolo Longevidade & Performance Executiva (aguardando resposta) R$ 1.850,00 Sinal R$ 300,00 What
+Agenda de hoje 17 horários Dom 13 Seg 14 Ter 15 Qua 16 Qui 17 Sex 18 Sáb 19 01:57 Marcos Vinícius Prado Retorno de Exames & Ajustes Concluída 06:35 Thiago Sampaio Consulta Cardiológica Preventiva Na espera 06:40 Juliana Ferraz Protocolo Metabólico & Nutrologia Na espera 06:45 Patrícia Nóbrega Retorno de Exames & Ajustes Na espera 06:50 Luciana Costa Pinto Bioimpedância + Plano Alimentar Na espera 
+Blindagem Pix Dra. Helena Vilar · Clínica Médica Clínica Médica, Check-up & Longevidade Faltas/mês sem sinal 10 Economia estimada/ano + R$ 39.600,00 Ajustar sinal Pix no site
+Funil comercial CRM Lead do Site (2) R$ 1.140,00 Agendado (3) R$ 1.590,00 Confirmado (Pix) (3) R$ 1.460,00 Avaliado (2) R$ 4.000,00 Em Tratamento (1) R$ 2.400,00 Retorno VIP (3) R$ 1.370,00
+== Referência: cartões ==
+Caixa garantido hoje R$ 4.890,00 de R$ 7.150,00 previstos 70% com sinal Pix 12 ações Dinheiro em risco R$ 7.430,00 Recuperado: R$ 3.080,00 Falta evitada (30 dias) R$ 2.576,00 Sinais Pix: R$ 330,00 +0 novos Mudanças na tabela SUS 0 0 revogados · 0 reajustes
+Série real do caixa 7d 14d 30d R$ 14.750,00 Confirmado (14d) R$ 2.458,40 No-show evitado (70% Pix) 17/12 R$ 4.890,00 17 consulta(s) 04/12 06/12 08/12 10/12 12/12 14/12 16/12 17/12
+Série real do caixa 7d 14d 30d
+Série real do caixa
+
+Série real do caixa
+7d 14d 30d
+7d
+14d
+30d
+R$ 14.750,00 Confirmado (14d) R$ 2.458,40 No-show evitado (70% Pix) 17/12 R$ 4.890,00 17 consulta(s)
+R$ 14.750,00 Confirmado (14d)
+
+R$ 14.750,00
+Confirmado (14d)
+R$ 2.458,40 No-show evitado (70% Pix)
+
+R$ 2.458,40
+No-show evitado (70% Pix)
+17/12 R$ 4.890,00 17 consulta(s)
+17/12
+R$ 4.890,00
+17 consulta(s)
+Fila de ação imediata Priorizada por urgência e dinheiro em jogo agora Ver tudo no Radar Todas 12 Sinal Pix 6 Recepção 4 Orçamentos 2 Retornos 0 BV Beatriz Vasconcelos Programa Metabólico & Energia 90 Dias (visualizou e nao fechou) R$ 2.150,00 Sinal R$ 350,00 WhatsApp TS Thiago Sampaio Protocolo Longevidade & Performance Executiva (aguardando resposta) R$ 1.850,00 Sinal R$ 300,00 WhatsApp CM Carlo
+Agenda de hoje 17 horários Dom 13 Seg 14 Ter 15 Qua 16 Qui 17 Sex 18 Sáb 19 06:50 Ricardo Peixoto Protocolo Metabólico & Nutrologia Na espera 07:05 Thiago Sampaio Consulta Cardiológica Preventiva Na espera 07:10 Juliana Ferraz Protocolo Metabólico & Nutrologia Na espera 07:15 Patrícia Nóbrega Retorno de Exames & Ajustes Na espera 07:20 Luciana Costa Pinto Bioimpedância + Plano Alimentar Na espera 
+Blindagem Pix Dra. Helena Vilar · Clínica Médica Clínica Médica, Check-up & Longevidade Faltas/mês sem sinal 10 Economia estimada/ano + R$ 39.600,00 Ajustar sinal Pix no site
+Funil comercial CRM Lead do Site (2) R$ 1.140,00 Agendado (3) R$ 1.590,00 Confirmado (Pix) (3) R$ 1.460,00 Avaliado (2) R$ 4.000,00 Em Tratamento (1) R$ 2.400,00 Retorno VIP (3) R$ 1.370,00
+
+== Entrega: chips e itens ==
+{
+ "Todas 12": [
+  "Beatriz Vasconcelos Programa Metabólico & Energia 90 Dias (visualizou e nao fechou)",
+  "Beatriz Vasconcelos",
+  "Thiago Sampaio Protocolo Longevidade & Performance Executiva (aguardando resposta)",
+  "Thiago Sampaio",
+  "Carlos Eduardo Menezes Check-up Executivo + ECG em 17/12 as 14:00 com Dra. Helena Vilar",
+  "Carlos Eduardo Menezes",
+  "André Luiz Silveira Check-up Executivo + ECG em 18/12 as 14:30 com Dra. Helena Vilar",
+  "André Luiz Silveira",
+  "Thiago Sampaio Check-in feito · Consulta Cardiológica Preventiva (Consultório 02)",
+  "Thiago Sampaio",
+  "Diego Martins Consulta Cardiológica Preventiva em 18/12 as 09:00 com Dr. Rafael Nogueira",
+  "Diego Martins"
+ ],
+ "Sinal Pix 6": [
+  "Carlos Eduardo Menezes Check-up Executivo + ECG em 17/12 as 14:00 com Dra. Helena Vilar",
+  "Carlos Eduardo Menezes",
+  "André Luiz Silveira Check-up Executivo + ECG em 18/12 as 14:30 com Dra. Helena Vilar",
+  "André Luiz Silveira",
+  "Diego Martins Consulta Cardiológica Preventiva em 18/12 as 09:00 com Dr. Rafael Nogueira",
+  "Diego Martins",
+  "Camila Rocha Consulta Clínica Completa em 17/12 as 08:00 com Dra. Camila Duarte",
+  "Camila Rocha",
+  "Felipe Augusto Barros Consulta Clínica Completa em 17/12 as 09:00 com Dr. Rafael Nogueira",
+  "Felipe Augusto Barros",
+  "Camila Rocha Consulta Clínica Completa em 17/12 as 15:30 com Dra. Helena Vilar",
+  "Camila Rocha"
+ ],
+ "Recepção 4": [
+  "Thiago Sampaio Check-in feito · Consulta Cardiológica Preventiva (Consultório 02)",
+  "Thiago Sampaio",
+  "Juliana Ferraz Check-in feito · Protocolo Metabólico & Nutrologia (Consultório 01)",
+  "Juliana Ferraz",
+  "Juliana Ferraz Check-in feito · Protocolo Metabólico & Nutrologia (Consultório 03)",
+  "Juliana Ferraz",
+  "Luciana Costa Pinto Check-in feito · Bioimpedância + Plano Alimentar (Consultório 02)",
+  "Luciana Costa Pinto"
+ ],
+ "Orçamentos 2": [
+  "Beatriz Vasconcelos Programa Metabólico & Energia 90 Dias (visualizou e nao fechou)",
+  "Beatriz Vasconcelos",
+  "Thiago Sampaio Protocolo Longevidade & Performance Executiva (aguardando resposta)",
+  "Thiago Sampaio"
+ ],
+ "Retornos 0": [],
+ "Detratores 2": "(chip novo, fora da comparação)"
+}
+== Referência: chips e itens ==
+{
+ "Todas 12": [
+  "Beatriz Vasconcelos Programa Metabólico & Energia 90 Dias (visualizou e nao fechou)",
+  "Beatriz Vasconcelos",
+  "Thiago Sampaio Protocolo Longevidade & Performance Executiva (aguardando resposta)",
+  "Thiago Sampaio",
+  "Carlos Eduardo Menezes Check-up Executivo + ECG em 17/12 as 14:00 com Dra. Helena Vilar",
+  "Carlos Eduardo Menezes",
+  "André Luiz Silveira Check-up Executivo + ECG em 18/12 as 14:30 com Dra. Helena Vilar",
+  "André Luiz Silveira",
+  "Thiago Sampaio Check-in feito · Consulta Cardiológica Preventiva (Consultório 02)",
+  "Thiago Sampaio",
+  "Diego Martins Consulta Cardiológica Preventiva em 18/12 as 09:00 com Dr. Rafael Nogueira",
+  "Diego Martins"
+ ],
+ "Sinal Pix 6": [
+  "Carlos Eduardo Menezes Check-up Executivo + ECG em 17/12 as 14:00 com Dra. Helena Vilar",
+  "Carlos Eduardo Menezes",
+  "André Luiz Silveira Check-up Executivo + ECG em 18/12 as 14:30 com Dra. Helena Vilar",
+  "André Luiz Silveira",
+  "Diego Martins Consulta Cardiológica Preventiva em 18/12 as 09:00 com Dr. Rafael Nogueira",
+  "Diego Martins",
+  "Camila Rocha Consulta Clínica Completa em 17/12 as 08:30 com Dra. Camila Duarte",
+  "Camila Rocha",
+  "Felipe Augusto Barros Consulta Clínica Completa em 17/12 as 09:30 com Dr. Rafael Nogueira",
+  "Felipe Augusto Barros",
+  "Camila Rocha Consulta Clínica Completa em 17/12 as 15:30 com Dra. Helena Vilar",
+  "Camila Rocha"
+ ],
+ "Recepção 4": [
+  "Thiago Sampaio Check-in feito · Consulta Cardiológica Preventiva (Consultório 02)",
+  "Thiago Sampaio",
+  "Ricardo Peixoto Check-in feito · Protocolo Metabólico & Nutrologia (Consultório 02)",
+  "Ricardo Peixoto",
+  "Juliana Ferraz Check-in feito · Protocolo Metabólico & Nutrologia (Consultório 01)",
+  "Juliana Ferraz",
+  "Juliana Ferraz Check-in feito · Protocolo Metabólico & Nutrologia (Consultório 03)",
+  "Juliana Ferraz"
+ ],
+ "Orçamentos 2": [
+  "Beatriz Vasconcelos Programa Metabólico & Energia 90 Dias (visualizou e nao fechou)",
+  "Beatriz Vasconcelos",
+  "Thiago Sampaio Protocolo Longevidade & Performance Executiva (aguardando resposta)",
+  "Thiago Sampaio"
+ ],
+ "Retornos 0": []
+}
+
+== getComputedStyle entrega ==
+{
+ ".page-title": null,
+ ".bento-title": {
+  "fontFamily": "\"Manrope Variable\", Manrope, system-ui, ",
+  "fontWeight": "800",
+  "fontSize": "30px",
+  "color": "rgb(13, 20, 36)",
+  "background": "rgba(0, 0, 0, 0)",
+  "border": "0px none rgb(13, 20, 36)",
+  "borderRadius": "0px",
+  "padding": "0px"
+ },
+ ".bento-sub": {
+  "fontFamily": "\"Manrope Variable\", Manrope, system-ui, ",
+  "fontWeight": "400",
+  "fontSize": "13.5px",
+  "color": "rgb(76, 86, 107)",
+  "background": "rgba(0, 0, 0, 0)",
+  "border": "0px none rgb(76, 86, 107)",
+  "borderRadius": "0px",
+  "padding": "0px"
+ },
+ ".bento-card": {
+  "fontFamily": "\"Manrope Variable\", Manrope, system-ui, ",
+  "fontWeight": "400",
+  "fontSize": "14px",
+  "color": "rgb(13, 20, 36)",
+  "background": "rgb(255, 255, 255)",
+  "border": "0px none rgb(13, 20, 36)",
+  "borderRadius": "28px",
+  "padding": "20px 22px"
+ },
+ ".bento-card-title": {
+  "fontFamily": "\"Manrope Variable\", Manrope, system-ui, ",
+  "fontWeight": "750",
+  "fontSize": "16px",
+  "color": "rgb(13, 20, 36)",
+  "background": "rgba(0, 0, 0, 0)",
+  "border": "0px none rgb(13, 20, 36)",
+  "borderRadius": "0px",
+  "padding": "0px"
+ },
+ ".bento-card-sub": {
+  "fontFamily": "\"Manrope Variable\", Manrope, system-ui, ",
+  "fontWeight": "400",
+  "fontSize": "12.5px",
+  "color": "rgb(76, 86, 107)",
+  "background": "rgba(0, 0, 0, 0)",
+  "border": "0px none rgb(76, 86, 107)",
+  "borderRadius": "0px",
+  "padding": "0px"
+ },
+ ".bento-filter-pill": {
+  "fontFamily": "\"Manrope Variable\", Manrope, system-ui, ",
+  "fontWeight": "650",
+  "fontSize": "12.5px",
+  "color": "rgb(76, 86, 107)",
+  "background": "rgb(243, 245, 249)",
+  "border": "1px solid rgba(13, 20, 36, 0.07)",
+  "borderRadius": "999px",
+  "padding": "0px 13px"
+ },
+ ".bento-filter-pill.is-active": {
+  "fontFamily": "\"Manrope Variable\", Manrope, system-ui, ",
+  "fontWeight": "650",
+  "fontSize": "12.5px",
+  "color": "rgb(255, 255, 255)",
+  "background": "rgb(31, 86, 255)",
+  "border": "1px solid rgb(31, 86, 255)",
+  "borderRadius": "999px",
+  "padding": "0px 13px"
+ },
+ ".bento-filter-count": {
+  "fontFamily": "\"Manrope Variable\", Manrope, system-ui, ",
+  "fontWeight": "650",
+  "fontSize": "11px",
+  "color": "rgb(76, 86, 107)",
+  "background": "rgba(0, 0, 0, 0)",
+  "border": "0px none rgb(76, 86, 107)",
+  "borderRadius": "0px",
+  "padding": "0px"
+ },
+ ".bento-row-title": null,
+ ".bento-row-sub": null,
+ ".bento-link-btn": {
+  "fontFamily": "\"Manrope Variable\", Manrope, system-ui, ",
+  "fontWeight": "650",
+  "fontSize": "12.5px",
+  "color": "rgb(76, 86, 107)",
+  "background": "rgba(0, 0, 0, 0)",
+  "border": "0px none rgb(76, 86, 107)",
+  "borderRadius": "0px",
+  "padding": "0px"
+ },
+ ".bento-stat-pill": {
+  "fontFamily": "\"Manrope Variable\", Manrope, system-ui, ",
+  "fontWeight": "400",
+  "fontSize": "14px",
+  "color": "rgb(255, 255, 255)",
+  "background": "rgb(255, 255, 255)",
+  "border": "0px none rgb(255, 255, 255)",
+  "borderRadius": "50%",
+  "padding": "0px"
+ },
+ ".bento-dark-stat-val": {
+  "fontFamily": "\"Manrope Variable\", Manrope, system-ui, ",
+  "fontWeight": "800",
+  "fontSize": "24px",
+  "color": "rgb(255, 255, 255)",
+  "background": "rgba(0, 0, 0, 0)",
+  "border": "0px none rgb(255, 255, 255)",
+  "borderRadius": "0px",
+  "padding": "0px"
+ }
+}
+== getComputedStyle referência ==
+{
+ ".page-title": null,
+ ".bento-title": {
+  "fontFamily": "\"Manrope Variable\", Manrope, system-ui, ",
+  "fontWeight": "800",
+  "fontSize": "30px",
+  "color": "rgb(13, 20, 36)",
+  "background": "rgba(0, 0, 0, 0)",
+  "border": "0px none rgb(13, 20, 36)",
+  "borderRadius": "0px",
+  "padding": "0px"
+ },
+ ".bento-sub": {
+  "fontFamily": "\"Manrope Variable\", Manrope, system-ui, ",
+  "fontWeight": "400",
+  "fontSize": "13.5px",
+  "color": "rgb(76, 86, 107)",
+  "background": "rgba(0, 0, 0, 0)",
+  "border": "0px none rgb(76, 86, 107)",
+  "borderRadius": "0px",
+  "padding": "0px"
+ },
+ ".bento-card": {
+  "fontFamily": "\"Manrope Variable\", Manrope, system-ui, ",
+  "fontWeight": "400",
+  "fontSize": "14px",
+  "color": "rgb(13, 20, 36)",
+  "background": "rgb(255, 255, 255)",
+  "border": "0px none rgb(13, 20, 36)",
+  "borderRadius": "28px",
+  "padding": "20px 22px"
+ },
+ ".bento-card-title": {
+  "fontFamily": "\"Manrope Variable\", Manrope, system-ui, ",
+  "fontWeight": "750",
+  "fontSize": "16px",
+  "color": "rgb(13, 20, 36)",
+  "background": "rgba(0, 0, 0, 0)",
+  "border": "0px none rgb(13, 20, 36)",
+  "borderRadius": "0px",
+  "padding": "0px"
+ },
+ ".bento-card-sub": {
+  "fontFamily": "\"Manrope Variable\", Manrope, system-ui, ",
+  "fontWeight": "400",
+  "fontSize": "12.5px",
+  "color": "rgb(76, 86, 107)",
+  "background": "rgba(0, 0, 0, 0)",
+  "border": "0px none rgb(76, 86, 107)",
+  "borderRadius": "0px",
+  "padding": "0px"
+ },
+ ".bento-filter-pill": {
+  "fontFamily": "\"Manrope Variable\", Manrope, system-ui, ",
+  "fontWeight": "650",
+  "fontSize": "12.5px",
+  "color": "rgb(76, 86, 107)",
+  "background": "rgb(243, 245, 249)",
+  "border": "1px solid rgba(13, 20, 36, 0.07)",
+  "borderRadius": "999px",
+  "padding": "0px 13px"
+ },
+ ".bento-filter-pill.is-active": {
+  "fontFamily": "\"Manrope Variable\", Manrope, system-ui, ",
+  "fontWeight": "650",
+  "fontSize": "12.5px",
+  "color": "rgb(255, 255, 255)",
+  "background": "rgb(31, 86, 255)",
+  "border": "1px solid rgb(31, 86, 255)",
+  "borderRadius": "999px",
+  "padding": "0px 13px"
+ },
+ ".bento-filter-count": {
+  "fontFamily": "\"Manrope Variable\", Manrope, system-ui, ",
+  "fontWeight": "650",
+  "fontSize": "11px",
+  "color": "rgb(76, 86, 107)",
+  "background": "rgba(0, 0, 0, 0)",
+  "border": "0px none rgb(76, 86, 107)",
+  "borderRadius": "0px",
+  "padding": "0px"
+ },
+ ".bento-row-title": null,
+ ".bento-row-sub": null,
+ ".bento-link-btn": {
+  "fontFamily": "\"Manrope Variable\", Manrope, system-ui, ",
+  "fontWeight": "650",
+  "fontSize": "12.5px",
+  "color": "rgb(76, 86, 107)",
+  "background": "rgba(0, 0, 0, 0)",
+  "border": "0px none rgb(76, 86, 107)",
+  "borderRadius": "0px",
+  "padding": "0px"
+ },
+ ".bento-stat-pill": {
+  "fontFamily": "\"Manrope Variable\", Manrope, system-ui, ",
+  "fontWeight": "400",
+  "fontSize": "14px",
+  "color": "rgb(255, 255, 255)",
+  "background": "rgb(255, 255, 255)",
+  "border": "0px none rgb(255, 255, 255)",
+  "borderRadius": "50%",
+  "padding": "0px"
+ },
+ ".bento-dark-stat-val": {
+  "fontFamily": "\"Manrope Variable\", Manrope, system-ui, ",
+  "fontWeight": "800",
+  "fontSize": "24px",
+  "color": "rgb(255, 255, 255)",
+  "background": "rgba(0, 0, 0, 0)",
+  "border": "0px none rgb(255, 255, 255)",
+  "borderRadius": "0px",
+  "padding": "0px"
+ }
+}

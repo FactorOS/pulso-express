@@ -441,6 +441,108 @@
    "criterio_ambiguo": false,
    "duvida_criterio": null,
    "defeito": null
+  },
+  {
+   "caso": "CT82",
+   "caso_teste_id": "2be3324a-cdd5-4f4c-96fa-6c5e69d48580",
+   "resultado": "bloqueado",
+   "observado": "Raio-X do Dia nas duas demos: cinco chips existentes com as mesmas contagens (Todas 12, Sinal Pix 6, Recepção 4, Orçamentos 2, Retornos 0) e getComputedStyle igual nos 14 seletores; cartões com números diferentes (Caixa garantido R$ 4.670,00 de R$ 6.930,00, 32.8% com sinal Pix contra R$ 4.890,00 de R$ 7.150,00, 70%) e horários do dia demo deslocados, porque as bases não eram as mesmas.",
+   "executado_em": "2026-12-17T10:47:46Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT82.txt",
+     "descricao": "Cartões, chips existentes com seus itens e getComputedStyle nas duas versões, e a comparação"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT82-entrega.png",
+     "descricao": "Raio-X do Dia na entrega 9761d5e2 a 1280 px"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT82-referencia-54512f2.png",
+     "descricao": "Raio-X do Dia na referência 54512f2 a 1280 px"
+    }
+   ],
+   "motivo_bloqueio": "As duas demos comparadas não tinham a mesma base: a da entrega (4320, PULSO_DB_PATH /tmp/ct72/demo2) subiu em outro horário e já tinha uma consulta concluída por um caso anterior (01:57 Marcos Vinícius Prado), então os horários do dia demo ficaram deslocados (Camila Rocha 08:00 contra 08:30) e os números do caixa não são comparáveis; sem a mesma base não há como observar se o Raio-X mantém os números da referência.",
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
+  },
+  {
+   "caso": "CT84",
+   "caso_teste_id": "27e5aabe-08b4-43ef-9682-7c6d71b702b3",
+   "resultado": "bloqueado",
+   "observado": "Recuperação nas duas demos: abas Anti-No-Show 24h 7, Orçamentos Parados 2, Retornos Vencidos 0 e Histórico 2 nas duas, Detratores (NPS) 3 a mais na entrega; pills Faltas a evitar R$ 3.430,00, Orçamentos parados R$ 4.000,00, Retornos atrasados R$ 0,00 iguais; itens do Anti-No-Show com horários deslocados (08:00 contra 08:30) porque as bases não eram as mesmas.",
+   "executado_em": "2026-12-17T10:48:03Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT84.txt",
+     "descricao": "Card Dinheiro em risco, abas e itens de cada aba nas duas versões, e a comparação"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT84-entrega.png",
+     "descricao": "Recuperação na entrega 9761d5e2 a 1280 px"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT84-entrega-anti-no-show.png",
+     "descricao": "Aba Anti-No-Show na entrega 9761d5e2"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT84-entrega-orcamentos-parados.png",
+     "descricao": "Aba Orçamentos Parados na entrega 9761d5e2"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT84-entrega-retornos-vencidos.png",
+     "descricao": "Aba Retornos Vencidos na entrega 9761d5e2"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT84-entrega-historico.png",
+     "descricao": "Aba Histórico na entrega 9761d5e2"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT84-referencia-54512f2.png",
+     "descricao": "Recuperação na referência 54512f2 a 1280 px"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT84-referencia-54512f2-anti-no-show.png",
+     "descricao": "Aba Anti-No-Show na referência 54512f2"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT84-referencia-54512f2-orcamentos-parados.png",
+     "descricao": "Aba Orçamentos Parados na referência 54512f2"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT84-referencia-54512f2-retornos-vencidos.png",
+     "descricao": "Aba Retornos Vencidos na referência 54512f2"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT84-referencia-54512f2-historico.png",
+     "descricao": "Aba Histórico na referência 54512f2"
+    }
+   ],
+   "motivo_bloqueio": "As duas demos comparadas não tinham a mesma base (entrega na 4320 com dados de casos anteriores e subida em outro horário; referência na 4330): os itens da aba Anti-No-Show ficaram com horários deslocados (08:00 contra 08:30); sem a mesma base não há como observar se a Recuperação mantém os valores da referência.",
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
   }
  ]
 }
