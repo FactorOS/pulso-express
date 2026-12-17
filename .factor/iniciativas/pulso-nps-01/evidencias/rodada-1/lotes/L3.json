@@ -83,6 +83,32 @@
    "criterio_ambiguo": false,
    "duvida_criterio": null,
    "defeito": null
+  },
+  {
+   "caso": "CT33",
+   "caso_teste_id": "e7ad8915-c945-4886-ac9b-edb03b70bb74",
+   "resultado": "aprovado",
+   "observado": "Teste CA33 [OK]. Card NPS do período: 60, Zona de qualidade · +30 vs. período anterior.",
+   "executado_em": "2026-12-17T09:30:01Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT33.txt",
+     "descricao": "Comando, trecho literal da saída da Fase 4 e leitura da tela"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT33.png",
+     "descricao": "Card NPS do período de 30 dias com a variação em relação ao período anterior"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
   }
  ]
 }
