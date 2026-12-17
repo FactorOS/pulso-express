@@ -1,0 +1,27 @@
+{
+ "lote": "L5",
+ "volta": 0,
+ "casos": [
+  {
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null,
+   "caso": "CT87",
+   "caso_teste_id": "ba897dea-2b6c-494c-981c-c22d8202e365",
+   "resultado": "aprovado",
+   "observado": "Banco criado pela referência 54512f2 (42 tabelas; clinics 2, users 1, patients 20, appointments 42; nenhuma tabela nps_*) subiu na entrega 9761d5e2 na porta 4340 sem erro no log. As 42 tabelas da referência ficaram com as mesmas contagens e a mesma amostra; users ganhou só a coluna phone; a entrega criou nps_detractor_events, nps_detractors, nps_responses, nps_settings e nps_surveys. nps_settings das duas clínicas (cli_helena, cli_odontoprime) com ativo 0, 120 min, 90 dias, 7 dias, gestao_e_profissional.",
+   "executado_em": "2026-12-17T13:24:38Z",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT87.txt",
+     "descricao": "Contagens e amostras das 42 tabelas antes e depois de subir a entrega sobre o banco da referência, log da subida e nps_settings"
+    }
+   ]
+  }
+ ]
+}
