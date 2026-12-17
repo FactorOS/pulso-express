@@ -1,0 +1,36 @@
+### node scripts/run-nps-tests.mjs
+
+=== NPS: 1 arquivo(s) em scripts/nps-tests ===
+
+(node:2321) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  [OK] E1-E5 e E8 (NPS): tabelas, índices e users.phone existem no banco novo (1ms)
+  [OK] E2 e E3 (RN2, RN11, RN14): uma pesquisa por consulta, uma resposta por pesquisa e faixa coerente com a nota (1ms)
+  [OK] E4 e E5 (RN20, R26): item da fila só de 0 a 6, status válido e histórico que não se altera (0ms)
+  [OK] E1 (ADR17, RN42, RN40): banco que já existia sobe com o NPS desligado; clínica nova lê os padrões ligados (35ms)
+  [OK] E1-E5 (R38): apagar a clínica apaga todos os dados do NPS dela (4ms)
+  [OK] RN14 (módulo comum): faixa da nota de 0 a 10 (0ms)
+  [OK] ADR4 (módulo comum): data e hora no fuso America/Sao_Paulo (0ms)
+  [OK] RN28 (ADR3, D3, módulo comum): Atrasado é Novo com mais de 24 horas úteis, de segunda a sexta no fuso (1ms)
+  [OK] ADR10 e ADR19 (módulo comum): ordem da fila e dos Novo (1ms)
+  [OK] RN7 e D2 (módulo comum): cancelarAgendadas cancela só as agendadas da clínica, com motivo e data (710ms)
+  [OK] RN46 (ADR20): rotas novas do NPS negadas por padrão fora da lista; gestão passa sem estar listada (1ms)
+  [OK] CA58 (RN46, RN32): GET /api/admin/recovery dá 403 a recepção, enfermagem e profissional; Detratores dá 403 a enfermagem e profissional (1735ms)
+  [OK] CA41 (R34): Satisfação (NPS) está no grupo Pacientes da gestão, sem selo NOVO, e o clique abre o painel (1ms)
+  [OK] CA42 (R46, D1): menu de 54512f2 preservado por acesso; a mais só Satisfação (NPS) na gestão e os itens do D1 (0ms)
+  [OK] CA58 (front): radar e dashboard não aparecem em espaço novo; a recepção ganha só a seção detratores (0ms)
+  [OK] R5 (rota do paciente): /n/:token abre a pesquisa pública, fora do painel (0ms)
+
+Resultado: 16 passou, 0 falhou.
+
+exit_testes=0
+### npx tsc --noEmit
+exit_tsc=0
+### npm run build
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 6.68s
+/tmp/.factor_exec/52bd6f8bc8d54a6dbd27d06342f9c599/cmd.sh: line 2: syntax error: bad substitution
+exit=2
+nota: o exit=2 acima vem do ${PIPESTATUS} no sh (busybox) do ambiente, depois de "built in 6.68s"; o build terminou; exit_testes=0 e exit_tsc=0.
