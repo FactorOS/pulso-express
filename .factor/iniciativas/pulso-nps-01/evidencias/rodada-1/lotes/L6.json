@@ -218,6 +218,27 @@
    "criterio_ambiguo": false,
    "duvida_criterio": null,
    "defeito": null
+  },
+  {
+   "caso": "CT76",
+   "caso_teste_id": "2accc885-326e-4378-9a13-40c378a196ba",
+   "resultado": "aprovado",
+   "observado": "CA7 em [OK]. Nas duas versões, finalizar devolveu 200 com os mesmos 28 caminhos e o mesmo { item } normalizado, finished_at preenchido, consulta completed, last_visit_at e estágio do CRM sem mudança (agendado nas duas) e 0 webhooks appointment.completed; na entrega, com a pesquisa forçada a falhar.",
+   "executado_em": "2026-12-17T13:54:26Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT76.txt",
+     "descricao": "Comando, commit, trecho literal da saída e chamadas/respostas desta passada"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
   }
  ]
 }
