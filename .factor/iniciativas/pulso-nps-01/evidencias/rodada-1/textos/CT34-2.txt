@@ -1,0 +1,13 @@
+# CT34 · V1-L1 · commit 9761d5e2a3ca774b9ce18424867704484ce5d775
+
+## Saída da Fase 4 (lote 1, saidas/pulso-express-1.txt)
+$ npm run build && npm test
+repositorio: pulso-express (https://github.com/FactorOS/pulso-express)
+branch: factor/pulso-nps-01-202612170413
+300:   [OK] CA34 (NPS): filtro Dr. A dá NPS 67 (83%/0%/17%), serviço Retorno dá 50 (50%/50%/0%) e 7 dias dá — (629ms)
+
+## Execução na tela
+Preparo: /tmp/factor/v1/cen.mjs (criarAppNps de scripts/nps-tests/_ajuda.mjs com relógio 2026-12-17T13:00Z = 10:00 SP e criarCenarios/comCa30 de _parte-4-cenarios.mjs), servidor da entrega 9761d5e2 em http://127.0.0.1:44605; assistente de configuração inicial concluído (clinics.onboarding_done_at preenchido) e Novidades de dez/2026 marcadas como vistas (localStorage pulso:novidades-vista:<usuário> = 2026-12, como o botão Pular para o painel grava). Chromium 1280 px, /admin/nps, gestão da clínica do cenário.
+Dr. A: NPS do período | 67 | Zona de qualidade | poucas respostas | Distribuição das 6 respostas | 83% Promotores (9–10) | 0% Neutros (7–8) | 17% Detratores (0–6) | Taxa de resposta | 100% | 6 de 6 pesquisas enviadas | 
+Retorno: NPS do período | 50 | Zona de aperfeiçoamento | poucas respostas | Distribuição das 4 respostas | 50% Promotores (9–10) | 50% Neutros (7–8) | 0% Detratores (0–6) | Taxa de resposta | 100% | 4 de 4 pesquisas enviadas | 
+7 dias: NPS do período | — | Distribuição das 0 respostas | — Promotores (9–10) | — Neutros (7–8) | — Detratores (0–6) | Taxa de resposta | — | 0 de 0 pesquisas enviadas | 

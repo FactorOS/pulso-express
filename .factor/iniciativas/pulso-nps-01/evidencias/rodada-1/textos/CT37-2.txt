@@ -1,0 +1,11 @@
+# CT37 · V1-L1 · commit 9761d5e2a3ca774b9ce18424867704484ce5d775
+
+## Saída da Fase 4 (lote 1, saidas/pulso-express-1.txt)
+$ npm run build && npm test
+repositorio: pulso-express (https://github.com/FactorOS/pulso-express)
+branch: factor/pulso-nps-01-202612170413
+304:   [OK] CA37 (NPS): série mês a mês de julho a dezembro de 2026, com NPS 50 nos meses com resposta e novembro — (nunca 0) (601ms)
+
+## Execução na tela
+Preparo: /tmp/factor/v1/cen.mjs (criarAppNps de scripts/nps-tests/_ajuda.mjs com relógio 2026-12-17T13:00Z = 10:00 SP e criarCenarios/comCa30 de _parte-4-cenarios.mjs), servidor da entrega 9761d5e2 em http://127.0.0.1:44605; assistente de configuração inicial concluído (clinics.onboarding_done_at preenchido) e Novidades de dez/2026 marcadas como vistas (localStorage pulso:novidades-vista:<usuário> = 2026-12, como o botão Pular para o painel grava). Chromium 1280 px, /admin/nps, gestão da clínica do cenário.
+Gráfico: NPS mês a mês | 50 | 50 | 50 | 50 | — | 50 | Jul | Ago | Set | Out | Nov | Dez | 

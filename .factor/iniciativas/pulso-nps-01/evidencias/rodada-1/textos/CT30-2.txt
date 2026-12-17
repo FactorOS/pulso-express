@@ -1,0 +1,16 @@
+# CT30 · V1-L1 · commit 9761d5e2a3ca774b9ce18424867704484ce5d775
+
+## Saída da Fase 4 (lote 1, saidas/pulso-express-1.txt)
+$ npm run build && npm test
+repositorio: pulso-express (https://github.com/FactorOS/pulso-express)
+branch: factor/pulso-nps-01-202612170413
+355:     CA30: painel lido de API4
+356:   [OK] CA30 (R12; RN22, RN23, RN25): painel de 30 dias com 16 enviadas e 10 respondidas mostra NPS 60, 70/20/10% e taxa de 63% (10 de 16) [PRD₀ R11, R13] (735ms)
+
+## Execução na tela
+Preparo: /tmp/factor/v1/cen.mjs (criarAppNps de scripts/nps-tests/_ajuda.mjs com relógio 2026-12-17T13:00Z = 10:00 SP e criarCenarios/comCa30 de _parte-4-cenarios.mjs), servidor da entrega 9761d5e2 em http://127.0.0.1:44605; assistente de configuração inicial concluído (clinics.onboarding_done_at preenchido) e Novidades de dez/2026 marcadas como vistas (localStorage pulso:novidades-vista:<usuário> = 2026-12, como o botão Pular para o painel grava). Chromium 1280 px, /admin/nps, gestão da clínica do cenário.
+Título: Satisfação (NPS)
+Card: NPS do período | 60 | Zona de qualidade · +30 vs. período anterior | Distribuição das 10 respostas | 70% Promotores (9–10) | 20% Neutros (7–8) | 10% Detratores (0–6) | Taxa de resposta | 63% | 10 de 16 pesquisas enviadas | Não enviadas: 4 (2 sem consentimento, 1 sem telefone válido, 1 WhatsApp desconectado) | 
+Grupos do menu: [["OPERAÇÃO", "Raio-X do Dia", "Atendimentos", "Agenda Blindada", "Conversas"], ["PACIENTES", "Pacientes", "CRM Kanban", "Recuperação", "Satisfação (NPS)"], ["CAIXA & SUS", "Financeiro & Pix", "Serviços", "Contratos", "Relatórios", "Radar SUS", "BPA automático"], ["CRESCIMENTO", "Estúdio do Site", "Agência & API", "Pedágio"], ["SISTEMA", "Meu perfil", "IA da clínica", "Configurações"]]
+Material: .factor/iniciativas/pulso-nps-01/prototipo/01-painel-nps.png (commit 54512f2), cópia em prints/material-T1-2.png
+Leituras computadas: textos/CT30-estilo-2.json

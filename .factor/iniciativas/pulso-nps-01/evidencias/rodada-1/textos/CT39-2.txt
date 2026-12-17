@@ -1,0 +1,14 @@
+# CT39 · V1-L1 · commit 9761d5e2a3ca774b9ce18424867704484ce5d775
+
+## Saída da Fase 4 (lote 1, saidas/pulso-express-1.txt)
+$ npm run build && npm test
+repositorio: pulso-express (https://github.com/FactorOS/pulso-express)
+branch: factor/pulso-nps-01-202612170413
+309:   [OK] CA39 (NPS): filtros Todos (10), Detratores (só a nota 3) e Com comentário (4); a nota 3 mostra 3, Esperei muito, Maria S., Consulta e 10/12/2026 (623ms)
+310:   [OK] CA39 (NPS): Carregar mais com cursor (respondida_em, id) não repete nem pula itens com a mesma data, e os totais valem em toda página (613ms)
+
+## Execução na tela
+Preparo: /tmp/factor/v1/cen.mjs (criarAppNps de scripts/nps-tests/_ajuda.mjs com relógio 2026-12-17T13:00Z = 10:00 SP e criarCenarios/comCa30 de _parte-4-cenarios.mjs), servidor da entrega 9761d5e2 em http://127.0.0.1:44605; assistente de configuração inicial concluído (clinics.onboarding_done_at preenchido) e Novidades de dez/2026 marcadas como vistas (localStorage pulso:novidades-vista:<usuário> = 2026-12, como o botão Pular para o painel grava). Chromium 1280 px, /admin/nps, gestão da clínica do cenário.
+Todos: 3 “Esperei muito” Maria S. · Consulta · 10/12, 12:00 Detrator || 10 “Atendimento excelente” Paciente T. · Consulta · 09/12, 09:00 Promotor || 10 Sem comentário Paciente T. · Consulta · 07/12, 09:00 Promotor || 10 Sem comentário Paciente T. · Consulta · 05/12, 09:00 Promotor || 9 “Muito bom” Paciente T. · Consulta · 03/12, 09:00 Promotor || 9 Sem comentário Paciente T. · Consulta · 01/12, 09:00 Promotor || 10 Sem comentário Paciente T. · Retorno · 27/11, 09:00 Promotor || 9 Sem comentário Paciente T. · Retorno · 25/11, 09:00 Promotor || 8 “Poderia ser mais rápido” Paciente T. · Retorno · 23/11, 09:00 Neutro || 7 Sem comentário Paciente T. · Retorno · 21/11, 09:00 Neutro
+Detratores: 3 “Esperei muito” Maria S. · Consulta · 10/12, 12:00 Detrator
+Com comentário: 3 “Esperei muito” Maria S. · Consulta · 10/12, 12:00 Detrator || 10 “Atendimento excelente” Paciente T. · Consulta · 09/12, 09:00 Promotor || 9 “Muito bom” Paciente T. · Consulta · 03/12, 09:00 Promotor || 8 “Poderia ser mais rápido” Paciente T. · Retorno · 23/11, 09:00 Neutro

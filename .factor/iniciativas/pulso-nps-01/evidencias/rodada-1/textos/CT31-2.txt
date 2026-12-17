@@ -1,0 +1,15 @@
+# CT31 · V1-L1 · commit 9761d5e2a3ca774b9ce18424867704484ce5d775
+
+## Saída da Fase 4 (lote 1, saidas/pulso-express-1.txt)
+$ npm run build && npm test
+repositorio: pulso-express (https://github.com/FactorOS/pulso-express)
+branch: factor/pulso-nps-01-202612170413
+311:     CA31: massa 1244 ms; API4 14/12/12 ms (mediana 12); API5 página 2 3 ms
+312:   [OK] CA31 (NPS, RNF1): com 10.000 respostas, API4 devolve cards, série, tabela por profissional e comentários numa ida, bem abaixo de 2 s (1956ms)
+
+## Execução na tela
+Preparo: /tmp/factor/v1/cen.mjs (criarAppNps de scripts/nps-tests/_ajuda.mjs com relógio 2026-12-17T13:00Z = 10:00 SP e criarCenarios/comCa30 de _parte-4-cenarios.mjs), servidor da entrega 9761d5e2 em http://127.0.0.1:44605; assistente de configuração inicial concluído (clinics.onboarding_done_at preenchido) e Novidades de dez/2026 marcadas como vistas (localStorage pulso:novidades-vista:<usuário> = 2026-12, como o botão Pular para o painel grava). Chromium 1280 px, /admin/nps, gestão da clínica do cenário.
+Contagem de respostas da clínica (nps_responses, SELECT COUNT): 10000
+Tempos do pedido de navegação (performance.timeOrigin) até h1 Satisfação (NPS), 3 cards, NPS mês a mês, linhas da tabela por profissional e comentários renderizados (waitForFunction a cada 10 ms): 621/525/539 ms
+Terceira medida: {"titulo": "Satisfação (NPS)", "card": "NPS do período | −46 | Zona crítica · −1 vs. período anterior | Distribuição das 1680 respostas | 18% Promotores (9–10) | 18% Neutros (7–8) | 64% Detratores (0–6) | Taxa de resposta | 100% | 1680 de 1680 pesquisas enviadas | ", "linhasTabela": 8, "comentarios": 20}
+Ambiente: Linux 1b5997c9-8fc2-432e-ada3-8f8633ddfade 7.0.0-44-generic #44~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov 10 20:33:11 UTC 2 x86_64 Linux | 96 | NAME="Alpine Linux" | ID=alpine | 

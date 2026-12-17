@@ -1,0 +1,14 @@
+# CT40 · V1-L1 · commit 9761d5e2a3ca774b9ce18424867704484ce5d775
+
+## Saída da Fase 4 (lote 1, saidas/pulso-express-1.txt)
+$ npm run build && npm test
+repositorio: pulso-express (https://github.com/FactorOS/pulso-express)
+branch: factor/pulso-nps-01-202612170413
+361:     CA40: painel lido de API4
+362:   [OK] CA40 (R18): clínica sem nenhuma pesquisa mostra o estado vazio com a explicação, sem números zerados, e o atalho abre Configurações na seção Pesquisa de satisfação (NPS) (714ms)
+
+## Execução na tela
+Preparo: /tmp/factor/v1/cen.mjs (criarAppNps de scripts/nps-tests/_ajuda.mjs com relógio 2026-12-17T13:00Z = 10:00 SP e criarCenarios/comCa30 de _parte-4-cenarios.mjs), servidor da entrega 9761d5e2 em http://127.0.0.1:44605; assistente de configuração inicial concluído (clinics.onboarding_done_at preenchido) e Novidades de dez/2026 marcadas como vistas (localStorage pulso:novidades-vista:<usuário> = 2026-12, como o botão Pular para o painel grava). Chromium 1280 px, /admin/nps, gestão da clínica do cenário.
+Corpo: Satisfação (NPS) | Pesquisa enviada pelo WhatsApp depois de cada consulta realizada. | Ainda não há pesquisas de satisfação | Com a pesquisa ligada, o paciente recebe pelo WhatsApp, depois de cada consulta realizada, a pergunta de 0 a 10 sobre o atendimento. As respostas aparecem aqui. | Configurar a Pesquisa de satisfação (NPS)
+Destino do atalho: http://127.0.0.1:44605/admin/configuracoes#nps
+Seção: {"id": "nps", "top": 24, "texto": "Pesquisa de satisfação (NPS)\nPergunta de 0 a 10 pelo WhatsApp depois que a consu"}

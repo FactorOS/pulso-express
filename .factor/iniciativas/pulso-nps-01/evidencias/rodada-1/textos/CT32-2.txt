@@ -1,0 +1,14 @@
+# CT32 · V1-L1 · commit 9761d5e2a3ca774b9ce18424867704484ce5d775
+
+## Saída da Fase 4 (lote 1, saidas/pulso-express-1.txt)
+$ npm run build && npm test
+repositorio: pulso-express (https://github.com/FactorOS/pulso-express)
+branch: factor/pulso-nps-01-202612170413
+298:   [OK] CA32 (NPS): 0 respostas dá NPS — (não 0); 1 e 9 respostas dão 100 com poucas respostas; 10 dão 100 sem o aviso (2533ms)
+
+## Execução na tela
+Preparo: /tmp/factor/v1/cen.mjs (criarAppNps de scripts/nps-tests/_ajuda.mjs com relógio 2026-12-17T13:00Z = 10:00 SP e criarCenarios/comCa30 de _parte-4-cenarios.mjs), servidor da entrega 9761d5e2 em http://127.0.0.1:44605; assistente de configuração inicial concluído (clinics.onboarding_done_at preenchido) e Novidades de dez/2026 marcadas como vistas (localStorage pulso:novidades-vista:<usuário> = 2026-12, como o botão Pular para o painel grava). Chromium 1280 px, /admin/nps, gestão da clínica do cenário.
+0 respostas: Satisfação (NPS) · NPS do período | — | Distribuição das 0 respostas | — Promotores (9–10) | — Neutros (7–8) | — Detratores (0–6) | Taxa de resposta | 0% | 0 de 1 pesquisas enviadas | 
+1 respostas: Satisfação (NPS) · NPS do período | 100 | Zona de excelência | poucas respostas | Distribuição das 1 respostas | 100% Promotores (9–10) | 0% Neutros (7–8) | 0% Detratores (0–6) | Taxa de resposta | 100% | 1 de 1 pesquisas enviadas | 
+9 respostas: Satisfação (NPS) · NPS do período | 100 | Zona de excelência | poucas respostas | Distribuição das 9 respostas | 100% Promotores (9–10) | 0% Neutros (7–8) | 0% Detratores (0–6) | Taxa de resposta | 100% | 9 de 9 pesquisas enviadas | 
+10 respostas: Satisfação (NPS) · NPS do período | 100 | Zona de excelência | Distribuição das 10 respostas | 100% Promotores (9–10) | 0% Neutros (7–8) | 0% Detratores (0–6) | Taxa de resposta | 100% | 10 de 10 pesquisas enviadas | 

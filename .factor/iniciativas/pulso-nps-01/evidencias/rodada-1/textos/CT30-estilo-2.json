@@ -1,0 +1,398 @@
+{
+ "titulo": {
+  "box": {
+   "x": 280,
+   "y": 24,
+   "w": 433,
+   "h": 36
+  },
+  "css": {
+   "fontFamily": "\"Plus Jakarta Sans Variable\", \"Plus Jakarta Sans Local\", \"Plus Jakarta Sans\", \"Manrope Variable\", Manrope, system-ui, -apple-system, sans-serif",
+   "fontWeight": "800",
+   "fontSize": "30px",
+   "color": "rgb(13, 20, 36)",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "backgroundImage": "none",
+   "borderTop": "0px none rgb(13, 20, 36)",
+   "borderBottom": "0px none rgb(13, 20, 36)",
+   "borderRadius": "0px",
+   "padding": "0px"
+  },
+  "texto": "Satisfação (NPS)"
+ },
+ "filtros": [
+  {
+   "box": {
+    "x": 882,
+    "y": 46,
+    "w": 146,
+    "h": 42
+   },
+   "valor": "Últimos 30 dias",
+   "css": {
+    "fontSize": "13px",
+    "borderTop": "1px solid rgb(215, 220, 230)",
+    "borderRadius": "12px",
+    "backgroundColor": "rgb(255, 255, 255)"
+   }
+  },
+  {
+   "box": {
+    "x": 1036,
+    "y": 46,
+    "w": 110,
+    "h": 42
+   },
+   "valor": "Todos (2)",
+   "css": {
+    "fontSize": "13px",
+    "borderTop": "1px solid rgb(215, 220, 230)",
+    "borderRadius": "12px",
+    "backgroundColor": "rgb(255, 255, 255)"
+   }
+  },
+  {
+   "box": {
+    "x": 1154,
+    "y": 46,
+    "w": 88,
+    "h": 42
+   },
+   "valor": "Todos",
+   "css": {
+    "fontSize": "13px",
+    "borderTop": "1px solid rgb(215, 220, 230)",
+    "borderRadius": "12px",
+    "backgroundColor": "rgb(255, 255, 255)"
+   }
+  }
+ ],
+ "cards": [
+  {
+   "box": {
+    "x": 280,
+    "y": 105,
+    "w": 230,
+    "h": 207
+   },
+   "css": {
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "linear-gradient(160deg, rgb(31, 86, 255), rgb(18, 58, 209))",
+    "borderRadius": "22px",
+    "color": "rgb(255, 255, 255)"
+   },
+   "texto": "NPS do período 60 Zona de qualidade · +30 vs. período anterior"
+  },
+  {
+   "box": {
+    "x": 524,
+    "y": 105,
+    "w": 474,
+    "h": 207
+   },
+   "css": {
+    "backgroundColor": "rgb(255, 255, 255)",
+    "backgroundImage": "none",
+    "borderRadius": "22px",
+    "color": "rgb(13, 20, 36)"
+   },
+   "texto": "Distribuição das 10 respostas 70% Promotores (9–10) 20% Neutros (7–8) 10% Detratores (0–6)"
+  },
+  {
+   "box": {
+    "x": 1012,
+    "y": 105,
+    "w": 230,
+    "h": 207
+   },
+   "css": {
+    "backgroundColor": "rgb(255, 255, 255)",
+    "backgroundImage": "none",
+    "borderRadius": "22px",
+    "color": "rgb(13, 20, 36)"
+   },
+   "texto": "Taxa de resposta 63% 10 de 16 pesquisas enviadas Não enviadas: 4 (2 sem consentimento, 1 sem telefone válido, 1 WhatsApp desconectado)"
+  }
+ ],
+ "barraDistribuicao": [
+  {
+   "box": {
+    "x": 544,
+    "y": 161,
+    "w": 434,
+    "h": 14
+   },
+   "bg": "rgb(238, 240, 244)"
+  },
+  {
+   "box": {
+    "x": 544,
+    "y": 161,
+    "w": 302,
+    "h": 14
+   },
+   "bg": "rgb(21, 128, 61)"
+  },
+  {
+   "box": {
+    "x": 847,
+    "y": 161,
+    "w": 86,
+    "h": 14
+   },
+   "bg": "rgb(163, 172, 189)"
+  },
+  {
+   "box": {
+    "x": 935,
+    "y": 161,
+    "w": 43,
+    "h": 14
+   },
+   "bg": "rgb(212, 90, 20)"
+  }
+ ],
+ "menu": [
+  {
+   "texto": "Raio-X do Dia",
+   "box": {
+    "x": 25,
+    "y": 242,
+    "w": 214,
+    "h": 38
+   }
+  },
+  {
+   "texto": "Recuperação",
+   "box": {
+    "x": 25,
+    "y": 511,
+    "w": 214,
+    "h": 38
+   }
+  },
+  {
+   "texto": "Satisfação (NPS)",
+   "box": {
+    "x": 25,
+    "y": 550,
+    "w": 214,
+    "h": 38
+   }
+  }
+ ],
+ "grupos": [
+  [
+   "OPERAÇÃO",
+   "Raio-X do Dia",
+   "Atendimentos",
+   "Agenda Blindada",
+   "Conversas"
+  ],
+  [
+   "PACIENTES",
+   "Pacientes",
+   "CRM Kanban",
+   "Recuperação",
+   "Satisfação (NPS)"
+  ],
+  [
+   "CAIXA & SUS",
+   "Financeiro & Pix",
+   "Serviços",
+   "Contratos",
+   "Relatórios",
+   "Radar SUS",
+   "BPA automático"
+  ],
+  [
+   "CRESCIMENTO",
+   "Estúdio do Site",
+   "Agência & API",
+   "Pedágio"
+  ],
+  [
+   "SISTEMA",
+   "Meu perfil",
+   "IA da clínica",
+   "Configurações"
+  ]
+ ],
+ "secoes": [
+  {
+   "texto": "NPS mês a mês",
+   "box": {
+    "x": 300,
+    "y": 350,
+    "w": 434,
+    "h": 24
+   },
+   "css": {
+    "fontSize": "16px",
+    "fontWeight": "800",
+    "fontFamily": "\"Plus Jakarta Sans Variable\", \"Plus Jakarta Sans Local\", \"Plus Jakarta Sans\", \"Manrope Variable\", Manrope, system-ui, -apple-system, sans-serif",
+    "color": "rgb(13, 20, 36)"
+   }
+  },
+  {
+   "texto": "Por profissional",
+   "box": {
+    "x": 788,
+    "y": 350,
+    "w": 434,
+    "h": 24
+   },
+   "css": {
+    "fontSize": "16px",
+    "fontWeight": "800",
+    "fontFamily": "\"Plus Jakarta Sans Variable\", \"Plus Jakarta Sans Local\", \"Plus Jakarta Sans\", \"Manrope Variable\", Manrope, system-ui, -apple-system, sans-serif",
+    "color": "rgb(13, 20, 36)"
+   }
+  },
+  {
+   "texto": "Comentários recentes",
+   "box": {
+    "x": 300,
+    "y": 647,
+    "w": 173,
+    "h": 24
+   },
+   "css": {
+    "fontSize": "16px",
+    "fontWeight": "800",
+    "fontFamily": "\"Plus Jakarta Sans Variable\", \"Plus Jakarta Sans Local\", \"Plus Jakarta Sans\", \"Manrope Variable\", Manrope, system-ui, -apple-system, sans-serif",
+    "color": "rgb(13, 20, 36)"
+   }
+  }
+ ],
+ "barrasGrafico": [
+  {
+   "box": {
+    "x": 533,
+    "y": 545,
+    "w": 42,
+    "h": 6
+   },
+   "bg": "rgb(201, 214, 255)"
+  },
+  {
+   "box": {
+    "x": 608,
+    "y": 440,
+    "w": 42,
+    "h": 111
+   },
+   "bg": "rgb(201, 214, 255)"
+  },
+  {
+   "box": {
+    "x": 683,
+    "y": 434,
+    "w": 42,
+    "h": 117
+   },
+   "bg": "rgb(31, 86, 255)"
+  }
+ ],
+ "tabelaCabecalho": [
+  "Profissional",
+  "Respostas",
+  "Detratores",
+  "NPS"
+ ],
+ "pilulas": [
+  {
+   "texto": "Todos 10",
+   "css": {
+    "backgroundColor": "rgb(13, 20, 36)",
+    "color": "rgb(255, 255, 255)",
+    "borderRadius": "999px",
+    "fontSize": "13px"
+   }
+  },
+  {
+   "texto": "Detratores 1",
+   "css": {
+    "backgroundColor": "rgb(255, 255, 255)",
+    "color": "rgb(13, 20, 36)",
+    "borderRadius": "999px",
+    "fontSize": "13px"
+   }
+  },
+  {
+   "texto": "Com comentário 4",
+   "css": {
+    "backgroundColor": "rgb(255, 255, 255)",
+    "color": "rgb(13, 20, 36)",
+    "borderRadius": "999px",
+    "fontSize": "13px"
+   }
+  }
+ ],
+ "comentarios": [
+  {
+   "box": {
+    "x": 300,
+    "y": 686,
+    "w": 922,
+    "h": 68
+   },
+   "borderBottom": "0px none rgb(13, 20, 36)",
+   "texto": "3 “Esperei muito” Maria S. · Consulta · 10/12, 12:00 Detrator"
+  },
+  {
+   "box": {
+    "x": 300,
+    "y": 754,
+    "w": 922,
+    "h": 68
+   },
+   "borderBottom": "0px none rgb(13, 20, 36)",
+   "texto": "10 “Atendimento excelente” Paciente T. · Consulta · 09/12, 09:00 Promotor"
+  },
+  {
+   "box": {
+    "x": 300,
+    "y": 822,
+    "w": 922,
+    "h": 68
+   },
+   "borderBottom": "0px none rgb(13, 20, 36)",
+   "texto": "10 Sem comentário Paciente T. · Consulta · 07/12, 09:00 Promotor"
+  }
+ ],
+ "quadradoNota": [
+  {
+   "box": {
+    "x": 300,
+    "y": 700,
+    "w": 40,
+    "h": 40
+   },
+   "css": {
+    "backgroundColor": "rgb(255, 243, 234)",
+    "color": "rgb(181, 71, 12)",
+    "borderRadius": "12px",
+    "fontSize": "17px",
+    "fontWeight": "800"
+   }
+  },
+  {
+   "box": {
+    "x": 300,
+    "y": 768,
+    "w": 40,
+    "h": 40
+   },
+   "css": {
+    "backgroundColor": "rgb(231, 246, 236)",
+    "color": "rgb(21, 128, 61)",
+    "borderRadius": "12px",
+    "fontSize": "17px",
+    "fontWeight": "800"
+   }
+  }
+ ],
+ "seloNovo": false,
+ "innerWidth": 1280
+}

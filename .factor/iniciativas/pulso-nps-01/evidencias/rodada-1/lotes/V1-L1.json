@@ -1,0 +1,347 @@
+{
+ "lote": "V1-L1",
+ "volta": 1,
+ "casos": [
+  {
+   "caso": "CT30",
+   "caso_teste_id": "0a7cb8aa-c9b7-44b6-990e-9d630f95b9cf",
+   "resultado": "reprovado",
+   "observado": "Tela correta: título Satisfação (NPS) (h1 30px, Plus Jakarta Sans, 800), não o assistente nem as Novidades. Card NPS 60 Zona de qualidade +30, sem aviso poucas respostas; distribuição 70% promotores, 20% neutros, 10% detratores, barra de 14 px com segmentos 302/86/43 px em #15803d, #a3acbd, #d45a14; taxa 63% (10 de 16). Card NPS com linear-gradient(160deg, #1f56ff, #123ad1); barra do mês corrente #1f56ff e demais #c9d6ff; cabeçalho Profissional | Respostas | Detratores | NPS; pílulas Todos 10, Detratores 1, Com comentário 4; quadrado de nota 40x40; selo da faixa por linha; divisória visível entre linhas de comentário no print (border-bottom de .nps-comentario é 0px, a linha vem de outro elemento); sem selo NOVO. Ressalvas (tolerância 30 px): filtros Período x 882-1028, Profissional 1036-1146, Serviço 1154-1242 (Material ~916-1056, 1067-1170, 1181-1262; bordas direitas a 20-28 px, esquerdas a 27-34 px por largura de conteúdo); título x 280 (272); cards y 105-312 (Material 108-265: o card Taxa tem a linha Não enviadas que o cenário exige). Diferença de estrutura: o menu lateral da entrega tem os grupos OPERAÇÃO (Raio-X do Dia, Atendimentos, Agenda Blindada, Conversas), PACIENTES (Pacientes, CRM Kanban, Recuperação, Satisfação (NPS)), CAIXA & SUS, CRESCIMENTO e SISTEMA, com Satisfação (NPS) em y 550-588; o Material mostra o menu começando por PACIENTES, com Satisfação (NPS) em y 248-288 e só Pacientes, CRM Kanban, Recuperação, Satisfação (NPS), Financeiro & Pix, Relatórios e Configurações.",
+   "executado_em": "2026-12-17T15:09:56Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "print",
+     "caminho": "prints/CT30-2.png",
+     "descricao": "Painel Satisfação (NPS) da clínica CA30 a 1280x1040, com cards, gráfico, tabela e comentários"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT30-comentarios-2.png",
+     "descricao": "Mesma execução: card Comentários recentes"
+    },
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT30-estilo-2.json",
+     "descricao": "getComputedStyle e getBoundingClientRect da mesma página"
+    },
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT30-2.txt",
+     "descricao": ""
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/material-T1-2.png",
+     "descricao": "Material 01-painel-nps.png"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": true,
+   "duvida_criterio": "CA30/CT30: o caso diz que 'a ordem dos grupos do menu e a posição do item Satisfação (NPS)' diferente do Material é Defeito, e o Material mostra o menu começando por PACIENTES com Satisfação (NPS) em y 248; o CT86/CP13 exige que todos os grupos e itens existentes continuem na mesma ordem (OPERAÇÃO antes de PACIENTES) e o Setup manda manter o visual atual do Pulso. Leitura 1: o menu do Material é ilustração e a entrega atende; leitura 2: a estrutura do menu difere do Material e é Defeito (DF3).",
+   "defeito": null
+  },
+  {
+   "caso": "CT31",
+   "caso_teste_id": "a453a77c-bb3c-44d8-b875-7393a1254689",
+   "resultado": "aprovado",
+   "observado": "Clínica com 10.000 respostas (contagem lida no banco); três medidas no Chromium do pedido de navegação aos cards, gráfico mês a mês, tabela por profissional (8 linhas) e comentários (20) renderizados: 621/525/539 ms, todas abaixo de 2 s. Na terceira, print do painel Satisfação (NPS) com NPS −46, 1680 respostas no período padrão de 30 dias, gráfico, tabela e comentários (não o assistente). O painel Performance do DevTools foi substituído pela medida por script (performance.now).",
+   "executado_em": "2026-12-17T15:09:56Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "print",
+     "caminho": "prints/CT31-2.png",
+     "descricao": "Painel renderizado na terceira medida, 10.000 respostas"
+    },
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT31-2.txt",
+     "descricao": ""
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
+  },
+  {
+   "caso": "CT70",
+   "caso_teste_id": "11bc661d-a76a-43e0-96ce-00ada9e74e28",
+   "resultado": "aprovado",
+   "observado": "10.000 respostas na clínica de teste (COUNT lido no banco); três medidas de navigationStart até cards, gráfico mês a mês, tabela por profissional e comentários renderizados: 621/525/539 ms (até 2 s). Terceira medida com print do painel Satisfação (NPS) renderizado (cards, gráfico, tabela, comentários), período padrão 30 dias. Ambiente: Alpine Linux, 96 CPUs, kernel 7.0.0-44-generic x86_64.",
+   "executado_em": "2026-12-17T15:09:56Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "print",
+     "caminho": "prints/CT70-2.png",
+     "descricao": "Painel na terceira medida, ligado aos três tempos"
+    },
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT70-2.txt",
+     "descricao": ""
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
+  },
+  {
+   "caso": "CT32",
+   "caso_teste_id": "5d32b78b-0350-46fc-9477-8abfe890423a",
+   "resultado": "aprovado",
+   "observado": "Quatro clínicas, painel Satisfação (NPS) em cada print (não o assistente): 0 respostas NPS — (taxa 0%, 0 de 1); 1 resposta NPS 100 com 'poucas respostas'; 9 respostas NPS 100 com 'poucas respostas'; 10 respostas NPS 100 sem o aviso.",
+   "executado_em": "2026-12-17T15:09:56Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "print",
+     "caminho": "prints/CT32-0-respostas-2.png",
+     "descricao": "Card de NPS da clínica com 0 respostas"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT32-1-respostas-2.png",
+     "descricao": "Card de NPS da clínica com 1 respostas"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT32-9-respostas-2.png",
+     "descricao": "Card de NPS da clínica com 9 respostas"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT32-10-respostas-2.png",
+     "descricao": "Card de NPS da clínica com 10 respostas"
+    },
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT32-2.txt",
+     "descricao": ""
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
+  },
+  {
+   "caso": "CT33",
+   "caso_teste_id": "e7ad8915-c945-4886-ac9b-edb03b70bb74",
+   "resultado": "aprovado",
+   "observado": "Painel Satisfação (NPS) com 30 dias: card NPS 60, Zona de qualidade · +30 vs. período anterior (30 dias anteriores com 5/3/2 = NPS 30).",
+   "executado_em": "2026-12-17T15:09:56Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "print",
+     "caminho": "prints/CT33-2.png",
+     "descricao": "Card de NPS 60 com +30"
+    },
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT33-2.txt",
+     "descricao": ""
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
+  },
+  {
+   "caso": "CT34",
+   "caso_teste_id": "b7815102-ca49-48ca-82e6-389575de13f4",
+   "resultado": "aprovado",
+   "observado": "Painel Satisfação (NPS) com o filtro aplicado em cada print: Dr. A NPS 67 com 83%/0%/17%; serviço Retorno NPS 50 com 50%/50%/0%; Últimos 7 dias NPS — (0 respostas). Dr. A e Retorno mostram também 'poucas respostas'.",
+   "executado_em": "2026-12-17T15:09:56Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "print",
+     "caminho": "prints/CT34-dr-a-2.png",
+     "descricao": "Filtro profissional Dr. A"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT34-retorno-2.png",
+     "descricao": "Filtro serviço Retorno"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT34-7-dias-2.png",
+     "descricao": "Período Últimos 7 dias"
+    },
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT34-2.txt",
+     "descricao": ""
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
+  },
+  {
+   "caso": "CT36",
+   "caso_teste_id": "546b88d4-53de-4410-b425-47c1dc6c8f89",
+   "resultado": "aprovado",
+   "observado": "Card Taxa de resposta: 63%, 10 de 16 pesquisas enviadas, 'Não enviadas: 4 (2 sem consentimento, 1 sem telefone válido, 1 WhatsApp desconectado)'; o texto 'aparecem no relatório' não está na página.",
+   "executado_em": "2026-12-17T15:09:56Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "print",
+     "caminho": "prints/CT36-2.png",
+     "descricao": "Card Taxa de resposta"
+    },
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT36-2.txt",
+     "descricao": ""
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
+  },
+  {
+   "caso": "CT37",
+   "caso_teste_id": "69c44b1c-c07d-4ff6-aa38-1e09ad468e8a",
+   "resultado": "aprovado",
+   "observado": "Gráfico NPS mês a mês com Jul, Ago, Set, Out, Nov, Dez: 50, 50, 50, 50, —, 50 (novembro sem valor, não 0).",
+   "executado_em": "2026-12-17T15:09:56Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "print",
+     "caminho": "prints/CT37-2.png",
+     "descricao": "Gráfico mês a mês julho a dezembro de 2026"
+    },
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT37-2.txt",
+     "descricao": ""
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
+  },
+  {
+   "caso": "CT38",
+   "caso_teste_id": "7a444fe8-a570-4432-b9a7-5c33d240fc1f",
+   "resultado": "aprovado",
+   "observado": "Tabela Por profissional: Dr. A 6 respostas, 1 detrator, NPS 67; Dr. B 4 respostas, 0 detratores, NPS 50.",
+   "executado_em": "2026-12-17T15:09:56Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "print",
+     "caminho": "prints/CT38-2.png",
+     "descricao": "Tabela por profissional"
+    },
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT38-2.txt",
+     "descricao": ""
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
+  },
+  {
+   "caso": "CT39",
+   "caso_teste_id": "0e0a043c-0232-43d6-986e-26e9e610453b",
+   "resultado": "reprovado",
+   "observado": "Painel Satisfação (NPS) em cada print. Todos lista 10, Detratores só a nota 3, Com comentário as 4 com comentário. A linha da nota 3 mostra 3, “Esperei muito”, Maria S. · Consulta · 10/12, 12:00 e o selo Detrator: a data aparece como 10/12, 12:00, sem o ano 2026 do esperado (10/12/2026).",
+   "executado_em": "2026-12-17T15:09:56Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "print",
+     "caminho": "prints/CT39-todos-2.png",
+     "descricao": "Filtro Todos"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT39-detratores-2.png",
+     "descricao": "Filtro Detratores"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT39-com-comentario-2.png",
+     "descricao": "Filtro Com comentário"
+    },
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT39-2.txt",
+     "descricao": ""
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": true,
+   "duvida_criterio": "CA39/CT39: 'a de nota 3 mostra ... 10/12/2026'. Leitura 1: a data deve aparecer escrita com o ano (10/12/2026); leitura 2: a data mostrada deve ser a de 10/12/2026, em qualquer formato (10/12, 12:00).",
+   "defeito": null
+  },
+  {
+   "caso": "CT40",
+   "caso_teste_id": "a09ead60-0877-45dd-9a67-f7c4d88ae070",
+   "resultado": "aprovado",
+   "observado": "Painel Satisfação (NPS) no estado vazio (não o assistente): 'Ainda não há pesquisas de satisfação' com a explicação e o botão 'Configurar a Pesquisa de satisfação (NPS)', sem números zerados. O atalho abre /admin/configuracoes#nps com a seção Pesquisa de satisfação (NPS) no topo (top 24 px).",
+   "executado_em": "2026-12-17T15:09:56Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "print",
+     "caminho": "prints/CT40-vazio-2.png",
+     "descricao": "Estado vazio do painel"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT40-atalho-2.png",
+     "descricao": "Configurações aberta pelo atalho na seção NPS"
+    },
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT40-2.txt",
+     "descricao": ""
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
+  }
+ ]
+}
