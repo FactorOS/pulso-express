@@ -339,7 +339,57 @@ export default async function ({ test, assert, ajuda }) {
         await outro.fechar();
       }
     });
-    // @@G2.3
+    // ------------------------------- G2.3 -------------------------------
+    await test("CA46 (RN20, RN17): respostas 4 e 7 numa fila vazia: um item, o da nota 4, com status Novo; a nota 7 não entra", async () => {
+      const outro = await criarAppNps({ relogio: criarRelogio("2026-12-17T13:00:00.000Z") });
+      try {
+        const cid = outro.db.prepare("SELECT clinic_id FROM appointments WHERE patient_id IS NOT NULL ORDER BY id LIMIT 1").get().clinic_id;
+        assert.equal(outro.db.prepare("SELECT COUNT(*) AS n FROM nps_detractors").get().n, 0, "fila vazia");
+        const a = pesquisaEnviada(outro.db, { relogio: outro.relogio, clinicId: cid });
+        const b = pesquisaEnviada(outro.db, { relogio: outro.relogio, clinicId: cid });
+        const enviar = (t, nota) =>
+          outro.http(`/api/public/nps/${t}/resposta`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ nota, opcoes: [] }) });
+        assert.equal((await enviar(a.token, 4)).status, 201);
+        assert.equal((await enviar(b.token, 7)).status, 201);
+        const fila = outro.db.prepare("SELECT * FROM nps_detractors WHERE clinic_id = ?").all(cid);
+        assert.equal(fila.length, 1, "um item na fila");
+        assert.equal(fila[0].survey_id, a.id, "o item é o da nota 4");
+        assert.equal(fila[0].status, "novo", "status Novo");
+        assert.equal(fila[0].entrou_em, outro.relogio.iso());
+        const resp4 = outro.db.prepare("SELECT id, nota FROM nps_responses WHERE survey_id = ?").get(a.id);
+        assert.equal(fila[0].response_id, resp4.id);
+        assert.equal(outro.db.prepare("SELECT COUNT(*) AS n FROM nps_detractors WHERE survey_id = ?").get(b.id).n, 0, "a nota 7 não aparece na fila");
+        const ev = outro.db.prepare("SELECT tipo, para_status, user_id, user_name FROM nps_detractor_events WHERE detractor_id = ? ORDER BY created_at, rowid").all(fila[0].id);
+        assert.deepEqual(ev.map((e) => e.tipo), ["enviada", "respondida", "entrou_na_fila"], "histórico nasce com os três eventos");
+        assert.deepEqual(ev.map((e) => e.user_name), ["Sistema", "Paciente", "Sistema"]);
+        assert.equal(ev[2].para_status, "novo");
+      } finally {
+        await outro.fechar();
+      }
+    });
+
+    await test("RN20 (unidade): de 0 a 6 cria item Novo; de 7 a 10 não cria; item e resposta na mesma transação", async () => {
+      for (let nota = 0; nota <= 10; nota++) {
+        const a = pesquisaEnviada(db, { relogio, clinicId });
+        const r = nps.gravarResposta(db, nps.pesquisaPorToken(db, a.token), { nota, opcoes: [], comentario: null }, { agora: relogio.agora });
+        const n = db.prepare("SELECT COUNT(*) AS n FROM nps_detractors WHERE survey_id = ?").get(a.id).n;
+        assert.equal(n, nota <= 6 ? 1 : 0, `nota ${nota}`);
+        assert.equal(Boolean(r.item), nota <= 6);
+        if (nota <= 6) assert.equal(db.prepare("SELECT status FROM nps_detractors WHERE survey_id = ?").get(a.id).status, "novo");
+      }
+      // Falha no meio da transação não deixa resposta sem item nem pesquisa marcada como respondida.
+      const a = pesquisaEnviada(db, { relogio, clinicId });
+      const s = nps.pesquisaPorToken(db, a.token);
+      db.exec("CREATE TEMP TRIGGER falha_item BEFORE INSERT ON nps_detractors BEGIN SELECT RAISE(ABORT, 'falha de teste'); END;");
+      try {
+        assert.throws(() => nps.gravarResposta(db, s, { nota: 2, opcoes: [], comentario: null }, { agora: relogio.agora }), /falha de teste/);
+      } finally {
+        db.exec("DROP TRIGGER falha_item");
+      }
+      assert.equal(db.prepare("SELECT status FROM nps_surveys WHERE id = ?").get(a.id).status, "enviada");
+      assert.equal(db.prepare("SELECT COUNT(*) AS n FROM nps_responses WHERE survey_id = ?").get(a.id).n, 0);
+    });
+    // @@G2.4
   } finally {
     await ctx.fechar();
   }

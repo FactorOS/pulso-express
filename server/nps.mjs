@@ -171,9 +171,36 @@ export function tratarComentario(bruto) {
   return { valor: valor || null };
 }
 
-/** Item da fila de detratores (RN20). Preenchido no grupo G2.3; antes dele, nada é criado. */
-export function criarItemDetrator() {
-  return null;
+/**
+ * Item da fila de detratores (RN20; ADR14): só para nota de 0 a 6, status Novo, dentro da
+ * transação da resposta, com os três primeiros eventos do histórico (E5): enviada (no horário do
+ * envio, autor Sistema), respondida (autor Paciente) e entrou_na_fila (autor Sistema).
+ * Nota de 7 a 10 não cria item (e o gatilho do banco também recusa).
+ */
+export function criarItemDetrator(db, survey, resposta, quando) {
+  if (faixaDaNota(resposta.nota) !== "detrator") return null;
+  const item = {
+    id: makeId("npsd"),
+    clinic_id: survey.clinic_id,
+    survey_id: survey.id,
+    response_id: resposta.id,
+    patient_id: survey.patient_id,
+    status: "novo",
+    entrou_em: quando,
+  };
+  db.prepare(
+    `INSERT INTO nps_detractors (id, clinic_id, survey_id, response_id, patient_id, status, entrou_em, updated_at)
+     VALUES (?, ?, ?, ?, ?, 'novo', ?, ?)`,
+  ).run(item.id, item.clinic_id, item.survey_id, item.response_id, item.patient_id, quando, quando);
+  const evento = db.prepare(
+    `INSERT INTO nps_detractor_events (id, clinic_id, detractor_id, tipo, de_status, para_status, user_id, user_name, created_at)
+     VALUES (?, ?, ?, ?, ?, ?, NULL, ?, ?)`,
+  );
+  const enviadaEm = survey.enviada_em && survey.enviada_em <= quando ? survey.enviada_em : quando;
+  evento.run(makeId("npse"), item.clinic_id, item.id, "enviada", null, null, "Sistema", enviadaEm);
+  evento.run(makeId("npse"), item.clinic_id, item.id, "respondida", null, null, "Paciente", quando);
+  evento.run(makeId("npse"), item.clinic_id, item.id, "entrou_na_fila", null, "novo", "Sistema", quando);
+  return item;
 }
 
 /**
