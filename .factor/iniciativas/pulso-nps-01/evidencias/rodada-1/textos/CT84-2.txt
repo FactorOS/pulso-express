@@ -1,0 +1,102 @@
+Recuperação (/admin/recuperacao), gestão (demo-login), Chromium 1280 px
+Desbloqueio: as duas demos sobem juntas às 10:49:37Z, cada uma com banco novo (PULSO_DB_PATH vazio).
+Entrega 9761d5e2 em 127.0.0.1:4340; referência 54512f2 em 127.0.0.1:4350 (git archive, build, node server/index.mjs --demo)
+
+Comparação: {
+ "abasEntrega": [
+  "Anti-No-Show 24h 7",
+  "Orçamentos Parados 2",
+  "Retornos Vencidos 0",
+  "Detratores (NPS) 3",
+  "Histórico 2"
+ ],
+ "abasRef": [
+  "Anti-No-Show 24h 7",
+  "Orçamentos Parados 2",
+  "Retornos Vencidos 0",
+  "Histórico 2"
+ ],
+ "listasIguais": [
+  [
+   "Anti-No-Show",
+   true
+  ],
+  [
+   "Orçamentos Parados",
+   true
+  ],
+  [
+   "Retornos Vencidos",
+   false
+  ],
+  [
+   "Histórico",
+   true
+  ]
+ ],
+ "pillsEntrega": [
+  "Faltas a evitar R$ 3.430,00 46%",
+  "Orçamentos parados R$ 4.000,00 54%",
+  "Retornos atrasados R$ 0,00 0%",
+  "Detratores sem contato 2 de 3 pacientes"
+ ],
+ "pillsRef": [
+  "Faltas a evitar R$ 3.430,00 46%",
+  "Orçamentos parados R$ 4.000,00 54%",
+  "Retornos atrasados R$ 0,00 0%"
+ ]
+}
+
+== Entrega: card Dinheiro em risco ==
+DINHEIRO EM RISCO AGORA
+== Referência: card Dinheiro em risco ==
+DINHEIRO EM RISCO AGORA
+
+== Entrega: itens por aba ==
+{
+ "Anti-No-Show": [
+  "Camila Rocha Consulta Clínica Completa · 17/12 às 08:50 · Dra. Camila Duarte R$ 420,00 Sinal Pix pendente BLINDAGEM COM SINAL PIX (ANTI-NO-SHOW) Enviar pelo WhatsApp Copiar script Registrar contato Marcar recuperado",
+  "Beatriz Vasconcelos Bioimpedância + Plano Alimentar · 17/12 às 09:20 · Dra. Helena Vilar R$ 320,00 Sinal Pix pendente BLINDAGEM COM SINAL PIX (ANTI-NO-SHOW) Enviar pelo WhatsApp Copiar script Registrar contato Marcar rec",
+  "Felipe Augusto Barros Consulta Clínica Completa · 17/12 às 09:50 · Dr. Rafael Nogueira R$ 420,00 Sinal Pix pendente BLINDAGEM COM SINAL PIX (ANTI-NO-SHOW) Enviar pelo WhatsApp Copiar script Registrar contato Marcar recup",
+  "Carlos Eduardo Menezes Check-up Executivo + ECG · 17/12 às 14:00 · Dra. Helena Vilar R$ 680,00 Sinal Pix pendente BLINDAGEM COM SINAL PIX (ANTI-NO-SHOW) Enviar pelo WhatsApp Copiar script Registrar contato Marcar recuper",
+  "Camila Rocha Consulta Clínica Completa · 17/12 às 15:30 · Dra. Helena Vilar R$ 420,00 Sinal Pix pendente BLINDAGEM COM SINAL PIX (ANTI-NO-SHOW) Enviar pelo WhatsApp Copiar script Registrar contato Marcar recuperado",
+  "Diego Martins Consulta Cardiológica Preventiva · 18/12 às 09:00 · Dr. Rafael Nogueira R$ 490,00 Sinal Pix pendente BLINDAGEM COM SINAL PIX (ANTI-NO-SHOW) Enviar pelo WhatsApp Copiar script Registrar contato Marcar recupe",
+  "André Luiz Silveira Check-up Executivo + ECG · 18/12 às 14:30 · Dra. Helena Vilar R$ 680,00 Sinal Pix pendente BLINDAGEM COM SINAL PIX (ANTI-NO-SHOW) Enviar pelo WhatsApp Copiar script Registrar contato Marcar recuperado"
+ ],
+ "Orçamentos Parados": [
+  "Beatriz Vasconcelos Programa Metabólico & Energia 90 Dias · Visualizou e não aprovou · há 4 dia(s) R$ 2.150,00 Visualizou proposta sem fechar RESGATE DE ORÇAMENTO COM GARANTIA Enviar pelo WhatsApp Copiar script Registrar",
+  "Thiago Sampaio Protocolo Longevidade & Performance Executiva · Enviada sem retorno · há 6 dia(s) R$ 1.850,00 Parada há 6 dias RESGATE DE ORÇAMENTO COM GARANTIA Enviar pelo WhatsApp Copiar script Registrar contato Marcar "
+ ],
+ "Retornos Vencidos": [
+  "",
+  "Radar de recuperação Quatro filas ordenadas pelo maior retorno imediato: sinal pendente antes da falta, orçamentos parados, retornos vencidos e pacientes insatisfeitos na pesquisa NPS. Recalcular filas O WhatsApp da clínica não está conectado: a mensagem fica na conversa como não enviada até você co"
+ ],
+ "Histórico": [
+  "Mariana Albuquerque · Anti-No-Show 16/12/2026 +R$ 680,00 Recuperado",
+  "Ricardo Peixoto · Orçamento parado 06/12/2026 +R$ 2.400,00 Recuperado"
+ ]
+}
+== Referência: itens por aba ==
+{
+ "Anti-No-Show": [
+  "Camila Rocha Consulta Clínica Completa · 17/12 às 08:50 · Dra. Camila Duarte R$ 420,00 Sinal Pix pendente BLINDAGEM COM SINAL PIX (ANTI-NO-SHOW) Enviar pelo WhatsApp Copiar script Registrar contato Marcar recuperado",
+  "Beatriz Vasconcelos Bioimpedância + Plano Alimentar · 17/12 às 09:20 · Dra. Helena Vilar R$ 320,00 Sinal Pix pendente BLINDAGEM COM SINAL PIX (ANTI-NO-SHOW) Enviar pelo WhatsApp Copiar script Registrar contato Marcar rec",
+  "Felipe Augusto Barros Consulta Clínica Completa · 17/12 às 09:50 · Dr. Rafael Nogueira R$ 420,00 Sinal Pix pendente BLINDAGEM COM SINAL PIX (ANTI-NO-SHOW) Enviar pelo WhatsApp Copiar script Registrar contato Marcar recup",
+  "Carlos Eduardo Menezes Check-up Executivo + ECG · 17/12 às 14:00 · Dra. Helena Vilar R$ 680,00 Sinal Pix pendente BLINDAGEM COM SINAL PIX (ANTI-NO-SHOW) Enviar pelo WhatsApp Copiar script Registrar contato Marcar recuper",
+  "Camila Rocha Consulta Clínica Completa · 17/12 às 15:30 · Dra. Helena Vilar R$ 420,00 Sinal Pix pendente BLINDAGEM COM SINAL PIX (ANTI-NO-SHOW) Enviar pelo WhatsApp Copiar script Registrar contato Marcar recuperado",
+  "Diego Martins Consulta Cardiológica Preventiva · 18/12 às 09:00 · Dr. Rafael Nogueira R$ 490,00 Sinal Pix pendente BLINDAGEM COM SINAL PIX (ANTI-NO-SHOW) Enviar pelo WhatsApp Copiar script Registrar contato Marcar recupe",
+  "André Luiz Silveira Check-up Executivo + ECG · 18/12 às 14:30 · Dra. Helena Vilar R$ 680,00 Sinal Pix pendente BLINDAGEM COM SINAL PIX (ANTI-NO-SHOW) Enviar pelo WhatsApp Copiar script Registrar contato Marcar recuperado"
+ ],
+ "Orçamentos Parados": [
+  "Beatriz Vasconcelos Programa Metabólico & Energia 90 Dias · Visualizou e não aprovou · há 4 dia(s) R$ 2.150,00 Visualizou proposta sem fechar RESGATE DE ORÇAMENTO COM GARANTIA Enviar pelo WhatsApp Copiar script Registrar",
+  "Thiago Sampaio Protocolo Longevidade & Performance Executiva · Enviada sem retorno · há 6 dia(s) R$ 1.850,00 Parada há 6 dias RESGATE DE ORÇAMENTO COM GARANTIA Enviar pelo WhatsApp Copiar script Registrar contato Marcar "
+ ],
+ "Retornos Vencidos": [
+  "",
+  "Radar de recuperação Três filas ordenadas pelo maior retorno imediato: sinal pendente antes da falta, orçamentos parados e retornos vencidos. Recalcular filas O WhatsApp da clínica não está conectado: a mensagem fica na conversa como não enviada até você conectar. Conectar DINHEIRO EM RISCO AGORA R$"
+ ],
+ "Histórico": [
+  "Mariana Albuquerque · Anti-No-Show 16/12/2026 +R$ 680,00 Recuperado",
+  "Ricardo Peixoto · Orçamento parado 06/12/2026 +R$ 2.400,00 Recuperado"
+ ]
+}

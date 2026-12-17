@@ -543,6 +543,112 @@
    "criterio_ambiguo": false,
    "duvida_criterio": null,
    "defeito": null
+  },
+  {
+   "caso": "CT82",
+   "caso_teste_id": "2be3324a-cdd5-4f4c-96fa-6c5e69d48580",
+   "resultado": "reprovado",
+   "observado": "Após o desbloqueio (as duas demos sobem juntas às 10:49:37Z com banco novo: entrega 9761d5e2 na 4340, referência 54512f2 na 4350): os cinco chips existentes mostram os mesmos números e itens (Todas 12, Sinal Pix 6, Recepção 4, Orçamentos 2, Retornos 0) e o getComputedStyle dos 14 seletores é igual. Os cartões mudam: na entrega, Caixa garantido hoje R$ 5.810,00 de R$ 8.070,00 previstos e 34.9% com sinal Pix (referência: R$ 5.570,00 de R$ 7.830,00 e 71%); Série real do caixa R$ 20.020,00 confirmado (14d) e No-show evitado (34.9% Pix) (referência: R$ 15.430,00 e 71% Pix); 17/12 R$ 5.810,00 19 consulta(s) contra R$ 5.570,00 18 consulta(s); a Agenda de hoje tem 19 horários, com 02:49 Marcos Vinícius Prado, Retorno de Exames & Ajustes, Concluída, que a referência não tem (18 horários). Dinheiro em risco R$ 7.430,00 e Falta evitada R$ 2.766,40 são iguais.",
+   "executado_em": "2026-12-17T10:50:04Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT82-2.txt",
+     "descricao": "Cartões, chips existentes com seus itens e getComputedStyle nas duas versões, e a comparação"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT82-entrega-2.png",
+     "descricao": "Raio-X do Dia na entrega 9761d5e2 a 1280 px"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT82-referencia-54512f2-2.png",
+     "descricao": "Raio-X do Dia na referência 54512f2 a 1280 px"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": {
+    "codigo": "DF9",
+    "severidade": "alta",
+    "resumo": "Raio-X do Dia da demo da entrega com uma consulta concluída a mais e Caixa garantido, % com sinal Pix e Série real do caixa diferentes da referência"
+   }
+  },
+  {
+   "caso": "CT84",
+   "caso_teste_id": "27e5aabe-08b4-43ef-9682-7c6d71b702b3",
+   "resultado": "aprovado",
+   "observado": "Após o desbloqueio (as duas demos sobem juntas às 10:49:37Z com banco novo: entrega na 4340, referência na 4350): as abas Anti-No-Show 24h 7, Orçamentos Parados 2, Retornos Vencidos 0 e Histórico 2 mostram os mesmos itens nas duas versões (Histórico: Mariana Albuquerque +R$ 680,00 e Ricardo Peixoto +R$ 2.400,00); o card Dinheiro em risco agora tem R$ 7.430,00, Faltas a evitar R$ 3.430,00 46%, Orçamentos parados R$ 4.000,00 54% e Retornos atrasados R$ 0,00 0% nas duas, e Recuperado pelo Radar R$ 3.080,00. A única aba a mais é Detratores (NPS) 3, com o indicador Detratores sem contato no card, no visual da página. O subtítulo passa de 'Três filas...' para 'Quatro filas ... e pacientes insatisfeitos na pesquisa NPS.'",
+   "executado_em": "2026-12-17T10:50:21Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT84-2.txt",
+     "descricao": "Card Dinheiro em risco, abas e itens de cada aba nas duas versões, e a comparação"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT84-entrega-2.png",
+     "descricao": "Recuperação na entrega 9761d5e2 a 1280 px"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT84-entrega-anti-no-show-2.png",
+     "descricao": "Aba Anti-No-Show na entrega 9761d5e2"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT84-entrega-orcamentos-parados-2.png",
+     "descricao": "Aba Orçamentos Parados na entrega 9761d5e2"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT84-entrega-retornos-vencidos-2.png",
+     "descricao": "Aba Retornos Vencidos na entrega 9761d5e2"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT84-entrega-historico-2.png",
+     "descricao": "Aba Histórico na entrega 9761d5e2"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT84-referencia-54512f2-2.png",
+     "descricao": "Recuperação na referência 54512f2 a 1280 px"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT84-referencia-54512f2-anti-no-show-2.png",
+     "descricao": "Aba Anti-No-Show na referência 54512f2"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT84-referencia-54512f2-orcamentos-parados-2.png",
+     "descricao": "Aba Orçamentos Parados na referência 54512f2"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT84-referencia-54512f2-retornos-vencidos-2.png",
+     "descricao": "Aba Retornos Vencidos na referência 54512f2"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT84-referencia-54512f2-historico-2.png",
+     "descricao": "Aba Histórico na referência 54512f2"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
   }
  ]
 }
