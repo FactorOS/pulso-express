@@ -8,6 +8,7 @@
 import { makeId } from "./db.mjs";
 import { ensureProblemSchema } from "./problemas.mjs";
 import { getSaoPauloTodayDateStr, toSaoPauloIso } from "./routes-public.mjs";
+import { ensureDemoNps } from "./nps-demo.mjs";
 
 const DEMO_CLINIC_ID = "cli_helena";
 
@@ -69,6 +70,17 @@ function ensureDemoProblems(db, now) {
 }
 
 export function ensureDemoDay(db, now = new Date()) {
+  const n = montarDiaDemo(db, now);
+  // Dados de exemplo do NPS (R35; ADR18): idempotente, só na clínica demo.
+  try {
+    ensureDemoNps(db, now);
+  } catch {
+    /* a demo abre mesmo sem os dados do NPS */
+  }
+  return n;
+}
+
+function montarDiaDemo(db, now) {
   if (!db.prepare("SELECT 1 FROM clinics WHERE id = ?").get(DEMO_CLINIC_ID)) return 0;
   try {
     ensureDemoProblems(db, now);

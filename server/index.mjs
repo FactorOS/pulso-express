@@ -6,6 +6,7 @@ import { createNpsPainelRouter } from "./routes-nps-painel.mjs";
 import { createNpsDetratoresRouter } from "./routes-nps-detratores.mjs";
 import { createNpsRaioxRouter } from "./routes-nps-raiox.mjs";
 import { iniciarVarreduraNps } from "./nps-envio.mjs";
+import { ensureDemoNps } from "./nps-demo.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -249,6 +250,14 @@ if (isDirectRun) {
   const port = Number(process.env.PORT || 4320);
   const host = process.env.HOST || "127.0.0.1";
   const { app, wa, db } = createApp();
+  // Clínica demo (npm run demo): dados de exemplo do NPS já na subida, antes do primeiro login (R35; ADR18).
+  if (isDemoEnabled()) {
+    try {
+      ensureDemoNps(db);
+    } catch (err) {
+      console.warn("[pulso] Dados de exemplo do NPS não gravados:", err?.message || err);
+    }
+  }
   app.listen(port, host, () => {
     console.log(`Pulso rodando em http://${host}:${port}`);
     // Avisos de configuração que mais pesam numa instalação de verdade.

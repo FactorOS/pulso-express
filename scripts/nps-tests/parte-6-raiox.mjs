@@ -284,6 +284,82 @@ export default async function ({ test, assert, ajuda }) {
         .replace(/<button[^>]*class="bento-filter-pill is-det"[^>]*>[\s\S]*?<\/button>/, "");
       assert.equal(semNps, semEspacos(tela.antigo), "fora do card e do chip Detratores, tudo igual a 54512f2");
     });
+
+    // ------------------------------------------------------------------ G6.3
+    await test("CA66 (NPS, R35; ADR18): na demo com banco em arquivo, o login grava os dados de exemplo e o Raio-X mostra NPS e detratores aguardando contato", async () => {
+      const os = await import("node:os");
+      const { createApp } = await import("../../server/index.mjs");
+      const dir = fs.mkdtempSync(path.join(os.tmpdir(), "pulso-demo-nps-"));
+      const relogioDemo = criarRelogio("2026-12-17T13:00:00.000Z");
+      const { app, db: dbDemo } = createApp({
+        dbPath: path.join(dir, "pulso.sqlite"),
+        silent: true,
+        whatsappDir: path.join(dir, "wa"),
+        examesDir: path.join(dir, "exames"),
+        midiaDir: path.join(dir, "midia"),
+        agora: relogioDemo.agora,
+      });
+      const server = app.listen(0, "127.0.0.1");
+      await new Promise((r) => server.once("listening", r));
+      const base = `http://127.0.0.1:${server.address().port}`;
+      try {
+        assert.equal(dbDemo.prepare("SELECT COUNT(*) AS n FROM nps_surveys").get().n, 0, "ambiente limpo");
+        const login = await fetch(`${base}/api/auth/demo-login`, { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
+        assert.equal(login.status, 200);
+        const H = { Cookie: (login.headers.get("set-cookie") || "").split(";")[0] };
+        const clinica = dbDemo.prepare("SELECT id FROM clinics WHERE is_demo = 1").get().id;
+        const conta = (sql, ...a) => dbDemo.prepare(sql).get(clinica, ...a).n;
+        assert.equal(dbDemo.prepare("SELECT ativo, google_ativo FROM nps_settings WHERE clinic_id = ?").get(clinica).ativo, 1, "NPS ligado na clínica demo");
+        assert.ok(conta("SELECT COUNT(*) AS n FROM nps_responses WHERE clinic_id = ?") >= 55, "cerca de 60 respondidas");
+        assert.equal(conta("SELECT COUNT(*) AS n FROM nps_surveys WHERE clinic_id = ? AND status = 'enviada'"), 15, "15 enviadas sem resposta");
+        const meses = dbDemo
+          .prepare("SELECT DISTINCT substr(respondida_em, 1, 7) AS m FROM nps_responses WHERE clinic_id = ? AND respondida_em >= ?")
+          .all(clinica, "2026-07-01T03:00:00.000Z");
+        assert.ok(meses.length >= 6, `respostas nos 6 meses (${meses.map((m) => m.m).join(", ")})`);
+        const naoEnviadas = dbDemo
+          .prepare("SELECT motivo, COUNT(*) AS n FROM nps_surveys WHERE clinic_id = ? AND status = 'nao_enviada' AND nao_enviada_em >= ? GROUP BY motivo ORDER BY motivo")
+          .all(clinica, "2026-12-01T03:00:00.000Z")
+          .map((r) => `${r.motivo}:${r.n}`);
+        assert.deepEqual(naoEnviadas, ["sem_consentimento:1", "sem_telefone_valido:1", "whatsapp_desconectado:2"], "4 não enviadas no mês, por motivo");
+        const prom = conta("SELECT COUNT(*) AS n FROM nps_responses WHERE clinic_id = ? AND faixa = 'promotor'");
+        const tot = conta("SELECT COUNT(*) AS n FROM nps_responses WHERE clinic_id = ?");
+        assert.ok(prom * 2 > tot, "maioria de promotores");
+
+        const r = await fetch(`${base}/api/admin/nps/resumo-raio-x`, { headers: H });
+        assert.equal(r.status, 200);
+        const resumo = await r.json();
+        assert.equal(typeof resumo.mes.nps, "number", "o card Satisfação do mês mostra NPS (não —)");
+        assert.ok(resumo.mes.respostas > 0);
+        assert.equal(resumo.detratores.novos, 2, "um número de detratores aguardando contato");
+        assert.equal(resumo.detratores.abertos, 3);
+        assert.equal(resumo.itens.length, 2);
+        assert.equal(resumo.itens[0].atrasado, true, "o Novo de 3 dias úteis atrás vem primeiro, Atrasado");
+        assert.equal(resumo.itens[1].atrasado, false, "o Novo de hoje");
+        assert.equal(conta("SELECT COUNT(*) AS n FROM nps_detractors WHERE clinic_id = ?"), 3, "a fila de detratores tem itens");
+        const contatado = dbDemo.prepare("SELECT id, anotacao FROM nps_detractors WHERE clinic_id = ? AND status = 'contatado'").get(clinica);
+        assert.ok(contatado.anotacao, "Contatado com anotação");
+        assert.ok(dbDemo.prepare("SELECT COUNT(*) AS n FROM nps_detractor_events WHERE detractor_id = ?").get(contatado.id).n >= 2, "e histórico");
+
+        // Rodar de novo não duplica.
+        const { ensureDemoNps } = await import("../../server/nps-demo.mjs");
+        const antes = dbDemo.prepare("SELECT COUNT(*) AS n FROM nps_surveys").get().n;
+        assert.equal(ensureDemoNps(dbDemo, relogioDemo.agora()), 0);
+        const outro = await fetch(`${base}/api/auth/demo-login`, { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
+        assert.equal(outro.status, 200);
+        assert.equal(dbDemo.prepare("SELECT COUNT(*) AS n FROM nps_surveys").get().n, antes, "idempotente");
+        assert.equal(dbDemo.prepare("SELECT COUNT(*) AS n FROM nps_surveys WHERE clinic_id != ?").get(clinica).n, 0, "só a clínica demo é tocada");
+      } finally {
+        await new Promise((r) => server.close(() => r()));
+        dbDemo.close();
+        fs.rmSync(dir, { recursive: true, force: true });
+      }
+    });
+
+    await test("CA66 (NPS, ADR18): no banco em memória dos testes, o login demo não grava dados de exemplo do NPS", async () => {
+      limparNps(db);
+      await entrar();
+      assert.equal(db.prepare("SELECT COUNT(*) AS n FROM nps_surveys").get().n, 0);
+    });
   } finally {
     await ctx.fechar();
   }
