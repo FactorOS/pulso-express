@@ -1,0 +1,61 @@
+$ npm run build && npm test  (saida completa em saidas/pulso-express-1.txt; commit 9761d5e2a3ca774b9ce18424867704484ce5d775)
+  [OK] CA39 (NPS): filtros Todos (10), Detratores (só a nota 3) e Com comentário (4); a nota 3 mostra 3, Esperei muito, Maria S., Consulta e 10/12/2026 (623ms)
+  [OK] CA39 (NPS): Carregar mais com cursor (respondida_em, id) não repete nem pula itens com a mesma data, e os totais valem em toda página (613ms)
+
+Leitura da tela (Chromium 1280 px, app da entrega com o preparo de _parte-4-cenarios.mjs):
+{
+ "todos": {
+  "pilulas": [
+   "Todos 10",
+   "Detratores 1",
+   "Com comentário 4"
+  ],
+  "ativa": [
+   "Todos 10"
+  ],
+  "itens": [
+   "3 “Esperei muito” Maria S. · Consulta · 10/12, 12:00 Detrator",
+   "10 “Equipe atenciosa” Paciente T. · Consulta · 09/12, 09:00 Promotor",
+   "10 Sem comentário Paciente T. · Consulta · 07/12, 09:00 Promotor",
+   "10 Sem comentário Paciente T. · Consulta · 05/12, 09:00 Promotor",
+   "9 Sem comentário Paciente T. · Consulta · 03/12, 09:00 Promotor",
+   "9 Sem comentário Paciente T. · Consulta · 01/12, 09:00 Promotor",
+   "10 “Voltarei” Paciente T. · Retorno · 27/11, 09:00 Promotor",
+   "9 Sem comentário Paciente T. · Retorno · 25/11, 09:00 Promotor",
+   "8 Sem comentário Paciente T. · Retorno · 23/11, 09:00 Neutro",
+   "7 “Poderia ser mais rápido” Paciente T. · Retorno · 21/11, 09:00 Neutro"
+  ],
+  "carregarMais": 0
+ },
+ "detratores": {
+  "pilulas": [
+   "Todos 10",
+   "Detratores 1",
+   "Com comentário 4"
+  ],
+  "ativa": [
+   "Detratores 1"
+  ],
+  "itens": [
+   "3 “Esperei muito” Maria S. · Consulta · 10/12, 12:00 Detrator"
+  ],
+  "carregarMais": 0
+ },
+ "com-comentario": {
+  "pilulas": [
+   "Todos 10",
+   "Detratores 1",
+   "Com comentário 4"
+  ],
+  "ativa": [
+   "Com comentário 4"
+  ],
+  "itens": [
+   "3 “Esperei muito” Maria S. · Consulta · 10/12, 12:00 Detrator",
+   "10 “Equipe atenciosa” Paciente T. · Consulta · 09/12, 09:00 Promotor",
+   "10 “Voltarei” Paciente T. · Retorno · 27/11, 09:00 Promotor",
+   "7 “Poderia ser mais rápido” Paciente T. · Retorno · 21/11, 09:00 Neutro"
+  ],
+  "carregarMais": 0
+ }
+}
