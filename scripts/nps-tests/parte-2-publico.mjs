@@ -389,7 +389,76 @@ export default async function ({ test, assert, ajuda }) {
       assert.equal(db.prepare("SELECT status FROM nps_surveys WHERE id = ?").get(a.id).status, "enviada");
       assert.equal(db.prepare("SELECT COUNT(*) AS n FROM nps_responses WHERE survey_id = ?").get(a.id).n, 0);
     });
-    // @@G2.4
+    // ------------------------------- G2.4 -------------------------------
+    await test("CA28 (RN19, API11): nota 10 com o pedido ligado e o link: o clique passa pela rota do Pulso, abre o link do Google e registra um clique", async () => {
+      const link = "https://g.page/r/clinica-demo/review";
+      configurar(db, clinicId, { googleAtivo: true, googleLink: link });
+      const a = pesquisaEnviada(db, { relogio, clinicId });
+      const r = await post(a.token, { nota: 10, opcoes: [] });
+      assert.equal(r.status, 201);
+      assert.equal(r.json.googleDisponivel, true, "a página de agradecimento tem o botão");
+      const g0 = await http(`/api/public/nps/${a.token}`);
+      assert.equal(g0.json.resposta.googleDisponivel, true);
+      const antes = db.prepare("SELECT google_cliques, google_clicado_em FROM nps_responses WHERE survey_id = ?").get(a.id);
+      assert.equal(antes.google_cliques, 0, "nenhum clique registrado");
+      const c = await http(`/api/public/nps/${a.token}/google`);
+      assert.equal(c.status, 302, "rota do próprio Pulso redireciona");
+      assert.equal(c.headers.get("location"), link, "abre o link do Google configurado pela clínica");
+      const depois = db.prepare("SELECT google_cliques, google_clicado_em FROM nps_responses WHERE survey_id = ?").get(a.id);
+      assert.equal(depois.google_cliques, 1, "a pesquisa passa a ter um clique registrado");
+      assert.equal(depois.google_clicado_em, relogio.iso());
+      relogio.avancar({ minutos: 5 });
+      try {
+        await http(`/api/public/nps/${a.token}/google`);
+      } finally {
+        relogio.avancar({ minutos: -5 });
+      }
+      const dois = db.prepare("SELECT google_cliques, google_clicado_em FROM nps_responses WHERE survey_id = ?").get(a.id);
+      assert.equal(dois.google_cliques, 2);
+      assert.equal(dois.google_clicado_em, relogio.iso(), "o primeiro clique fica gravado");
+    });
+
+    await test("CA29 (RN19): pedido desligado numa clínica e link vazio na outra: nota 10 sem o botão Avaliar no Google", async () => {
+      const base = db.prepare("SELECT * FROM clinics WHERE id = ?").get(clinicId);
+      const outra = makeId("cli");
+      const cols = Object.keys(base);
+      db.prepare(`INSERT INTO clinics (${cols.join(", ")}) VALUES (${cols.map(() => "?").join(", ")})`).run(
+        ...cols.map((k) => (k === "id" ? outra : k === "slug" ? `${base.slug}-nps-${outra.slice(-6)}` : k === "name" ? "Clínica Sem Google" : base[k])),
+      );
+      configurar(db, clinicId, { googleAtivo: false, googleLink: "https://g.page/r/clinica-demo/review" });
+      configurar(db, outra, { googleAtivo: true, googleLink: "" });
+      const prim = pesquisaEnviada(db, { relogio, clinicId });
+      const seg = pesquisaEnviada(db, { relogio, clinicId });
+      db.prepare("UPDATE nps_surveys SET clinic_id = ? WHERE id = ?").run(outra, seg.id);
+      for (const p of [prim, seg]) {
+        const r = await post(p.token, { nota: 10, opcoes: [] });
+        assert.equal(r.status, 201);
+        assert.equal(r.json.googleDisponivel, false, "agradecimento sem o botão");
+        const g = await http(`/api/public/nps/${p.token}`);
+        assert.equal(g.json.resposta.googleDisponivel, false);
+        const c = await http(`/api/public/nps/${p.token}/google`);
+        assert.equal(c.status, 404, "o clique não redireciona");
+        assert.equal(db.prepare("SELECT google_cliques FROM nps_responses WHERE survey_id = ?").get(p.id).google_cliques, 0);
+      }
+      assert.equal((await post(seg.token, { nota: 10 })).status, 409);
+    });
+
+    await test("RN19 (unidade): botão só com nota 9 ou 10, pedido ligado e link configurado", async () => {
+      const ligado = { googleAtivo: true, googleLink: "https://g.page/r/x" };
+      assert.equal(nps.googleDisponivel(ligado, 10), true);
+      assert.equal(nps.googleDisponivel(ligado, 9), true);
+      for (const n of [8, 7, 6, 0]) assert.equal(nps.googleDisponivel(ligado, n), false, `nota ${n}`);
+      assert.equal(nps.googleDisponivel({ googleAtivo: false, googleLink: "https://g.page/r/x" }, 10), false);
+      assert.equal(nps.googleDisponivel({ googleAtivo: true, googleLink: "  " }, 10), false);
+      configurar(db, clinicId, { googleAtivo: true, googleLink: "https://g.page/r/clinica-demo/review" });
+      const a = pesquisaEnviada(db, { relogio, clinicId });
+      const r = await post(a.token, { nota: 8, opcoes: [] });
+      assert.equal(r.json.googleDisponivel, false, "nota 8 sem botão");
+      assert.equal((await http(`/api/public/nps/${a.token}/google`)).status, 404, "nota abaixo de 9 não redireciona");
+      const aberta = pesquisaEnviada(db, { relogio, clinicId });
+      assert.equal((await http(`/api/public/nps/${aberta.token}/google`)).status, 404, "sem resposta não redireciona");
+      assert.equal((await http(`/api/public/nps/${trocarUm(a.token)}/google`)).status, 404, "token inexistente");
+    });
   } finally {
     await ctx.fechar();
   }

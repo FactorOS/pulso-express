@@ -259,6 +259,14 @@ export function gravarResposta(db, survey, { nota, opcoes, comentario }, { agora
   }
 }
 
+/** Soma 1 em google_cliques e grava google_clicado_em no primeiro clique (ADR16). */
+export function registrarCliqueGoogle(db, responseId, { agora } = {}) {
+  const quando = instante(agora).toISOString();
+  db.prepare(
+    "UPDATE nps_responses SET google_cliques = google_cliques + 1, google_clicado_em = COALESCE(google_clicado_em, ?) WHERE id = ?",
+  ).run(quando, responseId);
+}
+
 /**
  * Limitador próprio dos dois GET públicos da pesquisa (ADR15): contador por IP separado do das
  * rotas que gravam, 120 a cada 15 min (PULSO_PUBLIC_NPS_GET_MAX), 429 RATE_LIMITED.
@@ -327,6 +335,26 @@ export function registrarRotasNpsPublicas(router, db, { agora = () => new Date()
         clinica: survey.clinica_nome || "",
         googleDisponivel: googleDisponivel(config, r.resposta.nota),
       });
+    } catch (err) {
+      return next(err);
+    }
+  });
+
+  // API11: clique em Avaliar no Google (RN19; ADR16). Só com resposta 9 ou 10, pedido ligado e
+  // link https configurado; soma o clique, grava o primeiro e redireciona (302).
+  router.get("/nps/:token/google", (req, res, next) => {
+    res.set("Cache-Control", "no-store");
+    try {
+      const survey = pesquisaPorToken(db, req.params.token);
+      if (!survey || survey.status !== "respondida") return enviarErro(res, "SURVEY_NOT_FOUND");
+      const resposta = db.prepare("SELECT id, nota FROM nps_responses WHERE survey_id = ? LIMIT 1").get(survey.id);
+      const config = lerConfigNps(db, survey.clinic_id);
+      const link = String(config.googleLink || "").trim();
+      if (!resposta || !googleDisponivel(config, resposta.nota) || !/^https:\/\/[^\s]+$/i.test(link)) {
+        return enviarErro(res, "SURVEY_NOT_FOUND");
+      }
+      registrarCliqueGoogle(db, resposta.id, { agora });
+      return res.redirect(302, link);
     } catch (err) {
       return next(err);
     }
