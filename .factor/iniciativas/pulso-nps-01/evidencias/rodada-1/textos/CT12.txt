@@ -1,0 +1,37 @@
+Caso CT12 (CA12) · reaproveitado da Fase 4
+Comando: npm run build && npm test
+Repositorio: pulso-express · commit 9761d5e2a3ca774b9ce18424867704484ce5d775
+Saida completa: saidas/pulso-express-1.txt
+
+== Trecho literal da saida (linha do teste) ==
+  [OK] CA12 (NPS): sem telefone cadastrado a pesquisa fica não enviada com motivo sem telefone válido; a recepção não vê o link nem ação de envio manual (336ms)
+
+== Resumo da suite (contagem na saida) ==
+[OK]: 201 · [FAIL]: 8
+
+== Cenario do teste: scripts/nps-tests/parte1-g2-envio.mjs, linhas 131-155 (commit 9761d5e2) ==
+ 131      await test("CA12 (NPS): sem telefone cadastrado a pesquisa fica não enviada com motivo sem telefone válido; a recepção não vê o link nem ação de envio manual", async () => {
+ 132        rel.definir("2026-12-17T13:00:00.000Z");
+ 133        const antes = c.todasMensagensNps().length;
+ 134        const p = await c.paciente({ nome: "Sem Telefone" });
+ 135        c.db.prepare("UPDATE patients SET phone = '' WHERE id = ?").run(p.id);
+ 136        const a = await c.consulta(p.id);
+ 137        assert.equal((await c.mudarStatus(a.id, "completed", "status")).status, 200);
+ 138        rel.avancar({ horas: 2 });
+ 139        await c.varrer();
+ 140        const [s] = c.pesquisasDa(a.id);
+ 141        assert.equal(s.status, "nao_enviada");
+ 142        assert.equal(s.motivo, "sem_telefone_valido");
+ 143        assert.equal(c.todasMensagensNps().length, antes, "nenhuma mensagem enviada");
+ 144        const recepcao = await c.entrar("recepcao");
+ 145        assert.equal(recepcao.status, 200);
+ 146        const secoes = ["/api/admin/fila", "/api/admin/appointments", "/api/admin/whatsapp/conversations", "/api/admin/patients", `/api/admin/patients/${p.id}`, "/api/admin/nps/detratores"];
+ 147        for (const url of secoes) {
+ 148          const r = await c.req(url, "GET", undefined, recepcao.H);
+ 149          assert.ok(!r.text.includes(s.token), `${url}: sem o token`);
+ 150          assert.ok(!r.text.includes(`/n/${s.token}`), `${url}: sem o link`);
+ 151          assert.ok(!/nps_survey|enviar_pesquisa|reenviar/i.test(r.text), `${url}: sem ação de envio manual`);
+ 152        }
+ 153        const rotas = c.app.router?.stack ? JSON.stringify(c.app.router.stack.map((l) => l.route?.path || l.regexp?.source || "")) : "";
+ 154        assert.ok(!/reenviar|enviar-pesquisa/.test(rotas), "sem rota de envio manual");
+ 155      });

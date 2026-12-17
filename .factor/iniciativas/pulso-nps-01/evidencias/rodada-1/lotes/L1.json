@@ -232,6 +232,27 @@
       "criterio_ambiguo": false,
       "duvida_criterio": null,
       "defeito": null
+    },
+    {
+      "caso": "CT12",
+      "caso_teste_id": "92af08c3-b58b-40fe-833c-68d22dca7112",
+      "resultado": "aprovado",
+      "observado": "O teste «CA12 (NPS): sem telefone cadastrado a pesquisa fica não enviada com motivo sem telefone válido…» aparece em [OK]. Sem telefone, a pesquisa fica nao_enviada com motivo sem_telefone_valido e nenhuma mensagem sai; logado como recepcao, as respostas de /api/admin/fila, /appointments, /whatsapp/conversations, /patients, /patients/:id e /nps/detratores não contêm o token, o link /n/<token> nem ação de envio manual, e não há rota de reenvio.",
+      "executado_em": "2026-12-17T09:03:48Z",
+      "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+      "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+      "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT12.txt",
+          "descricao": "Comando, linha [OK] do teste CA12 na saída da suíte e o cenário do teste"
+        }
+      ],
+      "motivo_bloqueio": null,
+      "criterio_ambiguo": false,
+      "duvida_criterio": null,
+      "defeito": null
     }
   ]
 }
