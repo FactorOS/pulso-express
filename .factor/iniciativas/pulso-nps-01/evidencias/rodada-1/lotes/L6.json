@@ -302,6 +302,27 @@
    "criterio_ambiguo": false,
    "duvida_criterio": null,
    "defeito": null
+  },
+  {
+   "caso": "CT83",
+   "caso_teste_id": "7725d37f-7b7e-4216-99a3-7f1e23c2018e",
+   "resultado": "aprovado",
+   "observado": "CA57 em [OK] nos dois testes (o primeiro com detratores na fila). GET /recovery igual nas duas versões (três filas, histórico e totais, 0 diferenças); recovery-send 403 FORBIDDEN à recepção e 400 INVALID_QUEUE_TYPE para fila fora das três, nas duas.",
+   "executado_em": "2026-12-17T13:54:31Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT83.txt",
+     "descricao": "Comando, commit, trecho literal da saída e chamadas/respostas desta passada"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
   }
  ]
 }
