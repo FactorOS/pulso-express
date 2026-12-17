@@ -384,6 +384,32 @@
    "criterio_ambiguo": true,
    "duvida_criterio": "CA42 / CP13: 'a única diferença é o item Satisfação (NPS) no grupo Pacientes da gestão' admite duas leituras: (1) em todos os quatro acessos o menu só pode diferir de 54512f2 por esse item, e então os itens Detratores (NPS) e Comentários NPS da recepção e Comentários NPS do profissional são diferença não prevista; (2) a frase fala só do menu da gestão, e os itens dos outros acessos são regidos por outros critérios (o CA58 prevê a seção Detratores para a recepção). A execução não escolhe leitura: pelo texto literal do resultado esperado, marcou reprovado.",
    "defeito": "DF11"
+  },
+  {
+   "caso": "CT88",
+   "caso_teste_id": "a56ea9e4-6c1a-4a3a-a0f7-fa18db3644df",
+   "resultado": "aprovado",
+   "observado": "A referência 54512f2 deu 57 [OK] e 8 [FAIL]; os 57 testes [OK] dela estão em [OK] na entrega (201 [OK]), e as 8 [FAIL] da entrega são as mesmas 8 de DATASUS/SUS da referência. Em server/index.mjs, iniciarVarreduraNps só é chamada no bloco isDirectRun, depois de app.listen; createApp não inicia a varredura.",
+   "executado_em": "2026-12-17T13:54:34Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT88.txt",
+     "descricao": "Contagens [OK]/[FAIL] das duas versões, falhas literais e trecho de server/index.mjs"
+    },
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT88-referencia.txt",
+     "descricao": "Saída de npm test na referência 54512f2 (57 [OK], 8 [FAIL])"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
   }
  ]
 }
