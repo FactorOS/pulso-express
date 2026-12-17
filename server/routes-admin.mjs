@@ -20,6 +20,7 @@ import {
   toSaoPauloIso,
 } from "./routes-public.mjs";
 import { dispatchWebhookEvent } from "./webhooks.mjs";
+import { ganchoNpsSeguro } from "./nps-envio.mjs";
 import { openSusDatabase, resolveSusDbPath, validateAntiGlosa } from "./datasus.mjs";
 import { countClinicSusAlerts } from "./sus-clinica.mjs";
 import { touchProblemFromNote } from "./problemas.mjs";
@@ -2091,6 +2092,9 @@ export function createAdminRouter(db) {
       startsAt: formatted.startsAt,
     });
 
+    // NPS (ADR13): depois da gravação e dos efeitos atuais; falha não muda a resposta (R47).
+    ganchoNpsSeguro(db, { clinicId: clinic.id, appointmentId: current.id, de: current.status, para: nextStatus });
+
     return res.json({ appointment: formatted });
   });
 
@@ -2198,6 +2202,9 @@ export function createAdminRouter(db) {
       status,
       calledRoom,
     });
+
+    // NPS (ADR13): depois da gravação, do CRM e do webhook; falha não muda a resposta (R39, R47).
+    ganchoNpsSeguro(db, { clinicId: clinic.id, appointmentId: current.id, de: current.status, para: status });
 
     return res.json({ appointment: formatAppointmentRow(updatedRow, baseOrigin, clinic.name) });
   });
