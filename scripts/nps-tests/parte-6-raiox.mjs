@@ -290,7 +290,11 @@ export default async function ({ test, assert, ajuda }) {
       const os = await import("node:os");
       const { createApp } = await import("../../server/index.mjs");
       const dir = fs.mkdtempSync(path.join(os.tmpdir(), "pulso-demo-nps-"));
-      const relogioDemo = criarRelogio("2026-12-17T13:00:00.000Z");
+      // O login demo usa a hora do servidor; o relógio do teste acompanha a hora real.
+      const relogioDemo = criarRelogio(new Date().toISOString());
+      const pm = comum.partesNoFuso(relogioDemo.agora());
+      const inicioMes = comum.instanteNoFuso(pm.ano, pm.mes, 1).toISOString();
+      const inicioJanela = comum.instanteNoFuso(pm.ano, pm.mes - 5, 1).toISOString();
       const { app, db: dbDemo } = createApp({
         dbPath: path.join(dir, "pulso.sqlite"),
         silent: true,
@@ -313,12 +317,14 @@ export default async function ({ test, assert, ajuda }) {
         assert.ok(conta("SELECT COUNT(*) AS n FROM nps_responses WHERE clinic_id = ?") >= 55, "cerca de 60 respondidas");
         assert.equal(conta("SELECT COUNT(*) AS n FROM nps_surveys WHERE clinic_id = ? AND status = 'enviada'"), 15, "15 enviadas sem resposta");
         const meses = dbDemo
-          .prepare("SELECT DISTINCT substr(respondida_em, 1, 7) AS m FROM nps_responses WHERE clinic_id = ? AND respondida_em >= ?")
-          .all(clinica, "2026-07-01T03:00:00.000Z");
+          .prepare("SELECT respondida_em AS m FROM nps_responses WHERE clinic_id = ? AND respondida_em >= ?")
+          .all(clinica, inicioJanela)
+          .map((r) => { const q = comum.partesNoFuso(r.m); return { m: `${q.ano}-${q.mes}` }; })
+          .filter((v, i, arr) => arr.findIndex((x) => x.m === v.m) === i);
         assert.ok(meses.length >= 6, `respostas nos 6 meses (${meses.map((m) => m.m).join(", ")})`);
         const naoEnviadas = dbDemo
           .prepare("SELECT motivo, COUNT(*) AS n FROM nps_surveys WHERE clinic_id = ? AND status = 'nao_enviada' AND nao_enviada_em >= ? GROUP BY motivo ORDER BY motivo")
-          .all(clinica, "2026-12-01T03:00:00.000Z")
+          .all(clinica, inicioMes)
           .map((r) => `${r.motivo}:${r.n}`);
         assert.deepEqual(naoEnviadas, ["sem_consentimento:1", "sem_telefone_valido:1", "whatsapp_desconectado:2"], "4 não enviadas no mês, por motivo");
         const prom = conta("SELECT COUNT(*) AS n FROM nps_responses WHERE clinic_id = ? AND faixa = 'promotor'");
