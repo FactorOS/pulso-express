@@ -1,0 +1,49 @@
+Caso CT22 · reaproveitado da Fase 4 + passos executados na aplicação
+Comando: npm run build && npm test
+Repositorio: pulso-express · commit 9761d5e2a3ca774b9ce18424867704484ce5d775
+Saida completa: saidas/pulso-express-1.txt
+
+== Trecho literal da saida (linha do teste) ==
+  [OK] CA22 (RN36): nota 4 e "Demorou muito" não entram no prontuário; o registro da consulta fica igual [PRD₀ R18] (21ms)
+
+== Execução dos passos (Chromium headless /usr/bin/chromium-browser, app do commit 9761d5e2 com o preparo de scripts/nps-tests) ==
+Profissional da consulta: prof_helena · demo-login como 'clinico': 200
+POST nota 4 'Demorou muito' -> 201 {"ok":true,"faixa":"detrator","pacientePrimeiroNome":"Paciente","clinica":"Dra. Helena Vilar · Clínica Médica","googleDisponivel":false}
+GET /api/admin/patients/:id: antes 200, depois 200; corpo idêntico: true; contém 'Demorou muito': false; 4167 caracteres
+GET /api/admin/appointments/:id: antes 200, depois 200; corpo idêntico: true; contém 'Demorou muito': false; 1887 caracteres
+Tela do prontuário: {"url":"/admin/pacientes/pac_p7_58c12255","demorou":false,"titulo":"Pulso\nHM\nDra. Helena Vilar · Clínica Médica\nClínica Médica, Check-up & Longevidade\nDra. Helena Vilar · Clínica Médica\nBuscar\n⌘K\nConsultório\nEntrou como Dra. Hel"}
+
+== Cenario do teste: scripts/nps-tests/parte-2-publico.mjs, linhas 217-249 ==
+ 217      await test("CA22 (RN36): nota 4 e \"Demorou muito\" não entram no prontuário; o registro da consulta fica igual", async () => {
+ 218        const a = pesquisaEnviada(db, { relogio, clinicId });
+ 219        const gestao = await ctx.entrar();
+ 220        const H = { ...gestao.H, "X-Clinic-Id": a.ap.clinic_id };
+ 221        const ler = async () => ({
+ 222          pac: await http(`/api/admin/patients/${a.ap.patient_id}`, { headers: H }),
+ 223          con: await http(`/api/admin/appointments/${a.ap.id}`, { headers: H }),
+ 224        });
+ 225        const fotografia = () => {
+ 226          const tabelas = db
+ 227            .prepare("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'nps_%' AND name NOT LIKE 'sqlite_%' ORDER BY name")
+ 228            .all()
+ 229            .map((t) => t.name);
+ 230          const h = crypto.createHash("sha256");
+ 231          for (const t of tabelas) h.update(t + JSON.stringify(db.prepare(`SELECT * FROM "${t}" ORDER BY rowid`).all()));
+ 232          return h.digest("hex");
+ 233        };
+ 234        const antes = await ler();
+ 235        assert.equal(antes.pac.status, 200, "a gestão abre o prontuário do paciente");
+ 236        assert.equal(antes.con.status, 200, "e a consulta respondida");
+ 237        const banco = fotografia();
+ 238        const r = await post(a.token, { nota: 4, opcoes: [], comentario: "Demorou muito" });
+ 239        assert.equal(r.status, 201);
+ 240        assert.equal(fotografia(), banco, "nenhuma tabela fora do NPS (prontuário incluído) foi gravada pela resposta");
+ 241        const depois = await ler();
+ 242        for (const k of ["pac", "con"]) {
+ 243          assert.ok(!depois[k].text.includes("Demorou muito"), `${k}: comentário fora do prontuário`);
+ 244          assert.ok(!/nps|nota/i.test(Object.keys(depois[k].json || {}).join(",")), `${k}: sem campo de NPS`);
+ 245          assert.equal(depois[k].status, antes[k].status);
+ 246        }
+ 247        assert.deepEqual(depois.pac.json.notes ?? null, antes.pac.json.notes ?? null, "evoluções do prontuário iguais");
+ 248        assert.deepEqual(depois.con.json, antes.con.json, "registro da consulta igual ao de antes da resposta");
+ 249      });

@@ -238,6 +238,32 @@
       "criterio_ambiguo": false,
       "duvida_criterio": null,
       "defeito": null
+    },
+    {
+      "caso": "CT22",
+      "caso_teste_id": "09ac6279-502f-4bcb-b17a-6aefe63376b7",
+      "resultado": "aprovado",
+      "observado": "Depois da resposta nota 4 com 'Demorou muito' (201), o profissional responsável (Dra. Helena Vilar, demo 'clinico') abriu o paciente: GET /api/admin/patients/:id e GET /api/admin/appointments/:id devolveram 200 com corpo idêntico ao de antes da resposta e sem 'Demorou muito'; a tela do paciente (folha de rosto, Prontuário (0)) não mostra a nota nem o comentário.",
+      "executado_em": "2026-12-17T09:18:50Z",
+      "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+      "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+      "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT22.txt",
+          "descricao": "Comando, linha [OK]/[FAIL] da suíte, saída das chamadas e observações da execução"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT22-prontuario.png",
+          "descricao": "Prontuário do paciente aberto pelo profissional responsável depois da resposta nota 4"
+        }
+      ],
+      "motivo_bloqueio": null,
+      "criterio_ambiguo": false,
+      "duvida_criterio": null,
+      "defeito": null
     }
   ]
 }
