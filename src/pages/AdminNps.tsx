@@ -5,6 +5,7 @@ import { baseComentarios, montarQuery, PERIODO_PADRAO } from "../lib/nps-painel"
 import { CabecalhoNps, CardsNps } from "../components/nps/CardsNps";
 import { GraficoMeses, TabelaProfissionais } from "../components/nps/BlocosNps";
 import { ComentariosRecentes } from "../components/nps/ComentariosNps";
+import { VazioNps } from "../components/nps/VazioNps";
 import "../styles/nps-painel.css";
 
 export type EstadoPainel = "carregando" | "sucesso" | "erro" | "sem_permissao";
@@ -33,6 +34,7 @@ export const PainelNpsVista: React.FC<{
         profissional={profissional}
         servico={servico}
         agora={agora}
+        mostrarFiltros={!(estado === "sucesso" && painel?.vazio)}
         onPeriodo={onPeriodo}
         onProfissional={onProfissional}
         onServico={onServico}
@@ -52,7 +54,8 @@ export const PainelNpsVista: React.FC<{
           {erro || "Não foi possível carregar o painel."}
         </div>
       )}
-      {estado === "sucesso" && painel && (
+      {estado === "sucesso" && painel?.vazio && <VazioNps />}
+      {estado === "sucesso" && painel && !painel.vazio && (
         <>
           <CardsNps painel={painel} periodo={periodo} />
           <section className="nps-faixa-dupla" aria-label="Evolução e profissionais">

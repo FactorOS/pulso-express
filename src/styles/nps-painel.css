@@ -433,3 +433,16 @@
   color: var(--tinta-1);
   cursor: pointer;
 }
+
+.nps-vazio {
+  background: var(--superficie, #fff);
+}
+
+.nps-comentarios-pagina .nps-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.nps-comentarios-pagina .nps-comentario:first-child {
+  border-top: 0;
+}

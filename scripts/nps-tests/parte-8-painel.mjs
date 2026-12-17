@@ -254,4 +254,36 @@ export default async function ({ test, assert, ajuda }) {
     assert.ok(!desenhar({ context: null, painel, estado: "sucesso", periodo: "30", profissional: "", servico: "", agora }).includes('data-nps="carregar-mais"'), "sem próxima página, sem Carregar mais");
     assert.ok(!/\+?\d+ telefone|55119/.test(t), "nenhum telefone na lista");
   });
+
+  await test("CA40 (R18): clínica sem nenhuma pesquisa mostra o estado vazio com a explicação, sem números zerados, e o atalho abre Configurações na seção Pesquisa de satisfação (NPS)", async () => {
+    const relogio = criarRelogio("2026-12-17T15:00:00.000Z");
+    const ctx = await criarAppNps({ relogio });
+    try {
+      const g = await ctx.entrar();
+      assert.equal(g.status, 200, "login da gestão");
+      const p = await prepararClinica(ctx, g.H);
+      const restantes = ctx.db.prepare("SELECT COUNT(*) AS n FROM nps_surveys WHERE clinic_id = ?").get(p.clinicId).n;
+      assert.equal(restantes, 0, "clínica sem nenhuma pesquisa");
+      const { painel, fonte } = await lerPainel(ctx, g.H, { periodo: "30" }, () => painelDoContrato({ notas: [], enviadas: 0, vazio: true }));
+      console.log(`    CA40: painel lido de ${fonte}`);
+      assert.equal(painel.vazio, true, "API4: vazio");
+      const html = desenhar({ context: p.contexto, painel, estado: "sucesso", periodo: "30", profissional: "", servico: "", agora: relogio.agora() });
+      const t = texto(html);
+      assert.ok(html.includes('data-nps="vazio"'), "estado vazio");
+      assert.ok(t.includes("Ainda não há pesquisas de satisfação") && t.includes("As respostas aparecem aqui."), "com a explicação");
+      for (const marca of ["valor", "taxa", "pct-promotores", "card-distribuicao", "card-grafico", "card-profissionais", "card-comentarios"]) {
+        assert.ok(!html.includes(`data-nps="${marca}"`), `sem o bloco ${marca}`);
+      }
+      assert.ok(!/\b0%|\b0 de 0|Todos 0|—/.test(t), "sem números zerados nem traços no lugar dos blocos");
+      const atalho = html.match(/<a [^>]*href="([^"]+)"[^>]*data-nps="atalho-configuracoes"/);
+      assert.ok(atalho, "atalho presente");
+      assert.equal(atalho[1], "/admin/configuracoes#nps");
+      const router = await importarTela(RAIZ, "src/lib/router.ts");
+      const [caminho, ancora] = atalho[1].split("#");
+      assert.deepEqual(router.parseRoute(caminho), { kind: "admin", section: "configuracoes" }, "o atalho abre Configurações");
+      assert.equal(ancora, "nps", "na seção Pesquisa de satisfação (NPS)");
+    } finally {
+      await ctx.fechar();
+    }
+  });
 }
