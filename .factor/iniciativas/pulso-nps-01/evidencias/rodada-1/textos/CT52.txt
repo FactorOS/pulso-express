@@ -1,0 +1,10 @@
+$ npm run build && npm test   (commit 9761d5e2...; saida em saidas/pulso-express-1.txt)
+  [OK] CA52 (aceite, RN37): o histórico mostra enviada, respondida, entrou na fila, contatado por Ana e resolvido por Carlos [PRD₀ R19] (7ms)
+
+PATCH contatado por Ana às 15:10: 200; PATCH resolvido por Carlos às 16:00: 200
+Histórico na tela (painel do item), em ordem:
+16/12 12:00 · Pesquisa NPS enviada pelo WhatsApp
+16/12 14:05 · Respondeu nota 4
+16/12 14:05 · Entrou na fila de Detratores
+16/12 15:10 · Contatado por Ana
+16/12 16:00 · Resolvido por Carlos

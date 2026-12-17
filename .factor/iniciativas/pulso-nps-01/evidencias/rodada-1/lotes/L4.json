@@ -291,6 +291,53 @@
    "criterio_ambiguo": false,
    "duvida_criterio": null,
    "defeito": null
+  },
+  {
+   "caso": "CT52",
+   "caso_teste_id": "481f974b-b54c-49dc-8670-ad75cd0a9115",
+   "resultado": "aprovado",
+   "observado": "Teste CA52 [OK] na saída da Fase 4. Item de Maria Souza (enviada 16/12 12:00, respondida nota 4 às 14:05); PATCH contatado por Ana às 15:10 e resolvido por Carlos às 16:00 devolveram 200. O painel do item na aba Detratores (NPS) mostra o histórico, nesta ordem: 16/12 12:00 · Pesquisa NPS enviada pelo WhatsApp; 16/12 14:05 · Respondeu nota 4; 16/12 14:05 · Entrou na fila de Detratores; 16/12 15:10 · Contatado por Ana; 16/12 16:00 · Resolvido por Carlos (lido do painel; o print mostra o item Resolvido e o topo do painel, o histórico fica abaixo da dobra e está em textos/CT52.txt).",
+   "executado_em": "2026-12-17T10:36:49Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT52.txt",
+     "descricao": "Saída da Fase 4 (CA52) e as linhas do histórico lidas na tela"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT52.png",
+     "descricao": "Painel do item com o histórico de eventos"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
+  },
+  {
+   "caso": "CT53",
+   "caso_teste_id": "54d52515-0d69-44ab-81e1-dd42ab909ada",
+   "resultado": "aprovado",
+   "observado": "Teste CA53 [OK] na saída da Fase 4. A auditoria (audit_log, action nps.detractor.status) tem 2 registros do item de CT52: novo -> contatado por Ana em 16/12 15:10 (user_id usr_demo_recepcao) e contatado -> resolvido por Carlos em 16/12 16:00 (user_id usr_admin).",
+   "executado_em": "2026-12-17T10:36:56Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT53.txt",
+     "descricao": "Saída da Fase 4 (CA53), a consulta à auditoria e os registros do item"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
   }
  ]
 }
