@@ -383,12 +383,17 @@
    "caso_teste_id": "587dc483-8664-4b01-a07a-21fed8d77257",
    "resultado": "bloqueado",
    "executado_em": "2026-12-17T18:09:55Z",
-   "observado": "CA45 [OK] na suíte. Overview nas duas demos: mesmas chaves, immediateActions 12 e 12; sobram diferenças que não mudam entre duas chamadas da mesma versão (kpis.noShowRatePct, today.total, today.completed, today.expectedRevenueCents, consultas do dia), porque as duas demos não sobem com a mesma massa de consultas do dia.",
+   "observado": "CA45 [OK] na suíte. Overview nas duas demos: mesmas chaves, immediateActions 12 e 12; sobram diferenças que não mudam entre duas chamadas da mesma versão (kpis.noShowRatePct, today.total, today.completed, today.expectedRevenueCents, consultas do dia), porque as duas demos não sobem com a mesma massa de consultas do dia. Compensação pedida pelo PM: GET /api/admin/overview responde 200 na entrega e a forma do JSON (chaves e tipos) é igual à da referência, sem diferença de caminho; números não comparados.",
    "evidencias": [
     {
      "tipo": "texto",
      "caminho": "textos/CT81.txt",
      "descricao": "Comparação chave a chave e diferenças"
+    },
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT81-estrutura.txt",
+     "descricao": "Compensação do PM: overview 200 e mesma forma de JSON nas duas versões, sem comparar números"
     }
    ]
   },
@@ -404,7 +409,7 @@
    "caso_teste_id": "2be3324a-cdd5-4f4c-96fa-6c5e69d48580",
    "resultado": "bloqueado",
    "executado_em": "2026-12-17T18:10:45Z",
-   "observado": "Raio-X do Dia aberto nas duas versões (prints); a massa inicial das duas demos difere (consultas do dia e concluídas), como mostra o overview do CT81.",
+   "observado": "Raio-X do Dia aberto nas duas versões (prints); a massa inicial das duas demos difere (consultas do dia e concluídas), como mostra o overview do CT81. Compensação pedida pelo PM: na entrega o Raio-X do Dia carrega sem erro de JavaScript, sem chamada /api/ com status >= 400 e sem texto de erro; os títulos da referência aparecem na mesma ordem e a entrega acrescenta só o card Satisfação do mês, o chip Detratores e os atalhos Abrir painel NPS e Ver na Recuperação; a diferença restante na lista é de linha da agenda do dia (massa); números não comparados.",
    "evidencias": [
     {
      "tipo": "print",
@@ -417,6 +422,11 @@
     {
      "tipo": "texto",
      "caminho": "textos/CT82.txt"
+    },
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT82-estrutura.txt",
+     "descricao": "Compensação do PM: Raio-X carrega sem erro na entrega e estrutura igual à da referência, sem comparar números"
     }
    ]
   },
