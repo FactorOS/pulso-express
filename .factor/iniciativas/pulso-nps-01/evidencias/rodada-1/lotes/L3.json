@@ -259,6 +259,37 @@
    "criterio_ambiguo": true,
    "duvida_criterio": "CA39: 'a de nota 3 mostra ... e 10/12/2026'. Leitura 1: a linha mostra a data 10/12/2026 escrita com o ano (dd/mm/aaaa). Leitura 2: a linha mostra a data de 10 de dezembro de 2026 em qualquer formato (a tela mostra 10/12, 12:00; T1-S04-L5 diz só {data}).",
    "defeito": "DF_DATA_COMENTARIO"
+  },
+  {
+   "caso": "CT40",
+   "caso_teste_id": "a09ead60-0877-45dd-9a67-f7c4d88ae070",
+   "resultado": "aprovado",
+   "observado": "Teste CA40 [OK]. Estado vazio 'Ainda não há pesquisas de satisfação' com a explicação, sem cards nem números zerados; o atalho 'Configurar a Pesquisa de satisfação (NPS)' abre /admin/configuracoes#nps com a seção Pesquisa de satisfação (NPS) no topo.",
+   "executado_em": "2026-12-17T09:37:15Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT40.txt",
+     "descricao": "Comando, trecho literal da saída da Fase 4 e leitura da tela"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT40-vazio.png",
+     "descricao": "Painel Satisfação (NPS) de clínica sem nenhuma pesquisa: estado vazio"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT40-atalho.png",
+     "descricao": "Tela aberta pelo atalho do estado vazio"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
   }
  ]
 }

@@ -1,0 +1,23 @@
+$ npm run build && npm test  (saida completa em saidas/pulso-express-1.txt; commit 9761d5e2a3ca774b9ce18424867704484ce5d775)
+    CA40: painel lido de API4
+  [OK] CA40 (R18): clínica sem nenhuma pesquisa mostra o estado vazio com a explicação, sem números zerados, e o atalho abre Configurações na seção Pesquisa de satisfação (NPS) (714ms)
+
+Leitura da tela (Chromium 1280 px, app da entrega com o preparo de _parte-4-cenarios.mjs):
+{
+ "vazio": [
+  "Ainda não há pesquisas de satisfação Com a pesquisa ligada, o paciente recebe pelo WhatsApp, depois de cada consulta realizada, a pergunta de 0 a 10 sobre o atendimento. As respostas aparecem aqui. Configurar a Pesquisa de satisfação (NPS)"
+ ],
+ "numeros": {
+  "cards": 0,
+  "zeros": []
+ },
+ "botao": [
+  "Configurar a Pesquisa de satisfação (NPS)"
+ ],
+ "destino": {
+  "url": "/admin/configuracoes#nps",
+  "titulo": "Configurações",
+  "secaoNps": "Pesquisa de satisfação (NPS) / Pergunta de 0 a 10 pelo WhatsApp depois que a consulta é marcada como realizada. / Ativa",
+  "secaoNoTopo": 24
+ }
+}
