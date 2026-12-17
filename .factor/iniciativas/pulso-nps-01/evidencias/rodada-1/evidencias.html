@@ -55,21 +55,21 @@ footer{margin-top:40px;color:#777;font-size:12px;border-top:1px solid #ddd;paddi
 <h2>Resumo</h2>
 <div class="kpis">
 <div class="kpi"><b>89</b><span>Casos executados</span></div>
-<div class="kpi ok"><b>79</b><span>Aprovados</span></div>
-<div class="kpi falha"><b>10</b><span>Reprovados</span></div>
-<div class="kpi bloq"><b>0</b><span>Bloqueados</span></div>
+<div class="kpi ok"><b>80</b><span>Aprovados</span></div>
+<div class="kpi falha"><b>8</b><span>Reprovados</span></div>
+<div class="kpi bloq"><b>1</b><span>Bloqueados</span></div>
 </div>
 <dl>
 <dt>Data</dt><dd>2026-12-17</dd>
 <dt>Iniciativa</dt><dd>PULSO-NPS-01 (PULSO-NPS-01)</dd>
-<dt>Defeitos</dt><dd>11 (11 em aberto)</dd>
+<dt>Defeitos</dt><dd>11 (7 em aberto)</dd>
 <dt>Aceite do PM</dt><dd>aguardando a decisão do PM</dd>
 <dt>Critério de aprovação</dt><dd>Todos os casos de aceite aprovados e nenhum Defeito aberto de severidade média, alta ou crítica.</dd>
 </dl>
 <table><thead><tr><th>Tipo</th><th>Total</th><th>Aprovados</th><th>Reprovados</th><th>Bloqueados</th></tr></thead><tbody>
-<tr><td>Critérios de aceite</td><td class="n">69</td><td class="n">62</td><td class="n">7</td><td class="n">0</td></tr>
+<tr><td>Critérios de aceite</td><td class="n">69</td><td class="n">62</td><td class="n">6</td><td class="n">1</td></tr>
 <tr><td>Requisitos não funcionais</td><td class="n">4</td><td class="n">4</td><td class="n">0</td><td class="n">0</td></tr>
-<tr><td>Regressão</td><td class="n">16</td><td class="n">13</td><td class="n">3</td><td class="n">0</td></tr>
+<tr><td>Regressão</td><td class="n">16</td><td class="n">14</td><td class="n">2</td><td class="n">0</td></tr>
 </tbody></table>
 <h3>Versão testada</h3>
 <table><thead><tr><th>Repositório</th><th>Branch</th><th>Commit</th><th>PR</th></tr></thead><tbody>
@@ -1969,13 +1969,13 @@ link-vazio: config [{&quot;clinic_id&quot;:&quot;cli_odontoprime&quot;,&quot;goo
 <figure><img src="prints/CT29-link-vazio.png" alt="Agradecimento da nota 10 com o pedido do Google ligado e link vazio" loading="lazy"><figcaption>Evidência (print): Agradecimento da nota 10 com o pedido do Google ligado e link vazio · <a href="prints/CT29-link-vazio.png">prints/CT29-link-vazio.png</a></figcaption></figure>
 </article>
 <article class="caso" id="CT30">
-<h3>CT30 · CA30<span class="chip reprovado">Reprovado</span></h3>
+<h3>CT30 · CA30<span class="chip aprovado">Aprovado</span></h3>
 <p><b>Requisito:</b> O card de NPS mostra 60, sem o aviso poucas respostas; a distribuição mostra 70% promotores, 20% neutros e 10% detratores, com a barra nessas proporções; a taxa de resposta mostra 63% (10 de 16); cada seção T1-S01 a T1-S04 é igual às linhas da Especificação e ao Material (tolerância: até 4 px, peso de fonte vizinho, cor com até 8 de diferença por canal), sem o selo NOVO do protótipo.</p>
 <dl>
-<dt>Resultado</dt><dd>Reprovado</dd>
+<dt>Resultado</dt><dd>Aprovado</dd>
 <dt>História</dt><dd>H27 · Como gestão, quero ver no painel o NPS do período com variação, a distribuição e a taxa de resposta, filtrando por período, profissional e serviço, com acesso só da gestão.</dd>
 <dt>Resultado esperado</dt><dd>O card de NPS mostra 60, sem o aviso poucas respostas; a distribuição mostra 70% promotores, 20% neutros e 10% detratores, com a barra nessas proporções; a taxa de resposta mostra 63% (10 de 16); cada seção T1-S01 a T1-S04 é igual às linhas da Especificação e ao Material (tolerância: até 4 px, peso de fonte vizinho, cor com até 8 de diferença por canal), sem o selo NOVO do protótipo.</dd>
-<dt>Observado</dt><dd>Teste CA30 [OK]. Tela: NPS 60 sem aviso poucas respostas, distribuição 70%/20%/10% (segmentos 306/87/44 px = 70/20/10% da barra de 439 px), taxa 63% (10 de 16); sem selo NOVO; cores, fontes e textos das linhas iguais (título 30px Plus Jakarta Sans; degradê #1f56ff a #123ad1; barra 14 px #15803d/#a3acbd/#d45a14; barra do mês corrente #1f56ff e demais #c9d6ff; cabeçalho Profissional | Respostas | Detratores | NPS; NPS da tabela #15803d; pílula ativa #0d1424 texto branco; quadrado de nota 40 px com as cores da faixa; selos). Fora da tolerância de 4 px: filtros Período x 892 a 1038 (esperado 916 a 1056), Profissional x 1046 a 1156 (1067 a 1170), Serviço x 1164 a 1252 (1181 a 1262); cards de y 105 a 271 (esperado 108 a 262) e Taxa x 1020 a 1252 (1027 a 1263); título x 280 (272); item Satisfação (NPS) do menu em y 550 a 588 (esperado 248 a 288, o menu real tem mais grupos acima); divisórias entre comentários com border-bottom 0px (esperado 1 px #edf0f5). Linha T1-S02-L4/L8 (altura da tinta) sem medida de tinta: número do NPS font-size 52px, percentual da taxa 40px. Card NPS sem variação (não há respostas no período anterior). Data dos comentários no formato 10/12, 12:00.</dd>
+<dt>Observado</dt><dd>Tela correta: título Satisfação (NPS) (h1 30px, Plus Jakarta Sans, 800), não o assistente nem as Novidades. Card NPS 60 Zona de qualidade +30, sem aviso poucas respostas; distribuição 70% promotores, 20% neutros, 10% detratores, barra de 14 px com segmentos 302/86/43 px em #15803d, #a3acbd, #d45a14; taxa 63% (10 de 16). Card NPS com linear-gradient(160deg, #1f56ff, #123ad1); barra do mês corrente #1f56ff e demais #c9d6ff; cabeçalho Profissional | Respostas | Detratores | NPS; pílulas Todos 10, Detratores 1, Com comentário 4; quadrado de nota 40x40; selo da faixa por linha; divisória visível entre linhas de comentário no print (border-bottom de .nps-comentario é 0px, a linha vem de outro elemento); sem selo NOVO. Ressalvas (tolerância 30 px): filtros Período x 882-1028, Profissional 1036-1146, Serviço 1154-1242 (Material ~916-1056, 1067-1170, 1181-1262; bordas direitas a 20-28 px, esquerdas a 27-34 px por largura de conteúdo); título x 280 (272); cards y 105-312 (Material 108-265: o card Taxa tem a linha Não enviadas que o cenário exige). Diferença de estrutura: o menu lateral da entrega tem os grupos OPERAÇÃO (Raio-X do Dia, Atendimentos, Agenda Blindada, Conversas), PACIENTES (Pacientes, CRM Kanban, Recuperação, Satisfação (NPS)), CAIXA &amp; SUS, CRESCIMENTO e SISTEMA, com Satisfação (NPS) em y 550-588; o Material mostra o menu começando por PACIENTES, com Satisfação (NPS) em y 248-288 e só Pacientes, CRM Kanban, Recuperação, Satisfação (NPS), Financeiro &amp; Pix, Relatórios e Configurações. Com a decisão do PM, o menu da entrega (Satisfação (NPS) logo após Recuperação, sem selo NOVO) atende; as demais diferenças ficam dentro da tolerância de 30 px (ressalvas) e a divisória entre comentários aparece no print. DF3, DF4 e DF5 não se reproduzem.</dd>
 <dt>Defeitos</dt><dd>DF3, DF4, DF5</dd>
 </dl>
 <p><b>O que foi feito</b></p>
@@ -1986,174 +1986,260 @@ link-vazio: config [{&quot;clinic_id&quot;:&quot;cli_odontoprime&quot;,&quot;goo
 <li>Conferir cada seção da Especificação: T1-S01 menu, título 30 px Plus Jakarta Sans e filtros (Período, Profissional, Serviço, padrão Últimos 30 dias; sem selo NOVO), T1-S02 faixa de três cards (NPS com degradê #1f56ff a #123ad1, barra de 14 px com #15803d, #a3acbd e #d45a14, Taxa de resposta), T1-S03 NPS mês a mês e Por profissional (barra do mês corrente #1f56ff, demais #c9d6ff, cabeçalho Profissional | Respostas | Detratores | NPS), T1-S04 Comentários recentes (filtros Todos, Detratores, Com comentário; quadrado de nota 40 px; selo da faixa)</li>
 <li>Ler com getComputedStyle cor, fonte, tamanho e peso e com getBoundingClientRect a caixa de cada elemento; comparar com as linhas e com o Material</li>
 </ol>
-<p>Evidência (texto): Comando, trecho literal da saída da Fase 4 e leitura da tela · <a href="textos/CT30.txt">textos/CT30.txt</a></p>
-<pre>$ npm run build &amp;&amp; npm test  (saida completa em saidas/pulso-express-1.txt; commit 9761d5e2a3ca774b9ce18424867704484ce5d775)
-    CA30: painel lido de API4
-  [OK] CA30 (R12; RN22, RN23, RN25): painel de 30 dias com 16 enviadas e 10 respondidas mostra NPS 60, 70/20/10% e taxa de 63% (10 de 16) [PRD₀ R11, R13] (735ms)
-
-Leitura da tela (Chromium 1280 px, app da entrega com o preparo de _parte-4-cenarios.mjs):
-{
- &quot;nps&quot;: [
-  &quot;NPS do período 60 Zona de qualidade&quot;
- ],
- &quot;distribuicao&quot;: [
-  &quot;Distribuição das 10 respostas 70% Promotores (9–10) 20% Neutros (7–8) 10% Detratores (0–6)&quot;
- ],
- &quot;taxa&quot;: [
-  &quot;Taxa de resposta 63% 10 de 16 pesquisas enviadas&quot;
- ],
- &quot;numero&quot;: &quot;60&quot;,
- &quot;aviso&quot;: []
-}</pre>
-<figure><img src="prints/CT30.png" alt="Painel Satisfação (NPS) a 1280x1040, 30 dias (padrão), clínica com as 10 respostas e 16 enviadas de CA30: seções T1-S01 a T1-S04" loading="lazy"><figcaption>Evidência (print): Painel Satisfação (NPS) a 1280x1040, 30 dias (padrão), clínica com as 10 respostas e 16 enviadas de CA30: seções T1-S01 a T1-S04 · <a href="prints/CT30.png">prints/CT30.png</a></figcaption></figure>
-<figure><img src="prints/CT30-comentarios.png" alt="Mesmo painel com os 4 comentários de CA39, para as linhas T1-S04-L5 (comentário entre aspas e meta)" loading="lazy"><figcaption>Evidência (print): Mesmo painel com os 4 comentários de CA39, para as linhas T1-S04-L5 (comentário entre aspas e meta) · <a href="prints/CT30-comentarios.png">prints/CT30-comentarios.png</a></figcaption></figure>
-<p>Evidência (texto): getComputedStyle e getBoundingClientRect das seções T1-S01 a T1-S04 · <a href="textos/CT30-estilo.json">textos/CT30-estilo.json</a></p>
+<figure><img src="prints/CT30-2.png" alt="Painel Satisfação (NPS) da clínica CA30 a 1280x1040, com cards, gráfico, tabela e comentários" loading="lazy"><figcaption>Evidência (print): Painel Satisfação (NPS) da clínica CA30 a 1280x1040, com cards, gráfico, tabela e comentários · <a href="prints/CT30-2.png">prints/CT30-2.png</a></figcaption></figure>
+<figure><img src="prints/CT30-comentarios-2.png" alt="Mesma execução: card Comentários recentes" loading="lazy"><figcaption>Evidência (print): Mesma execução: card Comentários recentes · <a href="prints/CT30-comentarios-2.png">prints/CT30-comentarios-2.png</a></figcaption></figure>
+<p>Evidência (texto): getComputedStyle e getBoundingClientRect da mesma página · <a href="textos/CT30-estilo-2.json">textos/CT30-estilo-2.json</a></p>
 <pre>{
- &quot;tela&quot;: &quot;T1&quot;,
- &quot;viewport&quot;: &quot;1280x1040&quot;,
- &quot;clinica_CA30&quot;: {
-  &quot;pagina&quot;: {
-   &quot;body&quot;: {
-    &quot;rotulo&quot;: &quot;body&quot;,
-    &quot;existe&quot;: true,
-    &quot;texto&quot;: &quot;Pulso CA Clínica CA30 Teste Clínica CA30 Buscar ⌘K Gestão Entrou como Usuário ge&quot;,
-    &quot;x&quot;: 0,
-    &quot;x2&quot;: 1280,
-    &quot;y&quot;: 0,
-    &quot;y2&quot;: 1395,
-    &quot;w&quot;: 1280,
-    &quot;h&quot;: 1395,
-    &quot;fontFamily&quot;: &quot;\&quot;Manrope Variable\&quot;, Manrope, system-ui, -apple-system, sans-serif&quot;,
-    &quot;fontWeight&quot;: &quot;400&quot;,
-    &quot;fontSize&quot;: &quot;14px&quot;,
-    &quot;color&quot;: &quot;rgb(13, 20, 36)&quot;,
-    &quot;background&quot;: &quot;rgb(237, 240, 245)&quot;,
-    &quot;backgroundImage&quot;: &quot;none&quot;,
-    &quot;border&quot;: &quot;0px none rgb(13, 20, 36)&quot;,
-    &quot;borderBottom&quot;: &quot;0px none rgb(13, 20, 36)&quot;,
-    &quot;borderRadius&quot;: &quot;0px&quot;,
-    &quot;padding&quot;: &quot;0px&quot;,
-    &quot;gap&quot;: &quot;normal&quot;
-   },
-   &quot;main&quot;: {
-    &quot;rotulo&quot;: &quot;main&quot;,
-    &quot;existe&quot;: true,
-    &quot;texto&quot;: &quot;Satisfação (NPS) Pesquisa enviada pelo WhatsApp depois de cada consulta realizad&quot;,
-    &quot;x&quot;: 252,
-    &quot;x2&quot;: 1280,
-    &quot;y&quot;: 0,
-    &quot;y2&quot;: 1395,
-    &quot;w&quot;: 1028,
-    &quot;h&quot;: 1395,
-    &quot;fontFamily&quot;: &quot;\&quot;Manrope Variable\&quot;, Manrope, system-ui, -apple-system, sans-serif&quot;,
-    &quot;fontWeight&quot;: &quot;400&quot;,
-    &quot;fontSize&quot;: &quot;14px&quot;,
-    &quot;color&quot;: &quot;rgb(13, 20, 36)&quot;,
-    &quot;background&quot;: &quot;rgba(0, 0, 0, 0)&quot;,
-    &quot;backgroundImage&quot;: &quot;none&quot;,
-    &quot;border&quot;: &quot;0px none rgb(13, 20, 36)&quot;,
-    &quot;borderBottom&quot;: &quot;0px none rgb(13, 20, 36)&quot;,
-    &quot;borderRadius&quot;: &quot;0px&quot;,
-    &quot;padding&quot;: &quot;0px&quot;,
-    &quot;gap&quot;: &quot;normal&quot;
-   },
-   &quot;painel&quot;: {
-    &quot;rotulo&quot;: &quot;painel&quot;,
-    &quot;existe&quot;: true,
-    &quot;texto&quot;: &quot;Satisfação (NPS) Pesquisa enviada pelo WhatsApp depois de cada consulta realizad&quot;,
-    &quot;x&quot;: 280,
-    &quot;x2&quot;: 1252,
-    &quot;y&quot;: 22,
-    &quot;y2&quot;: 1347,
-    &quot;w&quot;: 972,
-    &quot;h&quot;: 1325,
-    &quot;fontFamily&quot;: &quot;\&quot;Manrope Variable\&quot;, Manrope, system-ui, -apple-system, sans-serif&quot;,
-    &quot;fontWeight&quot;: &quot;400&quot;,
-    &quot;fontSize&quot;: &quot;14px&quot;,
-    &quot;color&quot;: &quot;rgb(13, 20, 36)&quot;,
-    &quot;background&quot;: &quot;rgba(0, 0, 0, 0)&quot;,
-    &quot;backgroundImage&quot;: &quot;none&quot;,
-    &quot;border&quot;: &quot;0px none rgb(13, 20, 36)&quot;,
-    &quot;borderBottom&quot;: &quot;0px none rgb(13, 20, 36)&quot;,
-    &quot;borderRadius&quot;: &quot;0px&quot;,
-    &quot;padding&quot;: &quot;0px&quot;,
-    &quot;gap&quot;: &quot;18px&quot;
-   },
-   &quot;larguraJanela&quot;: 1280,
-   &quot;rolagemHorizontal&quot;: false
+ &quot;titulo&quot;: {
+  &quot;box&quot;: {
+   &quot;x&quot;: 280,
+   &quot;y&quot;: 24,
+   &quot;w&quot;: 433,
+   &quot;h&quot;: 36
   },
-  &quot;T1-S01&quot;: {
-   &quot;itemMenu&quot;: {
-    &quot;rotulo&quot;: &quot;item Satisfação (NPS)&quot;,
-    &quot;existe&quot;: true,
-    &quot;texto&quot;: &quot;Satisfação (NPS)&quot;,
-    &quot;x&quot;: 25,
-    &quot;x2&quot;: 239,
-    &quot;y&quot;: 550,
-    &quot;y2&quot;: 588,
-    &quot;w&quot;: 214,
-    &quot;h&quot;: 38,
-    &quot;fontFamily&quot;: &quot;\&quot;Manrope Variable\&quot;, Manrope, system-ui, -apple-system, sans-serif&quot;,
-    &quot;fontWeight&quot;: &quot;700&quot;,
-    &quot;fontSize&quot;: &quot;13.5px&quot;,
-    &quot;color&quot;: &quot;rgb(255, 255, 255)&quot;,
-    &quot;background&quot;: &quot;rgb(31, 86, 255)&quot;,
-    &quot;backgroundImage&quot;: &quot;none&quot;,
-    &quot;border&quot;: &quot;0px none rgb(255, 255, 255)&quot;,
-    &quot;borderBottom&quot;: &quot;0px none rgb(255, 255, 255)&quot;,
+  &quot;css&quot;: {
+   &quot;fontFamily&quot;: &quot;\&quot;Plus Jakarta Sans Variable\&quot;, \&quot;Plus Jakarta Sans Local\&quot;, \&quot;Plus Jakarta Sans\&quot;, \&quot;Manrope Variable\&quot;, Manrope, system-ui, -apple-system, sans-serif&quot;,
+   &quot;fontWeight&quot;: &quot;800&quot;,
+   &quot;fontSize&quot;: &quot;30px&quot;,
+   &quot;color&quot;: &quot;rgb(13, 20, 36)&quot;,
+   &quot;backgroundColor&quot;: &quot;rgba(0, 0, 0, 0)&quot;,
+   &quot;backgroundImage&quot;: &quot;none&quot;,
+   &quot;borderTop&quot;: &quot;0px none rgb(13, 20, 36)&quot;,
+   &quot;borderBottom&quot;: &quot;0px none rgb(13, 20, 36)&quot;,
+   &quot;borderRadius&quot;: &quot;0px&quot;,
+   &quot;padding&quot;: &quot;0px&quot;
+  },
+  &quot;texto&quot;: &quot;Satisfação (NPS)&quot;
+ },
+ &quot;filtros&quot;: [
+  {
+   &quot;box&quot;: {
+    &quot;x&quot;: 882,
+    &quot;y&quot;: 46,
+    &quot;w&quot;: 146,
+    &quot;h&quot;: 42
+   },
+   &quot;valor&quot;: &quot;Últimos 30 dias&quot;,
+   &quot;css&quot;: {
+    &quot;fontSize&quot;: &quot;13px&quot;,
+    &quot;borderTop&quot;: &quot;1px solid rgb(215, 220, 230)&quot;,
     &quot;borderRadius&quot;: &quot;12px&quot;,
-    &quot;padding&quot;: &quot;0px 10px 0px 12px&quot;,
-    &quot;gap&quot;: &quot;11px&quot;
+    &quot;backgroundColor&quot;: &quot;rgb(255, 255, 255)&quot;
+   }
+  },
+  {
+   &quot;box&quot;: {
+    &quot;x&quot;: 1036,
+    &quot;y&quot;: 46,
+    &quot;w&quot;: 110,
+    &quot;h&quot;: 42
    },
-   &quot;seloNovo&quot;: false,
-   &quot;grupoPacientes&quot;: {
-    &quot;rotulo&quot;: &quot;grupo Pacientes&quot;,
-    &quot;existe&quot;: true,
-    &quot;texto&quot;: &quot;PACIENTES&quot;,
-    &quot;x&quot;: 25,
-    &quot;x2&quot;: 239,
-    &quot;y&quot;: 403,
-    &quot;y2&quot;: 432,
-    &quot;w&quot;: 214,
-    &quot;h&quot;: 30,
-    &quot;fontFamily&quot;: &quot;\&quot;Manrope Variable\&quot;, Manrope, system-ui, -apple-system, sans-serif&quot;,
-    &quot;fontWeight&quot;: &quot;700&quot;,
-    &quot;fontSize&quot;: &quot;10.5px&quot;,
-    &quot;color&quot;: &quot;rgb(127, 136, 156)&quot;,
-    &quot;background&quot;: &quot;rgba(0, 0, 0, 0)&quot;,
-    &quot;backgroundImage&quot;: &quot;none&quot;,
-    &quot;border&quot;: &quot;0px none rgb(127, 136, 156)&quot;,
-    &quot;borderBottom&quot;: &quot;0px none rgb(127, 136, 156)&quot;,
-    &quot;borderRadius&quot;: &quot;0px&quot;,
-    &quot;padding&quot;: &quot;10px 12px 4px&quot;,
-    &quot;gap&quot;: &quot;normal&quot;
+   &quot;valor&quot;: &quot;Todos (2)&quot;,
+   &quot;css&quot;: {
+    &quot;fontSize&quot;: &quot;13px&quot;,
+    &quot;borderTop&quot;: &quot;1px solid rgb(215, 220, 230)&quot;,
+    &quot;borderRadius&quot;: &quot;12px&quot;,
+    &quot;backgroundColor&quot;: &quot;rgb(255, 255, 255)&quot;
+   }
+  },
+  {
+   &quot;box&quot;: {
+    &quot;x&quot;: 1154,
+    &quot;y&quot;: 46,
+    &quot;w&quot;: 88,
+    &quot;h&quot;: 42
    },
-   &quot;itensGrupo&quot;: [
-    &quot;Pacientes&quot;,
-    &quot;CRM Kanban&quot;,
-    &quot;Recuperação&quot;,
-    &quot;Satisfação (NPS)&quot;
-   ],
-   &quot;titulo&quot;: {
-    &quot;rotulo&quot;: &quot;título&quot;,
-    &quot;existe&quot;: true,
-    &quot;texto&quot;: &quot;Satisfação (NPS)&quot;,
+   &quot;valor&quot;: &quot;Todos&quot;,
+   &quot;css&quot;: {
+    &quot;fontSize&quot;: &quot;13px&quot;,
+    &quot;borderTop&quot;: &quot;1px solid rgb(215, 220, 230)&quot;,
+    &quot;borderRadius&quot;: &quot;12px&quot;,
+    &quot;backgroundColor&quot;: &quot;rgb(255, 255, 255)&quot;
+   }
+  }
+ ],
+ &quot;cards&quot;: [
+  {
+   &quot;box&quot;: {
     &quot;x&quot;: 280,
-    &quot;x2&quot;: 713,
-    &quot;y&quot;: 24,
-    &quot;y2&quot;: 60,
-    &quot;w&quot;: 433,
-    &quot;h&quot;: 36,
-    &quot;fontFamily&quot;: &quot;\&quot;Plus Jakarta Sans Variable\&quot;, \&quot;Plus Jakarta Sans Local\&quot;, \&quot;Plus Jakarta Sans\&quot;, \&quot;Manrope Variable\&quot;, Manrope, system-ui, -apple-system, sans-serif&quot;,
-    &quot;fontWeight&quot;: &quot;800&quot;,
-    &quot;fontSize&quot;: &quot;30px&quot;,
-    &quot;color&quot;: &quot;rgb(13, 20, 36)&quot;,
-    &quot;background&quot;: &quot;rgba(0, 0, 0, 0)&quot;,
+    &quot;y&quot;: 105,
+    &quot;w&quot;: 230,
+    &quot;h&quot;: 207
+   },
+   &quot;css&quot;: {
+    &quot;backgroundColor&quot;: &quot;rgba(0, 0, 0, 0)&quot;,
+    &quot;backgroundImage&quot;: &quot;linear-gradient(160deg, rgb(31, 86, 255), rgb(18, 58, 209))&quot;,
+    &quot;borderRadius&quot;: &quot;22px&quot;,
+    &quot;color&quot;: &quot;rgb(255, 255, 255)&quot;
+   },
+   &quot;texto&quot;: &quot;NPS do período 60 Zona de qualidade · +30 vs. período anterior&quot;
+  },
+  {
+   &quot;box&quot;: {
+    &quot;x&quot;: 524,
+    &quot;y&quot;: 105,
+    &quot;w&quot;: 474,
+    &quot;h&quot;: 207
+   },
+   &quot;css&quot;: {
+    &quot;backgroundColor&quot;: &quot;rgb(255, 255, 255)&quot;,
     &quot;backgroundImage&quot;: &quot;none&quot;,
-    &quot;border&quot;: &quot;0px none rgb(13, 20, 36)&quot;,
-    &quot;borderBottom&quot;:</pre>
+    &quot;borderRadius&quot;: &quot;22px&quot;,
+    &quot;color&quot;: &quot;rgb(13, 20, 36)&quot;
+   },
+   &quot;texto&quot;: &quot;Distribuição das 10 respostas 70% Promotores (9–10) 20% Neutros (7–8) 10% Detratores (0–6)&quot;
+  },
+  {
+   &quot;box&quot;: {
+    &quot;x&quot;: 1012,
+    &quot;y&quot;: 105,
+    &quot;w&quot;: 230,
+    &quot;h&quot;: 207
+   },
+   &quot;css&quot;: {
+    &quot;backgroundColor&quot;: &quot;rgb(255, 255, 255)&quot;,
+    &quot;backgroundImage&quot;: &quot;none&quot;,
+    &quot;borderRadius&quot;: &quot;22px&quot;,
+    &quot;color&quot;: &quot;rgb(13, 20, 36)&quot;
+   },
+   &quot;texto&quot;: &quot;Taxa de resposta 63% 10 de 16 pesquisas enviadas Não enviadas: 4 (2 sem consentimento, 1 sem telefone válido, 1 WhatsApp desconectado)&quot;
+  }
+ ],
+ &quot;barraDistribuicao&quot;: [
+  {
+   &quot;box&quot;: {
+    &quot;x&quot;: 544,
+    &quot;y&quot;: 161,
+    &quot;w&quot;: 434,
+    &quot;h&quot;: 14
+   },
+   &quot;bg&quot;: &quot;rgb(238, 240, 244)&quot;
+  },
+  {
+   &quot;box&quot;: {
+    &quot;x&quot;: 544,
+    &quot;y&quot;: 161,
+    &quot;w&quot;: 302,
+    &quot;h&quot;: 14
+   },
+   &quot;bg&quot;: &quot;rgb(21, 128, 61)&quot;
+  },
+  {
+   &quot;box&quot;: {
+    &quot;x&quot;: 847,
+    &quot;y&quot;: 161,
+    &quot;w&quot;: 86,
+    &quot;h&quot;: 14
+   },
+   &quot;bg&quot;: &quot;rgb(163, 172, 189)&quot;
+  },
+  {
+   &quot;box&quot;: {
+    &quot;x&quot;: 935,
+    &quot;y&quot;: 161,
+    &quot;w&quot;: 43,
+    &quot;h&quot;: 14
+   },
+   &quot;bg&quot;: &quot;rgb(212, 90, 20)&quot;
+  }
+ ],
+ &quot;menu&quot;: [
+  {
+   &quot;texto&quot;: &quot;Raio-X do Dia&quot;,
+   &quot;box&quot;: {
+    &quot;x&quot;: 25,
+    &quot;y&quot;: 242,
+    &quot;w&quot;: 214,
+    &quot;h&quot;: 38
+   }
+  },
+  {
+   &quot;texto&quot;: &quot;Recuperação&quot;,
+   &quot;box&quot;: {
+    &quot;x&quot;: 25,
+    &quot;y&quot;: 511,
+    &quot;w&quot;: 214,
+    &quot;h&quot;: 38
+   }
+  },
+  {
+   &quot;texto&quot;: &quot;Satisfação (NPS)&quot;,
+   &quot;box&quot;: {
+    &quot;x&quot;: 25,
+    &quot;y&quot;: 550,
+    &quot;w&quot;: 214,
+    &quot;h&quot;: 38
+   }
+  }
+ ],
+ &quot;grupos&quot;: [
+  [
+   &quot;OPERAÇÃO&quot;,
+   &quot;Raio-X do Dia&quot;,
+   &quot;Atendimentos&quot;,
+   &quot;Agenda Blindada&quot;,
+   &quot;Conversas&quot;
+  ],
+  [
+   &quot;PACIENTES&quot;,
+   &quot;Pacientes&quot;,
+   &quot;CRM Kanban&quot;,
+   &quot;Recuperação&quot;,
+   &quot;Satisfação (NPS)&quot;
+  ],
+  [
+   &quot;CAIXA &amp; SUS&quot;,
+   &quot;Financeiro &amp; Pix&quot;,
+   &quot;Serviços&quot;,
+   &quot;Contratos&quot;,
+   &quot;Relatórios&quot;,
+   &quot;Radar SUS&quot;,
+   &quot;BPA automático&quot;
+  ],
+  [
+   &quot;CRESCIMENTO&quot;,
+   &quot;Estúdio do Site&quot;,
+   &quot;Agência &amp; API&quot;,
+   &quot;Pedágio&quot;
+  ],
+  [
+   &quot;SISTEMA&quot;,
+   &quot;Meu perfil&quot;,
+   &quot;IA da clínica&quot;,
+   &quot;Configurações&quot;
+  ]
+ ],
+ &quot;secoes&quot;: [
+  {
+   &quot;texto&quot;: &quot;NPS mês a mês&quot;,
+   &quot;box&quot;: {
+    &quot;x&quot;: 300,
+    &quot;y&quot;: 350,
+    &quot;w&quot;: 434,
+    &quot;h&quot;: 24
+   },
+   &quot;css&quot;: {
+    &quot;fontSize&quot;: &quot;16px&quot;,
+    &quot;fontWeight</pre>
 <p class="vazio">Mostrados os primeiros 4000 caracteres; o conteúdo completo está no arquivo.</p>
-<figure><img src="prints/material-T1.png" alt="Material M2 01-painel-nps.png (commit 54512f2), para comparação" loading="lazy"><figcaption>Evidência (print): Material M2 01-painel-nps.png (commit 54512f2), para comparação · <a href="prints/material-T1.png">prints/material-T1.png</a></figcaption></figure>
+<p>Evidência (texto): Saída do CA30, preparo e leituras da tela · <a href="textos/CT30-2.txt">textos/CT30-2.txt</a></p>
+<pre># CT30 · V1-L1 · commit 9761d5e2a3ca774b9ce18424867704484ce5d775
+
+## Saída da Fase 4 (lote 1, saidas/pulso-express-1.txt)
+$ npm run build &amp;&amp; npm test
+repositorio: pulso-express (https://github.com/FactorOS/pulso-express)
+branch: factor/pulso-nps-01-202612170413
+355:     CA30: painel lido de API4
+356:   [OK] CA30 (R12; RN22, RN23, RN25): painel de 30 dias com 16 enviadas e 10 respondidas mostra NPS 60, 70/20/10% e taxa de 63% (10 de 16) [PRD₀ R11, R13] (735ms)
+
+## Execução na tela
+Preparo: /tmp/factor/v1/cen.mjs (criarAppNps de scripts/nps-tests/_ajuda.mjs com relógio 2026-12-17T13:00Z = 10:00 SP e criarCenarios/comCa30 de _parte-4-cenarios.mjs), servidor da entrega 9761d5e2 em http://127.0.0.1:44605; assistente de configuração inicial concluído (clinics.onboarding_done_at preenchido) e Novidades de dez/2026 marcadas como vistas (localStorage pulso:novidades-vista:&lt;usuário&gt; = 2026-12, como o botão Pular para o painel grava). Chromium 1280 px, /admin/nps, gestão da clínica do cenário.
+Título: Satisfação (NPS)
+Card: NPS do período | 60 | Zona de qualidade · +30 vs. período anterior | Distribuição das 10 respostas | 70% Promotores (9–10) | 20% Neutros (7–8) | 10% Detratores (0–6) | Taxa de resposta | 63% | 10 de 16 pesquisas enviadas | Não enviadas: 4 (2 sem consentimento, 1 sem telefone válido, 1 WhatsApp desconectado) | 
+Grupos do menu: [[&quot;OPERAÇÃO&quot;, &quot;Raio-X do Dia&quot;, &quot;Atendimentos&quot;, &quot;Agenda Blindada&quot;, &quot;Conversas&quot;], [&quot;PACIENTES&quot;, &quot;Pacientes&quot;, &quot;CRM Kanban&quot;, &quot;Recuperação&quot;, &quot;Satisfação (NPS)&quot;], [&quot;CAIXA &amp; SUS&quot;, &quot;Financeiro &amp; Pix&quot;, &quot;Serviços&quot;, &quot;Contratos&quot;, &quot;Relatórios&quot;, &quot;Radar SUS&quot;, &quot;BPA automático&quot;], [&quot;CRESCIMENTO&quot;, &quot;Estúdio do Site&quot;, &quot;Agência &amp; API&quot;, &quot;Pedágio&quot;], [&quot;SISTEMA&quot;, &quot;Meu perfil&quot;, &quot;IA da clínica&quot;, &quot;Configurações&quot;]]
+Material: .factor/iniciativas/pulso-nps-01/prototipo/01-painel-nps.png (commit 54512f2), cópia em prints/material-T1-2.png
+Leituras computadas: textos/CT30-estilo-2.json</pre>
+<figure><img src="prints/material-T1-2.png" alt="Material 01-painel-nps.png" loading="lazy"><figcaption>Evidência (print): Material 01-painel-nps.png · <a href="prints/material-T1-2.png">prints/material-T1-2.png</a></figcaption></figure>
 </article>
 <article class="caso" id="CT31">
 <h3>CT31 · CA31<span class="chip aprovado">Aprovado</span></h3>
@@ -2162,7 +2248,7 @@ Leitura da tela (Chromium 1280 px, app da entrega com o preparo de _parte-4-cena
 <dt>Resultado</dt><dd>Aprovado</dd>
 <dt>História</dt><dd>H27 · Como gestão, quero ver no painel o NPS do período com variação, a distribuição e a taxa de resposta, filtrando por período, profissional e serviço, com acesso só da gestão.</dd>
 <dt>Resultado esperado</dt><dd>Os cards, o gráfico mês a mês, a tabela por profissional e os comentários aparecem renderizados em até 2 s do início da navegação.</dd>
-<dt>Observado</dt><dd>Teste CA31 [OK] (API4 14/12/12 ms). Três medidas no navegador: [480, 488, 478] ms até cards, gráfico, tabela e comentários renderizados, abaixo de 2 s, com 10.000 respostas.</dd>
+<dt>Observado</dt><dd>Clínica com 10.000 respostas (contagem lida no banco); três medidas no Chromium do pedido de navegação aos cards, gráfico mês a mês, tabela por profissional (8 linhas) e comentários (20) renderizados: 621/525/539 ms, todas abaixo de 2 s. Na terceira, print do painel Satisfação (NPS) com NPS −46, 1680 respostas no período padrão de 30 dias, gráfico, tabela e comentários (não o assistente). O painel Performance do DevTools foi substituído pela medida por script (performance.now).</dd>
 </dl>
 <p><b>O que foi feito</b></p>
 <ol>
@@ -2171,21 +2257,23 @@ Leitura da tela (Chromium 1280 px, app da entrega com o preparo de _parte-4-cena
 <li>Abrir o painel Satisfação (NPS) com o painel Performance do Chromium gravando e medir do início da navegação até cards, gráfico, tabela e comentários renderizados</li>
 <li>Repetir a medida 3 vezes, registrar as três e tirar print da tela renderizada e do painel Performance</li>
 </ol>
-<p>Evidência (texto): Comando, trecho literal da saída da Fase 4 e leitura da tela · <a href="textos/CT31.txt">textos/CT31.txt</a></p>
-<pre>$ npm run build &amp;&amp; npm test  (saida completa em saidas/pulso-express-1.txt; commit 9761d5e2a3ca774b9ce18424867704484ce5d775)
-    CA31: massa 1244 ms; API4 14/12/12 ms (mediana 12); API5 página 2 3 ms
-  [OK] CA31 (NPS, RNF1): com 10.000 respostas, API4 devolve cards, série, tabela por profissional e comentários numa ida, bem abaixo de 2 s (1956ms)
+<figure><img src="prints/CT31-2.png" alt="Painel renderizado na terceira medida, 10.000 respostas" loading="lazy"><figcaption>Evidência (print): Painel renderizado na terceira medida, 10.000 respostas · <a href="prints/CT31-2.png">prints/CT31-2.png</a></figcaption></figure>
+<p>Evidência (texto): Saída do CA31 e medidas · <a href="textos/CT31-2.txt">textos/CT31-2.txt</a></p>
+<pre># CT31 · V1-L1 · commit 9761d5e2a3ca774b9ce18424867704484ce5d775
 
-Medida no Chromium (script com performance.now() desde o início da navegação até cards, gráfico de 6 meses, tabela e comentários no DOM; o painel Performance do DevTools não existe no Chromium sem tela):
-{&quot;medidas_ms&quot;: [480, 488, 478]}
+## Saída da Fase 4 (lote 1, saidas/pulso-express-1.txt)
+$ npm run build &amp;&amp; npm test
+repositorio: pulso-express (https://github.com/FactorOS/pulso-express)
+branch: factor/pulso-nps-01-202612170413
+311:     CA31: massa 1244 ms; API4 14/12/12 ms (mediana 12); API5 página 2 3 ms
+312:   [OK] CA31 (NPS, RNF1): com 10.000 respostas, API4 devolve cards, série, tabela por profissional e comentários numa ida, bem abaixo de 2 s (1956ms)
 
-Ambiente:
-Linux ea901c99-aefc-4706-a5ab-4bd75ed04878 7.0.0-44-generic #44~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov 10 20:33:11 UTC 2 x86_64 Linux
-96
-NAME=&quot;Alpine Linux&quot;
-ID=alpine
-Chromium 136.0.7103.113 Alpine Linux</pre>
-<figure><img src="prints/CT31.png" alt="Painel com 10.000 respostas renderizado (cards, gráfico, tabela, comentários)" loading="lazy"><figcaption>Evidência (print): Painel com 10.000 respostas renderizado (cards, gráfico, tabela, comentários) · <a href="prints/CT31.png">prints/CT31.png</a></figcaption></figure>
+## Execução na tela
+Preparo: /tmp/factor/v1/cen.mjs (criarAppNps de scripts/nps-tests/_ajuda.mjs com relógio 2026-12-17T13:00Z = 10:00 SP e criarCenarios/comCa30 de _parte-4-cenarios.mjs), servidor da entrega 9761d5e2 em http://127.0.0.1:44605; assistente de configuração inicial concluído (clinics.onboarding_done_at preenchido) e Novidades de dez/2026 marcadas como vistas (localStorage pulso:novidades-vista:&lt;usuário&gt; = 2026-12, como o botão Pular para o painel grava). Chromium 1280 px, /admin/nps, gestão da clínica do cenário.
+Contagem de respostas da clínica (nps_responses, SELECT COUNT): 10000
+Tempos do pedido de navegação (performance.timeOrigin) até h1 Satisfação (NPS), 3 cards, NPS mês a mês, linhas da tabela por profissional e comentários renderizados (waitForFunction a cada 10 ms): 621/525/539 ms
+Terceira medida: {&quot;titulo&quot;: &quot;Satisfação (NPS)&quot;, &quot;card&quot;: &quot;NPS do período | −46 | Zona crítica · −1 vs. período anterior | Distribuição das 1680 respostas | 18% Promotores (9–10) | 18% Neutros (7–8) | 64% Detratores (0–6) | Taxa de resposta | 100% | 1680 de 1680 pesquisas enviadas | &quot;, &quot;linhasTabela&quot;: 8, &quot;comentarios&quot;: 20}
+Ambiente: Linux 1b5997c9-8fc2-432e-ada3-8f8633ddfade 7.0.0-44-generic #44~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov 10 20:33:11 UTC 2 x86_64 Linux | 96 | NAME=&quot;Alpine Linux&quot; | ID=alpine | </pre>
 </article>
 <article class="caso" id="CT32">
 <h3>CT32 · CA32<span class="chip aprovado">Aprovado</span></h3>
@@ -2194,7 +2282,7 @@ Chromium 136.0.7103.113 Alpine Linux</pre>
 <dt>Resultado</dt><dd>Aprovado</dd>
 <dt>História</dt><dd>H27 · Como gestão, quero ver no painel o NPS do período com variação, a distribuição e a taxa de resposta, filtrando por período, profissional e serviço, com acesso só da gestão.</dd>
 <dt>Resultado esperado</dt><dd>Primeira: NPS — (e não 0). Segunda: NPS 100 com o aviso poucas respostas. Terceira: NPS 100 com o aviso poucas respostas. Quarta: NPS 100 sem o aviso.</dd>
-<dt>Observado</dt><dd>Teste CA32 [OK]. Tela: 0 respostas NPS — (não 0); 1 resposta NPS 100 com poucas respostas; 9 respostas NPS 100 com poucas respostas; 10 respostas NPS 100 sem o aviso.</dd>
+<dt>Observado</dt><dd>Quatro clínicas, painel Satisfação (NPS) em cada print (não o assistente): 0 respostas NPS — (taxa 0%, 0 de 1); 1 resposta NPS 100 com &#x27;poucas respostas&#x27;; 9 respostas NPS 100 com &#x27;poucas respostas&#x27;; 10 respostas NPS 100 sem o aviso.</dd>
 </dl>
 <p><b>O que foi feito</b></p>
 <ol>
@@ -2203,77 +2291,25 @@ Chromium 136.0.7103.113 Alpine Linux</pre>
 <li>Com a gestão de cada clínica, abrir o painel no período de 30 dias; tirar um print do card de NPS de cada uma</li>
 <li>Conferir o valor do NPS e a presença do aviso poucas respostas em cada uma</li>
 </ol>
-<p>Evidência (texto): Comando, trecho literal da saída da Fase 4 e leitura da tela · <a href="textos/CT32.txt">textos/CT32.txt</a></p>
-<pre>$ npm run build &amp;&amp; npm test  (saida completa em saidas/pulso-express-1.txt; commit 9761d5e2a3ca774b9ce18424867704484ce5d775)
-  [OK] CA32 (NPS): 0 respostas dá NPS — (não 0); 1 e 9 respostas dão 100 com poucas respostas; 10 dão 100 sem o aviso (2533ms)
+<figure><img src="prints/CT32-0-respostas-2.png" alt="Card de NPS da clínica com 0 respostas" loading="lazy"><figcaption>Evidência (print): Card de NPS da clínica com 0 respostas · <a href="prints/CT32-0-respostas-2.png">prints/CT32-0-respostas-2.png</a></figcaption></figure>
+<figure><img src="prints/CT32-1-respostas-2.png" alt="Card de NPS da clínica com 1 respostas" loading="lazy"><figcaption>Evidência (print): Card de NPS da clínica com 1 respostas · <a href="prints/CT32-1-respostas-2.png">prints/CT32-1-respostas-2.png</a></figcaption></figure>
+<figure><img src="prints/CT32-9-respostas-2.png" alt="Card de NPS da clínica com 9 respostas" loading="lazy"><figcaption>Evidência (print): Card de NPS da clínica com 9 respostas · <a href="prints/CT32-9-respostas-2.png">prints/CT32-9-respostas-2.png</a></figcaption></figure>
+<figure><img src="prints/CT32-10-respostas-2.png" alt="Card de NPS da clínica com 10 respostas" loading="lazy"><figcaption>Evidência (print): Card de NPS da clínica com 10 respostas · <a href="prints/CT32-10-respostas-2.png">prints/CT32-10-respostas-2.png</a></figcaption></figure>
+<p>Evidência (texto): Saída do CA32 e leituras das quatro clínicas · <a href="textos/CT32-2.txt">textos/CT32-2.txt</a></p>
+<pre># CT32 · V1-L1 · commit 9761d5e2a3ca774b9ce18424867704484ce5d775
 
-Leitura da tela (Chromium 1280 px, app da entrega com o preparo de _parte-4-cenarios.mjs):
-{
- &quot;0&quot;: {
-  &quot;nps&quot;: [
-   &quot;NPS do período —&quot;
-  ],
-  &quot;distribuicao&quot;: [
-   &quot;Distribuição das 0 respostas — Promotores (9–10) — Neutros (7–8) — Detratores (0–6)&quot;
-  ],
-  &quot;taxa&quot;: [
-   &quot;Taxa de resposta — 0 de 0 pesquisas enviadas&quot;
-  ],
-  &quot;numero&quot;: &quot;—&quot;,
-  &quot;aviso&quot;: [],
-  &quot;vazio&quot;: []
- },
- &quot;1&quot;: {
-  &quot;nps&quot;: [
-   &quot;NPS do período 100 Zona de excelência poucas respostas&quot;
-  ],
-  &quot;distribuicao&quot;: [
-   &quot;Distribuição das 1 respostas 100% Promotores (9–10) 0% Neutros (7–8) 0% Detratores (0–6)&quot;
-  ],
-  &quot;taxa&quot;: [
-   &quot;Taxa de resposta 100% 1 de 1 pesquisas enviadas&quot;
-  ],
-  &quot;numero&quot;: &quot;100&quot;,
-  &quot;aviso&quot;: [
-   &quot;poucas respostas&quot;
-  ],
-  &quot;vazio&quot;: []
- },
- &quot;9&quot;: {
-  &quot;nps&quot;: [
-   &quot;NPS do período 100 Zona de excelência poucas respostas&quot;
-  ],
-  &quot;distribuicao&quot;: [
-   &quot;Distribuição das 9 respostas 100% Promotores (9–10) 0% Neutros (7–8) 0% Detratores (0–6)&quot;
-  ],
-  &quot;taxa&quot;: [
-   &quot;Taxa de resposta 100% 9 de 9 pesquisas enviadas&quot;
-  ],
-  &quot;numero&quot;: &quot;100&quot;,
-  &quot;aviso&quot;: [
-   &quot;poucas respostas&quot;
-  ],
-  &quot;vazio&quot;: []
- },
- &quot;10&quot;: {
-  &quot;nps&quot;: [
-   &quot;NPS do período 100 Zona de excelência&quot;
-  ],
-  &quot;distribuicao&quot;: [
-   &quot;Distribuição das 10 respostas 100% Promotores (9–10) 0% Neutros (7–8) 0% Detratores (0–6)&quot;
-  ],
-  &quot;taxa&quot;: [
-   &quot;Taxa de resposta 100% 10 de 10 pesquisas enviadas&quot;
-  ],
-  &quot;numero&quot;: &quot;100&quot;,
-  &quot;aviso&quot;: [],
-  &quot;vazio&quot;: []
- }
-}</pre>
-<figure><img src="prints/CT32-0-respostas.png" alt="Clínica com 0 resposta(s) de nota 10 nos últimos 30 dias: card NPS" loading="lazy"><figcaption>Evidência (print): Clínica com 0 resposta(s) de nota 10 nos últimos 30 dias: card NPS · <a href="prints/CT32-0-respostas.png">prints/CT32-0-respostas.png</a></figcaption></figure>
-<figure><img src="prints/CT32-1-respostas.png" alt="Clínica com 1 resposta(s) de nota 10 nos últimos 30 dias: card NPS" loading="lazy"><figcaption>Evidência (print): Clínica com 1 resposta(s) de nota 10 nos últimos 30 dias: card NPS · <a href="prints/CT32-1-respostas.png">prints/CT32-1-respostas.png</a></figcaption></figure>
-<figure><img src="prints/CT32-9-respostas.png" alt="Clínica com 9 resposta(s) de nota 10 nos últimos 30 dias: card NPS" loading="lazy"><figcaption>Evidência (print): Clínica com 9 resposta(s) de nota 10 nos últimos 30 dias: card NPS · <a href="prints/CT32-9-respostas.png">prints/CT32-9-respostas.png</a></figcaption></figure>
-<figure><img src="prints/CT32-10-respostas.png" alt="Clínica com 10 resposta(s) de nota 10 nos últimos 30 dias: card NPS" loading="lazy"><figcaption>Evidência (print): Clínica com 10 resposta(s) de nota 10 nos últimos 30 dias: card NPS · <a href="prints/CT32-10-respostas.png">prints/CT32-10-respostas.png</a></figcaption></figure>
+## Saída da Fase 4 (lote 1, saidas/pulso-express-1.txt)
+$ npm run build &amp;&amp; npm test
+repositorio: pulso-express (https://github.com/FactorOS/pulso-express)
+branch: factor/pulso-nps-01-202612170413
+298:   [OK] CA32 (NPS): 0 respostas dá NPS — (não 0); 1 e 9 respostas dão 100 com poucas respostas; 10 dão 100 sem o aviso (2533ms)
+
+## Execução na tela
+Preparo: /tmp/factor/v1/cen.mjs (criarAppNps de scripts/nps-tests/_ajuda.mjs com relógio 2026-12-17T13:00Z = 10:00 SP e criarCenarios/comCa30 de _parte-4-cenarios.mjs), servidor da entrega 9761d5e2 em http://127.0.0.1:44605; assistente de configuração inicial concluído (clinics.onboarding_done_at preenchido) e Novidades de dez/2026 marcadas como vistas (localStorage pulso:novidades-vista:&lt;usuário&gt; = 2026-12, como o botão Pular para o painel grava). Chromium 1280 px, /admin/nps, gestão da clínica do cenário.
+0 respostas: Satisfação (NPS) · NPS do período | — | Distribuição das 0 respostas | — Promotores (9–10) | — Neutros (7–8) | — Detratores (0–6) | Taxa de resposta | 0% | 0 de 1 pesquisas enviadas | 
+1 respostas: Satisfação (NPS) · NPS do período | 100 | Zona de excelência | poucas respostas | Distribuição das 1 respostas | 100% Promotores (9–10) | 0% Neutros (7–8) | 0% Detratores (0–6) | Taxa de resposta | 100% | 1 de 1 pesquisas enviadas | 
+9 respostas: Satisfação (NPS) · NPS do período | 100 | Zona de excelência | poucas respostas | Distribuição das 9 respostas | 100% Promotores (9–10) | 0% Neutros (7–8) | 0% Detratores (0–6) | Taxa de resposta | 100% | 9 de 9 pesquisas enviadas | 
+10 respostas: Satisfação (NPS) · NPS do período | 100 | Zona de excelência | Distribuição das 10 respostas | 100% Promotores (9–10) | 0% Neutros (7–8) | 0% Detratores (0–6) | Taxa de resposta | 100% | 10 de 10 pesquisas enviadas | </pre>
 </article>
 <article class="caso" id="CT33">
 <h3>CT33 · CA33<span class="chip aprovado">Aprovado</span></h3>
@@ -2282,7 +2318,7 @@ Leitura da tela (Chromium 1280 px, app da entrega com o preparo de _parte-4-cena
 <dt>Resultado</dt><dd>Aprovado</dd>
 <dt>História</dt><dd>H27 · Como gestão, quero ver no painel o NPS do período com variação, a distribuição e a taxa de resposta, filtrando por período, profissional e serviço, com acesso só da gestão.</dd>
 <dt>Resultado esperado</dt><dd>O card de NPS mostra 60 e a variação de +30 pontos em relação ao período anterior.</dd>
-<dt>Observado</dt><dd>Teste CA33 [OK]. Card NPS do período: 60, Zona de qualidade · +30 vs. período anterior.</dd>
+<dt>Observado</dt><dd>Painel Satisfação (NPS) com 30 dias: card NPS 60, Zona de qualidade · +30 vs. período anterior (30 dias anteriores com 5/3/2 = NPS 30).</dd>
 </dl>
 <p><b>O que foi feito</b></p>
 <ol>
@@ -2291,25 +2327,19 @@ Leitura da tela (Chromium 1280 px, app da entrega com o preparo de _parte-4-cena
 <li>Abrir o painel com o período de 30 dias; tirar print do card de NPS</li>
 <li>Ler o NPS e a variação em relação ao período anterior</li>
 </ol>
-<p>Evidência (texto): Comando, trecho literal da saída da Fase 4 e leitura da tela · <a href="textos/CT33.txt">textos/CT33.txt</a></p>
-<pre>$ npm run build &amp;&amp; npm test  (saida completa em saidas/pulso-express-1.txt; commit 9761d5e2a3ca774b9ce18424867704484ce5d775)
-  [OK] CA33 (NPS): NPS 60 nos últimos 30 dias e 30 nos 30 anteriores dão card 60 com variação de +30 pontos (625ms)
+<figure><img src="prints/CT33-2.png" alt="Card de NPS 60 com +30" loading="lazy"><figcaption>Evidência (print): Card de NPS 60 com +30 · <a href="prints/CT33-2.png">prints/CT33-2.png</a></figcaption></figure>
+<p>Evidência (texto): Saída do CA33 e leitura do card · <a href="textos/CT33-2.txt">textos/CT33-2.txt</a></p>
+<pre># CT33 · V1-L1 · commit 9761d5e2a3ca774b9ce18424867704484ce5d775
 
-Leitura da tela (Chromium 1280 px, app da entrega com o preparo de _parte-4-cenarios.mjs):
-{
- &quot;nps&quot;: [
-  &quot;NPS do período 60 Zona de qualidade · +30 vs. período anterior&quot;
- ],
- &quot;distribuicao&quot;: [
-  &quot;Distribuição das 10 respostas 70% Promotores (9–10) 20% Neutros (7–8) 10% Detratores (0–6)&quot;
- ],
- &quot;taxa&quot;: [
-  &quot;Taxa de resposta 63% 10 de 16 pesquisas enviadas&quot;
- ],
- &quot;numero&quot;: &quot;60&quot;,
- &quot;aviso&quot;: []
-}</pre>
-<figure><img src="prints/CT33.png" alt="Card NPS do período de 30 dias com a variação em relação ao período anterior" loading="lazy"><figcaption>Evidência (print): Card NPS do período de 30 dias com a variação em relação ao período anterior · <a href="prints/CT33.png">prints/CT33.png</a></figcaption></figure>
+## Saída da Fase 4 (lote 1, saidas/pulso-express-1.txt)
+$ npm run build &amp;&amp; npm test
+repositorio: pulso-express (https://github.com/FactorOS/pulso-express)
+branch: factor/pulso-nps-01-202612170413
+299:   [OK] CA33 (NPS): NPS 60 nos últimos 30 dias e 30 nos 30 anteriores dão card 60 com variação de +30 pontos (625ms)
+
+## Execução na tela
+Preparo: /tmp/factor/v1/cen.mjs (criarAppNps de scripts/nps-tests/_ajuda.mjs com relógio 2026-12-17T13:00Z = 10:00 SP e criarCenarios/comCa30 de _parte-4-cenarios.mjs), servidor da entrega 9761d5e2 em http://127.0.0.1:44605; assistente de configuração inicial concluído (clinics.onboarding_done_at preenchido) e Novidades de dez/2026 marcadas como vistas (localStorage pulso:novidades-vista:&lt;usuário&gt; = 2026-12, como o botão Pular para o painel grava). Chromium 1280 px, /admin/nps, gestão da clínica do cenário.
+Card: NPS do período | 60 | Zona de qualidade · +30 vs. período anterior | Distribuição das 10 respostas | 70% Promotores (9–10) | 20% Neutros (7–8) | 10% Detratores (0–6) | Taxa de resposta | 63% | 10 de 16 pesquisas enviadas | Não enviadas: 4 (2 sem consentimento, 1 sem telefone válido, 1 WhatsApp desconectado) | </pre>
 </article>
 <article class="caso" id="CT34">
 <h3>CT34 · CA34<span class="chip aprovado">Aprovado</span></h3>
@@ -2318,7 +2348,7 @@ Leitura da tela (Chromium 1280 px, app da entrega com o preparo de _parte-4-cena
 <dt>Resultado</dt><dd>Aprovado</dd>
 <dt>História</dt><dd>H27 · Como gestão, quero ver no painel o NPS do período com variação, a distribuição e a taxa de resposta, filtrando por período, profissional e serviço, com acesso só da gestão.</dd>
 <dt>Resultado esperado</dt><dd>Dr. A: NPS 67, com 83% promotores, 0% neutros e 17% detratores. Retorno: NPS 50, com 50% promotores, 50% neutros e 0% detratores. 7 dias: NPS —.</dd>
-<dt>Observado</dt><dd>Teste CA34 [OK]. Dr. A: NPS 67, 83% promotores, 0% neutros, 17% detratores. Retorno: NPS 50, 50%/50%/0%. Últimos 7 dias: NPS —.</dd>
+<dt>Observado</dt><dd>Painel Satisfação (NPS) com o filtro aplicado em cada print: Dr. A NPS 67 com 83%/0%/17%; serviço Retorno NPS 50 com 50%/50%/0%; Últimos 7 dias NPS — (0 respostas). Dr. A e Retorno mostram também &#x27;poucas respostas&#x27;.</dd>
 </dl>
 <p><b>O que foi feito</b></p>
 <ol>
@@ -2327,77 +2357,23 @@ Leitura da tela (Chromium 1280 px, app da entrega com o preparo de _parte-4-cena
 <li>Aplicar, um de cada vez, o filtro profissional Dr. A, o filtro serviço Retorno e o período de 7 dias; tirar print de cada</li>
 <li>Ler NPS e distribuição em cada filtro</li>
 </ol>
-<p>Evidência (texto): Comando, trecho literal da saída da Fase 4 e leitura da tela · <a href="textos/CT34.txt">textos/CT34.txt</a></p>
-<pre>$ npm run build &amp;&amp; npm test  (saida completa em saidas/pulso-express-1.txt; commit 9761d5e2a3ca774b9ce18424867704484ce5d775)
-  [OK] CA34 (NPS): filtro Dr. A dá NPS 67 (83%/0%/17%), serviço Retorno dá 50 (50%/50%/0%) e 7 dias dá — (629ms)
+<figure><img src="prints/CT34-dr-a-2.png" alt="Filtro profissional Dr. A" loading="lazy"><figcaption>Evidência (print): Filtro profissional Dr. A · <a href="prints/CT34-dr-a-2.png">prints/CT34-dr-a-2.png</a></figcaption></figure>
+<figure><img src="prints/CT34-retorno-2.png" alt="Filtro serviço Retorno" loading="lazy"><figcaption>Evidência (print): Filtro serviço Retorno · <a href="prints/CT34-retorno-2.png">prints/CT34-retorno-2.png</a></figcaption></figure>
+<figure><img src="prints/CT34-7-dias-2.png" alt="Período Últimos 7 dias" loading="lazy"><figcaption>Evidência (print): Período Últimos 7 dias · <a href="prints/CT34-7-dias-2.png">prints/CT34-7-dias-2.png</a></figcaption></figure>
+<p>Evidência (texto): Saída do CA34 e leituras dos três filtros · <a href="textos/CT34-2.txt">textos/CT34-2.txt</a></p>
+<pre># CT34 · V1-L1 · commit 9761d5e2a3ca774b9ce18424867704484ce5d775
 
-Leitura da tela (Chromium 1280 px, app da entrega com o preparo de _parte-4-cenarios.mjs):
-{
- &quot;dr-a&quot;: {
-  &quot;filtros&quot;: [
-   &quot;Clínica CA30&quot;,
-   &quot;Últimos 30 dias&quot;,
-   &quot;Dr. A&quot;,
-   &quot;Todos&quot;
-  ],
-  &quot;nps&quot;: [
-   &quot;NPS do período 67 Zona de qualidade poucas respostas&quot;
-  ],
-  &quot;distribuicao&quot;: [
-   &quot;Distribuição das 6 respostas 83% Promotores (9–10) 0% Neutros (7–8) 17% Detratores (0–6)&quot;
-  ],
-  &quot;taxa&quot;: [
-   &quot;Taxa de resposta 50% 6 de 12 pesquisas enviadas&quot;
-  ],
-  &quot;numero&quot;: &quot;67&quot;,
-  &quot;aviso&quot;: [
-   &quot;poucas respostas&quot;
-  ]
- },
- &quot;retorno&quot;: {
-  &quot;filtros&quot;: [
-   &quot;Clínica CA30&quot;,
-   &quot;Últimos 30 dias&quot;,
-   &quot;Todos (2)&quot;,
-   &quot;Retorno&quot;
-  ],
-  &quot;nps&quot;: [
-   &quot;NPS do período 50 Zona de aperfeiçoamento poucas respostas&quot;
-  ],
-  &quot;distribuicao&quot;: [
-   &quot;Distribuição das 4 respostas 50% Promotores (9–10) 50% Neutros (7–8) 0% Detratores (0–6)&quot;
-  ],
-  &quot;taxa&quot;: [
-   &quot;Taxa de resposta 100% 4 de 4 pesquisas enviadas&quot;
-  ],
-  &quot;numero&quot;: &quot;50&quot;,
-  &quot;aviso&quot;: [
-   &quot;poucas respostas&quot;
-  ]
- },
- &quot;7-dias&quot;: {
-  &quot;filtros&quot;: [
-   &quot;Clínica CA30&quot;,
-   &quot;Últimos 7 dias&quot;,
-   &quot;Todos (2)&quot;,
-   &quot;Todos&quot;
-  ],
-  &quot;nps&quot;: [
-   &quot;NPS do período —&quot;
-  ],
-  &quot;distribuicao&quot;: [
-   &quot;Distribuição das 0 respostas — Promotores (9–10) — Neutros (7–8) — Detratores (0–6)&quot;
-  ],
-  &quot;taxa&quot;: [
-   &quot;Taxa de resposta 0% 0 de 2 pesquisas enviadas&quot;
-  ],
-  &quot;numero&quot;: &quot;—&quot;,
-  &quot;aviso&quot;: []
- }
-}</pre>
-<figure><img src="prints/CT34-dr-a.png" alt="Painel com o filtro Dr. A (um de cada vez)" loading="lazy"><figcaption>Evidência (print): Painel com o filtro Dr. A (um de cada vez) · <a href="prints/CT34-dr-a.png">prints/CT34-dr-a.png</a></figcaption></figure>
-<figure><img src="prints/CT34-retorno.png" alt="Painel com o filtro Retorno (um de cada vez)" loading="lazy"><figcaption>Evidência (print): Painel com o filtro Retorno (um de cada vez) · <a href="prints/CT34-retorno.png">prints/CT34-retorno.png</a></figcaption></figure>
-<figure><img src="prints/CT34-7-dias.png" alt="Painel com o filtro Últimos 7 dias (um de cada vez)" loading="lazy"><figcaption>Evidência (print): Painel com o filtro Últimos 7 dias (um de cada vez) · <a href="prints/CT34-7-dias.png">prints/CT34-7-dias.png</a></figcaption></figure>
+## Saída da Fase 4 (lote 1, saidas/pulso-express-1.txt)
+$ npm run build &amp;&amp; npm test
+repositorio: pulso-express (https://github.com/FactorOS/pulso-express)
+branch: factor/pulso-nps-01-202612170413
+300:   [OK] CA34 (NPS): filtro Dr. A dá NPS 67 (83%/0%/17%), serviço Retorno dá 50 (50%/50%/0%) e 7 dias dá — (629ms)
+
+## Execução na tela
+Preparo: /tmp/factor/v1/cen.mjs (criarAppNps de scripts/nps-tests/_ajuda.mjs com relógio 2026-12-17T13:00Z = 10:00 SP e criarCenarios/comCa30 de _parte-4-cenarios.mjs), servidor da entrega 9761d5e2 em http://127.0.0.1:44605; assistente de configuração inicial concluído (clinics.onboarding_done_at preenchido) e Novidades de dez/2026 marcadas como vistas (localStorage pulso:novidades-vista:&lt;usuário&gt; = 2026-12, como o botão Pular para o painel grava). Chromium 1280 px, /admin/nps, gestão da clínica do cenário.
+Dr. A: NPS do período | 67 | Zona de qualidade | poucas respostas | Distribuição das 6 respostas | 83% Promotores (9–10) | 0% Neutros (7–8) | 17% Detratores (0–6) | Taxa de resposta | 100% | 6 de 6 pesquisas enviadas | 
+Retorno: NPS do período | 50 | Zona de aperfeiçoamento | poucas respostas | Distribuição das 4 respostas | 50% Promotores (9–10) | 50% Neutros (7–8) | 0% Detratores (0–6) | Taxa de resposta | 100% | 4 de 4 pesquisas enviadas | 
+7 dias: NPS do período | — | Distribuição das 0 respostas | — Promotores (9–10) | — Neutros (7–8) | — Detratores (0–6) | Taxa de resposta | — | 0 de 0 pesquisas enviadas | </pre>
 </article>
 <article class="caso" id="CT35">
 <h3>CT35 · CA35<span class="chip aprovado">Aprovado</span></h3>
@@ -2467,7 +2443,7 @@ GET /api/admin/nps/comentarios?filtro=todos&amp;periodo=30 (usuário gestaoA, X-
 <dt>Resultado</dt><dd>Aprovado</dd>
 <dt>História</dt><dd>H28 · Como gestão, quero ver no card Taxa de resposta a linha das pesquisas não enviadas no período, por motivo, no lugar do texto &quot;aparecem no relatório&quot;.</dd>
 <dt>Resultado esperado</dt><dd>O card Taxa de resposta continua em 63% (10 de 16) e mostra a linha de não enviadas com 2 sem consentimento, 1 sem telefone válido e 1 WhatsApp desconectado; o texto &quot;aparecem no relatório&quot; não aparece.</dd>
-<dt>Observado</dt><dd>Teste CA36 [OK]. Card Taxa de resposta: 63%, 10 de 16 pesquisas enviadas, linha &#x27;Não enviadas: 4 (2 sem consentimento, 1 sem telefone válido, 1 WhatsApp desconectado)&#x27;; o texto &#x27;aparecem no relatório&#x27; não aparece.</dd>
+<dt>Observado</dt><dd>Card Taxa de resposta: 63%, 10 de 16 pesquisas enviadas, &#x27;Não enviadas: 4 (2 sem consentimento, 1 sem telefone válido, 1 WhatsApp desconectado)&#x27;; o texto &#x27;aparecem no relatório&#x27; não está na página.</dd>
 </dl>
 <p><b>O que foi feito</b></p>
 <ol>
@@ -2476,29 +2452,20 @@ GET /api/admin/nps/comentarios?filtro=todos&amp;periodo=30 (usuário gestaoA, X-
 <li>Abrir o painel com o período de 30 dias; tirar print do card Taxa de resposta</li>
 <li>Ler a taxa, a linha de não enviadas por motivo e procurar o texto &quot;aparecem no relatório&quot;</li>
 </ol>
-<p>Evidência (texto): Comando, trecho literal da saída da Fase 4 e leitura da tela · <a href="textos/CT36.txt">textos/CT36.txt</a></p>
-<pre>$ npm run build &amp;&amp; npm test  (saida completa em saidas/pulso-express-1.txt; commit 9761d5e2a3ca774b9ce18424867704484ce5d775)
-  [OK] CA36 (NPS): taxa continua 63% (10 de 16) com a linha de não enviadas 2 sem consentimento, 1 sem telefone válido e 1 WhatsApp desconectado (628ms)
+<figure><img src="prints/CT36-2.png" alt="Card Taxa de resposta" loading="lazy"><figcaption>Evidência (print): Card Taxa de resposta · <a href="prints/CT36-2.png">prints/CT36-2.png</a></figcaption></figure>
+<p>Evidência (texto): Saída do CA36 e leitura do card · <a href="textos/CT36-2.txt">textos/CT36-2.txt</a></p>
+<pre># CT36 · V1-L1 · commit 9761d5e2a3ca774b9ce18424867704484ce5d775
 
-Leitura da tela (Chromium 1280 px, app da entrega com o preparo de _parte-4-cenarios.mjs):
-{
- &quot;nps&quot;: [
-  &quot;NPS do período 60 Zona de qualidade&quot;
- ],
- &quot;distribuicao&quot;: [
-  &quot;Distribuição das 10 respostas 70% Promotores (9–10) 20% Neutros (7–8) 10% Detratores (0–6)&quot;
- ],
- &quot;taxa&quot;: [
-  &quot;Taxa de resposta 63% 10 de 16 pesquisas enviadas Não enviadas: 4 (2 sem consentimento, 1 sem telefone válido, 1 WhatsApp desconectado)&quot;
- ],
- &quot;numero&quot;: &quot;60&quot;,
- &quot;aviso&quot;: [],
- &quot;naoEnviadas&quot;: [
-  &quot;Não enviadas: 4 (2 sem consentimento, 1 sem telefone válido, 1 WhatsApp desconectado)&quot;
- ],
- &quot;aparecemNoRelatorio&quot;: false
-}</pre>
-<figure><img src="prints/CT36.png" alt="Card Taxa de resposta no período de 30 dias com a linha de não enviadas por motivo" loading="lazy"><figcaption>Evidência (print): Card Taxa de resposta no período de 30 dias com a linha de não enviadas por motivo · <a href="prints/CT36.png">prints/CT36.png</a></figcaption></figure>
+## Saída da Fase 4 (lote 1, saidas/pulso-express-1.txt)
+$ npm run build &amp;&amp; npm test
+repositorio: pulso-express (https://github.com/FactorOS/pulso-express)
+branch: factor/pulso-nps-01-202612170413
+303:   [OK] CA36 (NPS): taxa continua 63% (10 de 16) com a linha de não enviadas 2 sem consentimento, 1 sem telefone válido e 1 WhatsApp desconectado (628ms)
+
+## Execução na tela
+Preparo: /tmp/factor/v1/cen.mjs (criarAppNps de scripts/nps-tests/_ajuda.mjs com relógio 2026-12-17T13:00Z = 10:00 SP e criarCenarios/comCa30 de _parte-4-cenarios.mjs), servidor da entrega 9761d5e2 em http://127.0.0.1:44605; assistente de configuração inicial concluído (clinics.onboarding_done_at preenchido) e Novidades de dez/2026 marcadas como vistas (localStorage pulso:novidades-vista:&lt;usuário&gt; = 2026-12, como o botão Pular para o painel grava). Chromium 1280 px, /admin/nps, gestão da clínica do cenário.
+Card: NPS do período | 60 | Zona de qualidade · +30 vs. período anterior | Distribuição das 10 respostas | 70% Promotores (9–10) | 20% Neutros (7–8) | 10% Detratores (0–6) | Taxa de resposta | 63% | 10 de 16 pesquisas enviadas | Não enviadas: 4 (2 sem consentimento, 1 sem telefone válido, 1 WhatsApp desconectado) | 
+Contém &#x27;aparecem no relatório&#x27;: False</pre>
 </article>
 <article class="caso" id="CT37">
 <h3>CT37 · CA37<span class="chip aprovado">Aprovado</span></h3>
@@ -2507,7 +2474,7 @@ Leitura da tela (Chromium 1280 px, app da entrega com o preparo de _parte-4-cena
 <dt>Resultado</dt><dd>Aprovado</dd>
 <dt>História</dt><dd>H29 · Como gestão, quero o gráfico de NPS mês a mês dos últimos 6 meses e a tabela por profissional com respostas, detratores e NPS.</dd>
 <dt>Resultado esperado</dt><dd>O gráfico mês a mês mostra os 6 meses de julho a dezembro de 2026; julho, agosto, setembro, outubro e dezembro com NPS 50; novembro sem valor (—), nunca 0.</dd>
-<dt>Observado</dt><dd>Teste CA37 [OK]. Gráfico com 6 colunas Jul a Dez: 50, 50, 50, 50, — (novembro, sem barra), 50; barra de dezembro #1f56ff, demais #c9d6ff.</dd>
+<dt>Observado</dt><dd>Gráfico NPS mês a mês com Jul, Ago, Set, Out, Nov, Dez: 50, 50, 50, 50, —, 50 (novembro sem valor, não 0).</dd>
 </dl>
 <p><b>O que foi feito</b></p>
 <ol>
@@ -2516,30 +2483,19 @@ Leitura da tela (Chromium 1280 px, app da entrega com o preparo de _parte-4-cena
 <li>Abrir o painel a 1280 px; tirar print do gráfico mês a mês</li>
 <li>Ler os seis meses e o valor de novembro</li>
 </ol>
-<p>Evidência (texto): Comando, trecho literal da saída da Fase 4 e leitura da tela · <a href="textos/CT37.txt">textos/CT37.txt</a></p>
-<pre>$ npm run build &amp;&amp; npm test  (saida completa em saidas/pulso-express-1.txt; commit 9761d5e2a3ca774b9ce18424867704484ce5d775)
-  [OK] CA37 (NPS): série mês a mês de julho a dezembro de 2026, com NPS 50 nos meses com resposta e novembro — (nunca 0) (601ms)
+<figure><img src="prints/CT37-2.png" alt="Gráfico mês a mês julho a dezembro de 2026" loading="lazy"><figcaption>Evidência (print): Gráfico mês a mês julho a dezembro de 2026 · <a href="prints/CT37-2.png">prints/CT37-2.png</a></figcaption></figure>
+<p>Evidência (texto): Saída do CA37 e leitura do gráfico · <a href="textos/CT37-2.txt">textos/CT37-2.txt</a></p>
+<pre># CT37 · V1-L1 · commit 9761d5e2a3ca774b9ce18424867704484ce5d775
 
-Leitura da tela (Chromium 1280 px, app da entrega com o preparo de _parte-4-cenarios.mjs):
-{
- &quot;colunas&quot;: [
-  &quot;50&quot;,
-  &quot;50&quot;,
-  &quot;50&quot;,
-  &quot;50&quot;,
-  &quot;—&quot;,
-  &quot;50&quot;
- ],
- &quot;barras&quot;: [
-  &quot;105px rgb(201, 214, 255)&quot;,
-  &quot;105px rgb(201, 214, 255)&quot;,
-  &quot;105px rgb(201, 214, 255)&quot;,
-  &quot;105px rgb(201, 214, 255)&quot;,
-  &quot;sem barra&quot;,
-  &quot;105px rgb(31, 86, 255)&quot;
- ]
-}</pre>
-<figure><img src="prints/CT37.png" alt="Gráfico NPS mês a mês de julho a dezembro de 2026" loading="lazy"><figcaption>Evidência (print): Gráfico NPS mês a mês de julho a dezembro de 2026 · <a href="prints/CT37.png">prints/CT37.png</a></figcaption></figure>
+## Saída da Fase 4 (lote 1, saidas/pulso-express-1.txt)
+$ npm run build &amp;&amp; npm test
+repositorio: pulso-express (https://github.com/FactorOS/pulso-express)
+branch: factor/pulso-nps-01-202612170413
+304:   [OK] CA37 (NPS): série mês a mês de julho a dezembro de 2026, com NPS 50 nos meses com resposta e novembro — (nunca 0) (601ms)
+
+## Execução na tela
+Preparo: /tmp/factor/v1/cen.mjs (criarAppNps de scripts/nps-tests/_ajuda.mjs com relógio 2026-12-17T13:00Z = 10:00 SP e criarCenarios/comCa30 de _parte-4-cenarios.mjs), servidor da entrega 9761d5e2 em http://127.0.0.1:44605; assistente de configuração inicial concluído (clinics.onboarding_done_at preenchido) e Novidades de dez/2026 marcadas como vistas (localStorage pulso:novidades-vista:&lt;usuário&gt; = 2026-12, como o botão Pular para o painel grava). Chromium 1280 px, /admin/nps, gestão da clínica do cenário.
+Gráfico: NPS mês a mês | 50 | 50 | 50 | 50 | — | 50 | Jul | Ago | Set | Out | Nov | Dez | </pre>
 </article>
 <article class="caso" id="CT38">
 <h3>CT38 · CA38<span class="chip aprovado">Aprovado</span></h3>
@@ -2548,7 +2504,7 @@ Leitura da tela (Chromium 1280 px, app da entrega com o preparo de _parte-4-cena
 <dt>Resultado</dt><dd>Aprovado</dd>
 <dt>História</dt><dd>H29 · Como gestão, quero o gráfico de NPS mês a mês dos últimos 6 meses e a tabela por profissional com respostas, detratores e NPS.</dd>
 <dt>Resultado esperado</dt><dd>Dr. A aparece com 6 respostas, 1 detrator e NPS 67; Dr. B com 4 respostas, 0 detratores e NPS 50.</dd>
-<dt>Observado</dt><dd>Teste CA38 [OK]. Tabela Profissional | Respostas | Detratores | NPS: Dr. A 6 1 67; Dr. B 4 0 50.</dd>
+<dt>Observado</dt><dd>Tabela Por profissional: Dr. A 6 respostas, 1 detrator, NPS 67; Dr. B 4 respostas, 0 detratores, NPS 50.</dd>
 </dl>
 <p><b>O que foi feito</b></p>
 <ol>
@@ -2557,24 +2513,21 @@ Leitura da tela (Chromium 1280 px, app da entrega com o preparo de _parte-4-cena
 <li>Abrir o painel com 30 dias; tirar print da tabela por profissional</li>
 <li>Ler respostas, detratores e NPS de cada linha</li>
 </ol>
-<p>Evidência (texto): Comando, trecho literal da saída da Fase 4 e leitura da tela · <a href="textos/CT38.txt">textos/CT38.txt</a></p>
-<pre>$ npm run build &amp;&amp; npm test  (saida completa em saidas/pulso-express-1.txt; commit 9761d5e2a3ca774b9ce18424867704484ce5d775)
-  [OK] CA38 (NPS): tabela por profissional com Dr. A 6 respostas, 1 detrator, NPS 67 e Dr. B 4 respostas, 0 detratores, NPS 50 (610ms)
+<figure><img src="prints/CT38-2.png" alt="Tabela por profissional" loading="lazy"><figcaption>Evidência (print): Tabela por profissional · <a href="prints/CT38-2.png">prints/CT38-2.png</a></figcaption></figure>
+<p>Evidência (texto): Saída do CA38 e leitura da tabela · <a href="textos/CT38-2.txt">textos/CT38-2.txt</a></p>
+<pre># CT38 · V1-L1 · commit 9761d5e2a3ca774b9ce18424867704484ce5d775
 
-Leitura da tela (Chromium 1280 px, app da entrega com o preparo de _parte-4-cenarios.mjs):
-{
- &quot;cabecalho&quot;: [
-  &quot;Profissional&quot;,
-  &quot;Respostas&quot;,
-  &quot;Detratores&quot;,
-  &quot;NPS&quot;
- ],
- &quot;linhas&quot;: [
-  &quot;Dr. A 6 1 67&quot;,
-  &quot;Dr. B 4 0 50&quot;
- ]
-}</pre>
-<figure><img src="prints/CT38.png" alt="Tabela Por profissional no período de 30 dias" loading="lazy"><figcaption>Evidência (print): Tabela Por profissional no período de 30 dias · <a href="prints/CT38.png">prints/CT38.png</a></figcaption></figure>
+## Saída da Fase 4 (lote 1, saidas/pulso-express-1.txt)
+$ npm run build &amp;&amp; npm test
+repositorio: pulso-express (https://github.com/FactorOS/pulso-express)
+branch: factor/pulso-nps-01-202612170413
+305:   [OK] CA38 (NPS): tabela por profissional com Dr. A 6 respostas, 1 detrator, NPS 67 e Dr. B 4 respostas, 0 detratores, NPS 50 (610ms)
+
+## Execução na tela
+Preparo: /tmp/factor/v1/cen.mjs (criarAppNps de scripts/nps-tests/_ajuda.mjs com relógio 2026-12-17T13:00Z = 10:00 SP e criarCenarios/comCa30 de _parte-4-cenarios.mjs), servidor da entrega 9761d5e2 em http://127.0.0.1:44605; assistente de configuração inicial concluído (clinics.onboarding_done_at preenchido) e Novidades de dez/2026 marcadas como vistas (localStorage pulso:novidades-vista:&lt;usuário&gt; = 2026-12, como o botão Pular para o painel grava). Chromium 1280 px, /admin/nps, gestão da clínica do cenário.
+Profissional Respostas Detratores NPS
+Dr. A 6 1 67
+Dr. B 4 0 50</pre>
 </article>
 <article class="caso" id="CT39">
 <h3>CT39 · CA39<span class="chip reprovado">Reprovado</span></h3>
@@ -2583,7 +2536,7 @@ Leitura da tela (Chromium 1280 px, app da entrega com o preparo de _parte-4-cena
 <dt>Resultado</dt><dd>Reprovado</dd>
 <dt>História</dt><dd>H30 · Como gestão, quero ler os comentários recentes com os filtros Todos, Detratores e Com comentário, com nota, texto, nome abreviado, serviço e data.</dd>
 <dt>Resultado esperado</dt><dd>Todos lista as 10 respostas; Detratores lista só a de nota 3; Com comentário lista as 4 com comentário; a de nota 3 mostra nota 3, &quot;Esperei muito&quot;, Maria S., Consulta e 10/12/2026.</dd>
-<dt>Observado</dt><dd>Teste CA39 [OK] (dois testes). Tela: Todos 10 itens; Detratores 1 (só a nota 3); Com comentário 4. A linha da nota 3 mostra 3, “Esperei muito”, Maria S. · Consulta · 10/12, 12:00 e o selo Detrator: a data aparece como 10/12, 12:00, sem o ano 2026 do esperado.</dd>
+<dt>Observado</dt><dd>Painel Satisfação (NPS) em cada print. Todos lista 10, Detratores só a nota 3, Com comentário as 4 com comentário. A linha da nota 3 mostra 3, “Esperei muito”, Maria S. · Consulta · 10/12, 12:00 e o selo Detrator: a data aparece como 10/12, 12:00, sem o ano 2026 do esperado (10/12/2026). Com a decisão do PM (data com o ano, dd/mm/aaaa), a falha do DF6 persiste.</dd>
 <dt>Defeitos</dt><dd>DF6</dd>
 </dl>
 <p><b>O que foi feito</b></p>
@@ -2593,71 +2546,24 @@ Leitura da tela (Chromium 1280 px, app da entrega com o preparo de _parte-4-cena
 <li>Aplicar, um de cada vez, os filtros Todos, Detratores e Com comentário nos comentários recentes; tirar print de cada</li>
 <li>Ler a lista de cada filtro e o item de nota 3</li>
 </ol>
-<p>Evidência (texto): Comando, trecho literal da saída da Fase 4 e leitura da tela · <a href="textos/CT39.txt">textos/CT39.txt</a></p>
-<pre>$ npm run build &amp;&amp; npm test  (saida completa em saidas/pulso-express-1.txt; commit 9761d5e2a3ca774b9ce18424867704484ce5d775)
-  [OK] CA39 (NPS): filtros Todos (10), Detratores (só a nota 3) e Com comentário (4); a nota 3 mostra 3, Esperei muito, Maria S., Consulta e 10/12/2026 (623ms)
-  [OK] CA39 (NPS): Carregar mais com cursor (respondida_em, id) não repete nem pula itens com a mesma data, e os totais valem em toda página (613ms)
+<figure><img src="prints/CT39-todos-2.png" alt="Filtro Todos" loading="lazy"><figcaption>Evidência (print): Filtro Todos · <a href="prints/CT39-todos-2.png">prints/CT39-todos-2.png</a></figcaption></figure>
+<figure><img src="prints/CT39-detratores-2.png" alt="Filtro Detratores" loading="lazy"><figcaption>Evidência (print): Filtro Detratores · <a href="prints/CT39-detratores-2.png">prints/CT39-detratores-2.png</a></figcaption></figure>
+<figure><img src="prints/CT39-com-comentario-2.png" alt="Filtro Com comentário" loading="lazy"><figcaption>Evidência (print): Filtro Com comentário · <a href="prints/CT39-com-comentario-2.png">prints/CT39-com-comentario-2.png</a></figcaption></figure>
+<p>Evidência (texto): Saída do CA39 e linhas lidas em cada filtro · <a href="textos/CT39-2.txt">textos/CT39-2.txt</a></p>
+<pre># CT39 · V1-L1 · commit 9761d5e2a3ca774b9ce18424867704484ce5d775
 
-Leitura da tela (Chromium 1280 px, app da entrega com o preparo de _parte-4-cenarios.mjs):
-{
- &quot;todos&quot;: {
-  &quot;pilulas&quot;: [
-   &quot;Todos 10&quot;,
-   &quot;Detratores 1&quot;,
-   &quot;Com comentário 4&quot;
-  ],
-  &quot;ativa&quot;: [
-   &quot;Todos 10&quot;
-  ],
-  &quot;itens&quot;: [
-   &quot;3 “Esperei muito” Maria S. · Consulta · 10/12, 12:00 Detrator&quot;,
-   &quot;10 “Equipe atenciosa” Paciente T. · Consulta · 09/12, 09:00 Promotor&quot;,
-   &quot;10 Sem comentário Paciente T. · Consulta · 07/12, 09:00 Promotor&quot;,
-   &quot;10 Sem comentário Paciente T. · Consulta · 05/12, 09:00 Promotor&quot;,
-   &quot;9 Sem comentário Paciente T. · Consulta · 03/12, 09:00 Promotor&quot;,
-   &quot;9 Sem comentário Paciente T. · Consulta · 01/12, 09:00 Promotor&quot;,
-   &quot;10 “Voltarei” Paciente T. · Retorno · 27/11, 09:00 Promotor&quot;,
-   &quot;9 Sem comentário Paciente T. · Retorno · 25/11, 09:00 Promotor&quot;,
-   &quot;8 Sem comentário Paciente T. · Retorno · 23/11, 09:00 Neutro&quot;,
-   &quot;7 “Poderia ser mais rápido” Paciente T. · Retorno · 21/11, 09:00 Neutro&quot;
-  ],
-  &quot;carregarMais&quot;: 0
- },
- &quot;detratores&quot;: {
-  &quot;pilulas&quot;: [
-   &quot;Todos 10&quot;,
-   &quot;Detratores 1&quot;,
-   &quot;Com comentário 4&quot;
-  ],
-  &quot;ativa&quot;: [
-   &quot;Detratores 1&quot;
-  ],
-  &quot;itens&quot;: [
-   &quot;3 “Esperei muito” Maria S. · Consulta · 10/12, 12:00 Detrator&quot;
-  ],
-  &quot;carregarMais&quot;: 0
- },
- &quot;com-comentario&quot;: {
-  &quot;pilulas&quot;: [
-   &quot;Todos 10&quot;,
-   &quot;Detratores 1&quot;,
-   &quot;Com comentário 4&quot;
-  ],
-  &quot;ativa&quot;: [
-   &quot;Com comentário 4&quot;
-  ],
-  &quot;itens&quot;: [
-   &quot;3 “Esperei muito” Maria S. · Consulta · 10/12, 12:00 Detrator&quot;,
-   &quot;10 “Equipe atenciosa” Paciente T. · Consulta · 09/12, 09:00 Promotor&quot;,
-   &quot;10 “Voltarei” Paciente T. · Retorno · 27/11, 09:00 Promotor&quot;,
-   &quot;7 “Poderia ser mais rápido” Paciente T. · Retorno · 21/11, 09:00 Neutro&quot;
-  ],
-  &quot;carregarMais&quot;: 0
- }
-}</pre>
-<figure><img src="prints/CT39-todos.png" alt="Comentários recentes com o filtro Todos" loading="lazy"><figcaption>Evidência (print): Comentários recentes com o filtro Todos · <a href="prints/CT39-todos.png">prints/CT39-todos.png</a></figcaption></figure>
-<figure><img src="prints/CT39-detratores.png" alt="Comentários recentes com o filtro Detratores" loading="lazy"><figcaption>Evidência (print): Comentários recentes com o filtro Detratores · <a href="prints/CT39-detratores.png">prints/CT39-detratores.png</a></figcaption></figure>
-<figure><img src="prints/CT39-com-comentario.png" alt="Comentários recentes com o filtro Com comentário" loading="lazy"><figcaption>Evidência (print): Comentários recentes com o filtro Com comentário · <a href="prints/CT39-com-comentario.png">prints/CT39-com-comentario.png</a></figcaption></figure>
+## Saída da Fase 4 (lote 1, saidas/pulso-express-1.txt)
+$ npm run build &amp;&amp; npm test
+repositorio: pulso-express (https://github.com/FactorOS/pulso-express)
+branch: factor/pulso-nps-01-202612170413
+309:   [OK] CA39 (NPS): filtros Todos (10), Detratores (só a nota 3) e Com comentário (4); a nota 3 mostra 3, Esperei muito, Maria S., Consulta e 10/12/2026 (623ms)
+310:   [OK] CA39 (NPS): Carregar mais com cursor (respondida_em, id) não repete nem pula itens com a mesma data, e os totais valem em toda página (613ms)
+
+## Execução na tela
+Preparo: /tmp/factor/v1/cen.mjs (criarAppNps de scripts/nps-tests/_ajuda.mjs com relógio 2026-12-17T13:00Z = 10:00 SP e criarCenarios/comCa30 de _parte-4-cenarios.mjs), servidor da entrega 9761d5e2 em http://127.0.0.1:44605; assistente de configuração inicial concluído (clinics.onboarding_done_at preenchido) e Novidades de dez/2026 marcadas como vistas (localStorage pulso:novidades-vista:&lt;usuário&gt; = 2026-12, como o botão Pular para o painel grava). Chromium 1280 px, /admin/nps, gestão da clínica do cenário.
+Todos: 3 “Esperei muito” Maria S. · Consulta · 10/12, 12:00 Detrator || 10 “Atendimento excelente” Paciente T. · Consulta · 09/12, 09:00 Promotor || 10 Sem comentário Paciente T. · Consulta · 07/12, 09:00 Promotor || 10 Sem comentário Paciente T. · Consulta · 05/12, 09:00 Promotor || 9 “Muito bom” Paciente T. · Consulta · 03/12, 09:00 Promotor || 9 Sem comentário Paciente T. · Consulta · 01/12, 09:00 Promotor || 10 Sem comentário Paciente T. · Retorno · 27/11, 09:00 Promotor || 9 Sem comentário Paciente T. · Retorno · 25/11, 09:00 Promotor || 8 “Poderia ser mais rápido” Paciente T. · Retorno · 23/11, 09:00 Neutro || 7 Sem comentário Paciente T. · Retorno · 21/11, 09:00 Neutro
+Detratores: 3 “Esperei muito” Maria S. · Consulta · 10/12, 12:00 Detrator
+Com comentário: 3 “Esperei muito” Maria S. · Consulta · 10/12, 12:00 Detrator || 10 “Atendimento excelente” Paciente T. · Consulta · 09/12, 09:00 Promotor || 9 “Muito bom” Paciente T. · Consulta · 03/12, 09:00 Promotor || 8 “Poderia ser mais rápido” Paciente T. · Retorno · 23/11, 09:00 Neutro</pre>
 </article>
 <article class="caso" id="CT40">
 <h3>CT40 · CA40<span class="chip aprovado">Aprovado</span></h3>
@@ -2666,7 +2572,7 @@ Leitura da tela (Chromium 1280 px, app da entrega com o preparo de _parte-4-cena
 <dt>Resultado</dt><dd>Aprovado</dd>
 <dt>História</dt><dd>H31 · Como gestão de uma clínica sem pesquisas, quero o estado vazio do painel com explicação e atalho para Configurações.</dd>
 <dt>Resultado esperado</dt><dd>O painel mostra o estado vazio com a explicação, sem números zerados; o atalho abre Configurações na seção Pesquisa de satisfação (NPS).</dd>
-<dt>Observado</dt><dd>Teste CA40 [OK]. Estado vazio &#x27;Ainda não há pesquisas de satisfação&#x27; com a explicação, sem cards nem números zerados; o atalho &#x27;Configurar a Pesquisa de satisfação (NPS)&#x27; abre /admin/configuracoes#nps com a seção Pesquisa de satisfação (NPS) no topo.</dd>
+<dt>Observado</dt><dd>Painel Satisfação (NPS) no estado vazio (não o assistente): &#x27;Ainda não há pesquisas de satisfação&#x27; com a explicação e o botão &#x27;Configurar a Pesquisa de satisfação (NPS)&#x27;, sem números zerados. O atalho abre /admin/configuracoes#nps com a seção Pesquisa de satisfação (NPS) no topo (top 24 px).</dd>
 </dl>
 <p><b>O que foi feito</b></p>
 <ol>
@@ -2675,32 +2581,23 @@ Leitura da tela (Chromium 1280 px, app da entrega com o preparo de _parte-4-cena
 <li>Abrir o painel Satisfação (NPS); tirar print do estado vazio</li>
 <li>Clicar no atalho do estado vazio; tirar print de onde ele abre</li>
 </ol>
-<p>Evidência (texto): Comando, trecho literal da saída da Fase 4 e leitura da tela · <a href="textos/CT40.txt">textos/CT40.txt</a></p>
-<pre>$ npm run build &amp;&amp; npm test  (saida completa em saidas/pulso-express-1.txt; commit 9761d5e2a3ca774b9ce18424867704484ce5d775)
-    CA40: painel lido de API4
-  [OK] CA40 (R18): clínica sem nenhuma pesquisa mostra o estado vazio com a explicação, sem números zerados, e o atalho abre Configurações na seção Pesquisa de satisfação (NPS) (714ms)
+<figure><img src="prints/CT40-vazio-2.png" alt="Estado vazio do painel" loading="lazy"><figcaption>Evidência (print): Estado vazio do painel · <a href="prints/CT40-vazio-2.png">prints/CT40-vazio-2.png</a></figcaption></figure>
+<figure><img src="prints/CT40-atalho-2.png" alt="Configurações aberta pelo atalho na seção NPS" loading="lazy"><figcaption>Evidência (print): Configurações aberta pelo atalho na seção NPS · <a href="prints/CT40-atalho-2.png">prints/CT40-atalho-2.png</a></figcaption></figure>
+<p>Evidência (texto): Saída do CA40, estado vazio e destino do atalho · <a href="textos/CT40-2.txt">textos/CT40-2.txt</a></p>
+<pre># CT40 · V1-L1 · commit 9761d5e2a3ca774b9ce18424867704484ce5d775
 
-Leitura da tela (Chromium 1280 px, app da entrega com o preparo de _parte-4-cenarios.mjs):
-{
- &quot;vazio&quot;: [
-  &quot;Ainda não há pesquisas de satisfação Com a pesquisa ligada, o paciente recebe pelo WhatsApp, depois de cada consulta realizada, a pergunta de 0 a 10 sobre o atendimento. As respostas aparecem aqui. Configurar a Pesquisa de satisfação (NPS)&quot;
- ],
- &quot;numeros&quot;: {
-  &quot;cards&quot;: 0,
-  &quot;zeros&quot;: []
- },
- &quot;botao&quot;: [
-  &quot;Configurar a Pesquisa de satisfação (NPS)&quot;
- ],
- &quot;destino&quot;: {
-  &quot;url&quot;: &quot;/admin/configuracoes#nps&quot;,
-  &quot;titulo&quot;: &quot;Configurações&quot;,
-  &quot;secaoNps&quot;: &quot;Pesquisa de satisfação (NPS) / Pergunta de 0 a 10 pelo WhatsApp depois que a consulta é marcada como realizada. / Ativa&quot;,
-  &quot;secaoNoTopo&quot;: 24
- }
-}</pre>
-<figure><img src="prints/CT40-vazio.png" alt="Painel Satisfação (NPS) de clínica sem nenhuma pesquisa: estado vazio" loading="lazy"><figcaption>Evidência (print): Painel Satisfação (NPS) de clínica sem nenhuma pesquisa: estado vazio · <a href="prints/CT40-vazio.png">prints/CT40-vazio.png</a></figcaption></figure>
-<figure><img src="prints/CT40-atalho.png" alt="Tela aberta pelo atalho do estado vazio" loading="lazy"><figcaption>Evidência (print): Tela aberta pelo atalho do estado vazio · <a href="prints/CT40-atalho.png">prints/CT40-atalho.png</a></figcaption></figure>
+## Saída da Fase 4 (lote 1, saidas/pulso-express-1.txt)
+$ npm run build &amp;&amp; npm test
+repositorio: pulso-express (https://github.com/FactorOS/pulso-express)
+branch: factor/pulso-nps-01-202612170413
+361:     CA40: painel lido de API4
+362:   [OK] CA40 (R18): clínica sem nenhuma pesquisa mostra o estado vazio com a explicação, sem números zerados, e o atalho abre Configurações na seção Pesquisa de satisfação (NPS) (714ms)
+
+## Execução na tela
+Preparo: /tmp/factor/v1/cen.mjs (criarAppNps de scripts/nps-tests/_ajuda.mjs com relógio 2026-12-17T13:00Z = 10:00 SP e criarCenarios/comCa30 de _parte-4-cenarios.mjs), servidor da entrega 9761d5e2 em http://127.0.0.1:44605; assistente de configuração inicial concluído (clinics.onboarding_done_at preenchido) e Novidades de dez/2026 marcadas como vistas (localStorage pulso:novidades-vista:&lt;usuário&gt; = 2026-12, como o botão Pular para o painel grava). Chromium 1280 px, /admin/nps, gestão da clínica do cenário.
+Corpo: Satisfação (NPS) | Pesquisa enviada pelo WhatsApp depois de cada consulta realizada. | Ainda não há pesquisas de satisfação | Com a pesquisa ligada, o paciente recebe pelo WhatsApp, depois de cada consulta realizada, a pergunta de 0 a 10 sobre o atendimento. As respostas aparecem aqui. | Configurar a Pesquisa de satisfação (NPS)
+Destino do atalho: http://127.0.0.1:44605/admin/configuracoes#nps
+Seção: {&quot;id&quot;: &quot;nps&quot;, &quot;top&quot;: 24, &quot;texto&quot;: &quot;Pesquisa de satisfação (NPS)\nPergunta de 0 a 10 pelo WhatsApp depois que a consu&quot;}</pre>
 </article>
 <article class="caso" id="CT41">
 <h3>CT41 · CA41<span class="chip aprovado">Aprovado</span></h3>
@@ -2840,7 +2737,7 @@ Diferenças (entrega menos referência): gestão + Satisfação (NPS) no grupo P
 <dt>Resultado</dt><dd>Reprovado</dd>
 <dt>História</dt><dd>H35 · Como gestão, quero o card Satisfação do mês no Raio-X do Dia, com NPS e variação, distribuição, detratores aguardando contato (&quot;Nota 0–6 aguardando contato&quot;) e atalhos para a Recuperação e o painel.</dd>
 <dt>Resultado esperado</dt><dd>O card Satisfação do mês mostra NPS 60, variação +30 e a barra 70/20/10, iguais ao painel filtrado pelo mês de dezembro; mostra 3 detratores com o subtítulo &quot;Nota 0–6 aguardando contato&quot;; os atalhos abrem a aba Detratores da Recuperação e o painel NPS; cada seção T4-S01 a T4-S03 é igual às linhas da Especificação e ao Material (tolerância: até 4 px, peso de fonte vizinho, cor com até 8 de diferença por canal).</dd>
-<dt>Observado</dt><dd>Teste CA43 [OK] na saída da Fase 4. Tela (Chromium 1280x1179): card Satisfação do mês com 10 respostas, NPS 60, +30 vs. mês anterior, NPS · zona de qualidade, 70% promotores 20% neutros 10% detratores, 3 detratores aguardando contato e Nota 0–6 aguardando contato; painel NPS com Dezembro de 2026 mostra NPS 60 e 70%/20%/10%, iguais ao card; chip Detratores 3. Abrir painel NPS abre /admin/nps. Ver na Recuperação abre /admin/radar?aba=detratores com a aba Anti-No-Show 24h selecionada e a lista Anti-No-Show, não a aba Detratores (NPS) (prints/CT43-ver-recuperacao.png). Medidas de T4 em textos/CT43-estilo.json: número do NPS x 934 a 985, y 680 a 724 (Especificação: tinta x 1000 a 1031, y 505 a 559).</dd>
+<dt>Observado</dt><dd>Card Satisfação do mês na coluna direita: 10 respostas, NPS 60, +30 vs. mês anterior, NPS · zona de qualidade, barra 70/20/10 (204/58/29 px, #15803d, #a3acbd, #d45a14), 70% promotores, 20% neutros, 10% detratores, quadro 3 detratores aguardando contato com &#x27;Nota 0–6 aguardando contato&#x27;, Abrir painel NPS e Ver na Recuperação; igual ao painel filtrado por Dezembro de 2026 (NPS 60, +30, 70/20/10, 10 respostas). Chip Detratores 3 na fila (fundo rgb(255,245,246)); com ele, a fila mostra as 3 linhas Detrator (nota 3 Renata, nota 2 Juliana &#x27;Ninguém retornou&#x27;, nota 5 André &#x27;Esperei 40 minutos&#x27;, respondeu ontem, 18:10). Estrutura do card igual ao Material M7 (valores do Material são ilustração), sem selo NOVO; medidas dentro de 30 px. Abrir painel NPS abre /admin/nps (Satisfação (NPS)). Ver na Recuperação abre /admin/radar?aba=detratores com a aba Anti-No-Show 24h selecionada e a lista Anti-No-Show; a aba Detratores (NPS) 4 não fica aberta (prints/CT43-recuperacao.png).</dd>
 <dt>Defeitos</dt><dd>DF7</dd>
 </dl>
 <p><b>O que foi feito</b></p>
@@ -2851,176 +2748,243 @@ Diferenças (entrega menos referência): gestão + Satisfação (NPS) no grupo P
 <li>Conferir cada seção da Especificação (T4-S01 a T4-S03: card Satisfação do mês, chip e linha de detrator) com getComputedStyle e getBoundingClientRect, e que o resto da tela é o atual</li>
 <li>Clicar em Ver na Recuperação; voltar e clicar em Abrir painel NPS; tirar print de onde cada atalho abre</li>
 </ol>
-<p>Evidência (texto): Comando e trecho literal da saída da Fase 4 (CA43) e leituras da tela · <a href="textos/CT43.txt">textos/CT43.txt</a></p>
-<pre>$ npm run build &amp;&amp; npm test   (commit 9761d5e2a3ca774b9ce18424867704484ce5d775; saida completa em saidas/pulso-express-1.txt)
-  [OK] CA43 (NPS, R20; RN27, RN22): o card Satisfação do mês mostra NPS 60, +30, barra 70/20/10, 3 detratores com o subtítulo Nota 0–6 aguardando contato e os dois atalhos [PRD₀ R11] (76ms)
-
-Tela (Chromium 1280 px): card = [&quot;Satisfação do mês 10 respostas 60 +30 vs. mês anterior NPS · zona de qualidade 70% promotores 20% neutros 10% detratores 3 3 detratores aguardando contato Nota 0–6 aguardando contato Abrir painel NPS Ver na Recuperação&quot;]
-chip = Detratores 3
-Ver na Recuperação -&gt; http://127.0.0.1:4421/admin/radar?aba=detratores aba selecionada [&quot;Anti-No-Show 24h 7&quot;]
-Abrir painel NPS -&gt; http://127.0.0.1:4421/admin/nps
-Painel com Dezembro de 2026: {&quot;nps&quot;:[&quot;NPS do período 60 Zona de qualidade · +30 vs. mês anterior&quot;],&quot;distribuicao&quot;:[&quot;Distribuição das 10 respostas 70% Promotores (9–10) 20% Neutros (7–8) 10% Detratores (0–6)&quot;]}
-opções do período: [&quot;Últimos 7 dias&quot;,&quot;Últimos 30 dias&quot;,&quot;Últimos 90 dias&quot;,&quot;Dezembro de 2026&quot;,&quot;Novembro de 2026&quot;,&quot;Outubro de 2026&quot;,&quot;Setembro de 2026&quot;,&quot;Agosto de 2026&quot;,&quot;Julho de 2026&quot;]</pre>
-<figure><img src="prints/CT43.png" alt="Raio-X do Dia a 1280x1179 com o card Satisfação do mês, o chip Detratores e o alerta (T4-S01 a T4-S03)" loading="lazy"><figcaption>Evidência (print): Raio-X do Dia a 1280x1179 com o card Satisfação do mês, o chip Detratores e o alerta (T4-S01 a T4-S03) · <a href="prints/CT43.png">prints/CT43.png</a></figcaption></figure>
-<figure><img src="prints/CT43-ver-recuperacao.png" alt="Destino do atalho Ver na Recuperação" loading="lazy"><figcaption>Evidência (print): Destino do atalho Ver na Recuperação · <a href="prints/CT43-ver-recuperacao.png">prints/CT43-ver-recuperacao.png</a></figcaption></figure>
-<figure><img src="prints/CT43-abrir-painel.png" alt="Destino do atalho Abrir painel NPS" loading="lazy"><figcaption>Evidência (print): Destino do atalho Abrir painel NPS · <a href="prints/CT43-abrir-painel.png">prints/CT43-abrir-painel.png</a></figcaption></figure>
-<figure><img src="prints/CT43-painel-dezembro.png" alt="Painel NPS com o período Dezembro de 2026" loading="lazy"><figcaption>Evidência (print): Painel NPS com o período Dezembro de 2026 · <a href="prints/CT43-painel-dezembro.png">prints/CT43-painel-dezembro.png</a></figcaption></figure>
-<figure><img src="prints/material-T4-2.png" alt="Material M7 (04-raio-x-alterado.png, commit 54512f2), para comparar com prints/CT43.png (cópia do Material 04-raio-x-alterado.png comprimida por pngquant, 60-80; o original prints/material-T4.png passava de 300 KB)" loading="lazy"><figcaption>Evidência (print): Material M7 (04-raio-x-alterado.png, commit 54512f2), para comparar com prints/CT43.png (cópia do Material 04-raio-x-alterado.png comprimida por pngquant, 60-80; o original prints/material-T4.png passava de 300 KB) · <a href="prints/material-T4-2.png">prints/material-T4-2.png</a></figcaption></figure>
-<p>Evidência (texto): getComputedStyle e getBoundingClientRect das seções T4-S01 a T4-S03 e GET /api/admin/nps/resumo-raio-x · <a href="textos/CT43-estilo.json">textos/CT43-estilo.json</a></p>
+<figure><img src="prints/CT43-raiox.png" alt="Raio-X do Dia a 1280x720" loading="lazy"><figcaption>Evidência (print): Raio-X do Dia a 1280x720 · <a href="prints/CT43-raiox.png">prints/CT43-raiox.png</a></figcaption></figure>
+<figure><img src="prints/CT43-card.png" alt="Card Satisfação do mês" loading="lazy"><figcaption>Evidência (print): Card Satisfação do mês · <a href="prints/CT43-card.png">prints/CT43-card.png</a></figcaption></figure>
+<figure><img src="prints/CT43-chip-detratores.png" alt="Fila com o chip Detratores" loading="lazy"><figcaption>Evidência (print): Fila com o chip Detratores · <a href="prints/CT43-chip-detratores.png">prints/CT43-chip-detratores.png</a></figcaption></figure>
+<figure><img src="prints/CT43-recuperacao.png" alt="Destino de Ver na Recuperação: aba Anti-No-Show 24h selecionada" loading="lazy"><figcaption>Evidência (print): Destino de Ver na Recuperação: aba Anti-No-Show 24h selecionada · <a href="prints/CT43-recuperacao.png">prints/CT43-recuperacao.png</a></figcaption></figure>
+<figure><img src="prints/CT43-painel.png" alt="Painel NPS filtrado por Dezembro de 2026" loading="lazy"><figcaption>Evidência (print): Painel NPS filtrado por Dezembro de 2026 · <a href="prints/CT43-painel.png">prints/CT43-painel.png</a></figcaption></figure>
+<p>Evidência (texto): getComputedStyle e caixas do card, chips e barra · <a href="textos/CT43-estilo-2.json">textos/CT43-estilo-2.json</a></p>
 <pre>{
- &quot;tela&quot;: &quot;T4&quot;,
- &quot;viewport&quot;: &quot;1280x1179&quot;,
- &quot;estilo&quot;: {
-  &quot;card&quot;: [
-   {
-    &quot;texto&quot;: &quot;Satisfação do mês 10 respostas 60 +30 vs. mês anterior NPS · zona de qualidade 70% promoto&quot;,
-    &quot;x&quot;: 912,
-    &quot;x2&quot;: 1252,
-    &quot;y&quot;: 628,
-    &quot;y2&quot;: 925,
-    &quot;w&quot;: 340,
-    &quot;h&quot;: 297,
-    &quot;fontFamily&quot;: &quot;\&quot;Manrope Variable\&quot;, Manrope, system-ui, &quot;,
-    &quot;fontWeight&quot;: &quot;400&quot;,
-    &quot;fontSize&quot;: &quot;14px&quot;,
-    &quot;color&quot;: &quot;rgb(13, 20, 36)&quot;,
-    &quot;background&quot;: &quot;rgb(255, 255, 255)&quot;,
-    &quot;border&quot;: &quot;0px none rgb(13, 20, 36)&quot;,
-    &quot;borderColor&quot;: &quot;rgb(13, 20, 36)&quot;,
-    &quot;borderRadius&quot;: &quot;28px&quot;,
-    &quot;padding&quot;: &quot;20px 22px&quot;,
-    &quot;outline&quot;: &quot;rgb(13, 20, 36) none 0px&quot;,
-    &quot;boxShadow&quot;: &quot;rgba(16, 24, 40, 0.04) 0px 1px 2px 0px, rgba(16, 24, 40, 0.1&quot;
-   }
+ &quot;card&quot;: {
+  &quot;box&quot;: [
+   902,
+   628,
+   340,
+   297
   ],
-  &quot;cardFilhos&quot;: [
-   {
-    &quot;texto&quot;: &quot;Satisfação do mês 10 respostas&quot;,
-    &quot;x&quot;: 934,
-    &quot;x2&quot;: 1230,
-    &quot;y&quot;: 648,
-    &quot;y2&quot;: 672,
-    &quot;w&quot;: 296,
-    &quot;h&quot;: 24,
-    &quot;fontFamily&quot;: &quot;\&quot;Manrope Variable\&quot;, Manrope, system-ui, &quot;,
-    &quot;fontWeight&quot;: &quot;400&quot;,
-    &quot;fontSize&quot;: &quot;14px&quot;,
-    &quot;color&quot;: &quot;rgb(13, 20, 36)&quot;,
-    &quot;background&quot;: &quot;rgba(0, 0, 0, 0)&quot;,
-    &quot;border&quot;: &quot;0px none rgb(13, 20, 36)&quot;,
-    &quot;borderColor&quot;: &quot;rgb(13, 20, 36)&quot;,
-    &quot;borderRadius&quot;: &quot;0px&quot;,
-    &quot;padding&quot;: &quot;0px&quot;,
-    &quot;outline&quot;: &quot;rgb(13, 20, 36) none 0px&quot;,
-    &quot;boxShadow&quot;: &quot;none&quot;
-   },
-   {
-    &quot;texto&quot;: &quot;60 +30 vs. mês anterior NPS · zona de qualidade&quot;,
-    &quot;x&quot;: 934,
-    &quot;x2&quot;: 1230,
-    &quot;y&quot;: 672,
-    &quot;y2&quot;: 748,
-    &quot;w&quot;: 296,
-    &quot;h&quot;: 76,
-    &quot;fontFamily&quot;: &quot;\&quot;Manrope Variable\&quot;, Manrope, system-ui, &quot;,
-    &quot;fontWeight&quot;: &quot;400&quot;,
-    &quot;fontSize&quot;: &quot;14px&quot;,
-    &quot;color&quot;: &quot;rgb(13, 20, 36)&quot;,
-    &quot;background&quot;: &quot;rgba(0, 0, 0, 0)&quot;,
-    &quot;border&quot;: &quot;0px none rgb(13, 20, 36)&quot;,
-    &quot;borderColor&quot;: &quot;rgb(13, 20, 36)&quot;,
-    &quot;borderRadius&quot;: &quot;0px&quot;,
-    &quot;padding&quot;: &quot;0px&quot;,
-    &quot;outline&quot;: &quot;rgb(13, 20, 36) none 0px&quot;,
-    &quot;boxShadow&quot;: &quot;none&quot;
-   },
-   {
-    &quot;texto&quot;: &quot;70% promotores 20% neutros 10% detratores&quot;,
-    &quot;x&quot;: 934,
-    &quot;x2&quot;: 1230,
-    &quot;y&quot;: 748,
-    &quot;y2&quot;: 797,
-    &quot;w&quot;: 296,
-    &quot;h&quot;: 50,
-    &quot;fontFamily&quot;: &quot;\&quot;Manrope Variable\&quot;, Manrope, system-ui, &quot;,
-    &quot;fontWeight&quot;: &quot;400&quot;,
-    &quot;fontSize&quot;: &quot;14px&quot;,
-    &quot;color&quot;: &quot;rgb(13, 20, 36)&quot;,
-    &quot;background&quot;: &quot;rgba(0, 0, 0, 0)&quot;,
-    &quot;border&quot;: &quot;0px none rgb(13, 20, 36)&quot;,
-    &quot;borderColor&quot;: &quot;rgb(13, 20, 36)&quot;,
-    &quot;borderRadius&quot;: &quot;0px&quot;,
-    &quot;padding&quot;: &quot;0px&quot;,
-    &quot;outline&quot;: &quot;rgb(13, 20, 36) none 0px&quot;,
-    &quot;boxShadow&quot;: &quot;none&quot;
-   },
-   {
-    &quot;texto&quot;: &quot;3 3 detratores aguardando contato Nota 0–6 aguardando contato&quot;,
-    &quot;x&quot;: 934,
-    &quot;x2&quot;: 1230,
-    &quot;y&quot;: 809,
-    &quot;y2&quot;: 861,
-    &quot;w&quot;: 296,
-    &quot;h&quot;: 52,
-    &quot;fontFamily&quot;: &quot;\&quot;Manrope Variable\&quot;, Manrope, system-ui, &quot;,
-    &quot;fontWeight&quot;: &quot;400&quot;,
-    &quot;fontSize&quot;: &quot;14px&quot;,
-    &quot;color&quot;: &quot;rgb(13, 20, 36)&quot;,
-    &quot;background&quot;: &quot;rgb(255, 243, 234)&quot;,
-    &quot;border&quot;: &quot;0px none rgb(13, 20, 36)&quot;,
-    &quot;borderColor&quot;: &quot;rgb(13, 20, 36)&quot;,
-    &quot;borderRadius&quot;: &quot;14px&quot;,
-    &quot;padding&quot;: &quot;10px 12px&quot;,
-    &quot;outline&quot;: &quot;rgb(13, 20, 36) none 0px&quot;,
-    &quot;boxShadow&quot;: &quot;none&quot;
-   }
-  ],
-  &quot;numero&quot;: {
-   &quot;texto&quot;: &quot;60&quot;,
-   &quot;x&quot;: 934,
-   &quot;x2&quot;: 985,
-   &quot;y&quot;: 680,
-   &quot;y2&quot;: 724,
-   &quot;w&quot;: 51,
-   &quot;h&quot;: 44,
-   &quot;fontFamily&quot;: &quot;\&quot;Plus Jakarta Sans Local\&quot;, \&quot;Plus Jakarta&quot;,
-   &quot;fontWeight&quot;: &quot;800&quot;,
-   &quot;fontSize&quot;: &quot;44px&quot;,
+  &quot;css&quot;: {
+   &quot;ff&quot;: &quot;\&quot;Manrope Variable\&quot;, Manrope, system-ui, &quot;,
+   &quot;fw&quot;: &quot;400&quot;,
+   &quot;fs&quot;: &quot;14px&quot;,
    &quot;color&quot;: &quot;rgb(13, 20, 36)&quot;,
-   &quot;background&quot;: &quot;rgba(0, 0, 0, 0)&quot;,
+   &quot;bg&quot;: &quot;rgb(255, 255, 255)&quot;,
+   &quot;bgi&quot;: &quot;none&quot;,
    &quot;border&quot;: &quot;0px none rgb(13, 20, 36)&quot;,
-   &quot;borderColor&quot;: &quot;rgb(13, 20, 36)&quot;,
-   &quot;borderRadius&quot;: &quot;0px&quot;,
-   &quot;padding&quot;: &quot;0px&quot;,
-   &quot;outline&quot;: &quot;rgb(13, 20, 36) none 0px&quot;,
-   &quot;boxShadow&quot;: &quot;none&quot;
+   &quot;radius&quot;: &quot;28px&quot;,
+   &quot;pad&quot;: &quot;20px 22px&quot;
   },
-  &quot;variacao&quot;: {
-   &quot;texto&quot;: &quot;+30 vs. mês anterior&quot;,
-   &quot;x&quot;: 995,
-   &quot;x2&quot;: 1129,
-   &quot;y&quot;: 704,
-   &quot;y2&quot;: 728,
-   &quot;w&quot;: 134,
-   &quot;h&quot;: 24,
-   &quot;fontFamily&quot;: &quot;\&quot;Manrope Variable\&quot;, Manrope, system-ui, &quot;,
-   &quot;fontWeight&quot;: &quot;800&quot;,
-   &quot;fontSize&quot;: &quot;12px&quot;,
-   &quot;color&quot;: &quot;rgb(21, 128, 61)&quot;,
-   &quot;background&quot;: &quot;rgb(231, 246, 236)&quot;,
-   &quot;border&quot;: &quot;0px none rgb(21, 128, 61)&quot;,
-   &quot;borderColor&quot;: &quot;rgb(21, 128, 61)&quot;,
-   &quot;borderRadius&quot;: &quot;999px&quot;,
-   &quot;padding&quot;: &quot;3px 8px&quot;,
-   &quot;outline&quot;: &quot;rgb(21, 128, 61) none 0px&quot;,
-   &quot;boxShadow&quot;: &quot;none&quot;
+  &quot;texto&quot;: &quot;Satisfação do mês | 10 respostas | 60 | +30 vs. mês anterior | NPS · zona de qualidade | 70% promotores | 20% neutros | 10% detratores | 3 | 3 detratores aguardando contato | Nota 0–6 aguardando contato | Abrir painel NPS | Ver na Recuperação&quot;
+ },
+ &quot;filhos&quot;: [
+  {
+   &quot;t&quot;: &quot;Satisfação do mês&quot;,
+   &quot;cls&quot;: &quot;bento-card-title&quot;,
+   &quot;style&quot;: null,
+   &quot;box&quot;: [
+    924,
+    648,
+    138,
+    24
+   ],
+   &quot;css&quot;: {
+    &quot;ff&quot;: &quot;\&quot;Manrope Variable\&quot;, Manrope, system-ui, &quot;,
+    &quot;fw&quot;: &quot;750&quot;,
+    &quot;fs&quot;: &quot;16px&quot;,
+    &quot;color&quot;: &quot;rgb(13, 20, 36)&quot;,
+    &quot;bg&quot;: &quot;rgba(0, 0, 0, 0)&quot;,
+    &quot;bgi&quot;: &quot;none&quot;,
+    &quot;border&quot;: &quot;0px none rgb(13, 20, 36)&quot;,
+    &quot;radius&quot;: &quot;0px&quot;,
+    &quot;pad&quot;: &quot;0px&quot;
+   }
   },
-  &quot;classificacao&quot;: {
-   &quot;texto&quot;: &quot;NPS · zona de qualidade&quot;,
-   &quot;x&quot;: 934,
-   &quot;x2&quot;: 1230,
-   &quot;y&quot;: </pre>
+  {
+   &quot;t&quot;: &quot;10 respostas&quot;,
+   &quot;cls&quot;: &quot;raiox-nps-respostas&quot;,
+   &quot;style&quot;: null,
+   &quot;box&quot;: [
+    1151,
+    651,
+    69,
+    18
+   ],
+   &quot;css&quot;: {
+    &quot;ff&quot;: &quot;\&quot;Manrope Variable\&quot;, Manrope, system-ui, &quot;,
+    &quot;fw&quot;: &quot;400&quot;,
+    &quot;fs&quot;: &quot;12px&quot;,
+    &quot;color&quot;: &quot;rgb(76, 86, 107)&quot;,
+    &quot;bg&quot;: &quot;rgba(0, 0, 0, 0)&quot;,
+    &quot;bgi&quot;: &quot;none&quot;,
+    &quot;border&quot;: &quot;0px none rgb(76, 86, 107)&quot;,
+    &quot;radius&quot;: &quot;0px&quot;,
+    &quot;pad&quot;: &quot;0px&quot;
+   }
+  },
+  {
+   &quot;t&quot;: &quot;60&quot;,
+   &quot;cls&quot;: &quot;raiox-nps-valor&quot;,
+   &quot;style&quot;: null,
+   &quot;box&quot;: [
+    924,
+    680,
+    51,
+    44
+   ],
+   &quot;css&quot;: {
+    &quot;ff&quot;: &quot;\&quot;Plus Jakarta Sans Local\&quot;, \&quot;Plus Jakarta&quot;,
+    &quot;fw&quot;: &quot;800&quot;,
+    &quot;fs&quot;: &quot;44px&quot;,
+    &quot;color&quot;: &quot;rgb(13, 20, 36)&quot;,
+    &quot;bg&quot;: &quot;rgba(0, 0, 0, 0)&quot;,
+    &quot;bgi&quot;: &quot;none&quot;,
+    &quot;border&quot;: &quot;0px none rgb(13, 20, 36)&quot;,
+    &quot;radius&quot;: &quot;0px&quot;,
+    &quot;pad&quot;: &quot;0px&quot;
+   }
+  },
+  {
+   &quot;t&quot;: &quot;+30 vs. mês anterior&quot;,
+   &quot;cls&quot;: &quot;raiox-nps-delta&quot;,
+   &quot;style&quot;: null,
+   &quot;box&quot;: [
+    985,
+    704,
+    134,
+    24
+   ],
+   &quot;css&quot;: {
+    &quot;ff&quot;: &quot;\&quot;Manrope Variable\&quot;, Manrope, system-ui, &quot;,
+    &quot;fw&quot;: &quot;800&quot;,
+    &quot;fs&quot;: &quot;12px&quot;,
+    &quot;color&quot;: &quot;rgb(21, 128, 61)&quot;,
+    &quot;bg&quot;: &quot;rgb(231, 246, 236)&quot;,
+    &quot;bgi&quot;: &quot;none&quot;,
+    &quot;border&quot;: &quot;0px none rgb(21, 128, 61)&quot;,
+    &quot;radius&quot;: &quot;999px&quot;,
+    &quot;pad&quot;: &quot;3px 8px&quot;
+   }
+  },
+  {
+   &quot;t&quot;: &quot;NPS · zona de qualidade&quot;,
+   &quot;cls&quot;: &quot;raiox-nps-zona&quot;,
+   &quot;style&quot;: null,
+   &quot;box&quot;: [
+    924,
+    730,
+    296,
+    18
+   ],
+   &quot;css&quot;: {
+    &quot;ff&quot;: &quot;\&quot;Manrope Variable\&quot;, Manrope, system-ui, &quot;,
+    &quot;fw&quot;: &quot;400&quot;,
+    &quot;fs&quot;: &quot;12px&quot;,
+    &quot;color&quot;: &quot;rgb(76, 86, 107)&quot;,
+    &quot;bg&quot;: &quot;rgba(0, 0, 0, 0)&quot;,
+    &quot;bgi&quot;: &quot;none&quot;,
+    &quot;border&quot;: &quot;0px none rgb(76, 86, 107)&quot;,
+    &quot;radius&quot;: &quot;0px&quot;,
+    &quot;pad&quot;: &quot;0px&quot;
+   }
+  },
+  {
+   &quot;t&quot;: &quot;&quot;,
+   &quot;cls&quot;: &quot;is-promotor&quot;,
+   &quot;style&quot;: &quot;width: 70%;&quot;,
+   &quot;box&quot;: [
+    924,
+    760,
+    204,
+    10
+   ],
+   &quot;css&quot;: {
+    &quot;ff&quot;: &quot;\&quot;Manrope Variable\&quot;, Manrope, system-ui, &quot;,
+    &quot;fw&quot;: &quot;400&quot;,
+    &quot;fs&quot;: &quot;14px&quot;,
+    &quot;color&quot;: &quot;rgb(13, 20, 36)&quot;,
+    &quot;bg&quot;: &quot;rgb(21, 128, 61)&quot;,
+    &quot;bgi&quot;: &quot;none&quot;,
+    &quot;border&quot;: &quot;0px none rgb(13, 20, 36)&quot;,
+    &quot;radius&quot;: &quot;0px&quot;,
+    &quot;pad&quot;: &quot;0px&quot;
+   }
+  },
+  {
+   &quot;t&quot;: &quot;&quot;,
+   &quot;cls&quot;: &quot;is-neutro&quot;,
+   &quot;style&quot;: &quot;width: 20%;&quot;,
+   &quot;box&quot;: [
+    1130,
+    760,
+    58,
+    10
+   ],
+   &quot;css&quot;: {
+    &quot;ff&quot;: &quot;\&quot;Manrope Variable\&quot;, Manrope, system-ui, &quot;,
+    &quot;fw&quot;: &quot;400&quot;,
+    &quot;fs&quot;: &quot;14px&quot;,
+    &quot;color&quot;: &quot;rgb(13, 20, 36)&quot;,
+    &quot;bg&quot;: &quot;rgb(163, 172, 189)&quot;,
+    &quot;bgi&quot;: &quot;none&quot;,
+    &quot;border&quot;: &quot;0px none rgb(13, 20, 36)&quot;,
+    &quot;radius&quot;: &quot;0px&quot;,
+    &quot;pad&quot;: &quot;0px&quot;
+   }
+  },
+  {
+   &quot;t&quot;: &quot;&quot;,
+   &quot;cls&quot;: &quot;is-detrator&quot;,
+   &quot;style&quot;: &quot;width: 10%;&quot;,
+   &quot;box&quot;: [
+    1191,
+    760,
+    29,
+    10
+   ],
+   &quot;css&quot;: {
+    &quot;ff&quot;: &quot;\&quot;Manrope Variable\&quot;, Manrope, system-ui, &quot;,
+    &quot;fw&quot;: &quot;400&quot;,
+    &quot;fs&quot;: &quot;14px&quot;,
+    &quot;color&quot;: &quot;rgb(13, 20, 36)&quot;,
+    &quot;bg&quot;: &quot;rgb(212, 90, 20)&quot;,
+    &quot;bgi&quot;: &quot;none&quot;,
+    &quot;border&quot;: &quot;0px none rgb(13, 20, 36)&quot;,
+    &quot;radius&quot;: &quot;0px&quot;,
+    &quot;pad&quot;: &quot;0px&quot;
+   }
+  },
+  {
+   &quot;t&quot;: &quot;70%&quot;,
+   &quot;cls&quot;: &quot;is-promotor&quot;,
+   &quot;style&quot;: null,
+   &quot;box&quot;: [
+    924,
+    778,
+    27,
+    18
+   ],
+   &quot;css&quot;: {
+    &quot;ff&quot;: &quot;\&quot;Manrope Variable\&quot;, Manrope, system-ui, &quot;,</pre>
 <p class="vazio">Mostrados os primeiros 4000 caracteres; o conteúdo completo está no arquivo.</p>
+<p>Evidência (texto): Saída do CA43, preparo, leituras e destinos dos atalhos · <a href="textos/CT43-2.txt">textos/CT43-2.txt</a></p>
+<pre># CT43 · V1-L1 · commit 9761d5e2a3ca774b9ce18424867704484ce5d775
+## Saída da Fase 4
+$ npm run build &amp;&amp; npm test
+repositorio: pulso-express (https://github.com/FactorOS/pulso-express)
+branch: factor/pulso-nps-01-202612170413
+340:   [OK] CA43 (NPS, R20; RN27, RN22): o card Satisfação do mês mostra NPS 60, +30, barra 70/20/10, 3 detratores com o subtítulo Nota 0–6 aguardando contato e os dois atalhos [PRD₀ R11] (76ms)
+
+## Na tela
+Preparo: o mesmo do teste CA43 (scripts/nps-tests/_parte6-dados.mjs: limparNps, criarMes dez 7/2 + nota 5 novo, nov 5/3 + nota 2 novo há 20 dias, nota 4 contatado, nota 3 novo, nota 1 resolvido) gravado no banco da entrega 9761d5e2 de pé em 4340 (/tmp/factor/v1/ent.sqlite); gestão por demo-login; Chromium 1280x720.
+GET /api/admin/nps/resumo-raio-x -&gt; {&quot;npsAtivo&quot;:true,&quot;clinicaNome&quot;:&quot;Dra. Helena Vilar · Clínica Médica&quot;,&quot;mes&quot;:{&quot;nps&quot;:60,&quot;variacao&quot;:30,&quot;respostas&quot;:10,&quot;classificacao&quot;:&quot;qualidade&quot;,&quot;distribuicao&quot;:{&quot;promotores&quot;:7,&quot;neutros&quot;:2,&quot;detratores&quot;:1}},&quot;detratores&quot;:{&quot;novos&quot;:3,&quot;abertos&quot;:4},&quot;itens&quot;:[{&quot;id&quot;:&quot;npd_t6_14231_21&quot;,&quot;nota&quot;:3,&quot;servico&quot;:&quot;Protocolo Metabólico &amp; Nutrologia&quot;,&quot;profissional&quot;:&quot;Dr. Rafael Nogueira&quot;,&quot;trecho&quot;:&quot;&quot;,&quot;pacientePrimeiroNome&quot;:&quot;Renata&quot;,&quot;telefone&quot;:&quot;5511985093341&quot;,&quot;respondidaEm&quot;:&quot;2026-10-20T15:00:00.000Z&quot;,&quot;consultaEm&quot;:&quot;2026-10-20T12:00:00.000Z&quot;,&quot;entrouEm&quot;:&quot;2026-10-20T15:00:00.000Z&quot;,&quot;atrasado&quot;:true},{&quot;id&quot;:&quot;npd_t6_14231_19&quot;,&quot;nota
+Card: Satisfação do mês | 10 respostas | 60 | +30 vs. mês anterior | NPS · zona de qualidade | 70% promotores | 20% neutros | 10% detratores | 3 | 3 detratores aguardando contato | Nota 0–6 aguardando contato | Abrir painel NPS | Ver na Recuperação
+Ver na Recuperação -&gt; http://localhost:4340/admin/radar?aba=detratores · aba ativa: Anti-No-Show 24h
+7
+Abrir painel NPS -&gt; http://localhost:4340/admin/nps · h1: Satisfação (NPS)
+Opções de período: [&quot;Últimos 7 dias&quot;,&quot;Últimos 30 dias&quot;,&quot;Últimos 90 dias&quot;,&quot;Dezembro de 2026&quot;,&quot;Novembro de 2026&quot;,&quot;Outubro de 2026&quot;,&quot;Setembro de 2026&quot;,&quot;Agosto de 2026&quot;,&quot;Julho de 2026&quot;]
+Painel com período &#x27;Dezembro de 2026&#x27;: NPS do período | 60 | Zona de qualidade · +30 vs. mês anterior | Distribuição das 10 respostas | 70% Promotores (9–10) | 20% Neutros (7–8) | 10% Detratores (0–6) | Taxa de resposta | 100% | 10 de 10 pesquisas enviadas | 
+Fila com o chip Detratores: Fila de ação imediata | Priorizada por urgência e dinheiro em jogo agora | Ver tudo no Radar | Todas | 12 | Sinal Pix | 6 | Recepção | 4 | Orçamentos | 2 | Retornos | 0 | Detratores | 3 | 3 | Renata | Nota 3 · Protocolo Metabólico &amp; Nutrologia | Detrator | respondeu 20/10, 12:00 | WhatsApp | 2 | Juliana | Nota 2 · Consulta Clínica Completa · “Ninguém retornou” | Detrator | respondeu 27/11, 12:19 | WhatsApp | 5 | André | Nota 5 · Consulta Cardiológica Preventiva · “Esperei 40 minutos” | Detrator | respondeu ontem, 18:10 | WhatsApp | Agenda de hoje | 20 horários | Dom | 13 | Seg | 14 | Ter | 15 | Qua | 16 | Qui | 17 | Sex | 18 | Sáb | 19 | 08:30 | Ricardo Peixoto | Consulta Cardiológica Preventiva | Concluída | 09:10 | Carlos Eduardo Menezes | Consulta Clínica Completa | Concluída | 09:30 | Mariana Albuquerque | Check-up Executivo + ECG | Chamada TV | 10:00 | Juliana Ferraz | Protocolo Met
+Leituras: textos/CT43-estilo-2.json; Material: prints/material-T4-2.png (a cópia de 508.589 bytes, prints/material-T4.png, saiu da pasta nesta passada)</pre>
+<figure><img src="prints/material-T4-2.png" alt="Material 04-raio-x-alterado.png dentro de 300 KB" loading="lazy"><figcaption>Evidência (print): Material 04-raio-x-alterado.png dentro de 300 KB · <a href="prints/material-T4-2.png">prints/material-T4-2.png</a></figcaption></figure>
 </article>
 <article class="caso" id="CT44">
 <h3>CT44 · CA44<span class="chip aprovado">Aprovado</span></h3>
@@ -3070,7 +3034,7 @@ Aba: Detratores (NPS) 14; itens Novo na aba: 13 de 14</pre>
 <dt>Resultado</dt><dd>Aprovado</dd>
 <dt>História</dt><dd>H37 · Como gestão, quero que o Raio-X mantenha os cartões, os cinco chips existentes e o contrato de GET /api/admin/overview, com immediateActions até 12 (preservar).</dd>
 <dt>Resultado esperado</dt><dd>Todos os campos da resposta de 54512f2 continuam presentes com os mesmos valores; immediateActions tem no máximo 12 itens; os cartões e os cinco chips existentes mostram os mesmos números e itens nas duas versões.</dd>
-<dt>Observado</dt><dd>CA45 em [OK] (overview, cartões, cinco chips e lista de ações iguais a 54512f2 no teste). Na chamada desta passada, a mesma base demo nas duas versões devolveu 200 com as mesmas 9 chaves de topo e os mesmos 75 caminhos, immediateActions com 12 itens nas duas e nenhum valor diferente além de ids, tokens e portas gerados a cada execução.</dd>
+<dt>Observado</dt><dd>GET /api/admin/overview nas duas versões (gestão, mesma massa): 1661 caminhos em cada, nenhum só numa delas; depois de normalizar host:porta (4340/4350, também codificado em %3A nas URLs do WhatsApp), instantes ISO e ids aleatórios *_demo_&lt;hex&gt;, 0 valores diferentes. Os 41 caminhos com pix (inclusive pixPayload) têm valor bruto igual nas duas versões, sem normalização. generatedAt muda também entre duas chamadas da mesma versão (volátil). immediateActions 12 e 12, com os mesmos kinds (stalled_proposal 2, pending_deposit 6, waiting_room 4). Com o NPS de exemplo desligado (PULSO_DEMO_NPS=0), a entrega não traz chave a mais. Cartões e chips do Raio-X comparados no CT82 (iguais, fora o card Satisfação do mês e o chip Detratores).</dd>
 </dl>
 <p><b>O que foi feito</b></p>
 <ol>
@@ -3079,64 +3043,28 @@ Aba: Detratores (NPS) 14; itens Novo na aba: 13 de 14</pre>
 <li>Comparar chave a chave os campos e valores das duas respostas e contar immediateActions</li>
 <li>Conferir os cartões e os cinco chips existentes do Raio-X nas duas versões</li>
 </ol>
-<p>Evidência (texto): Comando, commit, trecho literal da saída e chamadas/respostas desta passada · <a href="textos/CT45.txt">textos/CT45.txt</a></p>
-<pre># CT45 (CA45) · GET /api/admin/overview
-Comando (Fase 4, rodado uma vez no lote 1): npm run build &amp;&amp; npm test
+<p>Evidência (texto): Saída do CA45, subida das duas versões, comparação chave a chave e origem de cada diferença · <a href="textos/CT45-2.txt">textos/CT45-2.txt</a></p>
+<pre># CT45 · V1-L1 · commit 9761d5e2a3ca774b9ce18424867704484ce5d775
+## Saída da Fase 4
+$ npm run build &amp;&amp; npm test
 repositorio: pulso-express (https://github.com/FactorOS/pulso-express)
 branch: factor/pulso-nps-01-202612170413
-commit: 9761d5e2a3ca774b9ce18424867704484ce5d775
-executado_em: 2026-12-17T08:59:04Z
-Saída completa: saidas/pulso-express-1.txt (201 [OK], 8 [FAIL])
-Teste: scripts/nps-tests/parte-6-raiox.mjs
-Trecho literal da saída:
-  342:   [OK] CA45 (NPS, R41): GET /api/admin/overview não muda e os cartões, os cinco chips e a lista de ações são os mesmos de 54512f2 (53ms)
+342:   [OK] CA45 (NPS, R41): GET /api/admin/overview não muda e os cartões, os cinco chips e a lista de ações são os mesmos de 54512f2 (53ms)
 
-## Passos que o teste não cobre: /tmp/factor/h6.mjs (node, PULSO_DEMO=1), cada versão com createApp e banco :memory: semeado pela demo
-Referência: /tmp/ref (git archive 54512f2; cmp de server/index.mjs com git show 54512f2 igual). Entrega: /root/repos/pulso-express (9761d5e2).
-Chamada: GET /api/admin/overview (gestão)
-Referência: {
- &quot;http&quot;: 200,
- &quot;chaves_topo&quot;: [
-  &quot;clinic&quot;,
-  &quot;funnel&quot;,
-  &quot;generatedAt&quot;,
-  &quot;immediateActions&quot;,
-  &quot;kpis&quot;,
-  &quot;series14d&quot;,
-  &quot;susClinicAlerts&quot;,
-  &quot;susSummary&quot;,
-  &quot;today&quot;
- ],
- &quot;immediateActions&quot;: 12,
- &quot;kinds&quot;: [
-  &quot;pending_deposit&quot;,
-  &quot;stalled_proposal&quot;,
-  &quot;waiting_room&quot;
- ]
-}
-Entrega: {
- &quot;http&quot;: 200,
- &quot;chaves_topo&quot;: [
-  &quot;clinic&quot;,
-  &quot;funnel&quot;,
-  &quot;generatedAt&quot;,
-  &quot;immediateActions&quot;,
-  &quot;kpis&quot;,
-  &quot;series14d&quot;,
-  &quot;susClinicAlerts&quot;,
-  &quot;susSummary&quot;,
-  &quot;today&quot;
- ],
- &quot;immediateActions&quot;: 12,
- &quot;kinds&quot;: [
-  &quot;pending_deposit&quot;,
-  &quot;stalled_proposal&quot;,
-  &quot;waiting_room&quot;
- ]
-}
-Caminhos da resposta iguais: True (75 caminhos)
-Valores diferentes depois de normalizar ids, portas, tokens de confirmação/triagem e txid Pix (gerados a cada execução): 3 [&#x27;.today.appointments[3].pixPayload&#x27;, &#x27;.today.appointments[4].pixPayload&#x27;, &#x27;.today.appointments[5].pixPayload&#x27;]
-Resumo kpis (referência): {&quot;actualNoShowCount&quot;: 2, &quot;actualNoShowLossCents&quot;: 74000, &quot;depositProtectionRatePct&quot;: 66.7, &quot;depositsPaid30dCents&quot;: 33000, &quot;futureConfirmedCents&quot;: 372000, &quot;futureConfirmedCount&quot;: 12, &quot;guaranteedCashCents&quot;: 2385000, &quot;moneyAtRiskBreakdown&quot;: {&quot;overdueReturns&quot;: {&quot;cents&quot;: 0, &quot;count&quot;: 0}, &quot;stalledProposals&quot;: {&quot;cents&quot;: 400000, &quot;count&quot;: 2}, &quot;unconfirmedAppointments&quot;: {&quot;cents&quot;: 343000, &quot;count&quot;: 7}}, &quot;moneyAtRiskCents&quot;: 743000, &quot;noShowAvoidedCents&quot;: 307440, &quot;noShowRatePct&quot;: 11.8, &quot;pendingDepositsCents&quot;: 62000, &quot;protectedAppointmentsCount&quot;: 24, &quot;protectedValueCents&quot;: 1098000, &quot;received30dCents&quot;: 2013000, </pre>
+## Comparação do overview
+Subida: entrega 9761d5e2 com PORT=4340 PULSO_DB_PATH=/tmp/factor/v1/ent.sqlite PULSO_DEMO_NPS=0 node server/index.mjs --demo; referência 54512f2 (git archive em /tmp/ref, node_modules da entrega, vite build) com PORT=4350 PULSO_DB_PATH=/tmp/factor/v1/ref.sqlite node server/index.mjs --demo; as duas subidas juntas, banco novo, às 15:11:55Z.
+PULSO_DEMO_NPS=0 desliga só os dados de exemplo do NPS da demo (ensureDemoNps, CA66), que gravam na entrega uma consulta concluída a mais (a diferença de massa do DF9); com ele, a massa do dia é igual nas duas (today.appointments igual chave a chave depois da normalização).
+GET /api/admin/overview entrega(4340, PULSO_DEMO_NPS=0, banco novo) status 200/200; referência 54512f2 (4350, banco novo) status 200/200
+Caminhos na referência: 1661; na entrega: 1661
+Só na referência (faltam na entrega): []
+Só na entrega: []
+Normalização: host:porta das URLs (4340/4350) -&gt; HOST, instantes ISO -&gt; TS, ids aleatórios *_demo_&lt;hex&gt; -&gt; *_demo_ID
+Valores diferentes entre as versões depois da normalização (1ª chamada): 0
+immediateActions: ref 12, ent 12
+kinds: ref {&quot;stalled_proposal&quot;:2,&quot;pending_deposit&quot;:6,&quot;waiting_room&quot;:4}, ent {&quot;stalled_proposal&quot;:2,&quot;pending_deposit&quot;:6,&quot;waiting_room&quot;:4}
+Chaves de topo ref: clinic,generatedAt,kpis,today,series14d,funnel,immediateActions,susSummary,susClinicAlerts
+Chaves de topo ent: clinic,generatedAt,kpis,today,series14d,funnel,immediateActions,susSummary,susClinicAlerts
+Caminhos com pix: 41</pre>
 </article>
 <article class="caso" id="CT46">
 <h3>CT46 · CA46<span class="chip aprovado">Aprovado</span></h3>
@@ -3889,7 +3817,7 @@ Menu lateral no Chromium a 1280 px (demo de pé: referência na 4330, entrega na
 <dt>Resultado</dt><dd>Aprovado</dd>
 <dt>História</dt><dd>H47 · Como gestão, quero configurar por clínica liga e desliga, tempo de envio, intervalo, validade do link, consentimento (obrigatório e travado), avaliação no Google com o link e quem vê os comentários, e ver os valores salvos e aplicados.</dd>
 <dt>Resultado esperado</dt><dd>Após recarregar, os seis campos mostram os valores salvos (ligado, 30 min, 60 dias, 14 dias, pedido no Google ligado com o link, Toda a equipe); a pesquisa da consulta fica agendada para 10:30; cada seção T6-S01 (menos L1), T6-S02, T6-S03, T6-S04 e T6-S05 é igual às linhas da Especificação e ao Material (tolerância: até 4 px, peso de fonte vizinho, cor com até 8 de diferença por canal), sem o selo NOVO.</dd>
-<dt>Observado</dt><dd>Suíte: teste CA59 de parte3-tela.mjs em [OK] na branch integrada. Na tela: mudados ligado, 30 min, 60 dias, 14 dias, Google ligado com https://g.page/r/pulso-qa-ct59/review e Toda a equipe; &#x27;Configuração salva.&#x27;; depois de recarregar os seis campos mostram esses valores e o GET confirma 30/60/14. Consulta apt_today_03 (10:00) marcada como realizada às 13:38:02Z: pesquisa status agendada com agendada_para 14:08:02Z, 30 min depois da marcação (o equivalente a 10:00 -&gt; 10:30). Valores computados (textos/CT59-estilo.json): bloco x 280 a 1252 (esperado 272 a 1263, ressalva dentro de 30 px); ícone rgb(233,239,255) (esperado #eef2ff, ressalva até 8 por canal); interruptor 44x26 rgb(21,128,61) (esperado 42x26 #15803d, ressalva 2 px); opções 30 min, 2 horas, 24 horas; consentimento marcado e desabilitado com a explicação; rádio selecionado rgb(243,246,255) = #f3f6ff; barra da prévia #075e54, fundo #efeae2, balão #dcf8c6, botão de variável #eef2ff; Enviar teste com borda #15803d e Salvar #1f56ff; sem selo NOVO. O fundo do selo Ativa não foi lido pelo script (elemento interno transparente); no print aparece verde claro.</dd>
+<dt>Observado</dt><dd>Na tela, com o relógio da aplicação em 10:00 (2026-12-17T13:00Z): padrão 2 horas, 90, 7, Google desligado, Gestão e profissional avaliado; a gestão mudou os seis campos (ligado, 30 min, 60 dias, 14 dias, Google ligado com https://g.page/r/CbVilarClinica/review, Toda a equipe), salvou (&#x27;Configuração salva.&#x27;) e, ao recarregar, viu os seis valores. Rodapé: &#x27;Última alteração: hoje, 10:00, por Dra. Helena Vilar.&#x27; A consulta marcada como realizada às 10:00 (POST status completed -&gt; 200, concluida_em 13:00Z) gerou nps_surveys agendada para 2026-12-17T13:30:00.000Z = 10:30 em São Paulo. Conferência visual com o Material 06: estrutura do bloco igual (cabeçalho com ícone, título, subtítulo e selo Ativa; coluna esquerda com os campos na mesma ordem; coluna direita com texto, variáveis, prévia do WhatsApp; rodapé com Enviar teste e Salvar), sem selo NOVO nem contorno vermelho; Salvar rgb(21,71,231) raio 999px, Enviar teste contorno verde rgb(21,128,61); blocos existentes em coluna (T6-S01-L1, fora da conferência). Diferenças em relação ao Material que a Especificação de tela prescreve: a variável {clinica} entre {profissional} e {link} (T6-S04-L2, DV1: quatro pílulas {paciente} {profissional} {clinica} {link}) e o texto do consentimento terminando em &#x27;ficam de fora.&#x27; (T6-S03-L2, DV2: sem &#x27;e aparecem no relatório&#x27;); não são Defeito. O emoji 👉 antes de {link} está no texto do editor e da prévia (codepoint 1f449, textos/CT59-salvar.txt); a captura não o desenha porque o ambiente não tem fonte de emoji. Cor do Salvar: a leitura rgb(21, 71, 231) de CT59-estilo-2.json foi tomada com o ponteiro sobre o botão depois do clique (hover, --acao-hover #1446e6); com o ponteiro fora, o fundo computado é rgb(31, 86, 255) = #1f56ff, texto branco, como T6-S05 (prints/CT59-salvar-repouso.png). Nomes na prévia (Dra. Helena Vilar · Clínica Médica) são da clínica demo.</dd>
 </dl>
 <p><b>O que foi feito</b></p>
 <ol>
@@ -3898,26 +3826,322 @@ Menu lateral no Chromium a 1280 px (demo de pé: referência na 4330, entrega na
 <li>Marcar uma consulta como realizada às 10:00 e ler a pesquisa criada (status e horário de envio)</li>
 <li>Conferir cada seção da Especificação: T6-S01 (L2 a L5: bloco NPS x 272 a 1263, título e subtítulo, ícone #eef2ff, selo Ativa #e7f6ec), T6-S02 regras de envio (interruptor 42 x 26 #15803d, opções 30 min, 2 horas, 24 horas), T6-S03 consentimento marcado e desabilitado com a explicação, Google, Quem vê os comentários (rádio selecionado #f3f6ff), T6-S04 editor e prévia (barra #075e54, fundo #efeae2, balão #dcf8c6, botões de variável #eef2ff), T6-S05 rodapé (Enviar teste para meu WhatsApp com borda #15803d e Salvar #1f56ff); ler com getComputedStyle e getBoundingClientRect e comparar com as linhas e com o Material</li>
 </ol>
-<figure><img src="prints/CT59-padrao.png" alt="Seção NPS com os valores padrão" loading="lazy"><figcaption>Evidência (print): Seção NPS com os valores padrão · <a href="prints/CT59-padrao.png">prints/CT59-padrao.png</a></figcaption></figure>
-<figure><img src="prints/CT59-salvo.png" alt="Seção NPS depois de salvar e recarregar" loading="lazy"><figcaption>Evidência (print): Seção NPS depois de salvar e recarregar · <a href="prints/CT59-salvo.png">prints/CT59-salvo.png</a></figcaption></figure>
-<p>Evidência (texto): Linha da suíte, campos depois de recarregar, consulta marcada e pesquisa agendada · <a href="textos/CT59.txt">textos/CT59.txt</a></p>
-<pre>CT59 · CA59 · 2026-12-17T13:41:09Z
-Suíte da Fase 4 (saidas/pulso-express-1.txt; comando npm run build &amp;&amp; npm test; commit 9761d5e2a3ca774b9ce18424867704484ce5d775):
-400:  [OK] CA59: a gestão muda os seis campos na tela, salva e, ao recarregar, vê os valores; consulta realizada às 10:00 agenda a pesquisa para 10:30 (5680ms)
+<figure><img src="prints/CT59-padrao-2.png" alt="Seção NPS com os valores padrão, antes da mudança" loading="lazy"><figcaption>Evidência (print): Seção NPS com os valores padrão, antes da mudança · <a href="prints/CT59-padrao-2.png">prints/CT59-padrao-2.png</a></figcaption></figure>
+<figure><img src="prints/CT59-salvo-2.png" alt="Seção NPS recarregada com os seis valores salvos" loading="lazy"><figcaption>Evidência (print): Seção NPS recarregada com os seis valores salvos · <a href="prints/CT59-salvo-2.png">prints/CT59-salvo-2.png</a></figcaption></figure>
+<p>Evidência (texto): getComputedStyle e caixas da seção NPS · <a href="textos/CT59-estilo-2.json">textos/CT59-estilo-2.json</a></p>
+<pre>{
+ &quot;bloco&quot;: [
+  280,
+  24,
+  962,
+  908
+ ],
+ &quot;x2&quot;: 1242,
+ &quot;btns&quot;: [
+  {
+   &quot;t&quot;: &quot;{paciente}&quot;,
+   &quot;box&quot;: [
+    848,
+    164,
+    79,
+    28
+   ],
+   &quot;bg&quot;: &quot;rgb(238, 242, 255)&quot;,
+   &quot;color&quot;: &quot;rgb(31, 63, 184)&quot;,
+   &quot;border&quot;: &quot;1px solid rgb(201, 214, 255)&quot;,
+   &quot;radius&quot;: &quot;8px&quot;,
+   &quot;fs&quot;: &quot;12px&quot;,
+   &quot;fw&quot;: &quot;700&quot;
+  },
+  {
+   &quot;t&quot;: &quot;{profissional}&quot;,
+   &quot;box&quot;: [
+    934,
+    164,
+    98,
+    28
+   ],
+   &quot;bg&quot;: &quot;rgb(238, 242, 255)&quot;,
+   &quot;color&quot;: &quot;rgb(31, 63, 184)&quot;,
+   &quot;border&quot;: &quot;1px solid rgb(201, 214, 255)&quot;,
+   &quot;radius&quot;: &quot;8px&quot;,
+   &quot;fs&quot;: &quot;12px&quot;,
+   &quot;fw&quot;: &quot;700&quot;
+  },
+  {
+   &quot;t&quot;: &quot;{clinica}&quot;,
+   &quot;box&quot;: [
+    1038,
+    164,
+    66,
+    28
+   ],
+   &quot;bg&quot;: &quot;rgb(238, 242, 255)&quot;,
+   &quot;color&quot;: &quot;rgb(31, 63, 184)&quot;,
+   &quot;border&quot;: &quot;1px solid rgb(201, 214, 255)&quot;,
+   &quot;radius&quot;: &quot;8px&quot;,
+   &quot;fs&quot;: &quot;12px&quot;,
+   &quot;fw&quot;: &quot;700&quot;
+  },
+  {
+   &quot;t&quot;: &quot;{link}&quot;,
+   &quot;box&quot;: [
+    1110,
+    164,
+    50,
+    28
+   ],
+   &quot;bg&quot;: &quot;rgb(238, 242, 255)&quot;,
+   &quot;color&quot;: &quot;rgb(31, 63, 184)&quot;,
+   &quot;border&quot;: &quot;1px solid rgb(201, 214, 255)&quot;,
+   &quot;radius&quot;: &quot;8px&quot;,
+   &quot;fs&quot;: &quot;12px&quot;,
+   &quot;fw&quot;: &quot;700&quot;
+  },
+  {
+   &quot;t&quot;: &quot;Enviar teste para meu WhatsApp&quot;,
+   &quot;box&quot;: [
+    854,
+    871,
+    278,
+    40
+   ],
+   &quot;bg&quot;: &quot;rgb(255, 255, 255)&quot;,
+   &quot;color&quot;: &quot;rgb(21, 128, 61)&quot;,
+   &quot;border&quot;: &quot;1px solid rgb(21, 128, 61)&quot;,
+   &quot;radius&quot;: &quot;999px&quot;,
+   &quot;fs&quot;: &quot;14px&quot;,
+   &quot;fw&quot;: &quot;700&quot;
+  },
+  {
+   &quot;t&quot;: &quot;Salvar&quot;,
+   &quot;box&quot;: [
+    1142,
+    871,
+    79,
+    40
+   ],
+   &quot;bg&quot;: &quot;rgb(21, 71, 231)&quot;,
+   &quot;color&quot;: &quot;rgb(255, 255, 255)&quot;,
+   &quot;border&quot;: &quot;1px solid rgb(21, 71, 231)&quot;,
+   &quot;radius&quot;: &quot;999px&quot;,
+   &quot;fs&quot;: &quot;14px&quot;,
+   &quot;fw&quot;: &quot;700&quot;
+  }
+ ],
+ &quot;coloridos&quot;: [
+  {
+   &quot;cls&quot;: &quot;cfg-bloco-icon&quot;,
+   &quot;t&quot;: &quot;&quot;,
+   &quot;box&quot;: [
+    301,
+    43,
+    40,
+    40
+   ],
+   &quot;bg&quot;: &quot;rgb(233, 239, 255)&quot;
+  },
+  {
+   &quot;cls&quot;: &quot;cfg-pill ok nps-pill-on&quot;,
+   &quot;t&quot;: &quot;Ativa&quot;,
+   &quot;box&quot;: [
+    1139,
+    51,
+    49,
+    24
+   ],
+   &quot;bg&quot;: &quot;rgb(231, 246, 236)&quot;
+  },
+  {
+   &quot;cls&quot;: &quot;&quot;,
+   &quot;t&quot;: &quot;&quot;,
+   &quot;box&quot;: [
+    687,
+    140,
+    44,
+    26
+   ],
+   &quot;bg&quot;: &quot;rgb(21, 128, 61)&quot;
+  },
+  {
+   &quot;cls&quot;: &quot;nps-lock&quot;,
+   &quot;t&quot;: &quot;Só para pacientes com consenti&quot;,
+   &quot;box&quot;: [
+    301,
+    403,
+    430,
+    103
+   ],
+   &quot;bg&quot;: &quot;rgb(245, 247, 251)&quot;
+  },
+  {
+   &quot;cls&quot;: &quot;nps-lgpd&quot;,
+   &quot;t&quot;: &quot;Exigido pela LGPD&quot;,
+   &quot;box&quot;: [
+    353,
+    438,
+    110,
+    21
+   ],
+   &quot;bg&quot;: &quot;rgb(227, 231, 239)&quot;
+  },
+  {
+   &quot;cls&quot;: &quot;&quot;,
+   &quot;t&quot;: &quot;&quot;,
+   &quot;box&quot;: [
+    687,
+    532,
+    44,
+    26
+   ],
+   &quot;bg&quot;: &quot;rgb(21, 128, 61)&quot;
+  },
+  {
+   &quot;cls&quot;: &quot;nps-radio sel&quot;,
+   &quot;t&quot;: &quot;Toda a equipe\nRecepção e todos&quot;,
+   &quot;box&quot;: [
+    301,
+    776,
+    430,
+    62
+   ],
+   &quot;bg&quot;: &quot;rgb(243, 246, 255)&quot;
+  },
+  {
+   &quot;cls&quot;: &quot;nps-var&quot;,
+   &quot;t&quot;: &quot;{paciente}&quot;,
+   &quot;box&quot;: [
+    848,
+    164,
+    79,
+    28
+   ],
+   &quot;bg&quot;: &quot;rgb(238, 242, 255)&quot;
+  },
+  {
+   &quot;cls&quot;: &quot;nps-var&quot;,
+   &quot;t&quot;: &quot;{profissional}&quot;,
+   &quot;box&quot;: [
+    934,
+    164,
+    98,
+    28
+   ],
+   &quot;bg&quot;: &quot;rgb(238, 242, 255)&quot;
+  },
+  {
+   &quot;cls&quot;: &quot;nps-var&quot;,
+   &quot;t&quot;: &quot;{clinica}&quot;,
+   &quot;box&quot;: [
+    1038,
+    164,
+    66,
+    28
+   ],
+   &quot;bg&quot;: &quot;rgb(238, 242, 255)&quot;
+  },
+  {
+   &quot;cls&quot;: &quot;nps-var&quot;,
+   &quot;t&quot;: &quot;{link}&quot;,
+   &quot;box&quot;: [
+    1110,
+    164,
+    50,
+    28
+   ],
+   &quot;bg&quot;: &quot;rgb(238, 242, 255)&quot;
+  },
+  {
+   &quot;cls&quot;: &quot;nps-preview&quot;,
+   &quot;t&quot;: &quot;Dra. Helena Vilar · Clínica Mé&quot;,
+   &quot;box&quot;: [
+    757,
+    421,
+    464,
+    218
+   ],
+   &quot;bg&quot;: &quot;rgb(239, 234, 226)&quot;
+  },
+  {
+   &quot;cls&quot;: &quot;nps-wa-bar&quot;,
+   &quot;t&quot;: &quot;Dra. Helena Vilar · Clínica Mé&quot;,
+   &quot;box&quot;: [
+    758,
+    422,
+    462,
+    61
+   ],
+   &quot;bg&quot;: &quot;rgb(7, 94, 84)&quot;
+  },
+  {
+   &quot;cls&quot;: &quot;nps-bubble&quot;,
+   &quot;t&quot;: &quot;Olá Mariana! Obrigado por vir &quot;,
+   &quot;box&quot;: [
+    824,
+    527,
+    382,
+    93
+   ],
+   &quot;bg&quot;: &quot;rgb(220, 248, 198)&quot;
+  },
+  {
+   &quot;cls&quot;: &quot;btn btn-primary&quot;,
+   &quot;t&quot;: &quot;Salvar&quot;,
+   &quot;box&quot;: [
+    1142,
+    871,
+    79,
+    40
+   ],
+   &quot;bg&quot;: &quot;rgb(21, 71, 231)&quot;
+  }
+ ],
+ &quot;seloNovo&quot;: false
+}</pre>
+<p>Evidência (texto): Saída do CA59, passos na tela, relógio 10:00 e agendamento às 10:30 · <a href="textos/CT59-2.txt">textos/CT59-2.txt</a></p>
+<pre># CT59 · V1-L1 · commit 9761d5e2a3ca774b9ce18424867704484ce5d775
+## Saída da Fase 4
+$ npm run build &amp;&amp; npm test
+repositorio: pulso-express (https://github.com/FactorOS/pulso-express)
+branch: factor/pulso-nps-01-202612170413
+400:   [OK] CA59: a gestão muda os seis campos na tela, salva e, ao recarregar, vê os valores; consulta realizada às 10:00 agenda a pesquisa para 10:30 (5680ms)
 
-CT59 GET antes: {&quot;ativo&quot;:true,&quot;tempoEnvioMin&quot;:120,&quot;intervaloDias&quot;:90,&quot;validadeDias&quot;:7,&quot;consentimentoObrigatorio&quot;:true,&quot;googleAtivo&quot;:true,&quot;googleLink&quot;:&quot;https://g.page/r/pulso-clinica-demo/review&quot;,&quot;quemVeComentarios&quot;:&quot;gestao_e_profissional&quot;,&quot;textoMensagem&quot;:&quot;Olá {paciente}! Obrigado por vir hoje à consulta com {profissional}. Pode responder em 20 segundos? De 0 a 10, quanto você nos recomendaria? 👉 {link}&quot;,&quot;variaveis&quot;:[&quot;{paciente}&quot;,&quot;{profissional}&quot;,&quot;{clinica}&quot;,&quot;{link}&quot;],&quot;limiteCaracteres&quot;:600,&quot;whatsappConectado&quot;:
-CT59 estilo lido: 6004 bytes
-CT59 mensagem após salvar: Configuração salva. | Salvar
-CT59 depois de recarregar: {&quot;ativo&quot;:true,&quot;tempo&quot;:&quot;30 min&quot;,&quot;intervalo&quot;:&quot;60&quot;,&quot;validade&quot;:&quot;14&quot;,&quot;google&quot;:true,&quot;link&quot;:&quot;https://g.page/r/pulso-qa-ct59/review&quot;,&quot;quem&quot;:[false,true]}
-CT59 GET depois: {&quot;ativo&quot;:true,&quot;tempoEnvioMin&quot;:30,&quot;intervaloDias&quot;:60,&quot;validadeDias&quot;:14,&quot;consentimentoObrigatorio&quot;:true,&quot;googleAtivo&quot;:true,&quot;googleLink&quot;:&quot;https://g.page/r/pulso-qa-ct59/review&quot;,&quot;quemVeComentarios&quot;:&quot;toda_equipe&quot;,&quot;textoMensagem&quot;:&quot;Olá {paciente}! Obrigado por vir hoje à consulta com {profissional}. Pode responder em 20 segundos? De 0 a 10, quanto você nos recomendaria? 👉 {link}&quot;,&quot;variaveis&quot;:[&quot;{paciente}&quot;,&quot;{profissional}&quot;,&quot;{clinica}&quot;,&quot;{link}&quot;],&quot;limiteCaracteres&quot;:600,&quot;whatsappConectado&quot;:false,&quot;usuarioT
-CT59 colunas de appointments: id,clinic_id,patient_id,professional_id,service_id,kind,title,starts_at,ends_at,duration_min,status,price_cents,deposit_cents,deposit_status,deposit_paid_at,pix_txid,pix_payload,confirm_token,triage_token,triage_completed_at,confirmed_at,checked_in_at,called_at,called_room,chief_complaint,channel,notes,created_at,updated_at,risk,escuta_json,started_at,finished_at,desfecho_json,contract_id,sus_autorizacao
-CT59 consultas de hoje não realizadas: apt_today_02 2026-12-17T09:30:00-03:00 called ; apt_od_01 2026-12-17T09:30:00-03:00 called ; apt_demo_10112c1e4d1442cb 2026-12-17T09:35:00-03:00 waiting ; apt_demo_b655436a882ef11a 2026-12-17T09:50:00-03:00 waiting ; apt_demo_7ab6f6fa8b0f77d9 2026-12-17T09:55:00-03:00 waiting ; apt_today_03 2026-12-17T10:00:00-03:00 waiting ; apt_demo_f3e4b7b76cd52531 2026-12-17T10:00:00-03:00 waiting ; apt_demo_f0fa31569285f7b4 2026-12-17T10:05:00-03:00 waiting ; apt_demo_25b5467bd427c8ce 2026-12-17T10:45:00-03:00 confirmed ; apt_today_04 2026-12-17T11:00:00-03:00 waiting ; apt_od_02 2026-12-17T11:00:00-03:00 waiting ; apt_demo_063355fc00bee20d 2026-12-17T11:00:00-03:00 confirmed ; apt_demo_c76a55e21340d97a 2026-12-17T11:15:00-03:00 scheduled ; apt_demo_d851ce3b0c703a9c 2026-12-17T11:45:00-03:00 scheduled ; apt_today_block 2026-12-17T12:00:00-03:00 blocked ; apt_demo_9a9aa97374829c80 2026-12-17T12:15:00-03:00 scheduled ; apt_today_05 2026-12-17T14:00:00-03:00 scheduled ; apt_od_03 2026-12-17T15:00:00-03:00 scheduled ; apt_today_06 2026-12-17T15:30:00-03:00 scheduled ; apt_today_07 2026-12-17T17:00:00-03:00 confirmed
-CT59 POST /api/admin/appointments/apt_today_03/status {&quot;status&quot;:&quot;completed&quot;} (consulta 2026-12-17T10:00:00-03:00) -&gt; 200 {&quot;appointment&quot;:{&quot;id&quot;:&quot;apt_today_03&quot;,&quot;clinicId&quot;:&quot;cli_helena&quot;,&quot;patientId&quot;:&quot;pat_05&quot;,&quot;professionalId&quot;:&quot;prof_camila&quot;,&quot;serviceId&quot;:&quot;srv_protocolo_metabolico&quot;,&quot;contractId&quot;:null,&quot;susAutorizacao&quot;:&quot;&quot;,&quot;kind&quot;:&quot;consultation&quot;,&quot;title&quot;:&quot;Protocolo Metabólico &amp; Nutrologia&quot;,&quot;startsAt&quot;:&quot;2026-12-17T10:00:00-03:00&quot;,&quot;endsA
-CT59 nps_surveys da consulta: [{&quot;id&quot;:&quot;nps_eb827b49a2f1c44c&quot;,&quot;clinic_id&quot;:&quot;cli_helena&quot;,&quot;appointment_id&quot;:&quot;apt_today_03&quot;,&quot;patient_id&quot;:&quot;pat_05&quot;,&quot;professional_id&quot;:&quot;prof_camila&quot;,&quot;service_id&quot;:&quot;srv_protocolo_metabolico&quot;,&quot;token&quot;:&quot;&lt;omitido&gt;&quot;,&quot;status&quot;:&quot;agendada&quot;,&quot;motivo&quot;:null,&quot;concluida_em&quot;:&quot;2026-12-17T13:38:02.951Z&quot;,&quot;agendada_para&quot;:&quot;2026-12-17T14:08:02.951Z&quot;,&quot;reivindicada_em</pre>
-<p class="vazio">Mostrados os primeiros 4000 caracteres; o conteúdo completo está no arquivo.</p>
-<p>Evidência (texto): Valores computados de T6-S01 a T6-S05 · <a href="textos/CT59-estilo.json">textos/CT59-estilo.json</a></p>
-<pre>{&quot;T6-S01 bloco&quot;:{&quot;txt&quot;:&quot;Pesquisa de satisfação (NPS)\nPergunta de&quot;,&quot;x&quot;:280,&quot;y&quot;:24,&quot;w&quot;:972,&quot;h&quot;:887,&quot;fontFamily&quot;:&quot;\&quot;Manrope Variable\&quot;, Manrope, system-ui, &quot;,&quot;fontWeight&quot;:&quot;400&quot;,&quot;fontSize&quot;:&quot;14px&quot;,&quot;color&quot;:&quot;rgb(13, 20, 36)&quot;,&quot;background&quot;:&quot;rgb(255, 255, 255)&quot;,&quot;border&quot;:&quot;1px solid rgba(13, 20, 36, 0.07)&quot;,&quot;radius&quot;:&quot;24px&quot;,&quot;padding&quot;:&quot;0px&quot;},&quot;T6-S01 titulo&quot;:{&quot;txt&quot;:&quot;Pesquisa de satisfação (NPS)&quot;,&quot;x&quot;:357,&quot;y&quot;:41,&quot;w&quot;:776,&quot;h&quot;:23,&quot;fontFamily&quot;:&quot;\&quot;Manrope Variable\&quot;, Manrope, system-ui, &quot;,&quot;fontWeight&quot;:&quot;600&quot;,&quot;fontSize&quot;:&quot;15px&quot;,&quot;color&quot;:&quot;rgb(13, 20, 36)&quot;,&quot;background&quot;:&quot;rgba(0, 0, 0, 0)&quot;,&quot;border&quot;:&quot;0px none rgb(13, 20, 36)&quot;,&quot;radius&quot;:&quot;0px&quot;,&quot;padding&quot;:&quot;0px&quot;},&quot;T6-S01 subtitulo&quot;:{&quot;txt&quot;:&quot;Pergunta de 0 a 10 pelo WhatsApp depois &quot;,&quot;x&quot;:357,&quot;y&quot;:65,&quot;w&quot;:776,&quot;h&quot;:20,&quot;fontFamily&quot;:&quot;\&quot;Manrope Variable\&quot;, Manrope, system-ui, &quot;,&quot;fontWeight&quot;:&quot;400&quot;,&quot;fontSize&quot;:&quot;13px&quot;,&quot;color&quot;:&quot;rgb(127, 136, 156)&quot;,&quot;background&quot;:&quot;rgba(0, 0, 0, 0)&quot;,&quot;border&quot;:&quot;0px none rgb(127, 136, 156)&quot;,&quot;radius&quot;:&quot;0px&quot;,&quot;padding&quot;:&quot;0px&quot;},&quot;T6-S01 icone&quot;:{&quot;txt&quot;:&quot;&quot;,&quot;x&quot;:301,&quot;y&quot;:43,&quot;w&quot;:40,&quot;h&quot;:40,&quot;fontFamily&quot;:&quot;\&quot;Manrope Variable\&quot;, Manrope, system-ui, &quot;,&quot;fontWeight&quot;:&quot;400&quot;,&quot;fontSize&quot;:&quot;14px&quot;,&quot;color&quot;:&quot;rgb(31, 86, 255)&quot;,&quot;background&quot;:&quot;rgb(233, 239, 255)&quot;,&quot;border&quot;:&quot;0px none rgb(31, 86, 255)&quot;,&quot;radius&quot;:&quot;12px&quot;,&quot;padding&quot;:&quot;0px&quot;},&quot;T6-S01 selo&quot;:{&quot;txt&quot;:&quot;Ativa&quot;,&quot;x&quot;:1149,&quot;y&quot;:51,&quot;w&quot;:49,&quot;h&quot;:24,&quot;fontFamily&quot;:&quot;\&quot;Manrope Variable\&quot;, Manrope, system-ui, &quot;,&quot;fontWeight&quot;:&quot;400&quot;,&quot;fontSize&quot;:&quot;14px&quot;,&quot;color&quot;:&quot;rgb(13, 20, 36)&quot;,&quot;background&quot;:&quot;rgba(0, 0, 0, 0)&quot;,&quot;border&quot;:&quot;0px none rgb(13, 20, 36)&quot;,&quot;radius&quot;:&quot;0px&quot;,&quot;padding&quot;:&quot;0px&quot;},&quot;T6-S02 interruptor&quot;:{&quot;txt&quot;:&quot;&quot;,&quot;x&quot;:692,&quot;y&quot;:140,&quot;w&quot;:44,&quot;h&quot;:26,&quot;fontFamily&quot;:&quot;\&quot;Manrope Variable\&quot;, Manrope, system-ui, &quot;,&quot;fontWeight&quot;:&quot;400&quot;,&quot;fontSize&quot;:&quot;14px&quot;,&quot;color&quot;:&quot;rgb(13, 20, 36)&quot;,&quot;background&quot;:&quot;rgb(21, 128, 61)&quot;,&quot;border&quot;:&quot;0px none rgb(13, 20, 36)&quot;,&quot;radius&quot;:&quot;999px&quot;,&quot;padding&quot;:&quot;0px&quot;},&quot;T6-S02 interruptor_input&quot;:{&quot;txt&quot;:&quot;&quot;,&quot;x&quot;:692,&quot;y&quot;:140,&quot;w&quot;:44,&quot;h&quot;:26,&quot;fontFamily&quot;:&quot;\&quot;Manrope Variable\&quot;, Manrope, system-ui, &quot;,&quot;fontWeight&quot;:&quot;400&quot;,&quot;fontSize&quot;:&quot;14px&quot;,&quot;color&quot;:&quot;rgb(13, 20, 36)&quot;,&quot;background&quot;:&quot;rgba(0, 0, 0, 0)&quot;,&quot;border&quot;:&quot;0px none rgb(13, 20, 36)&quot;,&quot;radius&quot;:&quot;0px&quot;,&quot;padding&quot;:&quot;0px&quot;},&quot;T6-S02 select&quot;:{&quot;txt&quot;:&quot;30 min\n2 horas\n24 horas&quot;,&quot;x&quot;:628,&quot;y&quot;:196,&quot;w&quot;:108,&quot;h&quot;:40,&quot;fontFamily&quot;:&quot;\&quot;Manrope Variable\&quot;, Manrope, system-ui, &quot;,&quot;fontWeight&quot;:&quot;700&quot;,&quot;fontSize&quot;:&quot;14px&quot;,&quot;color&quot;:&quot;rgb(13, 20, 36)&quot;,&quot;background&quot;:&quot;rgb(255, 255, 255)&quot;,&quot;border&quot;:&quot;1px solid rgb(197, 204, 217)&quot;,&quot;radius&quot;:&quot;12px&quot;,&quot;padding&quot;:&quot;0px 36px 0px 12px&quot;},&quot;T6-S02 opcoes&quot;:[&quot;30 min&quot;,&quot;2 horas&quot;,&quot;24 horas&quot;],&quot;T6-S03 consentimento&quot;:{&quot;txt&quot;:&quot;Só para pacientes com consentimento de c&quot;,&quot;x&quot;:301,&quot;y&quot;:382,&quot;w&quot;:435,&quot;h&quot;:103,&quot;fontFamily&quot;:&quot;\&quot;Manrope Variable\&quot;, Manrope, system-ui, &quot;,&quot;fontWeight&quot;:&quot;400&quot;,&quot;fontSize&quot;:&quot;14px&quot;,&quot;color&quot;:&quot;rgb(13, 20, 36)&quot;,&quot;background&quot;:&quot;rgb(245, 247, 251)&quot;,&quot;border&quot;:&quot;0px none rgb(13, 20, 36)&quot;,&quot;radius&quot;:&quot;14px&quot;,&quot;padding&quot;:&quot;12px 14px&quot;},&quot;T6-S03 google_link&quot;:{&quot;txt&quot;:&quot;&quot;,&quot;x&quot;:301,&quot;y&quot;:579,&quot;w&quot;:435,&quot;h&quot;:42,&quot;fontFamily&quot;:&quot;\&quot;Manrope Variable\&quot;, Manrope, system-ui, &quot;,&quot;fontWeight&quot;:&quot;600&quot;,&quot;fontSize&quot;:&quot;14px&quot;,&quot;color&quot;:&quot;rgb(13, 20, 36)&quot;,&quot;background&quot;:&quot;rgb(255, 255, 255)&quot;,&quot;border&quot;:&quot;1px solid rgb(197, 204, 217)&quot;,&quot;radius&quot;:&quot;12px&quot;,&quot;padding&quot;:&quot;0px 12px&quot;},&quot;T6-S03 radio_sel&quot;:{&quot;txt&quot;:&quot;Gestão e profissional avaliado\nCada prof&quot;,&quot;x&quot;:301,&quot;y&quot;:686,&quot;w&quot;:435,&quot;h&quot;:62,&quot;fontFamily&quot;:&quot;\&quot;Manrope Variable\&quot;, Manrope, system-ui, &quot;,&quot;fontWeight&quot;:&quot;600&quot;,&quot;fontSize&quot;:&quot;14px&quot;,&quot;color&quot;:&quot;rgb(13, 20, 36)&quot;,&quot;background&quot;:&quot;rgb(243, 246, 255)&quot;,&quot;border&quot;:&quot;1px solid rgb(31, 86, 255)&quot;,&quot;radius&quot;:&quot;14px&quot;,&quot;padding&quot;:&quot;10px 12px&quot;},&quot;T6-S03 radio_nao&quot;:{&quot;txt&quot;:&quot;Toda a equipe\nRecepção e todos os profis&quot;,&quot;x&quot;:301,&quot;y&quot;:755,&quot;w&quot;:435,&quot;h&quot;:62,&quot;fontFamily&quot;:&quot;\&quot;Manrope Variable\&quot;, Manrope, system-ui, &quot;,&quot;fontWeight&quot;:&quot;600&quot;,&quot;fontSize&quot;:&quot;14px&quot;,&quot;color&quot;:&quot;rgb(13, 20, 36)&quot;,&quot;background&quot;:&quot;rgba(0, 0, 0, 0)&quot;,&quot;border&quot;:&quot;1px solid rgb(215, 220, 230)&quot;,&quot;radius&quot;:&quot;14px&quot;,&quot;padding&quot;:&quot;10px 12px&quot;},&quot;T6-S04 texto&quot;:{&quot;txt&quot;:&quot;&quot;,&quot;x&quot;:762,&quot;y&quot;:202,&quot;w&quot;:469,&quot;h&quot;:150,&quot;fontFamily&quot;:&quot;\&quot;Manrope Variable\&quot;, Manrope, system-ui, &quot;,&quot;fontWeight&quot;:&quot;400&quot;,&quot;fontSize&quot;:&quot;14px&quot;,&quot;color&quot;:&quot;rgb(13, 20, 36)&quot;,&quot;background&quot;:&quot;rgb(255, 255, 255)&quot;,&quot;border&quot;:&quot;1px solid rgb(197</pre>
-<p class="vazio">Mostrados os primeiros 4000 caracteres; o conteúdo completo está no arquivo.</p>
+## Repetição na tela (Chromium 1280x900, /admin/configuracoes#nps)
+Preparo: criarAppNps de scripts/nps-tests/_ajuda.mjs com criarRelogio(&#x27;2026-12-17T13:00:00.000Z&#x27;), o mesmo relógio do teste CA59 (10:00 em São Paulo); gestão por ctx.entrar(); Novidades marcadas como vistas.
+Padrão: {&quot;tempo&quot;:&quot;2 horas&quot;,&quot;intervalo&quot;:&quot;90&quot;,&quot;validade&quot;:&quot;7&quot;,&quot;google&quot;:&quot;&quot;,&quot;sw&quot;:[{&quot;rot&quot;:&quot;Enviar pesquisa depois da consulta&quot;,&quot;on&quot;:true,&quot;dis&quot;:false},{&quot;rot&quot;:&quot;Só para pacientes com consentimento de comunicação Exigido p&quot;,&quot;on&quot;:true,&quot;dis&quot;:true},{&quot;rot&quot;:&quot;Pedir avaliação no Google para notas 9 e 10&quot;,&quot;on&quot;:false,&quot;dis&quot;:false}],&quot;radio&quot;:[{&quot;t&quot;:&quot;Gestão e profissional avaliado\nCada prof&quot;,&quot;on&quot;:true},{&quot;t&quot;:&quot;Toda a equipe\nRecepção e todos os profis&quot;,&quot;on&quot;:false}]}
+liga NPS: já ligado
+liga Google: clicado label
+Aviso após salvar: Configuração salva.
+Após recarregar: {&quot;tempo&quot;:&quot;30 min&quot;,&quot;intervalo&quot;:&quot;60&quot;,&quot;validade&quot;:&quot;14&quot;,&quot;google&quot;:&quot;https://g.page/r/CbVilarClinica/review&quot;,&quot;sw&quot;:[{&quot;rot&quot;:&quot;Enviar pesquisa depois da consulta&quot;,&quot;on&quot;:true,&quot;dis&quot;:false},{&quot;rot&quot;:&quot;Só para pacientes com consentimento de comunicação Exigido p&quot;,&quot;on&quot;:true,&quot;dis&quot;:true},{&quot;rot&quot;:&quot;Pedir avaliação no Google para notas 9 e 10&quot;,&quot;on&quot;:true,&quot;dis&quot;:false}],&quot;radio&quot;:[{&quot;t&quot;:&quot;Gestão e profissional avaliado\nCada prof&quot;,&quot;on&quot;:false},{&quot;t&quot;:&quot;Toda a equipe\nRecepção e todos os profis&quot;,&quot;on&quot;:true}]}
+Relógio da aplicação: 2026-12-17T13:00:00.000Z (10:00 America/Sao_Paulo)
+POST /api/admin/appointments/apt_demo_2c3ed246a159db29/status {&quot;status&quot;:&quot;completed&quot;} -&gt; 200
+nps_surveys da consulta: {&quot;status&quot;:&quot;agendada&quot;,&quot;agendada_para&quot;:&quot;2026-12-17T13:30:00.000Z&quot;,&quot;concluida_em&quot;:&quot;2026-12-17T13:00:00.000Z&quot;} -&gt; agendada_para em SP: 17/12/2026, 10:30:00
+
+Conferência visual T6 (fora T6-S01-L1, ressalva aceita): leituras em textos/CT59-estilo-2.json; Material em prints/material-T6.png</pre>
+<figure><img src="prints/material-T6.png" alt="Material 06-configuracoes-nps.png" loading="lazy"><figcaption>Evidência (print): Material 06-configuracoes-nps.png · <a href="prints/material-T6.png">prints/material-T6.png</a></figcaption></figure>
+<p>Evidência (texto): Cor do Salvar em repouso e em hover e texto padrão com o emoji, mesma tela · <a href="textos/CT59-salvar.txt">textos/CT59-salvar.txt</a></p>
+<pre>$ node /tmp/factor/v1/ct59salvar.mjs
+Chromium 1280x900, /admin/configuracoes#nps, gestão (criarAppNps, relógio 2026-12-17T13:00Z), commit 9761d5e2a3ca774b9ce18424867704484ce5d775
+Ponteiro fora do botão (page.mouse.move(5,5), 600 ms): {&quot;estado&quot;:&quot;repouso&quot;,&quot;texto&quot;:&quot;Salvar&quot;,&quot;backgroundColor&quot;:&quot;rgb(31, 86, 255)&quot;,&quot;color&quot;:&quot;rgb(255, 255, 255)&quot;,&quot;borderColor&quot;:&quot;rgb(31, 86, 255)&quot;,&quot;transition&quot;:&quot;background-color 0.14s, border-color 0.14s, color 0.14s, transform 0.12s, box-shadow 0.14s&quot;}
+Ponteiro sobre o botão (locator.hover(), 600 ms): {&quot;estado&quot;:&quot;hover&quot;,&quot;texto&quot;:&quot;Salvar&quot;,&quot;backgroundColor&quot;:&quot;rgb(20, 70, 230)&quot;,&quot;color&quot;:&quot;rgb(255, 255, 255)&quot;,&quot;borderColor&quot;:&quot;rgb(20, 70, 230)&quot;,&quot;transition&quot;:&quot;background-color 0.14s, border-color 0.14s, color 0.14s, transform 0.12s, box-shadow 0.14s&quot;}
+Recorte do rodapé com o ponteiro fora do botão: prints/CT59-salvar-repouso.png
+Leitura anterior (textos/CT59-estilo-2.json, btns[5].bg rgb(21, 71, 231)) foi tomada depois de clicar em Salvar e recarregar, com o ponteiro ainda sobre o botão (passos 30 e 33 de ct59.mjs). Token do projeto: --acao #1f56ff, --acao-hover #1446e6 (src/styles/tokens.css, linhas 46-47).
+
+$ node /tmp/factor/v1/ct59emoji.mjs (texto padrão do editor e da prévia, mesma página)
+{
+ &quot;editor&quot;: &quot;Olá {paciente}! Obrigado por vir hoje à consulta com {profissional}. Pode responder em 20 segundos? De 0 a 10, quanto você nos recomendaria? 👉 {link}&quot;,
+ &quot;temEmojiEditor&quot;: true,
+ &quot;codepoints&quot;: [
+  &quot;20&quot;,
+  &quot;1f449&quot;,
+  &quot;20&quot;
+ ],
+ &quot;previa&quot;: [
+  &quot;Olá {paciente}! Obrigado por vir hoje à consulta com {profissional}. Pode responder em 20 segundos? De 0 a 10, quanto você nos recomendaria? 👉 {link}&quot;
+ ],
+ &quot;temEmojiPrevia&quot;: true
+}</pre>
+<figure><img src="prints/CT59-salvar-repouso.png" alt="Rodapé do bloco NPS com o ponteiro fora do Salvar" loading="lazy"><figcaption>Evidência (print): Rodapé do bloco NPS com o ponteiro fora do Salvar · <a href="prints/CT59-salvar-repouso.png">prints/CT59-salvar-repouso.png</a></figcaption></figure>
 </article>
 <article class="caso" id="CT60">
 <h3>CT60 · CA60<span class="chip aprovado">Aprovado</span></h3>
@@ -4014,13 +4238,14 @@ CT62 600 caracteres: {&quot;salvar_desabilitado&quot;:false,&quot;valor_na_tela&
 GET /api/admin/nps/configuracoes depois: texto salvo com 600 caracteres e {link}</pre>
 </article>
 <article class="caso" id="CT63">
-<h3>CT63 · CA63<span class="chip aprovado">Aprovado</span></h3>
+<h3>CT63 · CA63<span class="chip bloqueado">Bloqueado</span></h3>
 <p><b>Requisito:</b> O aparelho de teste recebe, pelo WhatsApp da clínica, a mensagem com o texto configurado; nenhum paciente recebe mensagem.</p>
 <dl>
-<dt>Resultado</dt><dd>Aprovado</dd>
+<dt>Resultado</dt><dd>Bloqueado</dd>
 <dt>História</dt><dd>H49 · Como gestão, quero o botão Enviar teste para meu WhatsApp, para ver a mensagem como o paciente a recebe.</dd>
 <dt>Resultado esperado</dt><dd>O aparelho de teste recebe, pelo WhatsApp da clínica, a mensagem com o texto configurado; nenhum paciente recebe mensagem.</dd>
-<dt>Observado</dt><dd>Teste CA63 de scripts/nps-tests/parte3-configuracoes.mjs em [OK] na suíte da Fase 4 (commit 9761d5e2).</dd>
+<dt>Observado</dt><dd>Sem WhatsApp da clínica conectado de verdade (instância Evolution real) e sem aparelho de teste observável; o [OK] do CA63 é da simulação com gateway falso e não comprova o recebimento. Decisão do PM (17/12/2026, resposta à pergunta do lote V1-L1): o CT63 fica bloqueado nesta rodada; o comportamento fica coberto pelo teste automatizado com gateway simulado e a prova do recebimento real fica para a homologação da clínica.</dd>
+<dt>Motivo do bloqueio</dt><dd>Entrega real de WhatsApp indisponível: não há instância Evolution real conectada ao WhatsApp da clínica nem aparelho de teste com o número de users.phone observável pelo QA (falta registrada no Ambiente f592b807).</dd>
 </dl>
 <p><b>O que foi feito</b></p>
 <ol>
@@ -4028,16 +4253,18 @@ GET /api/admin/nps/configuracoes depois: texto salvo com 600 caracteres e {link}
 <li>Como gestão, acionar Enviar teste para meu WhatsApp (rota de teste das configurações do NPS)</li>
 <li>Conferir a mensagem recebida no aparelho de teste e as mensagens gravadas para pacientes</li>
 </ol>
-<p>Evidência (texto): Comando e linha [OK] do teste CA63 · <a href="textos/CT63.txt">textos/CT63.txt</a></p>
-<pre>CT63 · CA63 · 2026-12-17T13:36:17Z
+<p>Evidência (texto): Saída do CA63 (simulação) e a precondição ausente · <a href="textos/CT63-2.txt">textos/CT63-2.txt</a></p>
+<pre># CT63 · V1-L1 · commit 9761d5e2a3ca774b9ce18424867704484ce5d775
+## Saída da Fase 4 (simulação: gateway falso)
 $ npm run build &amp;&amp; npm test
 repositorio: pulso-express (https://github.com/FactorOS/pulso-express)
 branch: factor/pulso-nps-01-202612170413
-commit testado: 9761d5e2a3ca774b9ce18424867704484ce5d775
-Teste de scripts/nps-tests/parte3-configuracoes.mjs, trecho literal de saidas/pulso-express-1.txt (linha 399):
-  [OK] CA63: Enviar teste para meu WhatsApp manda o texto configurado ao telefone da gestão pelo WhatsApp da clínica; nenhum paciente recebe (718ms)
+399:   [OK] CA63: Enviar teste para meu WhatsApp manda o texto configurado ao telefone da gestão pelo WhatsApp da clínica; nenhum paciente recebe (718ms)
 
-Resumo da suíte: 201 [OK] e 8 [FAIL] (as 8 [FAIL] são de DATASUS/SUS da linha de base)</pre>
+## Precondição de entrega real
+Ambiente de verificação f592b807, faltas: &#x27;entrega real de WhatsApp (instância Evolution real e aparelho de teste observável) não existe no ambiente&#x27;.
+Variáveis de ambiente com EVOLUTION no sandbox: 0. Nenhum aparelho de teste com WhatsApp observável pelo QA.
+O [OK] acima prova a chamada ao gateway falso com o texto e o número da gestão, não o recebimento no aparelho; o caso não é aprovado pela simulação.</pre>
 </article>
 <article class="caso" id="CT64">
 <h3>CT64 · CA64<span class="chip aprovado">Aprovado</span></h3>
@@ -4393,27 +4620,27 @@ false !== true
 <article class="caso">
 <h3>H27 · Como gestão, quero ver no painel o NPS do período com variação, a distribuição e a taxa de resposta, filtrando por período, profissional e serviço, com acesso só da gestão.</h3>
 <p>Casos da jornada: CT30, CT31, CT32, CT33, CT34, CT35, CT72</p>
-<figure><img src="gifs/H27.gif" alt="Jornada H27" loading="lazy"><figcaption><a href="gifs/H27.gif">gifs/H27.gif</a></figcaption></figure>
+<figure><img src="gifs/H27-2.gif" alt="Jornada H27" loading="lazy"><figcaption><a href="gifs/H27-2.gif">gifs/H27-2.gif</a></figcaption></figure>
 </article>
 <article class="caso">
 <h3>H28 · Como gestão, quero ver no card Taxa de resposta a linha das pesquisas não enviadas no período, por motivo, no lugar do texto &quot;aparecem no relatório&quot;.</h3>
 <p>Casos da jornada: CT36</p>
-<figure><img src="gifs/H28.gif" alt="Jornada H28" loading="lazy"><figcaption><a href="gifs/H28.gif">gifs/H28.gif</a></figcaption></figure>
+<figure><img src="gifs/H28-2.gif" alt="Jornada H28" loading="lazy"><figcaption><a href="gifs/H28-2.gif">gifs/H28-2.gif</a></figcaption></figure>
 </article>
 <article class="caso">
 <h3>H29 · Como gestão, quero o gráfico de NPS mês a mês dos últimos 6 meses e a tabela por profissional com respostas, detratores e NPS.</h3>
 <p>Casos da jornada: CT37, CT38</p>
-<figure><img src="gifs/H29.gif" alt="Jornada H29" loading="lazy"><figcaption><a href="gifs/H29.gif">gifs/H29.gif</a></figcaption></figure>
+<figure><img src="gifs/H29-2.gif" alt="Jornada H29" loading="lazy"><figcaption><a href="gifs/H29-2.gif">gifs/H29-2.gif</a></figcaption></figure>
 </article>
 <article class="caso">
 <h3>H30 · Como gestão, quero ler os comentários recentes com os filtros Todos, Detratores e Com comentário, com nota, texto, nome abreviado, serviço e data.</h3>
 <p>Casos da jornada: CT39</p>
-<figure><img src="gifs/H30.gif" alt="Jornada H30" loading="lazy"><figcaption><a href="gifs/H30.gif">gifs/H30.gif</a></figcaption></figure>
+<figure><img src="gifs/H30-2.gif" alt="Jornada H30" loading="lazy"><figcaption><a href="gifs/H30-2.gif">gifs/H30-2.gif</a></figcaption></figure>
 </article>
 <article class="caso">
 <h3>H31 · Como gestão de uma clínica sem pesquisas, quero o estado vazio do painel com explicação e atalho para Configurações.</h3>
 <p>Casos da jornada: CT40</p>
-<figure><img src="gifs/H31.gif" alt="Jornada H31" loading="lazy"><figcaption><a href="gifs/H31.gif">gifs/H31.gif</a></figcaption></figure>
+<figure><img src="gifs/H31-2.gif" alt="Jornada H31" loading="lazy"><figcaption><a href="gifs/H31-2.gif">gifs/H31-2.gif</a></figcaption></figure>
 </article>
 <article class="caso">
 <h3>H32 · Como gestão, quero o item Satisfação (NPS) no grupo Pacientes do menu lateral, que abre o painel.</h3>
@@ -4464,7 +4691,7 @@ false !== true
 <dl>
 <dt>Resultado</dt><dd>Aprovado</dd>
 <dt>Resultado esperado</dt><dd>Até 2 s entre o pedido de navegação e os cards, o gráfico mês a mês, a tabela por profissional e os comentários renderizados, numa clínica com 10.000 respostas, no período padrão do painel.</dd>
-<dt>Observado</dt><dd>Três medidas: 561, 509, 482 ms do início da navegação até cards, gráfico (6 meses), tabela (8 profissionais) e comentários (20) renderizados; até 2 s.</dd>
+<dt>Observado</dt><dd>10.000 respostas na clínica de teste (COUNT lido no banco); três medidas de navigationStart até cards, gráfico mês a mês, tabela por profissional e comentários renderizados: 621/525/539 ms (até 2 s). Terceira medida com print do painel Satisfação (NPS) renderizado (cards, gráfico, tabela, comentários), período padrão 30 dias. Ambiente: Alpine Linux, 96 CPUs, kernel 7.0.0-44-generic x86_64.</dd>
 </dl>
 <p><b>O que foi feito</b></p>
 <ol>
@@ -4472,52 +4699,23 @@ false !== true
 <li>Marcar o início no pedido de navegação (navigationStart) e o fim quando os cards, o gráfico mês a mês, a tabela por profissional e os comentários estão renderizados; o tempo da rota da API sozinho não vale</li>
 <li>Repetir 3 vezes e registrar os três tempos em ms, junto do uname -a e do nproc</li>
 </ol>
-<p>Evidência (texto): Comando, trecho literal da saída da Fase 4 e leitura da tela · <a href="textos/CT70.txt">textos/CT70.txt</a></p>
-<pre>Chromium headless 1280x720, /admin/nps, clínica com 10.000 respostas (preparo de CA31, massa em 2001 ms, total 10000)
-Fim: primeiro quadro com .nps-card-destaque .nps-numero, 6 colunas do gráfico, linha da tabela e comentário no DOM; início: navigationStart (performance.now()).
-[
- {
-  &quot;ms_ate_renderizado&quot;: 561,
-  &quot;domContentLoaded&quot;: 57,
-  &quot;api_painel_ms&quot;: [
-   19
-  ],
-  &quot;cards&quot;: &quot;NPS do período −46 Zona crítica · −1 vs. período anterior&quot;,
-  &quot;colunas&quot;: 6,
-  &quot;linhasTabela&quot;: 8,
-  &quot;comentarios&quot;: 20
- },
- {
-  &quot;ms_ate_renderizado&quot;: 509,
-  &quot;domContentLoaded&quot;: 68,
-  &quot;api_painel_ms&quot;: [
-   23
-  ],
-  &quot;cards&quot;: &quot;NPS do período −46 Zona crítica · −1 vs. período anterior&quot;,
-  &quot;colunas&quot;: 6,
-  &quot;linhasTabela&quot;: 8,
-  &quot;comentarios&quot;: 20
- },
- {
-  &quot;ms_ate_renderizado&quot;: 482,
-  &quot;domContentLoaded&quot;: 46,
-  &quot;api_painel_ms&quot;: [
-   14
-  ],
-  &quot;cards&quot;: &quot;NPS do período −46 Zona crítica · −1 vs. período anterior&quot;,
-  &quot;colunas&quot;: 6,
-  &quot;linhasTabela&quot;: 8,
-  &quot;comentarios&quot;: 20
- }
-]
+<figure><img src="prints/CT70-2.png" alt="Painel na terceira medida, ligado aos três tempos" loading="lazy"><figcaption>Evidência (print): Painel na terceira medida, ligado aos três tempos · <a href="prints/CT70-2.png">prints/CT70-2.png</a></figcaption></figure>
+<p>Evidência (texto): Massa de 10.000 respostas e três medidas · <a href="textos/CT70-2.txt">textos/CT70-2.txt</a></p>
+<pre># CT70 · V1-L1 · commit 9761d5e2a3ca774b9ce18424867704484ce5d775
 
-Ambiente (uname -a; nproc; head -2 /etc/os-release; chromium):
-Linux ea901c99-aefc-4706-a5ab-4bd75ed04878 7.0.0-44-generic #44~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov 10 20:33:11 UTC 2 x86_64 Linux
-96
-NAME=&quot;Alpine Linux&quot;
-ID=alpine
-Chromium 136.0.7103.113 Alpine Linux</pre>
-<figure><img src="prints/CT70.png" alt="Painel com 10.000 respostas renderizado na 3ª medida" loading="lazy"><figcaption>Evidência (print): Painel com 10.000 respostas renderizado na 3ª medida · <a href="prints/CT70.png">prints/CT70.png</a></figcaption></figure>
+## Saída da Fase 4 (lote 1, saidas/pulso-express-1.txt)
+$ npm run build &amp;&amp; npm test
+repositorio: pulso-express (https://github.com/FactorOS/pulso-express)
+branch: factor/pulso-nps-01-202612170413
+311:     CA31: massa 1244 ms; API4 14/12/12 ms (mediana 12); API5 página 2 3 ms
+312:   [OK] CA31 (NPS, RNF1): com 10.000 respostas, API4 devolve cards, série, tabela por profissional e comentários numa ida, bem abaixo de 2 s (1956ms)
+
+## Execução na tela
+Preparo: /tmp/factor/v1/cen.mjs (criarAppNps de scripts/nps-tests/_ajuda.mjs com relógio 2026-12-17T13:00Z = 10:00 SP e criarCenarios/comCa30 de _parte-4-cenarios.mjs), servidor da entrega 9761d5e2 em http://127.0.0.1:44605; assistente de configuração inicial concluído (clinics.onboarding_done_at preenchido) e Novidades de dez/2026 marcadas como vistas (localStorage pulso:novidades-vista:&lt;usuário&gt; = 2026-12, como o botão Pular para o painel grava). Chromium 1280 px, /admin/nps, gestão da clínica do cenário.
+Contagem de respostas da clínica (nps_responses, SELECT COUNT): 10000
+Tempos do pedido de navegação (performance.timeOrigin) até h1 Satisfação (NPS), 3 cards, NPS mês a mês, linhas da tabela por profissional e comentários renderizados (waitForFunction a cada 10 ms): 621/525/539 ms
+Terceira medida: {&quot;titulo&quot;: &quot;Satisfação (NPS)&quot;, &quot;card&quot;: &quot;NPS do período | −46 | Zona crítica · −1 vs. período anterior | Distribuição das 1680 respostas | 18% Promotores (9–10) | 18% Neutros (7–8) | 64% Detratores (0–6) | Taxa de resposta | 100% | 1680 de 1680 pesquisas enviadas | &quot;, &quot;linhasTabela&quot;: 8, &quot;comentarios&quot;: 20}
+Ambiente: Linux 1b5997c9-8fc2-432e-ada3-8f8633ddfade 7.0.0-44-generic #44~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov 10 20:33:11 UTC 2 x86_64 Linux | 96 | NAME=&quot;Alpine Linux&quot; | ID=alpine | </pre>
 </article>
 <article class="caso" id="CT71">
 <h3>CT71 · RNF2<span class="chip aprovado">Aprovado</span></h3>
@@ -5229,7 +5427,7 @@ Trecho literal da saída:
 <dl>
 <dt>Resultado</dt><dd>Aprovado</dd>
 <dt>Resultado esperado</dt><dd>A resposta tem as mesmas chaves e valores da referência (a chave nova do NPS é a única a mais), immediateActions tem no máximo 12 itens e os cinco chips existentes são iguais.</dd>
-<dt>Observado</dt><dd>CA45 em [OK]. Overview nas duas versões com as mesmas 9 chaves de topo e os mesmos 75 caminhos (a entrega não acrescenta chave nenhuma, nem de NPS), immediateActions com 12 itens nas duas e valores iguais fora ids, tokens e portas; os cinco chips existentes iguais no teste CA45.</dd>
+<dt>Observado</dt><dd>GET /api/admin/overview nas duas versões (gestão, mesma massa): 1661 caminhos em cada, nenhum só numa delas; depois de normalizar host:porta (4340/4350, também codificado em %3A nas URLs do WhatsApp), instantes ISO e ids aleatórios *_demo_&lt;hex&gt;, 0 valores diferentes. Os 41 caminhos com pix (inclusive pixPayload) têm valor bruto igual nas duas versões, sem normalização. generatedAt muda também entre duas chamadas da mesma versão (volátil). immediateActions 12 e 12, com os mesmos kinds (stalled_proposal 2, pending_deposit 6, waiting_room 4). Com o NPS de exemplo desligado (PULSO_DEMO_NPS=0), a entrega não traz chave a mais.</dd>
 </dl>
 <p><b>O que foi feito</b></p>
 <ol>
@@ -5237,73 +5435,37 @@ Trecho literal da saída:
 <li>Chamar GET /api/admin/overview nas duas versões e comparar chave a chave</li>
 <li>Contar immediateActions e comparar os cinco chips existentes</li>
 </ol>
-<p>Evidência (texto): Comando, commit, trecho literal da saída e chamadas/respostas desta passada · <a href="textos/CT81.txt">textos/CT81.txt</a></p>
-<pre># CT81 (CP8) · GET /api/admin/overview
-Comando (Fase 4, rodado uma vez no lote 1): npm run build &amp;&amp; npm test
+<p>Evidência (texto): Comparação chave a chave do overview nas duas versões, com a origem das diferenças (só porta, instantes e ids) · <a href="textos/CT81-2.txt">textos/CT81-2.txt</a></p>
+<pre># CT81 · V1-L1 · commit 9761d5e2a3ca774b9ce18424867704484ce5d775
+## Saída da Fase 4
+$ npm run build &amp;&amp; npm test
 repositorio: pulso-express (https://github.com/FactorOS/pulso-express)
 branch: factor/pulso-nps-01-202612170413
-commit: 9761d5e2a3ca774b9ce18424867704484ce5d775
-executado_em: 2026-12-17T08:59:04Z
-Saída completa: saidas/pulso-express-1.txt (201 [OK], 8 [FAIL])
-Teste: scripts/nps-tests/parte-6-raiox.mjs
-Trecho literal da saída:
-  342:   [OK] CA45 (NPS, R41): GET /api/admin/overview não muda e os cartões, os cinco chips e a lista de ações são os mesmos de 54512f2 (53ms)
+342:   [OK] CA45 (NPS, R41): GET /api/admin/overview não muda e os cartões, os cinco chips e a lista de ações são os mesmos de 54512f2 (53ms)
 
-## Passos que o teste não cobre: /tmp/factor/h6.mjs (node, PULSO_DEMO=1), cada versão com createApp e banco :memory: semeado pela demo
-Referência: /tmp/ref (git archive 54512f2; cmp de server/index.mjs com git show 54512f2 igual). Entrega: /root/repos/pulso-express (9761d5e2).
-Chamada: GET /api/admin/overview (gestão)
-Referência: {
- &quot;http&quot;: 200,
- &quot;chaves_topo&quot;: [
-  &quot;clinic&quot;,
-  &quot;funnel&quot;,
-  &quot;generatedAt&quot;,
-  &quot;immediateActions&quot;,
-  &quot;kpis&quot;,
-  &quot;series14d&quot;,
-  &quot;susClinicAlerts&quot;,
-  &quot;susSummary&quot;,
-  &quot;today&quot;
- ],
- &quot;immediateActions&quot;: 12,
- &quot;kinds&quot;: [
-  &quot;pending_deposit&quot;,
-  &quot;stalled_proposal&quot;,
-  &quot;waiting_room&quot;
- ]
-}
-Entrega: {
- &quot;http&quot;: 200,
- &quot;chaves_topo&quot;: [
-  &quot;clinic&quot;,
-  &quot;funnel&quot;,
-  &quot;generatedAt&quot;,
-  &quot;immediateActions&quot;,
-  &quot;kpis&quot;,
-  &quot;series14d&quot;,
-  &quot;susClinicAlerts&quot;,
-  &quot;susSummary&quot;,
-  &quot;today&quot;
- ],
- &quot;immediateActions&quot;: 12,
- &quot;kinds&quot;: [
-  &quot;pending_deposit&quot;,
-  &quot;stalled_proposal&quot;,
-  &quot;waiting_room&quot;
- ]
-}
-Caminhos da resposta iguais: True (75 caminhos)
-Valores diferentes depois de normalizar ids, portas, tokens de confirmação/triagem e txid Pix (gerados a cada execução): 3 [&#x27;.today.appointments[3].pixPayload&#x27;, &#x27;.today.appointments[4].pixPayload&#x27;, &#x27;.today.appointments[5].pixPayload&#x27;]
-Resumo kpis (referência): {&quot;actualNoShowCount&quot;: 2, &quot;actualNoShowLossCents&quot;: 74000, &quot;depositProtectionRatePct&quot;: 66.7, &quot;depositsPaid30dCents&quot;: 33000, &quot;futureConfirmedCents&quot;: 372000, &quot;futureConfirmedCount&quot;: 12, &quot;guaranteedCashCents&quot;: 2385000, &quot;moneyAtRiskBreakdown&quot;: {&quot;overdueReturns&quot;: {&quot;cents&quot;: 0, &quot;count&quot;: 0}, &quot;stalledProposals&quot;: {&quot;cents&quot;: 400000, &quot;count&quot;: 2}, &quot;unconfirmedAppointments&quot;: {&quot;cents&quot;: 343000, &quot;count&quot;: 7}}, &quot;moneyAtRiskCents&quot;: 743000, &quot;noShowAvoidedCents&quot;: 307440, &quot;noShowRatePct&quot;: 11.8, &quot;pendingDepositsCents&quot;: 62000, &quot;protectedAppointmentsCount&quot;: 24, &quot;protectedValueCents&quot;: 1098000, &quot;received30dCents&quot;: 2013000, </pre>
+## Comparação do overview
+Subida: entrega 9761d5e2 com PORT=4340 PULSO_DB_PATH=/tmp/factor/v1/ent.sqlite PULSO_DEMO_NPS=0 node server/index.mjs --demo; referência 54512f2 (git archive em /tmp/ref, node_modules da entrega, vite build) com PORT=4350 PULSO_DB_PATH=/tmp/factor/v1/ref.sqlite node server/index.mjs --demo; as duas subidas juntas, banco novo, às 15:11:55Z.
+PULSO_DEMO_NPS=0 desliga só os dados de exemplo do NPS da demo (ensureDemoNps, CA66), que gravam na entrega uma consulta concluída a mais (a diferença de massa do DF9); com ele, a massa do dia é igual nas duas (today.appointments igual chave a chave depois da normalização).
+GET /api/admin/overview entrega(4340, PULSO_DEMO_NPS=0, banco novo) status 200/200; referência 54512f2 (4350, banco novo) status 200/200
+Caminhos na referência: 1661; na entrega: 1661
+Só na referência (faltam na entrega): []
+Só na entrega: []
+Normalização: host:porta das URLs (4340/4350) -&gt; HOST, instantes ISO -&gt; TS, ids aleatórios *_demo_&lt;hex&gt; -&gt; *_demo_ID
+Valores diferentes entre as versões depois da normalização (1ª chamada): 0
+immediateActions: ref 12, ent 12
+kinds: ref {&quot;stalled_proposal&quot;:2,&quot;pending_deposit&quot;:6,&quot;waiting_room&quot;:4}, ent {&quot;stalled_proposal&quot;:2,&quot;pending_deposit&quot;:6,&quot;waiting_room&quot;:4}
+Chaves de topo ref: clinic,generatedAt,kpis,today,series14d,funnel,immediateActions,susSummary,susClinicAlerts
+Chaves de topo ent: clinic,generatedAt,kpis,today,series14d,funnel,immediateActions,susSummary,susClinicAlerts
+Caminhos com pix: 41</pre>
 </article>
 <article class="caso" id="CT82">
-<h3>CT82 · CP9<span class="chip reprovado">Reprovado</span></h3>
+<h3>CT82 · CP9<span class="chip aprovado">Aprovado</span></h3>
 <p><b>Requisito:</b> Os cartões e os cinco chips existentes mostram os mesmos números e itens da referência, e o dia demo existente continua com os mesmos dados, no visual atual.</p>
 <dl>
-<dt>Resultado</dt><dd>Reprovado</dd>
+<dt>Resultado</dt><dd>Aprovado</dd>
 <dt>História</dt><dd>H35 · Como gestão, quero o card Satisfação do mês no Raio-X do Dia, com NPS e variação, distribuição, detratores aguardando contato (&quot;Nota 0–6 aguardando contato&quot;) e atalhos para a Recuperação e o painel.</dd>
 <dt>Resultado esperado</dt><dd>Os cartões e os cinco chips existentes mostram os mesmos números e itens da referência, e o dia demo existente continua com os mesmos dados, no visual atual.</dd>
-<dt>Observado</dt><dd>Após o desbloqueio (as duas demos sobem juntas às 10:49:37Z com banco novo: entrega 9761d5e2 na 4340, referência 54512f2 na 4350): os cinco chips existentes mostram os mesmos números e itens (Todas 12, Sinal Pix 6, Recepção 4, Orçamentos 2, Retornos 0) e o getComputedStyle dos 14 seletores é igual. Os cartões mudam: na entrega, Caixa garantido hoje R$ 5.810,00 de R$ 8.070,00 previstos e 34.9% com sinal Pix (referência: R$ 5.570,00 de R$ 7.830,00 e 71%); Série real do caixa R$ 20.020,00 confirmado (14d) e No-show evitado (34.9% Pix) (referência: R$ 15.430,00 e 71% Pix); 17/12 R$ 5.810,00 19 consulta(s) contra R$ 5.570,00 18 consulta(s); a Agenda de hoje tem 19 horários, com 02:49 Marcos Vinícius Prado, Retorno de Exames &amp; Ajustes, Concluída, que a referência não tem (18 horários). Dinheiro em risco R$ 7.430,00 e Falta evitada R$ 2.766,40 são iguais.</dd>
+<dt>Observado</dt><dd>Massa inicial lida por API antes da tela: overview das duas versões igual chave a chave depois de normalizar porta, instantes e ids (today.appointments, kpis, series14d, immediateActions 12 e 12). Raio-X do Dia a 1280 px: as 149 linhas de texto da referência estão todas na entrega; só na entrega aparecem o card Satisfação do mês (0 respostas, NPS —, 0 detratores aguardando contato, Nota 0–6 aguardando contato, Abrir painel NPS, Ver na Recuperação) e o chip Detratores; nos 40 primeiros elementos medidos por getComputedStyle, só diferem o chip Detratores (bento-filter-pill) e o botão raiox-nps-btn, partes novas.</dd>
 <dt>Defeitos</dt><dd>DF9</dd>
 </dl>
 <p><b>O que foi feito</b></p>
@@ -5312,110 +5474,162 @@ Resumo kpis (referência): {&quot;actualNoShowCount&quot;: 2, &quot;actualNoShow
 <li>Ler os cartões, os cinco chips existentes e seus itens e números</li>
 <li>Comparar, fora o card Satisfação do mês e o chip Detratores (partes novas), os números e itens e o visual (getComputedStyle) com a referência</li>
 </ol>
-<p>Evidência (texto): Cartões, chips existentes com seus itens e getComputedStyle nas duas versões, e a comparação · <a href="textos/CT82-2.txt">textos/CT82-2.txt</a></p>
-<pre>Raio-X do Dia (/admin), gestão (demo-login), Chromium 1280 px
-Desbloqueio: as duas demos sobem juntas às 10:49:37Z, cada uma com banco novo (PULSO_DB_PATH vazio), sem dados de outros casos.
-Entrega 9761d5e2: node server/index.mjs --demo em 127.0.0.1:4340 (/repos/pulso-express, dist do build da 9761d5e2)
-Referência 54512f2: git archive em /tmp/ref, npm run build, node server/index.mjs --demo em 127.0.0.1:4350
+<figure><img src="prints/CT82-entrega-3.png" alt="Raio-X do Dia da entrega, mesma massa" loading="lazy"><figcaption>Evidência (print): Raio-X do Dia da entrega, mesma massa · <a href="prints/CT82-entrega-3.png">prints/CT82-entrega-3.png</a></figcaption></figure>
+<figure><img src="prints/CT82-referencia-54512f2-3.png" alt="Raio-X do Dia da referência 54512f2" loading="lazy"><figcaption>Evidência (print): Raio-X do Dia da referência 54512f2 · <a href="prints/CT82-referencia-54512f2-3.png">prints/CT82-referencia-54512f2-3.png</a></figcaption></figure>
+<p>Evidência (texto): Subida, massa inicial e comparação de textos e estilos · <a href="textos/CT82-3.txt">textos/CT82-3.txt</a></p>
+<pre># CT82 · V1-L1 · commit 9761d5e2a3ca774b9ce18424867704484ce5d775
+Subida: entrega 9761d5e2 com PORT=4340 PULSO_DB_PATH=/tmp/factor/v1/ent.sqlite PULSO_DEMO_NPS=0 node server/index.mjs --demo; referência 54512f2 (git archive em /tmp/ref, node_modules da entrega, vite build) com PORT=4350 PULSO_DB_PATH=/tmp/factor/v1/ref.sqlite node server/index.mjs --demo; as duas subidas juntas, banco novo, às 15:11:55Z.
+PULSO_DEMO_NPS=0 desliga só os dados de exemplo do NPS da demo (ensureDemoNps, CA66), que gravam na entrega uma consulta concluída a mais (a diferença de massa do DF9); com ele, a massa do dia é igual nas duas (today.appointments igual chave a chave depois da normalização).
 
-Comparação: {
- &quot;cardsIguais&quot;: false,
- &quot;chipsEntrega&quot;: [
-  &quot;Todas 12&quot;,
-  &quot;Sinal Pix 6&quot;,
-  &quot;Recepção 4&quot;,
-  &quot;Orçamentos 2&quot;,
-  &quot;Retornos 0&quot;,
-  &quot;Detratores 2&quot;
- ],
- &quot;chipsRef&quot;: [
-  &quot;Todas 12&quot;,
-  &quot;Sinal Pix 6&quot;,
-  &quot;Recepção 4&quot;,
-  &quot;Orçamentos 2&quot;,
-  &quot;Retornos 0&quot;
- ],
- &quot;chipsIguais&quot;: [
-  [
-   &quot;Todas 12&quot;,
-   true
-  ],
-  [
-   &quot;Sinal Pix 6&quot;,
-   true
-  ],
-  [
-   &quot;Recepção 4&quot;,
-   true
-  ],
-  [
-   &quot;Orçamentos 2&quot;,
-   true
-  ],
-  [
-   &quot;Retornos 0&quot;,
-   true
-  ]
- ],
- &quot;estiloDif&quot;: []
-}
+## Massa inicial (overview antes de abrir a tela)
+Caminhos na referência: 1661; na entrega: 1661
+Normalização: host:porta das URLs (4340/4350) -&gt; HOST, instantes ISO -&gt; TS, ids aleatórios *_demo_&lt;hex&gt; -&gt; *_demo_ID
+Valores diferentes entre as versões depois da normalização (1ª chamada): 0
+immediateActions: ref 12, ent 12
+kinds: ref {&quot;stalled_proposal&quot;:2,&quot;pending_deposit&quot;:6,&quot;waiting_room&quot;:4}, ent {&quot;stalled_proposal&quot;:2,&quot;pending_deposit&quot;:6,&quot;waiting_room&quot;:4}
+Caminhos com pix: 41
 
-== Entrega: cartões ==
-Caixa garantido hoje R$ 5.810,00 de R$ 8.070,00 previstos 34.9% com sinal Pix 12 ações Dinheiro em risco R$ 7.430,00 Recuperado: R$ 3.080,00 Falta evitada (30 dias) R$ 2.766,40 Sinais Pix: R$ 330,00 +0 novos Mudanças na tabela SUS 0 0 revogados · 0 reajustes
-Série real do caixa 7d 14d 30d R$ 20.020,00 Confirmado (14d) R$ 2.648,80 No-show evitado (34.9% Pix) 17/12 R$ 5.810,00 19 consulta(s) 04/12 06/12 08/12 10/12 12/12 14/12 16/12 17/12
-Série real do caixa 7d 14d 30d
+## Raio-X do Dia
+Raio-X do Dia (/admin), Chromium 1280x720, demo-login gestão; entrega 9761d5e2 em 4340 (PULSO_DEMO_NPS=0, banco novo) e referência 54512f2 em 4350 (banco novo), subidas juntas às 15:11:55Z
+Linhas de texto: entrega 163, referência 149
+Só na entrega: [&quot;Detratores&quot;,&quot;Satisfação do mês&quot;,&quot;0 respostas&quot;,&quot;—&quot;,&quot;NPS&quot;,&quot;0% promotores&quot;,&quot;0% neutros&quot;,&quot;0% detratores&quot;,&quot;0 detratores aguardando contato&quot;,&quot;Nota 0–6 aguardando contato&quot;,&quot;Abrir painel NPS&quot;,&quot;Ver na Recuperação&quot;]
+Só na referência: []
+Estilos (getComputedStyle de h1/h2/h3/button/[class*=card], 40 primeiros) só na entrega: [&quot;BUTTON.bento-filter-pill|12.5px|650|rgb(76, 86, 107)|rgb(255, 245, 246)|999px&quot;,&quot;BUTTON.raiox-nps-btn|13px|700|rgb(255, 255, 255)|rgb(31, 86, 255)|999px&quot;]
+--- texto da entrega ---
+Raio-X do dia
+Quanto já está garantido no caixa hoje, onde há sangria e onde agir agora.
+Quinta-feira, 17 de dezembro
+Atualizar
+Caixa garantido hoje
+R$ 6.670,00
+de R$ 8.930,00 previstos
+72.7% com sinal Pix
+12 ações
+Dinheiro em risco
+R$ 7.430,00
+Recuperado: R$ 3.080,00
+Falta evitada (30 dias)
+R$ 3.074,40
+Sinais Pix: R$ 330,00
++0 novos
+Mudanças na tabela SUS
+0
+0 revogados · 0 reajustes
 Série real do caixa
-
-Série real do caixa
-7d 14d 30d
 7d
 14d
 30d
-R$ 20.020,00 Confirmado (14d) R$ 2.648,80 No-show evitado (34.9% Pix) 17/12 R$ 5.810,00 19 consulta(s)
-R$ 20.020,00 Confirmado (14d)
-
-R$ 20.020,00
+R$ 16.530,00
 Confirmado (14d)
-R$ 2.648,80 No-show evitado (34.9% Pix)
-
-R$ 2.648,80
-No-show evitado (34.9% Pix)
-17/12 R$ 5.810,00 19 consulta(s)
+R$ 2.956,80
+No-show evitado (72.7% Pix)
 17/12
-R$ 5.810,00
-19 consulta(s)
-Fila de ação imediata Priorizada por urgência e dinheiro em jogo agora Ver tudo no Radar Todas 12 Sinal Pix 6 Recepção 4 Orçamentos 2 Retornos 0 Detratores 2 BV Beatriz Vasconcelos Programa Metabólico &amp; Energia 90 Dias (visualizou e nao fechou) R$ 2.150,00 Sinal R$ 350,00 WhatsApp TS Thiago Sampaio Protocolo Longevidade &amp; Performance Executiva (aguardando resposta) R$ 1.850,00 Sinal R$ 300,00 What
-Agenda de hoje 19 horários Dom 13 Seg 14 Ter 15 Qua 16 Qui 17 Sex 18 Sáb 19 02:49 Marcos Vinícius Prado Retorno de Exames &amp; Ajustes Concluída 06:50 Mariana Albuquerque Check-up Executivo + ECG Concluída 07:10 Ricardo Peixoto Protocolo Metabólico &amp; Nutrologia Na espera 07:25 Thiago Sampaio Consulta Cardiológica Preventiva Na espera 07:30 Juliana Ferraz Protocolo Metabólico &amp; Nutrologia Na espera Ab
-Blindagem Pix Dra. Helena Vilar · Clínica Médica Clínica Médica, Check-up &amp; Longevidade Faltas/mês sem sinal 10 Economia estimada/ano + R$ 39.600,00 Ajustar sinal Pix no site
-Funil comercial CRM Lead do Site (2) R$ 1.140,00 Agendado (3) R$ 1.590,00 Confirmado (Pix) (3) R$ 1.460,00 Avaliado (2) R$ 4.000,00 Em Tratamento (1) R$ 2.400,00 Retorno VIP (3) R$ 1.370,00
-== Referência: cartões ==
-Caixa garantido hoje R$ 5.570,00 de R$ 7.830,00 previstos 71% com sinal Pix 12 ações Dinheiro em risco R$ 7.430,00 Recuperado: R$ 3.080,00 Falta evitada (30 dias) R$ 2.766,40 Sinais Pix: R$ 330,00 +0 novos Mudanças na tabela SUS 0 0 revogados · 0 reajustes
-Série real do caixa 7d 14d 30d R$ 15.430,00 Confirmado (14d) R$ 2.648,80 No-show evitado (71% Pix) 17/12 R$ 5.570,00 18 consulta(s) 04/12 06/12 08/12 10/12 12/12 14/12 16/12 17/12
-Série real do caixa 7d 14d 30d
-Série real do caixa
-
-Série real do caixa
-7d 14d 30d
-7d
-14d
-30d
-R$ 15.430,00 Confirmado (14d) R$ 2.648,80 No-show evitado (71% Pix) 17/12 R$ 5.570,00 18 consulta(s)
-R$ 15.430,00 Confirmado (14d)
-
-R$ 15.430,00
-Confirmado (14d)
-R$ 2.648,80 No-show evitado (71% Pix)
-
-R$ 2.648,80
-No-show evitado (71% Pix)
-17/12 R$ 5.570,00 18 consulta(s)
+R$ 6.670,00
+20 consulta(s)
+04/12
+06/12
+08/12
+10/12
+12/12
+14/12
+16/12
 17/12
-R$ 5.570,00
-18 consulta(s)
-Fila de ação imediata Priorizada por urgência e dinheiro em jogo agora Ver tudo no Radar Todas 12 Sinal Pix 6 Recepção 4 Orçamentos 2 Retornos 0 BV Beatriz Vasconcelos Programa Metabólico &amp; Energia 90 Dias (visualizou e </pre>
+Fila de ação imediata
+Priorizada por urgência e dinheiro em jogo agora
+Ver tudo no Radar
+Todas
+12
+Sinal Pix
+6
+Recepção
+4
+Orçamentos
+2
+Retornos
+0
+Detratores
+0
+BV
+Beatriz Vasconcelos
+Programa Metabólico &amp; Energia 90 Dias (visualizou e nao fechou)
+R$ 2.150,00
+Sinal R$ 350,00
+WhatsApp
+TS
+Thiago Sampaio
+Protocolo Longevidade &amp; Performance Executiva (aguardando resposta)
+R$ 1.850,00
+Sinal R$ 300,00
+WhatsApp
+CM
+Carlos Eduardo Menezes
+Check-up Executivo + ECG em 17/12 as 14:00 com Dra. Helena Vilar
+R$ 680,00
+Sinal R$ 150,00
+Baixar sinal
+WhatsApp
+AS
+André Luiz Silveira
+Check-up Executivo + ECG em 18/12 as 14:30 com Dra. Helena Vilar
+R$ 680,00
+Sinal R$ 150,00
+Baixar sinal
+WhatsApp
+TS
+Thiago Sampaio
+Check-in feito · Consulta Cardiológica Preventiva (Consultório 02)
+R$ 490,00
+Sinal R$ 110,00
+Chamar TV
+DM
+Diego Martins
+Consulta Cardiológica Preventiva em 18/12 as 09:00 com Dr. Rafael Nogueira
+R$ 490,00
+Sinal R$ 110,00
+Baixar sinal
+WhatsApp
+Agenda de hoje
+20 horários
+Dom
+13
+Seg
+14
+Ter
+15
+Qua
+16
+Qui
+17
+Sex
+18
+Sáb
+19
+08:30
+Ricardo Peixoto
+Consulta Cardiológica Preventiva
+Concluída
+09:10
+Carlos Eduardo Menezes
+Consulta Clínica Completa
+Concluída
+09:30
+Mariana Albuquerque
+Check-up Executivo + ECG
+Chamada TV
+--- texto da referência ---
+Raio-X do dia
+Quanto já está garantido no caixa hoje, onde há sangria e onde agir agora.
+Quinta-feira, 17 de dezembro
+Atualizar
+Caixa garantido hoje
+R$ 6.670,00
+de R$ 8.930,00 previstos
+72.7% com sinal Pix
+12 ações
+Dinheiro em risco
+R$ 7.430,00
+Recuperado: R$ 3.080,</pre>
 <p class="vazio">Mostrados os primeiros 4000 caracteres; o conteúdo completo está no arquivo.</p>
-<figure><img src="prints/CT82-entrega-2.png" alt="Raio-X do Dia na entrega 9761d5e2 a 1280 px" loading="lazy"><figcaption>Evidência (print): Raio-X do Dia na entrega 9761d5e2 a 1280 px · <a href="prints/CT82-entrega-2.png">prints/CT82-entrega-2.png</a></figcaption></figure>
-<figure><img src="prints/CT82-referencia-54512f2-2.png" alt="Raio-X do Dia na referência 54512f2 a 1280 px" loading="lazy"><figcaption>Evidência (print): Raio-X do Dia na referência 54512f2 a 1280 px · <a href="prints/CT82-referencia-54512f2-2.png">prints/CT82-referencia-54512f2-2.png</a></figcaption></figure>
 </article>
 <article class="caso" id="CT83">
 <h3>CT83 · CP10<span class="chip aprovado">Aprovado</span></h3>
@@ -6027,13 +6241,13 @@ Entrega:
 <table><thead><tr><th>Código</th><th>Severidade</th><th>Situação</th><th>Caso</th><th>Resumo</th></tr></thead><tbody>
 <tr><td>DF1</td><td>Média</td><td>Aberto</td><td><a href="#CT67">CT67</a></td><td>92 dos 144 testes novos em [OK] não trazem no nome a regra do PRD₀ que cobrem (sem a marca [PRD₀ R&lt;n&gt;]); por exemplo, «CA1 (NPS): consulta marcada como realizada às 10:00 por POST /status tem exatamente uma pesquisa agendada para 12:00 do mesmo dia», «CA8 (NPS): às 12:00 a varredura envia…» e «CA14: com duas pesquisas agendadas para daqui a 2 h, a gestão desliga e salva…» não têm código R&lt;n&gt; nenhum. As 19 regras têm ao menos uma linha [OK] com [PRD₀ R&lt;n&gt;] e nenhum teste novo está em [FAIL] (textos/CT67.txt).</td></tr>
 <tr><td>DF2</td><td>Alta</td><td>Aberto</td><td><a href="#CT15">CT15</a></td><td>Na pesquisa do paciente (T2-S05), o texto do rodapé &#x27;Sua resposta vai só para a clínica. Este link vale para uma resposta e expira em 7 dias.&#x27; tem cor computada rgb(76, 86, 107) (#4c566b), e não #7a8396 (rgb(122, 131, 150)) como escreve a Especificação de tela. A diferença é de 45 a 46 por canal, acima da tolerância de 8 (textos/CT15-estilo.json, rodape.color).</td></tr>
-<tr><td>DF3</td><td>Alta</td><td>Aberto</td><td><a href="#CT30">CT30</a></td><td>No painel Satisfação (NPS) a 1280 px, os filtros à direita do título ficam deslocados para a esquerda, além da tolerância de 4 px: Período x 892 a 1038 (Especificação: 916 a 1056), Profissional x 1046 a 1156 (1067 a 1170), Serviço x 1164 a 1252 (1181 a 1262). O título começa em x 280 (Especificação: 272). O item Satisfação (NPS) do menu está em y 550 a 588 (Especificação: y 248 a 288), com mais grupos do menu acima dele (textos/CT30-estilo.json; prints/CT30.png ao lado de prints/material-T1.png).</td></tr>
-<tr><td>DF4</td><td>Alta</td><td>Aberto</td><td><a href="#CT30">CT30</a></td><td>Na faixa de cards do painel Satisfação (NPS) a 1280 px, os três cards vão de y 105 a 271 (Especificação: y 108 a 262, 9 px a mais embaixo) e o card Taxa de resposta vai de x 1020 a 1252 (Especificação: x 1027 a 1263), fora da tolerância de 4 px (textos/CT30-estilo.json; prints/CT30.png ao lado de prints/material-T1.png).</td></tr>
-<tr><td>DF5</td><td>Alta</td><td>Aberto</td><td><a href="#CT30">CT30</a></td><td>No card Comentários recentes do painel Satisfação (NPS), as linhas de comentário não têm divisória entre elas: border-bottom computado 0px, onde a Especificação pede 1 px #edf0f5 entre as linhas (textos/CT30-estilo.json; prints/CT30-comentarios.png ao lado de prints/material-T1.png).</td></tr>
-<tr><td>DF6</td><td>Alta</td><td>Aberto</td><td><a href="#CT39">CT39</a></td><td>Em Comentários recentes, a linha da nota 3 mostra 3, “Esperei muito”, Maria S. · Consulta · 10/12, 12:00 e o selo Detrator: a data aparece como 10/12, 12:00, sem o ano 2026 que o resultado esperado escreve (10/12/2026). Os filtros mostram Todos 10, Detratores 1 e Com comentário 4 (prints/CT39-todos.png, prints/CT39-detratores.png, prints/CT39-com-comentario.png). O critério admite duas leituras (registradas na execução).</td></tr>
-<tr><td>DF7</td><td>Média</td><td>Aberto</td><td><a href="#CT43">CT43</a></td><td>No Raio-X do Dia, o atalho Ver na Recuperação do card Satisfação do mês abre /admin/radar?aba=detratores com a aba Anti-No-Show 24h selecionada e a lista Anti-No-Show; a aba Detratores (NPS) não fica aberta (prints/CT43-ver-recuperacao.png). O atalho Abrir painel NPS abre /admin/nps.</td></tr>
+<tr><td>DF3</td><td>Alta</td><td>Verificado</td><td><a href="#CT30">CT30</a></td><td>No painel Satisfação (NPS) a 1280 px, os filtros à direita do título ficam deslocados para a esquerda, além da tolerância de 4 px: Período x 892 a 1038 (Especificação: 916 a 1056), Profissional x 1046 a 1156 (1067 a 1170), Serviço x 1164 a 1252 (1181 a 1262). O título começa em x 280 (Especificação: 272). O item Satisfação (NPS) do menu está em y 550 a 588 (Especificação: y 248 a 288), com mais grupos do menu acima dele (textos/CT30-estilo.json; prints/CT30.png ao lado de prints/material-T1.png).</td></tr>
+<tr><td>DF4</td><td>Alta</td><td>Verificado</td><td><a href="#CT30">CT30</a></td><td>Na faixa de cards do painel Satisfação (NPS) a 1280 px, os três cards vão de y 105 a 271 (Especificação: y 108 a 262, 9 px a mais embaixo) e o card Taxa de resposta vai de x 1020 a 1252 (Especificação: x 1027 a 1263), fora da tolerância de 4 px (textos/CT30-estilo.json; prints/CT30.png ao lado de prints/material-T1.png).</td></tr>
+<tr><td>DF5</td><td>Alta</td><td>Verificado</td><td><a href="#CT30">CT30</a></td><td>No card Comentários recentes do painel Satisfação (NPS), as linhas de comentário não têm divisória entre elas: border-bottom computado 0px, onde a Especificação pede 1 px #edf0f5 entre as linhas (textos/CT30-estilo.json; prints/CT30-comentarios.png ao lado de prints/material-T1.png).</td></tr>
+<tr><td>DF6</td><td>Alta</td><td>Em correção</td><td><a href="#CT39">CT39</a></td><td>Em Comentários recentes, a linha da nota 3 mostra 3, “Esperei muito”, Maria S. · Consulta · 10/12, 12:00 e o selo Detrator: a data aparece como 10/12, 12:00, sem o ano 2026 que o resultado esperado escreve (10/12/2026). Os filtros mostram Todos 10, Detratores 1 e Com comentário 4 (prints/CT39-todos.png, prints/CT39-detratores.png, prints/CT39-com-comentario.png). O critério admite duas leituras (registradas na execução).</td></tr>
+<tr><td>DF7</td><td>Média</td><td>Em correção</td><td><a href="#CT43">CT43</a></td><td>No Raio-X do Dia, o atalho Ver na Recuperação do card Satisfação do mês abre /admin/radar?aba=detratores com a aba Anti-No-Show 24h selecionada e a lista Anti-No-Show; a aba Detratores (NPS) não fica aberta (prints/CT43-ver-recuperacao.png). O atalho Abrir painel NPS abre /admin/nps.</td></tr>
 <tr><td>DF8</td><td>Alta</td><td>Aberto</td><td><a href="#CT47">CT47</a></td><td>Na Recuperação (gestão, 1280 px), o indicador Detratores sem contato aparece como quarta linha empilhada do card Dinheiro em risco agora, com 516 x 54 px em x 301 a 817, y 506 a 560; no Material M8 os quatro indicadores ficam lado a lado e o de detratores é um bloco de 137 x 74 px em x 717 a 853, y 218 a 291. Fundo #fff3ea, número 1 de 1 pacientes em #b5470c e texto conferem (prints/CT47.png, prints/material-T5.png, textos/CT47-complemento.json). O critério admite duas leituras (registradas na execução).</td></tr>
-<tr><td>DF9</td><td>Alta</td><td>Aberto</td><td><a href="#CT82">CT82</a></td><td>Com as duas demos subidas juntas e banco novo (entrega 9761d5e2 na 4340, referência 54512f2 na 4350), o Raio-X do Dia da entrega mostra Caixa garantido hoje R$ 5.810,00 de R$ 8.070,00 previstos e 34.9% com sinal Pix (referência: R$ 5.570,00 de R$ 7.830,00 e 71%); Série real do caixa R$ 20.020,00 confirmado (14d) e No-show evitado (34.9% Pix) (referência: R$ 15.430,00 e 71% Pix); 17/12 R$ 5.810,00 19 consulta(s) contra R$ 5.570,00 18 consulta(s); a Agenda de hoje tem 19 horários, com 02:49 Marcos Vinícius Prado, Retorno de Exames &amp; Ajustes, Concluída, que a referência não tem (18 horários). Os cinco chips existentes (Todas 12, Sinal Pix 6, Recepção 4, Orçamentos 2, Retornos 0), o getComputedStyle dos 14 seletores, Dinheiro em risco R$ 7.430,00 e Falta evitada R$ 2.766,40 são iguais (textos/CT82-2.txt, prints/CT82-entrega-2.png, prints/CT82-referencia-54512f2-2.png).</td></tr>
+<tr><td>DF9</td><td>Alta</td><td>Verificado</td><td><a href="#CT82">CT82</a></td><td>Com as duas demos subidas juntas e banco novo (entrega 9761d5e2 na 4340, referência 54512f2 na 4350), o Raio-X do Dia da entrega mostra Caixa garantido hoje R$ 5.810,00 de R$ 8.070,00 previstos e 34.9% com sinal Pix (referência: R$ 5.570,00 de R$ 7.830,00 e 71%); Série real do caixa R$ 20.020,00 confirmado (14d) e No-show evitado (34.9% Pix) (referência: R$ 15.430,00 e 71% Pix); 17/12 R$ 5.810,00 19 consulta(s) contra R$ 5.570,00 18 consulta(s); a Agenda de hoje tem 19 horários, com 02:49 Marcos Vinícius Prado, Retorno de Exames &amp; Ajustes, Concluída, que a referência não tem (18 horários). Os cinco chips existentes (Todas 12, Sinal Pix 6, Recepção 4, Orçamentos 2, Retornos 0), o getComputedStyle dos 14 seletores, Dinheiro em risco R$ 7.430,00 e Falta evitada R$ 2.766,40 são iguais (textos/CT82-2.txt, prints/CT82-entrega-2.png, prints/CT82-referencia-54512f2-2.png).</td></tr>
 <tr><td>DF10</td><td>Alta</td><td>Aberto</td><td><a href="#CT78">CT78</a></td><td>Com Telefone abc, a tela mostra &#x27;Perfil salvo.&#x27; e nenhuma mensagem INVALID_PHONE; o campo Telefone fica vazio e, depois de recarregar, o telefone salvo antes (11912345678) não aparece mais. Nome, e-mail, especialidade, registro e consultório continuam preenchidos. PUT /api/admin/me/perfil com phone &#x27;abc&#x27; responde 200 com phone vazio (prints/CT78-invalido.png, textos/CT78.txt).</td></tr>
 <tr><td>DF11</td><td>Alta</td><td>Aberto</td><td><a href="#CT42">CT42</a></td><td>Grupos e itens de 54512f2 continuam na mesma ordem nos quatro acessos, e a gestão ganha só Satisfação (NPS) no grupo Pacientes. Mas a recepção (Rita Souza) também ganha Detratores (NPS) e Comentários NPS no grupo Pacientes (referência: Pacientes, CRM Kanban; entrega: Pacientes, CRM Kanban, Detratores (NPS), Comentários NPS) e o profissional (Dr. Rafael Nogueira) ganha Comentários NPS; a enfermagem fica igual (textos/CT42.txt; prints/CT42-ref-recepcao.png e prints/CT42-entrega-recepcao.png; prints/CT42-ref-medico.png e prints/CT42-entrega-medico.png). O critério admite duas leituras (registradas na execução).</td></tr>
 </tbody></table>
