@@ -109,6 +109,42 @@
    "criterio_ambiguo": false,
    "duvida_criterio": null,
    "defeito": null
+  },
+  {
+   "caso": "CT34",
+   "caso_teste_id": "b7815102-ca49-48ca-82e6-389575de13f4",
+   "resultado": "aprovado",
+   "observado": "Teste CA34 [OK]. Dr. A: NPS 67, 83% promotores, 0% neutros, 17% detratores. Retorno: NPS 50, 50%/50%/0%. Últimos 7 dias: NPS —.",
+   "executado_em": "2026-12-17T09:36:56Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT34.txt",
+     "descricao": "Comando, trecho literal da saída da Fase 4 e leitura da tela"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT34-dr-a.png",
+     "descricao": "Painel com o filtro Dr. A (um de cada vez)"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT34-retorno.png",
+     "descricao": "Painel com o filtro Retorno (um de cada vez)"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT34-7-dias.png",
+     "descricao": "Painel com o filtro Últimos 7 dias (um de cada vez)"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
   }
  ]
 }
