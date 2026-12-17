@@ -1,0 +1,49 @@
+Caso CT26 · reaproveitado da Fase 4 + passos executados na aplicação
+Comando: npm run build && npm test
+Repositorio: pulso-express · commit 9761d5e2a3ca774b9ce18424867704484ce5d775
+Saida completa: saidas/pulso-express-1.txt
+
+== Trecho literal da saida (linha do teste) ==
+  [OK] CA26 (R8, RN10): token que o sistema nunca gerou mostra link inválido, diferente de encerrada e de já respondida, sem nome de clínica, paciente ou serviço [PRD₀ R7] (1008ms)
+
+== Execução dos passos (Chromium headless /usr/bin/chromium-browser, app do commit 9761d5e2 com o preparo de scripts/nps-tests) ==
+GET /n/NuncaGeradoPeloSistema24: "!\nLink inválido\n\nNão encontramos uma pesquisa neste endereço. Confira se o link da mensagem foi aberto por inteiro."
+Nomes de clínica/paciente/serviço/profissional no texto: []
+Texto de já respondida (CT24): "HV\nDra. Helena Vilar · Clínica Médica\nPesquisa de satisfação\n✓\nPesquisa já respondida\n\nEsta pesquisa já recebeu uma resposta. Cada link vale para uma resposta só. Obrigado!"
+Texto de encerrada (CT25): "!\nPesquisa encerrada\n\nO prazo para responder esta pesquisa terminou. Obrigado pelo interesse em avaliar o atendimento."
+Diferente das duas: true
+
+== Cenario do teste: scripts/nps-tests/parte-7-pesquisa.mjs, linhas 160-192 ==
+ 160      await test("CA26 (R8, RN10): token que o sistema nunca gerou mostra link inválido, diferente de encerrada e de já respondida, sem nome de clínica, paciente ou serviço", async () => {
+ 161        const nomes = { clinica: "Clínica Demo", paciente: "Maria Souza", servico: "Retorno" };
+ 162        // encerrada: enviada há 16 dias com validade de 7 (RN12)
+ 163        const encerrada = prepararPesquisa(ctx.db, { ...nomes, enviadaEm: "2026-12-01T13:00:00.000Z", validadeDias: 7 });
+ 164        // já respondida: respondida pela rota real antes de abrir (RN11)
+ 165        const respondida = prepararPesquisa(ctx.db, { ...nomes });
+ 166        const post = await ctx.http(`/api/public/nps/${respondida.token}/resposta`, {
+ 167          method: "POST",
+ 168          headers: { "Content-Type": "application/json" },
+ 169          body: JSON.stringify({ nota: 8, opcoes: [] }),
+ 170        });
+ 171        assert.equal(post.status, 201, "resposta gravada pela API10");
+ 172        const ler = async (token) => {
+ 173          await abrirPesquisa(token);
+ 174          return pagina.avaliar(`(() => ({
+ 175            estado: document.querySelector('.pnps-aviso')?.dataset.estado || null,
+ 176            titulo: document.querySelector('.pnps-aviso-titulo')?.innerText || '',
+ 177            texto: document.body.innerText,
+ 178          }))()`);
+ 179        };
+ 180        const invalido = await ler("nuncaGeradoXXXXXXXXXXXXX");
+ 181        const exp = await ler(encerrada.token);
+ 182        const resp = await ler(respondida.token);
+ 183        assert.equal(invalido.estado, "invalido");
+ 184        assert.equal(invalido.titulo, "Link inválido");
+ 185        assert.equal(exp.estado, "encerrada");
+ 186        assert.equal(resp.estado, "respondida");
+ 187        assert.equal(new Set([invalido.titulo, exp.titulo, resp.titulo]).size, 3, "três mensagens diferentes");
+ 188        for (const proibido of ["Clínica Demo", "Helena", "Maria", "Souza", "Retorno"]) {
+ 189          assert.ok(!invalido.texto.includes(proibido), `link inválido sem "${proibido}"`);
+ 190        }
+ 191        assert.ok(!(await pagina.avaliar(`!!document.querySelector('fieldset button')`)), "já respondida não mostra os botões de nota");
+ 192      });

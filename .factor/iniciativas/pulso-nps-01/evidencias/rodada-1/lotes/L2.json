@@ -316,6 +316,32 @@
       "criterio_ambiguo": false,
       "duvida_criterio": null,
       "defeito": null
+    },
+    {
+      "caso": "CT26",
+      "caso_teste_id": "f862cc7d-3058-40ba-9756-5ffb4f11c57f",
+      "resultado": "aprovado",
+      "observado": "Com um token que o sistema nunca gerou, a página a 390 px mostra 'Link inválido · Não encontramos uma pesquisa neste endereço. Confira se o link da mensagem foi aberto por inteiro.', texto diferente de 'Pesquisa encerrada' (CT25) e de 'Pesquisa já respondida' (CT24), sem nome de clínica, paciente, profissional ou serviço.",
+      "executado_em": "2026-12-17T09:20:48Z",
+      "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+      "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+      "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT26.txt",
+          "descricao": "Comando, linha [OK]/[FAIL] da suíte, saída das chamadas e observações da execução"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT26.png",
+          "descricao": "Token que o sistema nunca gerou a 390 px: link inválido"
+        }
+      ],
+      "motivo_bloqueio": null,
+      "criterio_ambiguo": false,
+      "duvida_criterio": null,
+      "defeito": null
     }
   ]
 }
