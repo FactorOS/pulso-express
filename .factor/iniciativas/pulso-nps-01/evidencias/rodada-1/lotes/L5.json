@@ -79,6 +79,128 @@
      "descricao": "Linha da suíte, leituras da tela e PUT com consentimento desligado"
     }
    ]
+  },
+  {
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null,
+   "caso": "CT64",
+   "caso_teste_id": "e3f26a78-184d-41e2-bffe-d4514a9db69c",
+   "resultado": "aprovado",
+   "observado": "Suíte: teste CA64 de parte3-tela.mjs em [OK] (abre pela âncora, mesmos campos de 54512f2, salva). Na tela, referência (4330) e entrega (4340): os blocos acessos, whatsapp, equipe e ia abrem pela âncora e pelo clique no título; campos de acessos, whatsapp e equipe iguais pela leitura; ia igual pelos prints (Provedor, Chave de API, Modelo, Responder automaticamente, Esperar, Pausa, Limite). A entrega tem um bloco a mais, nps (Pesquisa de satisfação). O salvar de cada bloco foi conferido pela suíte, não repetido na tela.",
+   "executado_em": "2026-12-17T13:34:52Z",
+   "evidencias": [
+    {
+     "tipo": "print",
+     "caminho": "prints/CT64-ref-acessos.png",
+     "descricao": "Referência: bloco acessos pela âncora"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT64-ref-whatsapp.png",
+     "descricao": "Referência: bloco whatsapp"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT64-ref-equipe.png",
+     "descricao": "Referência: bloco equipe"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT64-ref-ia.png",
+     "descricao": "Referência: bloco ia"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT64-acessos.png",
+     "descricao": "Entrega: bloco acessos pela âncora"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT64-whatsapp.png",
+     "descricao": "Entrega: bloco whatsapp"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT64-equipe.png",
+     "descricao": "Entrega: bloco equipe"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT64-ia.png",
+     "descricao": "Entrega: bloco ia"
+    },
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT64.txt",
+     "descricao": "Linha da suíte e leituras dos blocos nas duas versões"
+    }
+   ]
+  },
+  {
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null,
+   "caso": "CT85",
+   "caso_teste_id": "f7700ab4-acbb-4058-a008-8761347da60e",
+   "resultado": "aprovado",
+   "observado": "Suíte: teste CA64 de parte3-tela.mjs em [OK] (abre pela âncora, mesmos campos de 54512f2, salva). Na tela, referência (4330) e entrega (4340): os blocos acessos, whatsapp, equipe e ia abrem pela âncora e pelo clique no título; campos de acessos, whatsapp e equipe iguais pela leitura; ia igual pelos prints (Provedor, Chave de API, Modelo, Responder automaticamente, Esperar, Pausa, Limite). A entrega tem um bloco a mais, nps (Pesquisa de satisfação). O salvar de cada bloco foi conferido pela suíte, não repetido na tela.",
+   "executado_em": "2026-12-17T13:34:52Z",
+   "evidencias": [
+    {
+     "tipo": "print",
+     "caminho": "prints/CT64-ref-acessos.png",
+     "descricao": "Referência: bloco acessos pela âncora"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT64-ref-whatsapp.png",
+     "descricao": "Referência: bloco whatsapp"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT64-ref-equipe.png",
+     "descricao": "Referência: bloco equipe"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT64-ref-ia.png",
+     "descricao": "Referência: bloco ia"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT64-acessos.png",
+     "descricao": "Entrega: bloco acessos pela âncora"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT64-whatsapp.png",
+     "descricao": "Entrega: bloco whatsapp"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT64-equipe.png",
+     "descricao": "Entrega: bloco equipe"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT64-ia.png",
+     "descricao": "Entrega: bloco ia"
+    },
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT85.txt",
+     "descricao": "Linha da suíte e leituras dos blocos nas duas versões"
+    }
+   ]
   }
  ]
 }
