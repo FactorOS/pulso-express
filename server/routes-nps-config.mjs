@@ -26,6 +26,23 @@ export function contarCaracteres(texto) {
   return [...String(texto ?? "")].length;
 }
 
+// G3.2>>
+/**
+ * RN39 e RN40: {link} é obrigatório e o texto tem no máximo 600 caracteres.
+ * Ter {link} é necessário, mas não basta. Devolve null quando o texto vale.
+ */
+export function validarTextoMensagem(texto) {
+  const t = String(texto ?? "");
+  if (!t.trim()) return { code: "MESSAGE_EMPTY", error: "Escreva o texto da mensagem." };
+  if (!t.includes("{link}")) {
+    return { code: "MESSAGE_LINK_REQUIRED", error: "O texto precisa ter a variável {link}: é por ela que o paciente abre a pesquisa." };
+  }
+  if (contarCaracteres(t) > NPS_LIMITE_TEXTO) {
+    return { code: "MESSAGE_TOO_LONG", error: `O texto passa de ${NPS_LIMITE_TEXTO} caracteres. Encurte para salvar.` };
+  }
+  return null;
+}
+// <<G3.2
 
 /** ADR16: vazio, ou https de um endereço do Google (g.page, maps.app.goo.gl, search.google.com, google.com[.br], goo.gl/maps). */
 export function linkGoogleValido(link) {
@@ -81,6 +98,10 @@ export function montarProximaConfig(atual, body) {
   if (!NPS_QUEM_VE.includes(prox.quemVeComentarios)) {
     return { erro: { code: "INVALID_COMMENTS_VISIBILITY", error: "Escolha quem vê os comentários." } };
   }
+  // G3.2>>
+  const erroTexto = validarTextoMensagem(prox.textoMensagem);
+  if (erroTexto) return { erro: erroTexto };
+  // <<G3.2
   return { proximo: prox };
 }
 
@@ -169,6 +190,10 @@ export function createNpsConfigRouter(db, { agora = () => new Date(), wa = null 
         quando,
         req.user.id,
       );
+      // G3.2>>
+      // RN7 (D2): desligar cancela as pesquisas ainda agendadas, na mesma transação do salvar.
+      if (!proximo.ativo) canceladas = cancelarAgendadas(db, { clinicId: req.clinic.id, motivo: "nps_desligado", agora });
+      // <<G3.2
       db.exec("COMMIT");
     } catch (err) {
       try {

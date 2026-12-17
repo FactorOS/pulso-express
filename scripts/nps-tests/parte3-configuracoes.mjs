@@ -135,6 +135,106 @@ export default async function ({ test, assert, ajuda }) {
   });
   // <<G3.1
 
+  // G3.2>>
+  await test("RN39: texto sem {link} é recusado com mensagem e o texto anterior continua valendo", async () => {
+    assert.equal(cfgMod.validarTextoMensagem("Oi {paciente}, responda!").code, "MESSAGE_LINK_REQUIRED");
+    assert.equal(cfgMod.validarTextoMensagem(`${"x".repeat(601)}`).code, "MESSAGE_LINK_REQUIRED");
+    const ctx = await criarAppNps();
+    try {
+      const g = await ctx.entrar();
+      const anterior = (await ctx.http(URL_CFG, { headers: g.H })).json.textoMensagem;
+      const r = await put(ctx, g.H, { textoMensagem: "Olá {paciente}, como foi a consulta?" });
+      assert.equal(r.status, 400);
+      assert.equal(r.json.code, "MESSAGE_LINK_REQUIRED");
+      assert.ok(/\{link\}/.test(r.json.error), "a mensagem fala do {link}");
+      assert.equal((await ctx.http(URL_CFG, { headers: g.H })).json.textoMensagem, anterior);
+    } finally {
+      await ctx.fechar();
+    }
+  });
+
+  await test("RN40: texto com {link} e 601 caracteres não é salvo; com {link} e 600 é salvo", async () => {
+    const com600 = "{link} " + "a".repeat(600 - 7);
+    const com601 = com600 + "b";
+    assert.equal(cfgMod.contarCaracteres(com600), 600);
+    assert.equal(cfgMod.validarTextoMensagem(com601).code, "MESSAGE_TOO_LONG");
+    assert.equal(cfgMod.validarTextoMensagem(com600), null);
+    // emoji conta como um caractere, como no banco
+    assert.equal(cfgMod.contarCaracteres("👉 {link}"), 8);
+    const ctx = await criarAppNps();
+    try {
+      const g = await ctx.entrar();
+      const anterior = (await ctx.http(URL_CFG, { headers: g.H })).json.textoMensagem;
+      const r1 = await put(ctx, g.H, { textoMensagem: com601 });
+      assert.equal(r1.status, 400);
+      assert.equal(r1.json.code, "MESSAGE_TOO_LONG");
+      assert.equal((await ctx.http(URL_CFG, { headers: g.H })).json.textoMensagem, anterior);
+      const r2 = await put(ctx, g.H, { textoMensagem: com600 });
+      assert.equal(r2.status, 200, r2.text);
+      assert.equal((await ctx.http(URL_CFG, { headers: g.H })).json.textoMensagem, com600);
+    } finally {
+      await ctx.fechar();
+    }
+  });
+
+  async function agendarDuas(ctx, relogio) {
+    const ap = ctx.db.prepare("SELECT id, clinic_id, patient_id, professional_id FROM appointments WHERE patient_id IS NOT NULL ORDER BY starts_at LIMIT 2").all();
+    assert.equal(ap.length, 2, "a clínica demo tem consultas");
+    const agora = relogio.iso();
+    const daqui2h = new Date(relogio.agora().getTime() + 2 * 3600_000).toISOString();
+    for (const [i, a] of ap.entries()) {
+      ctx.db.prepare(`INSERT INTO nps_surveys (id, clinic_id, appointment_id, patient_id, professional_id, token, status, concluida_em, agendada_para, created_at)
+        VALUES (?, ?, ?, ?, ?, ?, 'agendada', ?, ?, ?)`).run(`nps_p3_${i}`, a.clinic_id, a.id, a.patient_id, a.professional_id, `tok_p3_${i}_${process.pid}`, agora, daqui2h, agora);
+    }
+    return ap;
+  }
+
+  await test("RN7: desligar o NPS cancela as pesquisas agendadas na mesma transação do salvar", async () => {
+    const relogio = criarRelogio("2026-12-17T13:00:00.000Z");
+    const ctx = await criarAppNps({ relogio });
+    try {
+      const g = await ctx.entrar();
+      await agendarDuas(ctx, relogio);
+      const r = await put(ctx, g.H, { ativo: false });
+      assert.equal(r.status, 200, r.text);
+      assert.equal(r.json.canceladas, 2);
+      const linhas = ctx.db.prepare("SELECT status, motivo, cancelada_em FROM nps_surveys WHERE id LIKE 'nps_p3_%'").all();
+      assert.deepEqual(linhas.map((l) => [l.status, l.motivo, l.cancelada_em]), [
+        ["cancelada", "nps_desligado", relogio.iso()],
+        ["cancelada", "nps_desligado", relogio.iso()],
+      ]);
+      // Salvar inválido não cancela nada (nada é gravado).
+      ctx.db.prepare("UPDATE nps_surveys SET status = 'agendada', motivo = NULL, cancelada_em = NULL WHERE id LIKE 'nps_p3_%'").run();
+      const ruim = await put(ctx, g.H, { ativo: false, textoMensagem: "sem link" });
+      assert.equal(ruim.status, 400);
+      assert.equal(ctx.db.prepare("SELECT COUNT(*) AS n FROM nps_surveys WHERE status = 'agendada' AND id LIKE 'nps_p3_%'").get().n, 2);
+    } finally {
+      await ctx.fechar();
+    }
+  });
+
+  await test("CA14: com duas pesquisas agendadas para daqui a 2 h, a gestão desliga e salva; passada a hora, as duas estão canceladas e nenhuma mensagem de pesquisa é enviada", async () => {
+    const relogio = criarRelogio("2026-12-17T13:00:00.000Z");
+    const ctx = await criarAppNps({ relogio });
+    try {
+      const g = await ctx.entrar();
+      assert.equal((await ctx.http(URL_CFG, { headers: g.H })).json.ativo, true, "NPS ligado");
+      await agendarDuas(ctx, relogio);
+      const msgsAntes = ctx.db.prepare("SELECT COUNT(*) AS n FROM wa_messages WHERE direction = 'out'").get().n;
+      const r = await put(ctx, g.H, { ativo: false });
+      assert.equal(r.status, 200, r.text);
+      relogio.avancar({ horas: 2, minutos: 5 });
+      const { varrerEnvios } = await import("../../server/nps-envio.mjs");
+      await varrerEnvios(ctx.db, ctx.wa, relogio.agora());
+      const linhas = ctx.db.prepare("SELECT status, enviada_em FROM nps_surveys WHERE id LIKE 'nps_p3_%'").all();
+      assert.deepEqual(linhas.map((l) => l.status), ["cancelada", "cancelada"]);
+      assert.ok(linhas.every((l) => l.enviada_em === null), "nenhuma enviada");
+      assert.equal(ctx.db.prepare("SELECT COUNT(*) AS n FROM wa_messages WHERE direction = 'out'").get().n, msgsAntes, "nenhuma mensagem sai");
+    } finally {
+      await ctx.fechar();
+    }
+  });
+  // <<G3.2
 
   void comum;
 }
