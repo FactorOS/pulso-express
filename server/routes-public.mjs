@@ -12,6 +12,7 @@ import { generateAppointmentIcs } from "./ics.mjs";
 import { generatePixQr } from "./pix.mjs";
 import { dispatchWebhookEvent } from "./webhooks.mjs";
 import { describeIcpNotice, verifyDocumentSignature } from "./icp.mjs";
+import { registrarRotasNpsPublicas } from "./nps.mjs";
 
 const TZ_OFFSET = "-03:00";
 const SAO_PAULO_OFFSET_MS = -3 * 60 * 60 * 1000;
@@ -484,9 +485,11 @@ function criarLimitePublico() {
   };
 }
 
-export function createPublicRouter(db) {
+export function createPublicRouter(db, { agora = () => new Date() } = {}) {
   const router = express.Router();
   router.use(criarLimitePublico());
+  // Pesquisa de satisfação (NPS): API9, API10 e API11, com limitador próprio nos GET (ADR15).
+  registrarRotasNpsPublicas(router, db, { agora });
 
   // Lista publica de clinicas (para switcher ou descoberta)
   // Só com demo ligada ou PULSO_PUBLIC_CLINIC_LIST=1: numa instalação com várias clínicas,

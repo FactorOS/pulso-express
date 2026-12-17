@@ -115,7 +115,7 @@ export function createApp({
   // Rotas de autenticacao e rotas publicas
   app.use("/api/auth", createAuthRouter(db, { rateLimiter }));
   app.use("/api/public/whatsapp", createWhatsAppWebhookRouter(db, wa));
-  app.use("/api/public", createPublicRouter(db));
+  app.use("/api/public", createPublicRouter(db, { agora }));
   app.use("/api/admin", createClinicalRedactor());
   app.use(
     "/api/admin",
