@@ -236,8 +236,8 @@ const ALL_NAV_ITEMS: NavDef[] = [
 
 /**
  * Itens do menu de um espaço, na ordem em que aparecem. Gestão segue a ordem de ALL_NAV_ITEMS
- * (agrupada); os outros espaços seguem a ordem das seções do espaço. Comentários NPS só aparece
- * na recepção quando a rota responde (comentariosRecepcao; ADR1).
+ * (agrupada); os outros espaços seguem a ordem das seções do espaço, sem os itens novos do NPS
+ * (só a gestão os vê no menu; DF11).
  */
 export function itensDoMenu(space: Access, opts: { comentariosRecepcao?: boolean } = {}): NavDef[] {
   const spaceDef = SPACES[space] || SPACES.gestao;
@@ -247,8 +247,13 @@ export function itensDoMenu(space: Access, opts: { comentariosRecepcao?: boolean
       ? ALL_NAV_ITEMS.filter((i) => spaceDef.sections.includes(i.id))
       : spaceDef.sections.map((id) => ALL_NAV_ITEMS.find((i) => i.id === id)).filter((i): i is NavDef => Boolean(i))
   ).map((i) => (quemAtende && i.id === "agenda" ? { ...i, label: space === "profissional" ? "Minha agenda" : "Agenda do dia" } : i));
-  return space === "recepcao" && !opts.comentariosRecepcao ? itens.filter((i) => i.id !== "comentarios-nps") : itens;
+  // Decisão do PM (DF11, CT42): os itens novos do NPS ficam só no menu da gestão; recepção e
+  // profissional mantêm o menu de hoje. As seções detratores e comentarios-nps seguem abríveis pela rota.
+  void opts;
+  return space === "gestao" ? itens : itens.filter((i) => !ITENS_NPS_FORA_DA_GESTAO.includes(i.id));
 }
+
+const ITENS_NPS_FORA_DA_GESTAO: string[] = ["detratores", "comentarios-nps"];
 
 const GROUP_LABELS: Record<NavDef["group"], string> = {
   operacao: "Operação",

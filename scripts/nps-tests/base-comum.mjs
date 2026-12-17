@@ -287,8 +287,9 @@ export default async function ({ test, assert, ajuda }) {
     for (const a of ["recepcao", "enfermagem", "profissional"]) assert.ok(!novo.itensDoMenu(a, { comentariosRecepcao: true }).some((i) => i.id === "nps"), `${a} não vê o painel`);
   });
 
-  await test("CA42 (R46, D1): menu de 54512f2 preservado por acesso; a mais só Satisfação (NPS) na gestão e os itens do D1", async () => {
-    const extras = { gestao: ["pacientes/nps"], recepcao: ["pacientes/detratores", "pacientes/comentarios-nps"], profissional: ["pacientes/comentarios-nps"], enfermagem: [] };
+  await test("CA42 (R46, DF11): menu de 54512f2 preservado por acesso; a única diferença é Satisfação (NPS) na gestão", async () => {
+    // CT42 e decisão do PM (DF11): a única diferença é Satisfação (NPS) no grupo Pacientes da gestão.
+    const extras = { gestao: ["pacientes/nps"], recepcao: [], profissional: [], enfermagem: [] };
     for (const space of ["gestao", "recepcao", "enfermagem", "profissional"]) {
       const antes = naTela(menuAntigo(space));
       const depois = naTela(novo.itensDoMenu(space, { comentariosRecepcao: true }));
