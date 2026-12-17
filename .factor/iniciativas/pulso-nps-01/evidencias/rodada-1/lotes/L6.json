@@ -62,6 +62,27 @@
    "criterio_ambiguo": true,
    "duvida_criterio": "CA42 / CP13: 'a única diferença é o item Satisfação (NPS) no grupo Pacientes da gestão' admite duas leituras: (1) em todos os quatro acessos o menu só pode diferir de 54512f2 por esse item, e então os itens Detratores (NPS) e Comentários NPS da recepção e Comentários NPS do profissional são diferença não prevista; (2) a frase fala só do menu da gestão, e os itens dos outros acessos são regidos por outros critérios (o CA58 prevê a seção Detratores para a recepção). A execução não escolhe leitura: pelo texto literal do resultado esperado, marcou reprovado.",
    "defeito": "DF11"
+  },
+  {
+   "caso": "CT45",
+   "caso_teste_id": "1e01f638-d48b-4dac-8567-585ed5c2f6c8",
+   "resultado": "aprovado",
+   "observado": "CA45 em [OK] (overview, cartões, cinco chips e lista de ações iguais a 54512f2 no teste). Na chamada desta passada, a mesma base demo nas duas versões devolveu 200 com as mesmas 9 chaves de topo e os mesmos 75 caminhos, immediateActions com 12 itens nas duas e nenhum valor diferente além de ids, tokens e portas gerados a cada execução.",
+   "executado_em": "2026-12-17T13:54:19Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT45.txt",
+     "descricao": "Comando, commit, trecho literal da saída e chamadas/respostas desta passada"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
   }
  ]
 }
