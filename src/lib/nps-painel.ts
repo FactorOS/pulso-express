@@ -155,7 +155,8 @@ export function dataComentario(iso: string, agora: Date = new Date()): string {
   if (r.dia === hoje) return `hoje, ${r.hora}`;
   if (r.dia === ontem) return `ontem, ${r.hora}`;
   const [y, m, dd] = r.dia.split("-");
-  return `${dd}/${m}${y === hoje.slice(0, 4) ? "" : `/${y}`}, ${r.hora}`;
+  // Data com o ano (dd/mm/aaaa), como o CA39 escreve: 10/12/2026.
+  return `${dd}/${m}/${y}, ${r.hora}`;
 }
 
 /** Query de API5 com os mesmos filtros do painel (período, profissional, serviço). */

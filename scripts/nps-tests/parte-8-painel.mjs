@@ -246,7 +246,7 @@ export default async function ({ test, assert, ajuda }) {
     assert.ok(t.includes("“Atendimento no horário.”"), "comentário entre aspas");
     assert.ok(t.includes("Mariana A. · Check-up · hoje, 11:42"), "nome abreviado · serviço · data no fuso da clínica");
     assert.ok(t.includes("Paulo R. · Consulta Cardiológica · ontem, 18:10"));
-    assert.ok(t.includes("Juliana F. · Protocolo · 10/12, 09:00"));
+    assert.ok(t.includes("Juliana F. · Protocolo · 10/12/2026, 09:00"), "data com o ano (DF6, CA39)");
     for (const f of ["promotor", "detrator", "neutro"]) assert.ok(html.includes(`nps-nota nps-nota-${f}`) && html.includes(`nps-selo nps-selo-${f}`), f);
     assert.ok(t.includes("Promotor") && t.includes("Detrator") && t.includes("Neutro"), "selos da faixa");
     assert.ok(html.includes('data-nps="carregar-mais"'), "Carregar mais quando há próxima página");
