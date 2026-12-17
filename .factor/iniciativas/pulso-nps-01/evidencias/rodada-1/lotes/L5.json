@@ -22,6 +22,27 @@
      "descricao": "Contagens e amostras das 42 tabelas antes e depois de subir a entrega sobre o banco da referência, log da subida e nps_settings"
     }
    ]
+  },
+  {
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null,
+   "caso": "CT77",
+   "caso_teste_id": "70db35f4-4793-4dec-8ae7-b98379c60c79",
+   "resultado": "aprovado",
+   "observado": "Usuário admin@pulso.clinic sem telefone. Referência 54512f2 (4330): GET /api/admin/me/perfil 200 sem campo phone. Entrega 9761d5e2 (4340, banco copiado da referência): GET 200 com phone vazio. PUT só com name (sem phone) 200 nas duas; GET depois mostra o nome novo, o mesmo objeto professional de antes e, na entrega, phone ainda vazio. Tabela users: na entrega só a coluna phone a mais (vazia); id, email, role, default_clinic_id, active, created_at e avatar_url iguais antes e depois, como na referência.",
+   "executado_em": "2026-12-17T13:25:40Z",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT77.txt",
+     "descricao": "GET, PUT sem phone e GET de /api/admin/me/perfil nas duas versões, com a linha de users antes e depois"
+    }
+   ]
   }
  ]
 }

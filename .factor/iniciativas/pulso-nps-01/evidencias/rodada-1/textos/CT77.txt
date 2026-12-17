@@ -1,0 +1,40 @@
+CT77 · CP4 · 2026-12-17T13:25:27Z
+Sessão de cada versão: POST /api/auth/demo-login (cookie de sessão em arquivo, não impresso). Colunas de senha/segredo omitidas.
+===== referencia 54512f2 (porta 4330)
+$ GET /api/admin/me/perfil
+{"clinicName":"Dra. Helena Vilar · Clínica Médica","memberSince":"2026-12-17T13:21:53.289Z","stats":{"hoje":8,"mes":5,"pacientes":5},"user":{"name":"Dra. Helena Vilar","email":"admin@pulso.clinic","avatarUrl":""},"accesses":["gestao","profissional"],"professional":{"id":"prof_helena","name":"Dra. Helena Vilar","specialty":"Clínica Médica & Longevidade","registry":"CRM-SP 184.920 · RQE 88.210","roomName":"Consultório 01","bio":"Formada pela USP com residência no Hospital das Clínicas. Foco em check-up profundo, saúde metabólica e prevenção personalizada.","slotIntervalMin":30,"avatarUrl":"/clinica/medico-1.webp"}}
+HTTP 200
+
+$ python3 sqlite: SELECT * FROM users (antes)
+['id', 'name', 'email', 'role', 'default_clinic_id', 'active', 'created_at', 'avatar_url']
+['usr_admin', 'Dra. Helena Vilar', 'admin@pulso.clinic', 'owner', 'cli_helena', '1', '2026-12-17T13:21:53.289Z', '']
+$ PUT /api/admin/me/perfil  corpo: {"name":"Dra. Helena Vilar Teste"}   (sem phone)
+{"clinicName":"Dra. Helena Vilar · Clínica Médica","memberSince":"2026-12-17T13:21:53.289Z","stats":{"hoje":8,"mes":5,"pacientes":5},"user":{"name":"Dra. Helena Vilar Teste","email":"admin@pulso.clinic","avatarUrl":""},"accesses":["gestao","profissional"],"professional":{"id":"prof_helena","name":"Dra. Helena Vilar","specialty":"Clínica Médica & Longevidade","registry":"CRM-SP 184.920 · RQE 88.210","roomName":"Consultório 01","bio":"Formada pela USP com residência no Hospital das Clínicas. Foco em check-up profundo, saúde metabólica e prevenção personalizada.","slotIntervalMin":30,"avatarUrl":"/clinica/medico-1.webp"}}
+HTTP 200
+
+$ GET /api/admin/me/perfil (depois)
+{"clinicName":"Dra. Helena Vilar · Clínica Médica","memberSince":"2026-12-17T13:21:53.289Z","stats":{"hoje":8,"mes":5,"pacientes":5},"user":{"name":"Dra. Helena Vilar Teste","email":"admin@pulso.clinic","avatarUrl":""},"accesses":["gestao","profissional"],"professional":{"id":"prof_helena","name":"Dra. Helena Vilar","specialty":"Clínica Médica & Longevidade","registry":"CRM-SP 184.920 · RQE 88.210","roomName":"Consultório 01","bio":"Formada pela USP com residência no Hospital das Clínicas. Foco em check-up profundo, saúde metabólica e prevenção personalizada.","slotIntervalMin":30,"avatarUrl":"/clinica/medico-1.webp"}}
+HTTP 200
+
+$ python3 sqlite: SELECT * FROM users (depois)
+['id', 'name', 'email', 'role', 'default_clinic_id', 'active', 'created_at', 'avatar_url']
+['usr_admin', 'Dra. Helena Vilar Teste', 'admin@pulso.clinic', 'owner', 'cli_helena', '1', '2026-12-17T13:21:53.289Z', '']
+===== entrega 9761d5e2 (porta 4340)
+$ GET /api/admin/me/perfil
+{"clinicName":"Dra. Helena Vilar · Clínica Médica","memberSince":"2026-12-17T13:21:53.289Z","stats":{"hoje":8,"mes":5,"pacientes":5},"user":{"name":"Dra. Helena Vilar","email":"admin@pulso.clinic","phone":"","avatarUrl":""},"accesses":["gestao","profissional"],"professional":{"id":"prof_helena","name":"Dra. Helena Vilar","specialty":"Clínica Médica & Longevidade","registry":"CRM-SP 184.920 · RQE 88.210","roomName":"Consultório 01","bio":"Formada pela USP com residência no Hospital das Clínicas. Foco em check-up profundo, saúde metabólica e prevenção personalizada.","slotIntervalMin":30,"avatarUrl":"/clinica/medico-1.webp"}}
+HTTP 200
+
+$ python3 sqlite: SELECT * FROM users (antes)
+['id', 'name', 'email', 'role', 'default_clinic_id', 'active', 'created_at', 'avatar_url', 'phone']
+['usr_admin', 'Dra. Helena Vilar', 'admin@pulso.clinic', 'owner', 'cli_helena', '1', '2026-12-17T13:21:53.289Z', '', '']
+$ PUT /api/admin/me/perfil  corpo: {"name":"Dra. Helena Vilar Teste"}   (sem phone)
+{"clinicName":"Dra. Helena Vilar · Clínica Médica","memberSince":"2026-12-17T13:21:53.289Z","stats":{"hoje":8,"mes":5,"pacientes":5},"user":{"name":"Dra. Helena Vilar Teste","email":"admin@pulso.clinic","phone":"","avatarUrl":""},"accesses":["gestao","profissional"],"professional":{"id":"prof_helena","name":"Dra. Helena Vilar","specialty":"Clínica Médica & Longevidade","registry":"CRM-SP 184.920 · RQE 88.210","roomName":"Consultório 01","bio":"Formada pela USP com residência no Hospital das Clínicas. Foco em check-up profundo, saúde metabólica e prevenção personalizada.","slotIntervalMin":30,"avatarUrl":"/clinica/medico-1.webp"}}
+HTTP 200
+
+$ GET /api/admin/me/perfil (depois)
+{"clinicName":"Dra. Helena Vilar · Clínica Médica","memberSince":"2026-12-17T13:21:53.289Z","stats":{"hoje":8,"mes":5,"pacientes":5},"user":{"name":"Dra. Helena Vilar Teste","email":"admin@pulso.clinic","phone":"","avatarUrl":""},"accesses":["gestao","profissional"],"professional":{"id":"prof_helena","name":"Dra. Helena Vilar","specialty":"Clínica Médica & Longevidade","registry":"CRM-SP 184.920 · RQE 88.210","roomName":"Consultório 01","bio":"Formada pela USP com residência no Hospital das Clínicas. Foco em check-up profundo, saúde metabólica e prevenção personalizada.","slotIntervalMin":30,"avatarUrl":"/clinica/medico-1.webp"}}
+HTTP 200
+
+$ python3 sqlite: SELECT * FROM users (depois)
+['id', 'name', 'email', 'role', 'default_clinic_id', 'active', 'created_at', 'avatar_url', 'phone']
+['usr_admin', 'Dra. Helena Vilar Teste', 'admin@pulso.clinic', 'owner', 'cli_helena', '1', '2026-12-17T13:21:53.289Z', '', '']
