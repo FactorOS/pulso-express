@@ -36,6 +36,32 @@
         "resultado_obtido": "Na pesquisa do paciente (T2-S05), o texto do rodapé 'Sua resposta vai só para a clínica. Este link vale para uma resposta e expira em 7 dias.' tem cor computada rgb(76, 86, 107) (#4c566b), não #7a8396 (rgb(122, 131, 150)) como a Especificação de tela escreve; diferença de 45 a 46 por canal, acima da tolerância de 8.",
         "secao": "T2-S05"
       }
+    },
+    {
+      "caso": "CT16",
+      "caso_teste_id": "078194f6-4034-4f5b-a5ff-7bf109dea7ab",
+      "resultado": "aprovado",
+      "observado": "Só com Tab, o foco passou pelos 11 botões na ordem 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10; a árvore de acessibilidade do Chromium lista os 11 botões com nome 'Nota N de 10'; com o foco na nota 8 (Shift+Tab), Enter marcou só a nota 8 (aria-pressed) e apareceu a pergunta seguinte 'O que podemos melhorar?'.",
+      "executado_em": "2026-12-17T09:12:01Z",
+      "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+      "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+      "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT16.txt",
+          "descricao": "Comando, linha [OK]/[FAIL] da suíte, saída das chamadas e observações da execução"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT16.png",
+          "descricao": "Nota Nota 8 de 10 acionada com Enter só pelo teclado: pergunta seguinte visível"
+        }
+      ],
+      "motivo_bloqueio": null,
+      "criterio_ambiguo": false,
+      "duvida_criterio": null,
+      "defeito": null
     }
   ]
 }
