@@ -260,6 +260,27 @@
    "criterio_ambiguo": false,
    "duvida_criterio": null,
    "defeito": null
+  },
+  {
+   "caso": "CT80",
+   "caso_teste_id": "d9c35096-073f-4265-b8d2-0769d06d96d9",
+   "resultado": "aprovado",
+   "observado": "CA68 em [OK]: book, confirm, triage e proposal e as páginas /confirmar, /triagem e /p gravam como na referência 54512f2; dos 21 POST públicos do mesmo IP em 15 min, só o 21º é recusado.",
+   "executado_em": "2026-12-17T13:54:29Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT80.txt",
+     "descricao": "Comando, commit, trecho literal da saída e chamadas/respostas desta passada"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
   }
  ]
 }
