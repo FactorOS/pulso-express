@@ -1,0 +1,21 @@
+$ node /tmp/factor/v1/ct59salvar.mjs
+Chromium 1280x900, /admin/configuracoes#nps, gestão (criarAppNps, relógio 2026-12-17T13:00Z), commit 9761d5e2a3ca774b9ce18424867704484ce5d775
+Ponteiro fora do botão (page.mouse.move(5,5), 600 ms): {"estado":"repouso","texto":"Salvar","backgroundColor":"rgb(31, 86, 255)","color":"rgb(255, 255, 255)","borderColor":"rgb(31, 86, 255)","transition":"background-color 0.14s, border-color 0.14s, color 0.14s, transform 0.12s, box-shadow 0.14s"}
+Ponteiro sobre o botão (locator.hover(), 600 ms): {"estado":"hover","texto":"Salvar","backgroundColor":"rgb(20, 70, 230)","color":"rgb(255, 255, 255)","borderColor":"rgb(20, 70, 230)","transition":"background-color 0.14s, border-color 0.14s, color 0.14s, transform 0.12s, box-shadow 0.14s"}
+Recorte do rodapé com o ponteiro fora do botão: prints/CT59-salvar-repouso.png
+Leitura anterior (textos/CT59-estilo-2.json, btns[5].bg rgb(21, 71, 231)) foi tomada depois de clicar em Salvar e recarregar, com o ponteiro ainda sobre o botão (passos 30 e 33 de ct59.mjs). Token do projeto: --acao #1f56ff, --acao-hover #1446e6 (src/styles/tokens.css, linhas 46-47).
+
+$ node /tmp/factor/v1/ct59emoji.mjs (texto padrão do editor e da prévia, mesma página)
+{
+ "editor": "Olá {paciente}! Obrigado por vir hoje à consulta com {profissional}. Pode responder em 20 segundos? De 0 a 10, quanto você nos recomendaria? 👉 {link}",
+ "temEmojiEditor": true,
+ "codepoints": [
+  "20",
+  "1f449",
+  "20"
+ ],
+ "previa": [
+  "Olá {paciente}! Obrigado por vir hoje à consulta com {profissional}. Pode responder em 20 segundos? De 0 a 10, quanto você nos recomendaria? 👉 {link}"
+ ],
+ "temEmojiPrevia": true
+}

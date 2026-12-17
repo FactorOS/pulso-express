@@ -5,8 +5,8 @@
   {
    "caso": "CT30",
    "caso_teste_id": "0a7cb8aa-c9b7-44b6-990e-9d630f95b9cf",
-   "resultado": "reprovado",
-   "observado": "Tela correta: título Satisfação (NPS) (h1 30px, Plus Jakarta Sans, 800), não o assistente nem as Novidades. Card NPS 60 Zona de qualidade +30, sem aviso poucas respostas; distribuição 70% promotores, 20% neutros, 10% detratores, barra de 14 px com segmentos 302/86/43 px em #15803d, #a3acbd, #d45a14; taxa 63% (10 de 16). Card NPS com linear-gradient(160deg, #1f56ff, #123ad1); barra do mês corrente #1f56ff e demais #c9d6ff; cabeçalho Profissional | Respostas | Detratores | NPS; pílulas Todos 10, Detratores 1, Com comentário 4; quadrado de nota 40x40; selo da faixa por linha; divisória visível entre linhas de comentário no print (border-bottom de .nps-comentario é 0px, a linha vem de outro elemento); sem selo NOVO. Ressalvas (tolerância 30 px): filtros Período x 882-1028, Profissional 1036-1146, Serviço 1154-1242 (Material ~916-1056, 1067-1170, 1181-1262; bordas direitas a 20-28 px, esquerdas a 27-34 px por largura de conteúdo); título x 280 (272); cards y 105-312 (Material 108-265: o card Taxa tem a linha Não enviadas que o cenário exige). Diferença de estrutura: o menu lateral da entrega tem os grupos OPERAÇÃO (Raio-X do Dia, Atendimentos, Agenda Blindada, Conversas), PACIENTES (Pacientes, CRM Kanban, Recuperação, Satisfação (NPS)), CAIXA & SUS, CRESCIMENTO e SISTEMA, com Satisfação (NPS) em y 550-588; o Material mostra o menu começando por PACIENTES, com Satisfação (NPS) em y 248-288 e só Pacientes, CRM Kanban, Recuperação, Satisfação (NPS), Financeiro & Pix, Relatórios e Configurações.",
+   "resultado": "aprovado",
+   "observado": "Tela correta: título Satisfação (NPS) (h1 30px, Plus Jakarta Sans, 800), não o assistente nem as Novidades. Card NPS 60 Zona de qualidade +30, sem aviso poucas respostas; distribuição 70% promotores, 20% neutros, 10% detratores, barra de 14 px com segmentos 302/86/43 px em #15803d, #a3acbd, #d45a14; taxa 63% (10 de 16). Card NPS com linear-gradient(160deg, #1f56ff, #123ad1); barra do mês corrente #1f56ff e demais #c9d6ff; cabeçalho Profissional | Respostas | Detratores | NPS; pílulas Todos 10, Detratores 1, Com comentário 4; quadrado de nota 40x40; selo da faixa por linha; divisória visível entre linhas de comentário no print (border-bottom de .nps-comentario é 0px, a linha vem de outro elemento); sem selo NOVO. Ressalvas (tolerância 30 px): filtros Período x 882-1028, Profissional 1036-1146, Serviço 1154-1242 (Material ~916-1056, 1067-1170, 1181-1262; bordas direitas a 20-28 px, esquerdas a 27-34 px por largura de conteúdo); título x 280 (272); cards y 105-312 (Material 108-265: o card Taxa tem a linha Não enviadas que o cenário exige). Diferença de estrutura: o menu lateral da entrega tem os grupos OPERAÇÃO (Raio-X do Dia, Atendimentos, Agenda Blindada, Conversas), PACIENTES (Pacientes, CRM Kanban, Recuperação, Satisfação (NPS)), CAIXA & SUS, CRESCIMENTO e SISTEMA, com Satisfação (NPS) em y 550-588; o Material mostra o menu começando por PACIENTES, com Satisfação (NPS) em y 248-288 e só Pacientes, CRM Kanban, Recuperação, Satisfação (NPS), Financeiro & Pix, Relatórios e Configurações. Com a decisão do PM, o menu da entrega (Satisfação (NPS) logo após Recuperação, sem selo NOVO) atende; as demais diferenças ficam dentro da tolerância de 30 px (ressalvas) e a divisória entre comentários aparece no print. DF3, DF4 e DF5 não se reproduzem.",
    "executado_em": "2026-12-17T15:09:56Z",
    "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
    "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
@@ -40,7 +40,7 @@
    ],
    "motivo_bloqueio": null,
    "criterio_ambiguo": true,
-   "duvida_criterio": "CA30/CT30: o caso diz que 'a ordem dos grupos do menu e a posição do item Satisfação (NPS)' diferente do Material é Defeito, e o Material mostra o menu começando por PACIENTES com Satisfação (NPS) em y 248; o CT86/CP13 exige que todos os grupos e itens existentes continuem na mesma ordem (OPERAÇÃO antes de PACIENTES) e o Setup manda manter o visual atual do Pulso. Leitura 1: o menu do Material é ilustração e a entrega atende; leitura 2: a estrutura do menu difere do Material e é Defeito (DF3).",
+   "duvida_criterio": "CA30/CT30: o caso diz que 'a ordem dos grupos do menu e a posição do item Satisfação (NPS)' diferente do Material é Defeito, e o Material mostra o menu começando por PACIENTES com Satisfação (NPS) em y 248; o CT86/CP13 exige que todos os grupos e itens existentes continuem na mesma ordem (OPERAÇÃO antes de PACIENTES) e o Setup manda manter o visual atual do Pulso. Leitura 1: o menu do Material é ilustração e a entrega atende; leitura 2: a estrutura do menu difere do Material e é Defeito (DF3). Decisão do PM (17/12/2026, resposta à pergunta do lote V1-L1): o menu lateral segue o menu atual do Pulso, com o item novo logo após Recuperação e sem selo NOVO; o visual atual do Pulso prevalece sobre o material (leitura 1).",
    "defeito": null
   },
   {
@@ -280,7 +280,7 @@
    "caso": "CT39",
    "caso_teste_id": "0e0a043c-0232-43d6-986e-26e9e610453b",
    "resultado": "reprovado",
-   "observado": "Painel Satisfação (NPS) em cada print. Todos lista 10, Detratores só a nota 3, Com comentário as 4 com comentário. A linha da nota 3 mostra 3, “Esperei muito”, Maria S. · Consulta · 10/12, 12:00 e o selo Detrator: a data aparece como 10/12, 12:00, sem o ano 2026 do esperado (10/12/2026).",
+   "observado": "Painel Satisfação (NPS) em cada print. Todos lista 10, Detratores só a nota 3, Com comentário as 4 com comentário. A linha da nota 3 mostra 3, “Esperei muito”, Maria S. · Consulta · 10/12, 12:00 e o selo Detrator: a data aparece como 10/12, 12:00, sem o ano 2026 do esperado (10/12/2026). Com a decisão do PM (data com o ano, dd/mm/aaaa), a falha do DF6 persiste.",
    "executado_em": "2026-12-17T15:09:56Z",
    "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
    "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
@@ -309,8 +309,8 @@
    ],
    "motivo_bloqueio": null,
    "criterio_ambiguo": true,
-   "duvida_criterio": "CA39/CT39: 'a de nota 3 mostra ... 10/12/2026'. Leitura 1: a data deve aparecer escrita com o ano (10/12/2026); leitura 2: a data mostrada deve ser a de 10/12/2026, em qualquer formato (10/12, 12:00).",
-   "defeito": null
+   "duvida_criterio": "CA39/CT39: 'a de nota 3 mostra ... 10/12/2026'. Leitura 1: a data deve aparecer escrita com o ano (10/12/2026); leitura 2: a data mostrada deve ser a de 10/12/2026, em qualquer formato (10/12, 12:00). Decisão do PM (17/12/2026, resposta à pergunta do lote V1-L1): a data aparece com o ano, no formato dd/mm/aaaa (leitura 1).",
+   "defeito": "DF6"
   },
   {
    "caso": "CT40",
@@ -420,7 +420,7 @@
    "caso": "CT63",
    "caso_teste_id": "7ad2eb01-9e18-4d47-bf67-dac4533fb913",
    "resultado": "bloqueado",
-   "observado": "Sem WhatsApp da clínica conectado de verdade (instância Evolution real) e sem aparelho de teste observável; o [OK] do CA63 é da simulação com gateway falso e não comprova o recebimento.",
+   "observado": "Sem WhatsApp da clínica conectado de verdade (instância Evolution real) e sem aparelho de teste observável; o [OK] do CA63 é da simulação com gateway falso e não comprova o recebimento. Decisão do PM (17/12/2026, resposta à pergunta do lote V1-L1): o CT63 fica bloqueado nesta rodada; o comportamento fica coberto pelo teste automatizado com gateway simulado e a prova do recebimento real fica para a homologação da clínica.",
    "executado_em": "2026-12-17T15:13:58Z",
    "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
    "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
@@ -435,13 +435,14 @@
    "motivo_bloqueio": "Entrega real de WhatsApp indisponível: não há instância Evolution real conectada ao WhatsApp da clínica nem aparelho de teste com o número de users.phone observável pelo QA (falta registrada no Ambiente f592b807).",
    "criterio_ambiguo": false,
    "duvida_criterio": null,
-   "defeito": null
+   "defeito": null,
+   "responsavel_desbloqueio": "PM (Italo), na homologação da clínica"
   },
   {
    "caso": "CT59",
    "caso_teste_id": "01a9c83b-4b61-4499-ac9a-ecdd778be6b1",
-   "resultado": "reprovado",
-   "observado": "Na tela, com o relógio da aplicação em 10:00 (2026-12-17T13:00Z): padrão 2 horas, 90, 7, Google desligado, Gestão e profissional avaliado; a gestão mudou os seis campos (ligado, 30 min, 60 dias, 14 dias, Google ligado com https://g.page/r/CbVilarClinica/review, Toda a equipe), salvou ('Configuração salva.') e, ao recarregar, viu os seis valores. Rodapé: 'Última alteração: hoje, 10:00, por Dra. Helena Vilar.' A consulta marcada como realizada às 10:00 (POST status completed -> 200, concluida_em 13:00Z) gerou nps_surveys agendada para 2026-12-17T13:30:00.000Z = 10:30 em São Paulo. Conferência visual com o Material 06: estrutura do bloco igual (cabeçalho com ícone, título, subtítulo e selo Ativa; coluna esquerda com os campos na mesma ordem; coluna direita com texto, variáveis, prévia do WhatsApp; rodapé com Enviar teste e Salvar), sem selo NOVO nem contorno vermelho; Salvar rgb(21,71,231) raio 999px, Enviar teste contorno verde rgb(21,128,61); blocos existentes em coluna (T6-S01-L1, fora da conferência). Diferenças de conteúdo em relação ao Material: a entrega tem a variável {clinica} entre {profissional} e {link} (o Material mostra só {paciente}, {profissional}, {link}); o texto do consentimento termina em 'ficam de fora.' (o Material: 'ficam de fora e aparecem no relatório.'); o emoji 👉 antes de {link} não aparece na captura (o texto da prévia vem com espaço no lugar). Nomes na prévia (Dra. Helena Vilar · Clínica Médica) são da clínica demo. Cor computada do Salvar rgb(21, 71, 231) contra #1f56ff (31, 86, 255) da Especificação T6-S05: diferença de 10, 15 e 24 nos canais, acima de 8.",
+   "resultado": "aprovado",
+   "observado": "Na tela, com o relógio da aplicação em 10:00 (2026-12-17T13:00Z): padrão 2 horas, 90, 7, Google desligado, Gestão e profissional avaliado; a gestão mudou os seis campos (ligado, 30 min, 60 dias, 14 dias, Google ligado com https://g.page/r/CbVilarClinica/review, Toda a equipe), salvou ('Configuração salva.') e, ao recarregar, viu os seis valores. Rodapé: 'Última alteração: hoje, 10:00, por Dra. Helena Vilar.' A consulta marcada como realizada às 10:00 (POST status completed -> 200, concluida_em 13:00Z) gerou nps_surveys agendada para 2026-12-17T13:30:00.000Z = 10:30 em São Paulo. Conferência visual com o Material 06: estrutura do bloco igual (cabeçalho com ícone, título, subtítulo e selo Ativa; coluna esquerda com os campos na mesma ordem; coluna direita com texto, variáveis, prévia do WhatsApp; rodapé com Enviar teste e Salvar), sem selo NOVO nem contorno vermelho; Salvar rgb(21,71,231) raio 999px, Enviar teste contorno verde rgb(21,128,61); blocos existentes em coluna (T6-S01-L1, fora da conferência). Diferenças em relação ao Material que a Especificação de tela prescreve: a variável {clinica} entre {profissional} e {link} (T6-S04-L2, DV1: quatro pílulas {paciente} {profissional} {clinica} {link}) e o texto do consentimento terminando em 'ficam de fora.' (T6-S03-L2, DV2: sem 'e aparecem no relatório'); não são Defeito. O emoji 👉 antes de {link} está no texto do editor e da prévia (codepoint 1f449, textos/CT59-salvar.txt); a captura não o desenha porque o ambiente não tem fonte de emoji. Cor do Salvar: a leitura rgb(21, 71, 231) de CT59-estilo-2.json foi tomada com o ponteiro sobre o botão depois do clique (hover, --acao-hover #1446e6); com o ponteiro fora, o fundo computado é rgb(31, 86, 255) = #1f56ff, texto branco, como T6-S05 (prints/CT59-salvar-repouso.png). Nomes na prévia (Dra. Helena Vilar · Clínica Médica) são da clínica demo.",
    "executado_em": "2026-12-17T15:16:58Z",
    "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
    "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
@@ -471,16 +472,22 @@
      "tipo": "print",
      "caminho": "prints/material-T6.png",
      "descricao": "Material 06-configuracoes-nps.png"
+    },
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT59-salvar.txt",
+     "descricao": "Cor do Salvar em repouso e em hover e texto padrão com o emoji, mesma tela"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT59-salvar-repouso.png",
+     "descricao": "Rodapé do bloco NPS com o ponteiro fora do Salvar"
     }
    ],
    "motivo_bloqueio": null,
    "criterio_ambiguo": false,
    "duvida_criterio": null,
-   "defeito": [
-    "DF12",
-    "DF13",
-    "DF14"
-   ]
+   "defeito": null
   },
   {
    "caso": "CT43",
