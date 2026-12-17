@@ -291,7 +291,20 @@ export const AdminShell: React.FC<AdminShellProps> = ({
   const tvOk = space === "gestao" || space === "recepcao";
   const quemAtende = space === "profissional" || space === "enfermagem";
   // Fora da gestao, o menu segue a ordem do espaco (o que a equipe mais usa vem primeiro).
-  const NAV_ITEMS = itensDoMenu(space);
+  // Recepção: o item Comentários NPS só entra quando a rota responde 200 (ADR1; D1).
+  const [comentariosRecepcao, setComentariosRecepcao] = useState(false);
+  useEffect(() => {
+    if (space !== "recepcao") return;
+    let vivo = true;
+    api.nps
+      .comentarios({ limite: 1 })
+      .then(() => vivo && setComentariosRecepcao(true))
+      .catch(() => vivo && setComentariosRecepcao(false));
+    return () => {
+      vivo = false;
+    };
+  }, [space, clinic?.id]);
+  const NAV_ITEMS = itensDoMenu(space, { comentariosRecepcao });
   const [mini, setMini] = useState<boolean>(() => {
     try {
       return window.localStorage.getItem(MINI_STORAGE_KEY) === "1";

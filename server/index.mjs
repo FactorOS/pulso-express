@@ -1,6 +1,11 @@
 import { completarServicosSus } from "./datasus.mjs";
 import { createMidiaRouter, createMidiaStatic, ensureMidiaSchema } from "./midia.mjs";
 import { createGestaoRouter } from "./routes-gestao.mjs";
+import { createNpsConfigRouter } from "./routes-nps-config.mjs";
+import { createNpsPainelRouter } from "./routes-nps-painel.mjs";
+import { createNpsDetratoresRouter } from "./routes-nps-detratores.mjs";
+import { createNpsRaioxRouter } from "./routes-nps-raiox.mjs";
+import { iniciarVarreduraNps } from "./nps-envio.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -47,6 +52,8 @@ export function createApp({
   whatsappDir = undefined,
   examesDir = process.env.PULSO_EXAMES_DIR || path.join(PROJECT_ROOT, "data", "exames"),
   midiaDir = process.env.PULSO_MIDIA_DIR || path.join(PROJECT_ROOT, "data", "midia"),
+  // Relógio do NPS: os testes injetam a hora (R36); em produção é a hora do servidor.
+  agora = () => new Date(),
 } = {}) {
   const db = providedDb || (dbPath ? openDatabase(dbPath) : getDb());
   if (autoSeed) {
@@ -119,6 +126,11 @@ export function createApp({
   app.use("/api/admin", createAdminRouter(db));
   app.use("/api/admin", createGrowthAdminRouter(db));
   app.use("/api/admin", createGestaoRouter(db));
+  // NPS (PULSO-NPS-01): um roteador por área, cada parte preenche o seu.
+  app.use("/api/admin/nps", createNpsConfigRouter(db, { wa, agora }));
+  app.use("/api/admin/nps", createNpsPainelRouter(db, { agora }));
+  app.use("/api/admin/nps", createNpsDetratoresRouter(db, { agora }));
+  app.use("/api/admin/nps", createNpsRaioxRouter(db, { agora }));
   app.use("/api/admin/midia", createMidiaRouter(db, { midiaDir }));
   app.use("/api/admin/sus", createSusAdminRouter(db, { susDbPath, packagesDir: datasusDir }));
   // Base SUS indexada antes de serviço/classificação: completa uma vez, sem travar a subida.
@@ -229,14 +241,14 @@ export function createApp({
     return res.status(status).type("text/plain").send("Erro interno no servidor.");
   });
 
-  return { app, db, wa, ai, team };
+  return { app, db, wa, ai, team, agora };
 }
 
 const isDirectRun = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isDirectRun) {
   const port = Number(process.env.PORT || 4320);
   const host = process.env.HOST || "127.0.0.1";
-  const { app, wa } = createApp();
+  const { app, wa, db } = createApp();
   app.listen(port, host, () => {
     console.log(`Pulso rodando em http://${host}:${port}`);
     // Avisos de configuração que mais pesam numa instalação de verdade.
@@ -247,5 +259,7 @@ if (isDirectRun) {
       console.warn("[pulso] Atenção: aberto na rede sem NODE_ENV=production. Para uso real, rode com NODE_ENV=production.");
     }
     wa.resumeSavedSessions().catch(() => {});
+    // Envio das pesquisas de satisfação agendadas, a cada 60 s (ADR12).
+    iniciarVarreduraNps(db, wa);
   });
 }

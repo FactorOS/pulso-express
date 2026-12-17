@@ -1990,6 +1990,36 @@ export const api = {
       request<{ ok: boolean; deactivated: boolean }>(`/api/admin/acessos/${encodeURIComponent(userId)}`, { method: "DELETE" }),
   },
 
+  /** NPS (PULSO-NPS-01): contratos API1 a API11. */
+  nps: {
+    configuracoes: () => request<NpsConfig>("/api/admin/nps/configuracoes"),
+    salvarConfiguracoes: (body: NpsConfigInput) =>
+      request<{ config: NpsConfig; canceladas: number }>("/api/admin/nps/configuracoes", { method: "PUT", body }),
+    enviarTeste: (body: { textoMensagem?: string } = {}) =>
+      request<{ enviado: true; telefone: string }>("/api/admin/nps/teste", { method: "POST", body }),
+    painel: (query: NpsPainelQuery) => request<NpsPainel>("/api/admin/nps/painel", { query: { ...query } }),
+    comentarios: (query: NpsComentariosQuery = {}) =>
+      request<NpsComentariosPagina>("/api/admin/nps/comentarios", { query: { ...query } }),
+    resumoRaioX: () => request<NpsResumoRaioX>("/api/admin/nps/resumo-raio-x"),
+    detratores: (query: { status?: NpsStatusDetrator } = {}) =>
+      request<NpsFilaDetratores>("/api/admin/nps/detratores", { query: { ...query } }),
+    atualizarDetrator: (id: string, body: { status?: "contatado" | "resolvido"; anotacao?: string }) =>
+      request<{ item: NpsItemDetrator; contagem: NpsContagemDetratores }>(`/api/admin/nps/detratores/${encodeURIComponent(id)}`, {
+        method: "PATCH",
+        body,
+      }),
+    publica: (token: string) =>
+      request<NpsPesquisaPublica>(`/api/public/nps/${encodeURIComponent(token)}`, { includeClinic: false }),
+    responder: (token: string, body: NpsRespostaInput) =>
+      request<NpsRespostaResultado>(`/api/public/nps/${encodeURIComponent(token)}/resposta`, {
+        method: "POST",
+        body,
+        includeClinic: false,
+      }),
+    /** Avaliar no Google é navegação (302), não fetch (CSP connect-src self; ADR16). */
+    linkGoogle: (token: string) => `/api/public/nps/${encodeURIComponent(token)}/google`,
+  },
+
   admin: {
     getContext: (clinicId?: string) =>
       request<AdminContextResponse>("/api/admin/context", {
@@ -2942,3 +2972,214 @@ export type PrimeiroAcesso = {
   clinica?: { id: string; nome: string; especialidade: string; whatsapp: string; cidade: string; uf: string; endereco: string; slug: string; cnes?: string } | null;
   feito?: { profissionais: number; servicos: number; pix: boolean; euAtendo: boolean };
 };
+
+/* ================= NPS (PULSO-NPS-01): tipos dos contratos API1 a API11 ================= */
+
+export type NpsFaixa = "promotor" | "neutro" | "detrator";
+export type NpsClassificacao = "critica" | "aperfeicoamento" | "qualidade" | "excelencia";
+export type NpsQuemVe = "gestao_e_profissional" | "toda_equipe";
+export type NpsStatusDetrator = "novo" | "contatado" | "resolvido";
+export type NpsTempoEnvio = 30 | 120 | 1440;
+
+/** API1 e resposta de API2. */
+export interface NpsConfig {
+  ativo: boolean;
+  tempoEnvioMin: NpsTempoEnvio;
+  intervaloDias: number;
+  validadeDias: number;
+  consentimentoObrigatorio: true;
+  googleAtivo: boolean;
+  googleLink: string;
+  quemVeComentarios: NpsQuemVe;
+  textoMensagem: string;
+  variaveis: string[];
+  limiteCaracteres: number;
+  whatsappConectado: boolean;
+  usuarioTemTelefone: boolean;
+  updatedAt: string | null;
+}
+
+/** Corpo de API2. */
+export interface NpsConfigInput {
+  ativo: boolean;
+  tempoEnvioMin: NpsTempoEnvio;
+  intervaloDias: number;
+  validadeDias: number;
+  googleAtivo: boolean;
+  googleLink: string;
+  quemVeComentarios: NpsQuemVe;
+  textoMensagem: string;
+}
+
+export interface NpsPainelQuery {
+  periodo: "7" | "30" | "90" | "mes";
+  mes?: string;
+  profissional?: string;
+  servico?: string;
+}
+
+export interface NpsComentario {
+  id: string;
+  nota: number;
+  faixa: NpsFaixa;
+  comentario: string | null;
+  opcoes: string[];
+  pacienteAbreviado: string;
+  servico: string;
+  profissional?: string;
+  respondidaEm: string;
+}
+
+export interface NpsTotaisComentarios {
+  todos: number;
+  detratores: number;
+  comComentario: number;
+}
+
+/** API4. */
+export interface NpsPainel {
+  vazio: boolean;
+  npsAtivo: boolean;
+  periodo: { inicio: string; fim: string; anteriorInicio: string; anteriorFim: string };
+  nps: { valor: number | null; variacao: number | null; respostas: number; poucasRespostas: boolean; classificacao: NpsClassificacao | null };
+  distribuicao: {
+    promotores: number;
+    neutros: number;
+    detratores: number;
+    pctPromotores: number;
+    pctNeutros: number;
+    pctDetratores: number;
+  };
+  taxa: {
+    enviadas: number;
+    respondidas: number;
+    pct: number | null;
+    naoEnviadas: { total: number; semConsentimento: number; semTelefoneValido: number; whatsappDesconectado: number; falhaEnvio: number };
+  };
+  serie6Meses: Array<{ mes: string; nps: number | null; respostas: number }>;
+  porProfissional: Array<{ profissionalId: string; nome: string; respostas: number; detratores: number; nps: number | null }>;
+  comentarios: { totais: NpsTotaisComentarios; itens: NpsComentario[]; proximo: string | null };
+}
+
+/** Query de API5. */
+export interface NpsComentariosQuery {
+  filtro?: "todos" | "detratores" | "com_comentario";
+  periodo?: string;
+  mes?: string;
+  profissional?: string;
+  servico?: string;
+  cursor?: string;
+  limite?: number;
+}
+
+/** API5. */
+export interface NpsComentariosPagina {
+  totais: NpsTotaisComentarios;
+  itens: NpsComentario[];
+  proximo: string | null;
+}
+
+export interface NpsContagemDetratores {
+  novos: number;
+  abertos: number;
+}
+
+/** API6. */
+export interface NpsResumoRaioX {
+  npsAtivo: boolean;
+  clinicaNome: string;
+  mes: {
+    nps: number | null;
+    variacao: number | null;
+    respostas: number;
+    classificacao: NpsClassificacao | null;
+    distribuicao: { promotores: number; neutros: number; detratores: number };
+  };
+  detratores: NpsContagemDetratores;
+  itens: Array<{
+    id: string;
+    nota: number;
+    servico: string;
+    profissional: string;
+    trecho: string;
+    pacientePrimeiroNome: string;
+    telefone: string;
+    respondidaEm: string;
+    consultaEm: string;
+    entrouEm: string;
+    atrasado: boolean;
+  }>;
+}
+
+export interface NpsEventoDetrator {
+  tipo: string;
+  de: string | null;
+  para: string | null;
+  usuario: string | null;
+  em: string;
+}
+
+export interface NpsItemDetrator {
+  id: string;
+  status: NpsStatusDetrator;
+  atrasado: boolean;
+  nota: number;
+  comentario: string | null;
+  opcoes: string[];
+  servico: string;
+  profissional: string;
+  pacienteNome: string;
+  pacientePrimeiroNome: string;
+  telefone: string;
+  consultaEm: string;
+  respondidaEm: string;
+  entrouEm: string;
+  anotacao: string | null;
+  podeReabrir: boolean;
+  historico: NpsEventoDetrator[];
+}
+
+/** API7. */
+export interface NpsFilaDetratores {
+  clinicaNome: string;
+  contagem: NpsContagemDetratores;
+  semContato: number;
+  itens: NpsItemDetrator[];
+}
+
+export interface NpsOpcao {
+  codigo: string;
+  rotulo: string;
+}
+
+/** API9. */
+export interface NpsPesquisaPublica {
+  estado: "aberta" | "respondida";
+  pacientePrimeiroNome: string;
+  clinica: string;
+  profissional: string;
+  servico: string;
+  dataConsulta: string;
+  horaConsulta: string;
+  validadeDias: number;
+  expiraEm: string;
+  comentarioMax: number;
+  opcoes: { promotor: NpsOpcao[]; melhorar: NpsOpcao[] };
+  resposta?: { nota: number; faixa: NpsFaixa; googleDisponivel: boolean };
+}
+
+/** Corpo de API10. */
+export interface NpsRespostaInput {
+  nota: number;
+  opcoes: string[];
+  comentario?: string;
+}
+
+/** API10. */
+export interface NpsRespostaResultado {
+  ok: true;
+  faixa: NpsFaixa;
+  pacientePrimeiroNome: string;
+  clinica: string;
+  googleDisponivel: boolean;
+}
