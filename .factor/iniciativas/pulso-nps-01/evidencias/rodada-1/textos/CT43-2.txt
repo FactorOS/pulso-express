@@ -1,0 +1,18 @@
+# CT43 · V1-L1 · commit 9761d5e2a3ca774b9ce18424867704484ce5d775
+## Saída da Fase 4
+$ npm run build && npm test
+repositorio: pulso-express (https://github.com/FactorOS/pulso-express)
+branch: factor/pulso-nps-01-202612170413
+340:   [OK] CA43 (NPS, R20; RN27, RN22): o card Satisfação do mês mostra NPS 60, +30, barra 70/20/10, 3 detratores com o subtítulo Nota 0–6 aguardando contato e os dois atalhos [PRD₀ R11] (76ms)
+
+## Na tela
+Preparo: o mesmo do teste CA43 (scripts/nps-tests/_parte6-dados.mjs: limparNps, criarMes dez 7/2 + nota 5 novo, nov 5/3 + nota 2 novo há 20 dias, nota 4 contatado, nota 3 novo, nota 1 resolvido) gravado no banco da entrega 9761d5e2 de pé em 4340 (/tmp/factor/v1/ent.sqlite); gestão por demo-login; Chromium 1280x720.
+GET /api/admin/nps/resumo-raio-x -> {"npsAtivo":true,"clinicaNome":"Dra. Helena Vilar · Clínica Médica","mes":{"nps":60,"variacao":30,"respostas":10,"classificacao":"qualidade","distribuicao":{"promotores":7,"neutros":2,"detratores":1}},"detratores":{"novos":3,"abertos":4},"itens":[{"id":"npd_t6_14231_21","nota":3,"servico":"Protocolo Metabólico & Nutrologia","profissional":"Dr. Rafael Nogueira","trecho":"","pacientePrimeiroNome":"Renata","telefone":"5511985093341","respondidaEm":"2026-10-20T15:00:00.000Z","consultaEm":"2026-10-20T12:00:00.000Z","entrouEm":"2026-10-20T15:00:00.000Z","atrasado":true},{"id":"npd_t6_14231_19","nota
+Card: Satisfação do mês | 10 respostas | 60 | +30 vs. mês anterior | NPS · zona de qualidade | 70% promotores | 20% neutros | 10% detratores | 3 | 3 detratores aguardando contato | Nota 0–6 aguardando contato | Abrir painel NPS | Ver na Recuperação
+Ver na Recuperação -> http://localhost:4340/admin/radar?aba=detratores · aba ativa: Anti-No-Show 24h
+7
+Abrir painel NPS -> http://localhost:4340/admin/nps · h1: Satisfação (NPS)
+Opções de período: ["Últimos 7 dias","Últimos 30 dias","Últimos 90 dias","Dezembro de 2026","Novembro de 2026","Outubro de 2026","Setembro de 2026","Agosto de 2026","Julho de 2026"]
+Painel com período 'Dezembro de 2026': NPS do período | 60 | Zona de qualidade · +30 vs. mês anterior | Distribuição das 10 respostas | 70% Promotores (9–10) | 20% Neutros (7–8) | 10% Detratores (0–6) | Taxa de resposta | 100% | 10 de 10 pesquisas enviadas | 
+Fila com o chip Detratores: Fila de ação imediata | Priorizada por urgência e dinheiro em jogo agora | Ver tudo no Radar | Todas | 12 | Sinal Pix | 6 | Recepção | 4 | Orçamentos | 2 | Retornos | 0 | Detratores | 3 | 3 | Renata | Nota 3 · Protocolo Metabólico & Nutrologia | Detrator | respondeu 20/10, 12:00 | WhatsApp | 2 | Juliana | Nota 2 · Consulta Clínica Completa · “Ninguém retornou” | Detrator | respondeu 27/11, 12:19 | WhatsApp | 5 | André | Nota 5 · Consulta Cardiológica Preventiva · “Esperei 40 minutos” | Detrator | respondeu ontem, 18:10 | WhatsApp | Agenda de hoje | 20 horários | Dom | 13 | Seg | 14 | Ter | 15 | Qua | 16 | Qui | 17 | Sex | 18 | Sáb | 19 | 08:30 | Ricardo Peixoto | Consulta Cardiológica Preventiva | Concluída | 09:10 | Carlos Eduardo Menezes | Consulta Clínica Completa | Concluída | 09:30 | Mariana Albuquerque | Check-up Executivo + ECG | Chamada TV | 10:00 | Juliana Ferraz | Protocolo Met
+Leituras: textos/CT43-estilo-2.json; Material: prints/material-T4-2.png (a cópia de 508.589 bytes, prints/material-T4.png, saiu da pasta nesta passada)

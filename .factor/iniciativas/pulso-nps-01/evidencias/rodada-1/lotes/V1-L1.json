@@ -481,6 +481,62 @@
     "DF13",
     "DF14"
    ]
+  },
+  {
+   "caso": "CT43",
+   "caso_teste_id": "a81cb72c-ae0b-4e08-aa2e-ab22f2f3c56b",
+   "resultado": "reprovado",
+   "observado": "Card Satisfação do mês na coluna direita: 10 respostas, NPS 60, +30 vs. mês anterior, NPS · zona de qualidade, barra 70/20/10 (204/58/29 px, #15803d, #a3acbd, #d45a14), 70% promotores, 20% neutros, 10% detratores, quadro 3 detratores aguardando contato com 'Nota 0–6 aguardando contato', Abrir painel NPS e Ver na Recuperação; igual ao painel filtrado por Dezembro de 2026 (NPS 60, +30, 70/20/10, 10 respostas). Chip Detratores 3 na fila (fundo rgb(255,245,246)); com ele, a fila mostra as 3 linhas Detrator (nota 3 Renata, nota 2 Juliana 'Ninguém retornou', nota 5 André 'Esperei 40 minutos', respondeu ontem, 18:10). Estrutura do card igual ao Material M7 (valores do Material são ilustração), sem selo NOVO; medidas dentro de 30 px. Abrir painel NPS abre /admin/nps (Satisfação (NPS)). Ver na Recuperação abre /admin/radar?aba=detratores com a aba Anti-No-Show 24h selecionada e a lista Anti-No-Show; a aba Detratores (NPS) 4 não fica aberta (prints/CT43-recuperacao.png).",
+   "executado_em": "2026-12-17T15:20:44Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "print",
+     "caminho": "prints/CT43-raiox.png",
+     "descricao": "Raio-X do Dia a 1280x720"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT43-card.png",
+     "descricao": "Card Satisfação do mês"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT43-chip-detratores.png",
+     "descricao": "Fila com o chip Detratores"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT43-recuperacao.png",
+     "descricao": "Destino de Ver na Recuperação: aba Anti-No-Show 24h selecionada"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT43-painel.png",
+     "descricao": "Painel NPS filtrado por Dezembro de 2026"
+    },
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT43-estilo-2.json",
+     "descricao": "getComputedStyle e caixas do card, chips e barra"
+    },
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT43-2.txt",
+     "descricao": "Saída do CA43, preparo, leituras e destinos dos atalhos"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/material-T4-2.png",
+     "descricao": "Material 04-raio-x-alterado.png dentro de 300 KB"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": "DF7"
   }
  ]
 }

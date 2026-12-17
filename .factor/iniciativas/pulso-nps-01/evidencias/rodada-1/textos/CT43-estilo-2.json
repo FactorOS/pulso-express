@@ -1,0 +1,499 @@
+{
+ "card": {
+  "box": [
+   902,
+   628,
+   340,
+   297
+  ],
+  "css": {
+   "ff": "\"Manrope Variable\", Manrope, system-ui, ",
+   "fw": "400",
+   "fs": "14px",
+   "color": "rgb(13, 20, 36)",
+   "bg": "rgb(255, 255, 255)",
+   "bgi": "none",
+   "border": "0px none rgb(13, 20, 36)",
+   "radius": "28px",
+   "pad": "20px 22px"
+  },
+  "texto": "Satisfação do mês | 10 respostas | 60 | +30 vs. mês anterior | NPS · zona de qualidade | 70% promotores | 20% neutros | 10% detratores | 3 | 3 detratores aguardando contato | Nota 0–6 aguardando contato | Abrir painel NPS | Ver na Recuperação"
+ },
+ "filhos": [
+  {
+   "t": "Satisfação do mês",
+   "cls": "bento-card-title",
+   "style": null,
+   "box": [
+    924,
+    648,
+    138,
+    24
+   ],
+   "css": {
+    "ff": "\"Manrope Variable\", Manrope, system-ui, ",
+    "fw": "750",
+    "fs": "16px",
+    "color": "rgb(13, 20, 36)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bgi": "none",
+    "border": "0px none rgb(13, 20, 36)",
+    "radius": "0px",
+    "pad": "0px"
+   }
+  },
+  {
+   "t": "10 respostas",
+   "cls": "raiox-nps-respostas",
+   "style": null,
+   "box": [
+    1151,
+    651,
+    69,
+    18
+   ],
+   "css": {
+    "ff": "\"Manrope Variable\", Manrope, system-ui, ",
+    "fw": "400",
+    "fs": "12px",
+    "color": "rgb(76, 86, 107)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bgi": "none",
+    "border": "0px none rgb(76, 86, 107)",
+    "radius": "0px",
+    "pad": "0px"
+   }
+  },
+  {
+   "t": "60",
+   "cls": "raiox-nps-valor",
+   "style": null,
+   "box": [
+    924,
+    680,
+    51,
+    44
+   ],
+   "css": {
+    "ff": "\"Plus Jakarta Sans Local\", \"Plus Jakarta",
+    "fw": "800",
+    "fs": "44px",
+    "color": "rgb(13, 20, 36)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bgi": "none",
+    "border": "0px none rgb(13, 20, 36)",
+    "radius": "0px",
+    "pad": "0px"
+   }
+  },
+  {
+   "t": "+30 vs. mês anterior",
+   "cls": "raiox-nps-delta",
+   "style": null,
+   "box": [
+    985,
+    704,
+    134,
+    24
+   ],
+   "css": {
+    "ff": "\"Manrope Variable\", Manrope, system-ui, ",
+    "fw": "800",
+    "fs": "12px",
+    "color": "rgb(21, 128, 61)",
+    "bg": "rgb(231, 246, 236)",
+    "bgi": "none",
+    "border": "0px none rgb(21, 128, 61)",
+    "radius": "999px",
+    "pad": "3px 8px"
+   }
+  },
+  {
+   "t": "NPS · zona de qualidade",
+   "cls": "raiox-nps-zona",
+   "style": null,
+   "box": [
+    924,
+    730,
+    296,
+    18
+   ],
+   "css": {
+    "ff": "\"Manrope Variable\", Manrope, system-ui, ",
+    "fw": "400",
+    "fs": "12px",
+    "color": "rgb(76, 86, 107)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bgi": "none",
+    "border": "0px none rgb(76, 86, 107)",
+    "radius": "0px",
+    "pad": "0px"
+   }
+  },
+  {
+   "t": "",
+   "cls": "is-promotor",
+   "style": "width: 70%;",
+   "box": [
+    924,
+    760,
+    204,
+    10
+   ],
+   "css": {
+    "ff": "\"Manrope Variable\", Manrope, system-ui, ",
+    "fw": "400",
+    "fs": "14px",
+    "color": "rgb(13, 20, 36)",
+    "bg": "rgb(21, 128, 61)",
+    "bgi": "none",
+    "border": "0px none rgb(13, 20, 36)",
+    "radius": "0px",
+    "pad": "0px"
+   }
+  },
+  {
+   "t": "",
+   "cls": "is-neutro",
+   "style": "width: 20%;",
+   "box": [
+    1130,
+    760,
+    58,
+    10
+   ],
+   "css": {
+    "ff": "\"Manrope Variable\", Manrope, system-ui, ",
+    "fw": "400",
+    "fs": "14px",
+    "color": "rgb(13, 20, 36)",
+    "bg": "rgb(163, 172, 189)",
+    "bgi": "none",
+    "border": "0px none rgb(13, 20, 36)",
+    "radius": "0px",
+    "pad": "0px"
+   }
+  },
+  {
+   "t": "",
+   "cls": "is-detrator",
+   "style": "width: 10%;",
+   "box": [
+    1191,
+    760,
+    29,
+    10
+   ],
+   "css": {
+    "ff": "\"Manrope Variable\", Manrope, system-ui, ",
+    "fw": "400",
+    "fs": "14px",
+    "color": "rgb(13, 20, 36)",
+    "bg": "rgb(212, 90, 20)",
+    "bgi": "none",
+    "border": "0px none rgb(13, 20, 36)",
+    "radius": "0px",
+    "pad": "0px"
+   }
+  },
+  {
+   "t": "70%",
+   "cls": "is-promotor",
+   "style": null,
+   "box": [
+    924,
+    778,
+    27,
+    18
+   ],
+   "css": {
+    "ff": "\"Manrope Variable\", Manrope, system-ui, ",
+    "fw": "700",
+    "fs": "13px",
+    "color": "rgb(21, 128, 61)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bgi": "none",
+    "border": "0px none rgb(21, 128, 61)",
+    "radius": "0px",
+    "pad": "0px"
+   }
+  },
+  {
+   "t": "20%",
+   "cls": "is-neutro",
+   "style": null,
+   "box": [
+    1039,
+    778,
+    28,
+    18
+   ],
+   "css": {
+    "ff": "\"Manrope Variable\", Manrope, system-ui, ",
+    "fw": "700",
+    "fs": "13px",
+    "color": "rgb(76, 86, 107)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bgi": "none",
+    "border": "0px none rgb(76, 86, 107)",
+    "radius": "0px",
+    "pad": "0px"
+   }
+  },
+  {
+   "t": "10%",
+   "cls": "is-detrator",
+   "style": null,
+   "box": [
+    1134,
+    778,
+    26,
+    18
+   ],
+   "css": {
+    "ff": "\"Manrope Variable\", Manrope, system-ui, ",
+    "fw": "700",
+    "fs": "13px",
+    "color": "rgb(181, 71, 12)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bgi": "none",
+    "border": "0px none rgb(181, 71, 12)",
+    "radius": "0px",
+    "pad": "0px"
+   }
+  },
+  {
+   "t": "3",
+   "cls": "raiox-nps-alerta-n",
+   "style": null,
+   "box": [
+    936,
+    820,
+    30,
+    30
+   ],
+   "css": {
+    "ff": "\"Manrope Variable\", Manrope, system-ui, ",
+    "fw": "800",
+    "fs": "14px",
+    "color": "rgb(181, 71, 12)",
+    "bg": "rgb(255, 255, 255)",
+    "bgi": "none",
+    "border": "0px none rgb(181, 71, 12)",
+    "radius": "9px",
+    "pad": "0px"
+   }
+  },
+  {
+   "t": "Nota 0–6 aguardando contato",
+   "cls": "",
+   "style": null,
+   "box": [
+    976,
+    836,
+    232,
+    15
+   ],
+   "css": {
+    "ff": "\"Manrope Variable\", Manrope, system-ui, ",
+    "fw": "600",
+    "fs": "11.5px",
+    "color": "rgb(138, 58, 16)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bgi": "none",
+    "border": "0px none rgb(138, 58, 16)",
+    "radius": "0px",
+    "pad": "0px"
+   }
+  },
+  {
+   "t": "Ver na Recuperação",
+   "cls": "raiox-nps-btn",
+   "style": null,
+   "box": [
+    1067,
+    871,
+    153,
+    34
+   ],
+   "css": {
+    "ff": "\"Manrope Variable\", Manrope, system-ui, ",
+    "fw": "700",
+    "fs": "13px",
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(31, 86, 255)",
+    "bgi": "none",
+    "border": "0px none rgb(255, 255, 255)",
+    "radius": "999px",
+    "pad": "0px 14px"
+   }
+  }
+ ],
+ "chip": [
+  {
+   "t": "Todas\n12",
+   "box": [
+    302,
+    906,
+    82,
+    34
+   ],
+   "css": {
+    "ff": "\"Manrope Variable\", Manrope, system-ui, ",
+    "fw": "650",
+    "fs": "12.5px",
+    "color": "rgb(255, 255, 255)",
+    "bg": "rgb(31, 86, 255)",
+    "bgi": "none",
+    "border": "1px solid rgb(31, 86, 255)",
+    "radius": "999px",
+    "pad": "0px 13px"
+   }
+  },
+  {
+   "t": "Sinal Pix\n6",
+   "box": [
+    392,
+    906,
+    92,
+    34
+   ],
+   "css": {
+    "ff": "\"Manrope Variable\", Manrope, system-ui, ",
+    "fw": "650",
+    "fs": "12.5px",
+    "color": "rgb(76, 86, 107)",
+    "bg": "rgb(243, 245, 249)",
+    "bgi": "none",
+    "border": "1px solid rgba(13, 20, 36, 0.07)",
+    "radius": "999px",
+    "pad": "0px 13px"
+   }
+  },
+  {
+   "t": "Recepção\n4",
+   "box": [
+    492,
+    906,
+    101,
+    34
+   ],
+   "css": {
+    "ff": "\"Manrope Variable\", Manrope, system-ui, ",
+    "fw": "650",
+    "fs": "12.5px",
+    "color": "rgb(76, 86, 107)",
+    "bg": "rgb(243, 245, 249)",
+    "bgi": "none",
+    "border": "1px solid rgba(13, 20, 36, 0.07)",
+    "radius": "999px",
+    "pad": "0px 13px"
+   }
+  },
+  {
+   "t": "Orçamentos\n2",
+   "box": [
+    602,
+    906,
+    115,
+    34
+   ],
+   "css": {
+    "ff": "\"Manrope Variable\", Manrope, system-ui, ",
+    "fw": "650",
+    "fs": "12.5px",
+    "color": "rgb(76, 86, 107)",
+    "bg": "rgb(243, 245, 249)",
+    "bgi": "none",
+    "border": "1px solid rgba(13, 20, 36, 0.07)",
+    "radius": "999px",
+    "pad": "0px 13px"
+   }
+  },
+  {
+   "t": "Retornos\n0",
+   "box": [
+    725,
+    906,
+    97,
+    34
+   ],
+   "css": {
+    "ff": "\"Manrope Variable\", Manrope, system-ui, ",
+    "fw": "650",
+    "fs": "12.5px",
+    "color": "rgb(76, 86, 107)",
+    "bg": "rgb(243, 245, 249)",
+    "bgi": "none",
+    "border": "1px solid rgba(13, 20, 36, 0.07)",
+    "radius": "999px",
+    "pad": "0px 13px"
+   }
+  },
+  {
+   "t": "Detratores\n3",
+   "box": [
+    302,
+    948,
+    107,
+    34
+   ],
+   "css": {
+    "ff": "\"Manrope Variable\", Manrope, system-ui, ",
+    "fw": "650",
+    "fs": "12.5px",
+    "color": "rgb(76, 86, 107)",
+    "bg": "rgb(255, 245, 246)",
+    "bgi": "none",
+    "border": "1px solid rgb(255, 179, 189)",
+    "radius": "999px",
+    "pad": "0px 13px"
+   }
+  }
+ ],
+ "det": [
+  {
+   "t": "",
+   "cls": "is-detrator",
+   "box": [
+    1191,
+    760,
+    29,
+    10
+   ],
+   "css": {
+    "ff": "\"Manrope Variable\", Manrope, system-ui, ",
+    "fw": "400",
+    "fs": "14px",
+    "color": "rgb(13, 20, 36)",
+    "bg": "rgb(212, 90, 20)",
+    "bgi": "none",
+    "border": "0px none rgb(13, 20, 36)",
+    "radius": "0px",
+    "pad": "0px"
+   }
+  },
+  {
+   "t": "10%",
+   "cls": "is-detrator",
+   "box": [
+    1134,
+    778,
+    26,
+    18
+   ],
+   "css": {
+    "ff": "\"Manrope Variable\", Manrope, system-ui, ",
+    "fw": "700",
+    "fs": "13px",
+    "color": "rgb(181, 71, 12)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bgi": "none",
+    "border": "0px none rgb(181, 71, 12)",
+    "radius": "0px",
+    "pad": "0px"
+   }
+  }
+ ],
+ "seloNovo": false
+}
