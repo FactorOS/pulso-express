@@ -1,0 +1,8 @@
+$ npm run build && npm test   (commit 9761d5e2...; saida em saidas/pulso-express-1.txt)
+  [OK] CA51 (aceite, RN38): a anotação fica no item após recarregar e não aparece na página da paciente (9ms)
+
+Anotação no item após recarregar: Liguei, remarcamos para sexta
+Banco: {"anotacao":"Liguei, remarcamos para sexta"}
+Página da paciente (/n/<token>, 390 px): HV Dra. Helena Vilar · Clínica Médica Pesquisa de satisfação ✓ Pesquisa já respondida Esta pesquisa já recebeu uma resposta. Cada link vale para uma resposta só. Obrigado!
+Contém a anotação: false
+GET /api/public/nps/<token>: 200 {"estado":"respondida","pacientePrimeiroNome":"Maria","clinica":"Dra. Helena Vilar · Clínica Médica","profissional":"Dr. Paulo","servico":"Retorno","dataConsulta":"2026-12-16","horaConsulta":"14:00","validadeDias":7,"expiraEm":"2026-12-24T11:00:00.000Z","comentarioMax":1000,"opcoes":{"promotor":[{"codigo":"pontualidade","rotulo":"Pontualidade"},{"codigo":"atencao_profissional","rotulo":"Atenção do

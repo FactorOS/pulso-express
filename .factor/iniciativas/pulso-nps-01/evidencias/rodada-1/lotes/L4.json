@@ -162,6 +162,135 @@
     "secao_tela_codigo": "T5-S01",
     "resultado_obtido": "Na Recuperação (gestão, 1280 px), o indicador Detratores sem contato aparece como quarta linha empilhada do card Dinheiro em risco agora, com 516 x 54 px em x 301 a 817, y 506 a 560; no Material M8 os quatro indicadores ficam lado a lado e o de detratores é um bloco de 137 x 74 px em x 717 a 853, y 218 a 291 (prints/CT47.png, prints/material-T5.png, textos/CT47-complemento.json)."
    }
+  },
+  {
+   "caso": "CT48",
+   "caso_teste_id": "9b3b07f0-8a6e-4c62-8954-8614381e1173",
+   "resultado": "aprovado",
+   "observado": "Teste CA48 [OK] na saída da Fase 4. Recuperação a 1280 px com 3 Novo, 1 Contatado e 1 Resolvido: o indicador Detratores sem contato mostra 3 de 4 pacientes; Dinheiro em risco agora R$ 7.430,00, Faltas a evitar R$ 3.430,00 (46%), Orçamentos parados R$ 4.000,00 (54%), Retornos atrasados R$ 0,00 (0%), os mesmos valores com a fila vazia (0 de 0 pacientes) e na referência 54512f2 (R$ 7.430,00, 3.430,00, 4.000,00, 0,00, sem o indicador).",
+   "executado_em": "2026-12-17T10:33:16Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT48.txt",
+     "descricao": "Saída da Fase 4 (CA48) e o texto do card antes, depois e na referência"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT48.png",
+     "descricao": "Card Dinheiro em risco agora com 3 Novo, 1 Contatado e 1 Resolvido na fila"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT48-referencia-54512f2.png",
+     "descricao": "Card Dinheiro em risco agora na referência 54512f2 (sem detratores)"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
+  },
+  {
+   "caso": "CT49",
+   "caso_teste_id": "d9737780-0f94-4eaa-8d07-e97a57104951",
+   "resultado": "aprovado",
+   "observado": "Teste CA49 [OK] na saída da Fase 4. Texto inicial de Maria Souza: 'Olá Maria, aqui é da Dra. Helena Vilar · Clínica Médica. Vimos sua avaliação da consulta e queremos entender o que aconteceu para melhorar. Podemos conversar?'; o de Ana Lima é igual com 'Olá Ana'; os dois com o nome da clínica de demonstração (Dra. Helena Vilar · Clínica Médica). Editado para '...Podemos conversar hoje?', Enviar pelo WhatsApp abriu https://wa.me/5511987654321?text= com o texto editado. wa_messages: 0 antes e 0 depois (nenhuma mensagem enviada pelo Pulso).",
+   "executado_em": "2026-12-17T10:33:29Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT49.txt",
+     "descricao": "Saída da Fase 4 (CA49), os textos, o endereço aberto e a contagem de wa_messages"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT49-maria-editado.png",
+     "descricao": "Painel de Maria Souza com o texto editado"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT49-endereco-aberto.png",
+     "descricao": "Endereço do WhatsApp aberto, escrito por cima da página só para o print"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT49-ana-inicial.png",
+     "descricao": "Painel de Ana Lima com o texto inicial"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
+  },
+  {
+   "caso": "CT50",
+   "caso_teste_id": "5ba9f195-7f25-4893-9e8d-a291619fd53e",
+   "resultado": "aprovado",
+   "observado": "Teste CA50 [OK] na saída da Fase 4. Item Novo (nota 4, Paciente Status); depois de Marcar como contatado e recarregar, o item mostra Contatado (banco: contatado); depois de Resolvido e recarregar, mostra Resolvido (banco: resolvido).",
+   "executado_em": "2026-12-17T10:33:39Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT50.txt",
+     "descricao": "Saída da Fase 4 (CA50) e o item depois de cada ação e recarga"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT50-contatado.png",
+     "descricao": "Item depois de Marcar como contatado e recarregar"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT50-resolvido.png",
+     "descricao": "Item depois de Resolvido e recarregar"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
+  },
+  {
+   "caso": "CT51",
+   "caso_teste_id": "0df187e1-1380-4dc6-81e9-4c4257268802",
+   "resultado": "aprovado",
+   "observado": "Teste CA51 [OK] na saída da Fase 4. A anotação 'Liguei, remarcamos para sexta' foi escrita no painel de Maria Souza; depois de recarregar, o campo mostra o mesmo texto (banco: mesma anotação). A paciente abrindo /n/<token> a 390 px vê 'Pesquisa já respondida. Esta pesquisa já recebeu uma resposta. Cada link vale para uma resposta só. Obrigado!', sem a anotação; GET /api/public/nps/<token> devolve 200 com estado respondida e sem anotação.",
+   "executado_em": "2026-12-17T10:33:55Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT51.txt",
+     "descricao": "Saída da Fase 4 (CA51), a anotação após recarregar e o texto da página da paciente"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT51-item.png",
+     "descricao": "Item de Maria Souza depois de recarregar, com a anotação"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT51-paciente.png",
+     "descricao": "Link da pesquisa já respondida aberto pela paciente a 390 px"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
   }
  ]
 }
