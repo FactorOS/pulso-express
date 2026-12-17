@@ -1,7 +1,7 @@
 /**
  * Dados de exemplo do NPS na clínica demo (PULSO-NPS-01, R35; ADR18).
  *
- * ensureDemoNps(db, now) liga o NPS da clínica demo (is_demo = 1) e, só se ela ainda não tem
+ * ensureDemoNps(db, now) liga o NPS da clínica demo (cli_helena, a mesma de demo-day.mjs) e, só se ela ainda não tem
  * nenhuma pesquisa, grava 6 meses de pesquisas: cerca de 60 respondidas (maioria de promotores),
  * 15 enviadas sem resposta, 4 não enviadas no mês (sem consentimento, sem telefone válido,
  * WhatsApp desconectado) e 3 detratores na fila (1 Novo de hoje, 1 Novo de 3 dias úteis atrás,
@@ -14,6 +14,8 @@ import { makeId, makeToken, NPS_TEXTO_PADRAO } from "./db.mjs";
 import { faixaDaNota, inicioDoDiaNoFuso, instanteNoFuso, partesNoFuso } from "./nps-comum.mjs";
 import { toSaoPauloIso } from "./routes-public.mjs";
 
+/** A clínica demo é a do dia demo (DEMO_CLINIC_ID de demo-day.mjs e auth.mjs). */
+export const DEMO_NPS_CLINIC_ID = "cli_helena";
 export const DEMO_NPS_GOOGLE_LINK = "https://g.page/r/pulso-clinica-demo/review";
 export const DEMO_NPS_RESPONDIDAS = 60;
 export const DEMO_NPS_SEM_RESPOSTA = 15;
@@ -69,7 +71,7 @@ export function ensureDemoNps(db, now = new Date(), { forcar = false } = {}) {
   if (env === "0") return 0;
   if (!forcar && env !== "1" && bancoEmMemoria(db)) return 0;
 
-  const clinica = db.prepare("SELECT id, name FROM clinics WHERE is_demo = 1 ORDER BY created_at ASC LIMIT 1").get();
+  const clinica = db.prepare("SELECT id, name FROM clinics WHERE id = ?").get(DEMO_NPS_CLINIC_ID);
   if (!clinica) return 0;
   const clinicId = clinica.id;
   if (db.prepare("SELECT 1 FROM nps_surveys WHERE clinic_id = ? LIMIT 1").get(clinicId)) return 0;
@@ -175,9 +177,9 @@ export function ensureDemoNps(db, now = new Date(), { forcar = false } = {}) {
     return id;
   }
 
-  // Respondidas: 8 no mês corrente (antes de agora) e o resto nos 5 meses anteriores.
+  // Respondidas: 18 no mês corrente (antes de agora) e o resto nos 5 meses anteriores.
   const respondidas = DEMO_NPS_RESPONDIDAS - 3; // os 3 detratores entram à parte
-  const noMes = 8;
+  const noMes = 18;
   const janelaMes = Math.max(0, agora.getTime() - HORA - inicioMes);
   let criadas = 0;
 

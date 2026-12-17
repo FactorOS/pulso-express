@@ -311,7 +311,7 @@ export default async function ({ test, assert, ajuda }) {
         const login = await fetch(`${base}/api/auth/demo-login`, { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
         assert.equal(login.status, 200);
         const H = { Cookie: (login.headers.get("set-cookie") || "").split(";")[0] };
-        const clinica = dbDemo.prepare("SELECT id FROM clinics WHERE is_demo = 1").get().id;
+        const clinica = "cli_helena"; // DEMO_CLINIC_ID de demo-day.mjs
         const conta = (sql, ...a) => dbDemo.prepare(sql).get(clinica, ...a).n;
         assert.equal(dbDemo.prepare("SELECT ativo, google_ativo FROM nps_settings WHERE clinic_id = ?").get(clinica).ativo, 1, "NPS ligado na clínica demo");
         assert.ok(conta("SELECT COUNT(*) AS n FROM nps_responses WHERE clinic_id = ?") >= 55, "cerca de 60 respondidas");
