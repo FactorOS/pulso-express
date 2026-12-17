@@ -1,7 +1,10 @@
 import React, { useEffect, useState } from "react";
-import { api, type NpsPesquisaPublica, type NpsRespostaResultado } from "../lib/api";
+import { api, ApiError, type NpsPesquisaPublica, type NpsRespostaResultado } from "../lib/api";
 import {
+  MENSAGENS_LINK,
   NOTAS,
+  estadoDoErro,
+  type EstadoLink,
   alternarOpcao,
   contadorComentario,
   corpoResposta,
@@ -23,6 +26,7 @@ import "../styles/pesquisa-nps.css";
 
 type Carga =
   | { tipo: "carregando" }
+  | { tipo: "link"; estado: EstadoLink; clinica?: string }
   | { tipo: "aberta"; pesquisa: NpsPesquisaPublica }
   | { tipo: "enviada"; pesquisa: NpsPesquisaPublica; nota: number; comentou: boolean; resultado: NpsRespostaResultado };
 
@@ -52,10 +56,14 @@ export const PesquisaNps: React.FC<{ token: string }> = ({ token }) => {
     api.nps
       .publica(token)
       .then((pesquisa) => {
-        if (vivo) setCarga({ tipo: "aberta", pesquisa });
+        if (!vivo) return;
+        if (pesquisa.estado === "respondida") setCarga({ tipo: "link", estado: "respondida", clinica: pesquisa.clinica });
+        else setCarga({ tipo: "aberta", pesquisa });
       })
-      .catch(() => {
-        /* estados de link: G7.3 */
+      .then(undefined, (err: unknown) => {
+        if (!vivo) return;
+        const e = err instanceof ApiError ? err : null;
+        setCarga({ tipo: "link", estado: estadoDoErro(e?.status, e?.code) });
       });
     return () => {
       vivo = false;
@@ -67,6 +75,27 @@ export const PesquisaNps: React.FC<{ token: string }> = ({ token }) => {
       <div className="pnps-pagina">
         <main className="pnps-conteudo pnps-carregando" aria-busy="true">
           Carregando a pesquisa…
+        </main>
+      </div>
+    );
+  }
+
+  if (carga.tipo === "link") {
+    const m = MENSAGENS_LINK[carga.estado];
+    return (
+      <div className="pnps-pagina">
+        {carga.clinica ? <Cabecalho clinica={carga.clinica} subtitulo="Pesquisa de satisfação" /> : null}
+        <main className="pnps-conteudo pnps-aviso" data-estado={carga.estado}>
+          <span className={`pnps-aviso-icone pnps-aviso-${carga.estado}`} aria-hidden="true">
+            {carga.estado === "respondida" ? "✓" : "!"}
+          </span>
+          <h1 className="pnps-aviso-titulo">{m.titulo}</h1>
+          <p className="pnps-aviso-texto">{m.texto}</p>
+          {carga.estado === "indisponivel" ? (
+            <button type="button" className="pnps-enviar pnps-tentar" onClick={() => window.location.reload()}>
+              Tentar de novo
+            </button>
+          ) : null}
         </main>
       </div>
     );
@@ -103,8 +132,18 @@ export const PesquisaNps: React.FC<{ token: string }> = ({ token }) => {
     try {
       const resultado = await api.nps.responder(token, corpo);
       setCarga({ tipo: "enviada", pesquisa: p, nota, comentou: !!corpo.comentario, resultado });
-    } catch {
-      setErroEnvio("Não foi possível enviar agora. Confira a conexão e tente de novo.");
+    } catch (err) {
+      const e = err instanceof ApiError ? err : null;
+      const estado = estadoDoErro(e?.status, e?.code);
+      if (estado === "indisponivel" || (e?.status === 400 && e.code !== "SURVEY_NOT_FOUND")) {
+        setErroEnvio(
+          e?.status === 429
+            ? "Muitas tentativas seguidas. Aguarde um instante e envie de novo."
+            : "Não foi possível enviar agora. Confira a conexão e tente de novo.",
+        );
+      } else {
+        setCarga({ tipo: "link", estado, clinica: estado === "invalido" ? undefined : p.clinica });
+      }
     } finally {
       setEnviando(false);
     }

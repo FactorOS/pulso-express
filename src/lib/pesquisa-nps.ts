@@ -110,3 +110,36 @@ export function corpoResposta(nota: number, opcoes: string[], comentario: string
   if (texto.trim()) corpo.comentario = texto;
   return corpo;
 }
+
+export type EstadoLink = "invalido" | "encerrada" | "respondida" | "indisponivel";
+
+/**
+ * Estado da página a partir do erro de API9 ou API10 (R8, RN10, RN11, RN12):
+ * 404 link inválido, 410 encerrada, 409 já respondida; o resto (429, rede) é indisponível por agora.
+ */
+export function estadoDoErro(status: number | undefined, codigo?: string): EstadoLink {
+  if (codigo === "SURVEY_ALREADY_ANSWERED" || status === 409) return "respondida";
+  if (codigo === "SURVEY_EXPIRED" || status === 410) return "encerrada";
+  if (codigo === "SURVEY_NOT_FOUND" || status === 404 || status === 400) return "invalido";
+  return "indisponivel";
+}
+
+/** Mensagens dos estados de link (CA26): três textos diferentes; nenhum cita clínica, paciente ou serviço. */
+export const MENSAGENS_LINK: Readonly<Record<EstadoLink, { titulo: string; texto: string }>> = Object.freeze({
+  invalido: {
+    titulo: "Link inválido",
+    texto: "Não encontramos uma pesquisa neste endereço. Confira se o link da mensagem foi aberto por inteiro.",
+  },
+  encerrada: {
+    titulo: "Pesquisa encerrada",
+    texto: "O prazo para responder esta pesquisa terminou. Obrigado pelo interesse em avaliar o atendimento.",
+  },
+  respondida: {
+    titulo: "Pesquisa já respondida",
+    texto: "Esta pesquisa já recebeu uma resposta. Cada link vale para uma resposta só. Obrigado!",
+  },
+  indisponivel: {
+    titulo: "Pesquisa indisponível agora",
+    texto: "Não conseguimos abrir a pesquisa neste momento. Tente de novo em alguns minutos.",
+  },
+});

@@ -6,7 +6,6 @@
 import path from "node:path";
 import { abrirNavegador, garantirBuild, prepararPesquisa } from "./_navegador-parte7.mjs";
 
-const TEXTO = `(() => document.body.innerText)()`;
 
 export default async function ({ test, assert, ajuda }) {
   const { criarAppNps, criarRelogio, importarFront, RAIZ } = ajuda;
@@ -128,7 +127,10 @@ export default async function ({ test, assert, ajuda }) {
       const r = ctx.db.prepare("SELECT id, nota, comentario, opcoes_json FROM nps_responses WHERE survey_id = ?").get(surveyId);
       assert.equal(r.nota, 9);
       assert.equal(r.comentario, "Ótimo atendimento");
-      assert.deepEqual(JSON.parse(r.opcoes_json), ["pontualidade"]);
+      const pub = await ctx.http(`/api/public/nps/${token}`);
+      const pontualidade = (pub.json?.opcoes?.promotor || []).find((o) => o.rotulo === "Pontualidade");
+      assert.ok(pontualidade, "API9 traz a opção Pontualidade nas notas 9 e 10");
+      assert.deepEqual(JSON.parse(r.opcoes_json), [pontualidade.codigo], "a opção pontualidade gravada");
       const gestao = await ctx.entrar();
       const c = await ctx.http("/api/admin/nps/comentarios?filtro=com_comentario", { headers: gestao.H });
       assert.equal(c.status, 200, "comentários do painel (API5) para a gestão");
@@ -153,6 +155,40 @@ export default async function ({ test, assert, ajuda }) {
       assert.deepEqual(lib.alternarOpcao(["a", "b"], "a", [{ codigo: "a" }, { codigo: "b" }]), ["b"]);
       assert.deepEqual(lib.corpoResposta(5, ["a"], "   "), { nota: 5, opcoes: ["a"] }, "comentário vazio não vai no corpo");
       assert.equal(lib.corpoResposta(5, [], "x".repeat(1001)).comentario.length, 1000, "comentário cortado em 1.000");
+    });
+
+    await test("CA26 (R8, RN10): token que o sistema nunca gerou mostra link inválido, diferente de encerrada e de já respondida, sem nome de clínica, paciente ou serviço", async () => {
+      const nomes = { clinica: "Clínica Demo", paciente: "Maria Souza", servico: "Retorno" };
+      // encerrada: enviada há 16 dias com validade de 7 (RN12)
+      const encerrada = prepararPesquisa(ctx.db, { ...nomes, enviadaEm: "2026-12-01T13:00:00.000Z", validadeDias: 7 });
+      // já respondida: respondida pela rota real antes de abrir (RN11)
+      const respondida = prepararPesquisa(ctx.db, { ...nomes });
+      const post = await ctx.http(`/api/public/nps/${respondida.token}/resposta`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ nota: 8, opcoes: [] }),
+      });
+      assert.equal(post.status, 201, "resposta gravada pela API10");
+      const ler = async (token) => {
+        await abrirPesquisa(token);
+        return pagina.avaliar(`(() => ({
+          estado: document.querySelector('.pnps-aviso')?.dataset.estado || null,
+          titulo: document.querySelector('.pnps-aviso-titulo')?.innerText || '',
+          texto: document.body.innerText,
+        }))()`);
+      };
+      const invalido = await ler("nuncaGeradoXXXXXXXXXXXXX");
+      const exp = await ler(encerrada.token);
+      const resp = await ler(respondida.token);
+      assert.equal(invalido.estado, "invalido");
+      assert.equal(invalido.titulo, "Link inválido");
+      assert.equal(exp.estado, "encerrada");
+      assert.equal(resp.estado, "respondida");
+      assert.equal(new Set([invalido.titulo, exp.titulo, resp.titulo]).size, 3, "três mensagens diferentes");
+      for (const proibido of ["Clínica Demo", "Helena", "Maria", "Souza", "Retorno"]) {
+        assert.ok(!invalido.texto.includes(proibido), `link inválido sem "${proibido}"`);
+      }
+      assert.ok(!(await pagina.avaliar(`!!document.querySelector('fieldset button')`)), "já respondida não mostra os botões de nota");
     });
   } finally {
     await nav.fechar();
