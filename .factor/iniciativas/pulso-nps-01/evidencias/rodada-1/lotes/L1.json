@@ -274,6 +274,27 @@
       "criterio_ambiguo": false,
       "duvida_criterio": null,
       "defeito": null
+    },
+    {
+      "caso": "CT14",
+      "caso_teste_id": "b00dad12-df26-4367-b41d-6e79d9a359e6",
+      "resultado": "aprovado",
+      "observado": "O teste «CA14: com duas pesquisas agendadas para daqui a 2 h, a gestão desliga e salva…» aparece em [OK]. Com duas pesquisas agendadas, PUT /api/admin/nps/configuracoes com ativo false responde 200; passadas 2 h 05 min e a varredura, as duas ficam canceladas, enviada_em nulo, e a contagem de mensagens de saída não muda.",
+      "executado_em": "2026-12-17T09:03:50Z",
+      "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+      "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+      "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT14.txt",
+          "descricao": "Comando, linha [OK] do teste CA14 na saída da suíte e o cenário do teste"
+        }
+      ],
+      "motivo_bloqueio": null,
+      "criterio_ambiguo": false,
+      "duvida_criterio": null,
+      "defeito": null
     }
   ]
 }

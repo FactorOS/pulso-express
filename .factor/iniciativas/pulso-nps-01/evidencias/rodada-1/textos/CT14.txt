@@ -1,0 +1,33 @@
+Caso CT14 (CA14) · reaproveitado da Fase 4
+Comando: npm run build && npm test
+Repositorio: pulso-express · commit 9761d5e2a3ca774b9ce18424867704484ce5d775
+Saida completa: saidas/pulso-express-1.txt
+
+== Trecho literal da saida (linha do teste) ==
+  [OK] CA14: com duas pesquisas agendadas para daqui a 2 h, a gestão desliga e salva; passada a hora, as duas estão canceladas e nenhuma mensagem de pesquisa é enviada (751ms)
+
+== Resumo da suite (contagem na saida) ==
+[OK]: 201 · [FAIL]: 8
+
+== Cenario do teste: scripts/nps-tests/parte3-configuracoes.mjs, linhas 236-256 (commit 9761d5e2) ==
+ 236    await test("CA14: com duas pesquisas agendadas para daqui a 2 h, a gestão desliga e salva; passada a hora, as duas estão canceladas e nenhuma mensagem de pesquisa é enviada", async () => {
+ 237      const relogio = criarRelogio("2026-12-17T13:00:00.000Z");
+ 238      const ctx = await criarAppNps({ relogio });
+ 239      try {
+ 240        const g = await ctx.entrar();
+ 241        assert.equal((await ctx.http(URL_CFG, { headers: g.H })).json.ativo, true, "NPS ligado");
+ 242        await agendarDuas(ctx, relogio);
+ 243        const msgsAntes = ctx.db.prepare("SELECT COUNT(*) AS n FROM wa_messages WHERE direction = 'out'").get().n;
+ 244        const r = await put(ctx, g.H, { ativo: false });
+ 245        assert.equal(r.status, 200, r.text);
+ 246        relogio.avancar({ horas: 2, minutos: 5 });
+ 247        const { varrerEnvios } = await import("../../server/nps-envio.mjs");
+ 248        await varrerEnvios(ctx.db, ctx.wa, relogio.agora());
+ 249        const linhas = ctx.db.prepare("SELECT status, enviada_em FROM nps_surveys WHERE id LIKE 'nps_p3_%'").all();
+ 250        assert.deepEqual(linhas.map((l) => l.status), ["cancelada", "cancelada"]);
+ 251        assert.ok(linhas.every((l) => l.enviada_em === null), "nenhuma enviada");
+ 252        assert.equal(ctx.db.prepare("SELECT COUNT(*) AS n FROM wa_messages WHERE direction = 'out'").get().n, msgsAntes, "nenhuma mensagem sai");
+ 253      } finally {
+ 254        await ctx.fechar();
+ 255      }
+ 256    });
