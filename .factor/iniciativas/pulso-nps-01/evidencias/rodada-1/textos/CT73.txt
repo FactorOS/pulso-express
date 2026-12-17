@@ -1,0 +1,44 @@
+Caso CT73 · reaproveitado da Fase 4 + passos executados na aplicação
+Comando: npm run build && npm test
+Repositorio: pulso-express · commit 9761d5e2a3ca774b9ce18424867704484ce5d775
+Saida completa: saidas/pulso-express-1.txt
+
+== Trecho literal da saida (linha do teste) ==
+  [OK] CA16 (R5, RNF4): só com Tab os 11 botões recebem foco de 0 a 10, cada um com o número no nome acessível, e Enter na nota 8 mostra a pergunta seguinte (381ms)
+
+== Execução dos passos (Chromium headless /usr/bin/chromium-browser, app do commit 9761d5e2 com o preparo de scripts/nps-tests) ==
+Recarga com tecla Enter: {"ordemFoco":["Nota 0 de 10","Nota 1 de 10","Nota 2 de 10","Nota 3 de 10","Nota 4 de 10","Nota 5 de 10","Nota 6 de 10","Nota 7 de 10","Nota 8 de 10","Nota 9 de 10","Nota 10 de 10"],"botoesArvoreAx":["Nota 0 de 10","Nota 1 de 10","Nota 2 de 10","Nota 3 de 10","Nota 4 de 10","Nota 5 de 10","Nota 6 de 10","Nota 7 de 10","Nota 8 de 10","Nota 9 de 10","Nota 10 de 10"],"focoAntesDaTecla":"Nota 8 de 10","depois":{"escolhidos":["8"],"seguinte":"O que podemos melhorar?"}}
+Recarga com tecla Space: {"ordemFoco":["Nota 0 de 10","Nota 1 de 10","Nota 2 de 10","Nota 3 de 10","Nota 4 de 10","Nota 5 de 10","Nota 6 de 10","Nota 7 de 10","Nota 8 de 10","Nota 9 de 10","Nota 10 de 10"],"botoesArvoreAx":["Nota 0 de 10","Nota 1 de 10","Nota 2 de 10","Nota 3 de 10","Nota 4 de 10","Nota 5 de 10","Nota 6 de 10","Nota 7 de 10","Nota 8 de 10","Nota 9 de 10","Nota 10 de 10"],"focoAntesDaTecla":"Nota 8 de 10","depois":{"escolhidos":["8"],"seguinte":"O que podemos melhorar?"}}
+
+== Cenario do teste: scripts/nps-tests/parte-7-pesquisa.mjs, linhas 52-82 ==
+  52      await test("CA16 (R5, RNF4): só com Tab os 11 botões recebem foco de 0 a 10, cada um com o número no nome acessível, e Enter na nota 8 mostra a pergunta seguinte", async () => {
+  53        const { token } = prepararPesquisa(ctx.db, { paciente: "Maria Souza" });
+  54        await abrirPesquisa(token);
+  55        const ordem = [];
+  56        for (let i = 0; i < 25 && ordem.length < 11; i++) {
+  57          await pagina.tecla("Tab");
+  58          const foco = await pagina.avaliar(`(() => {
+  59            const el = document.activeElement;
+  60            return el && el.closest('fieldset') && el.tagName === 'BUTTON' ? el.getAttribute('aria-label') : null;
+  61          })()`);
+  62          if (foco) ordem.push(foco);
+  63        }
+  64        assert.deepEqual(
+  65          ordem,
+  66          lib.NOTAS.map((n) => `Nota ${n} de 10`),
+  67          "foco em ordem de 0 a 10",
+  68        );
+  69        const ax = await pagina.arvoreAcessibilidade();
+  70        const botoesAx = ax.filter((n) => n.papel === "button" && /^Nota \d+ de 10$/.test(n.nome || ""));
+  71        assert.equal(botoesAx.length, 11, "11 botões na árvore de acessibilidade");
+  72        botoesAx.forEach((b, i) => assert.equal(b.nome, `Nota ${i} de 10`));
+  73        const semTabindex = await pagina.avaliar(`[...document.querySelectorAll('fieldset button')].every((b) => b.type === 'button' && b.tabIndex === 0)`);
+  74        assert.ok(semTabindex, "botões nativos type=button sem tabindex positivo");
+  75        // volta o foco até a nota 8 e aciona com Enter
+  76        await pagina.avaliar(`document.querySelector('[aria-label="Nota 8 de 10"]').focus()`);
+  77        await pagina.tecla("Enter");
+  78        await pagina.esperar(`document.querySelector('[aria-label="Nota 8 de 10"]').getAttribute('aria-pressed') === 'true'`, { oque: "nota 8 escolhida" });
+  79        const escolhidos = await pagina.avaliar(`[...document.querySelectorAll('fieldset button[aria-pressed="true"]')].map((b) => b.textContent)`);
+  80        assert.deepEqual(escolhidos, ["8"], "só a nota 8 fica escolhida");
+  81        await pagina.esperar(`document.body.innerText.includes('O que podemos melhorar?')`, { oque: "pergunta seguinte da nota 8" });
+  82      });

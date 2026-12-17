@@ -62,6 +62,42 @@
       "criterio_ambiguo": false,
       "duvida_criterio": null,
       "defeito": null
+    },
+    {
+      "caso": "CT73",
+      "caso_teste_id": "0cb9a8cb-0d7b-4678-9f04-442888bb2360",
+      "resultado": "aprovado",
+      "observado": "11 de 11 botões de nota alcançados só com Tab, na ordem 0 a 10; os 11 aparecem na árvore de acessibilidade com o número no nome ('Nota 0 de 10' a 'Nota 10 de 10'); em recargas separadas, a nota 8 com foco foi acionada por Enter e por espaço, ficando a única marcada e mostrando 'O que podemos melhorar?'.",
+      "executado_em": "2026-12-17T09:12:03Z",
+      "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+      "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+      "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT73.txt",
+          "descricao": "Comando, linha [OK]/[FAIL] da suíte, saída das chamadas e observações da execução"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT73.png",
+          "descricao": "Nota Nota 8 de 10 acionada com Enter só pelo teclado: pergunta seguinte visível"
+        },
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT73-arvore-ax.json",
+          "descricao": "Árvore de acessibilidade do Chromium (page.accessibility.snapshot) com os 11 botões de nota"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT73-espaco.png",
+          "descricao": "Recarga separada: Nota 8 de 10 acionada com espaço"
+        }
+      ],
+      "motivo_bloqueio": null,
+      "criterio_ambiguo": false,
+      "duvida_criterio": null,
+      "defeito": null
     }
   ]
 }
