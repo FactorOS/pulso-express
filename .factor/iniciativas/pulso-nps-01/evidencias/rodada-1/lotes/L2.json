@@ -150,6 +150,37 @@
       "criterio_ambiguo": false,
       "duvida_criterio": null,
       "defeito": null
+    },
+    {
+      "caso": "CT19",
+      "caso_teste_id": "1e4fdb76-f277-415b-a707-55be6fca1c8a",
+      "resultado": "aprovado",
+      "observado": "Nota 9 com Pontualidade e 'Ótimo atendimento' enviada pela página a 390 px levou ao agradecimento; no banco a pesquisa ficou respondida com nota 9 (promotor), opção pontualidade e comentário 'Ótimo atendimento'; no painel Satisfação (NPS) da gestão a 1280 px, a resposta aparece nos comentários recentes ('“Ótimo atendimento”').",
+      "executado_em": "2026-12-17T09:16:54Z",
+      "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+      "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+      "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT19.txt",
+          "descricao": "Comando, linha [OK]/[FAIL] da suíte, saída das chamadas e observações da execução"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT19-agradecimento.png",
+          "descricao": "Agradecimento depois de enviar nota 9, Pontualidade e 'Ótimo atendimento'"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT19-painel.png",
+          "descricao": "Painel Satisfação (NPS) da gestão a 1280 px, comentários recentes com a resposta"
+        }
+      ],
+      "motivo_bloqueio": null,
+      "criterio_ambiguo": false,
+      "duvida_criterio": null,
+      "defeito": null
     }
   ]
 }
