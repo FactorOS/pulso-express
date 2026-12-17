@@ -265,6 +265,8 @@ function prepararReferencia(raiz) {
 
 const ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})$/;
 const ID = /^[a-z]{2,6}_[0-9a-f]{16}$/;
+/** Instantes dentro de texto (históricos em JSON, como stage_history_json e desfecho_json). */
+const ISO_EM_TEXTO = /\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})/g;
 /** Gerados ao criar a consulta, aleatórios a cada execução mesmo no mesmo commit. */
 const ALEATORIOS = new Set(["confirm_token", "triage_token", "pix_txid", "pix_payload"]);
 /** Valores gravados sem o que muda a cada execução (ids gerados, tokens aleatórios e instantes). */
@@ -274,7 +276,7 @@ function normalizar(row) {
     if (ALEATORIOS.has(k) && v) out[k] = "<aleatorio>";
     else if (typeof v === "string" && ISO.test(v)) out[k] = "<instante>";
     else if (typeof v === "string" && ID.test(v)) out[k] = "<id>";
-    else if (k === "desfecho_json" && typeof v === "string") out[k] = v.replace(/"em":"[^"]+"/, '"em":"<instante>"');
+    else if (typeof v === "string") out[k] = v.replace(ISO_EM_TEXTO, "<instante>");
     else out[k] = v;
   }
   return out;
