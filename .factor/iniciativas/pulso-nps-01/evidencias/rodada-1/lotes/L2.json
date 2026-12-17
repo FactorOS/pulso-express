@@ -129,6 +129,27 @@
       "criterio_ambiguo": false,
       "duvida_criterio": null,
       "defeito": null
+    },
+    {
+      "caso": "CT17",
+      "caso_teste_id": "5b0d1a22-d06e-45aa-8b0d-4069d5288a6d",
+      "resultado": "aprovado",
+      "observado": "Os dois links (/n/<token de 24 caracteres>) são diferentes e nenhum contém os ids conhecidos da pesquisa, da consulta, do paciente, da clínica ou do profissional; com o último caractere do token trocado, a API responde 404 'Link inválido. Confira se o endereço está completo.' (SURVEY_NOT_FOUND) e a página mostra só 'Link inválido · Não encontramos uma pesquisa neste endereço...', sem dados da pesquisa.",
+      "executado_em": "2026-12-17T09:14:38Z",
+      "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+      "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+      "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT17.txt",
+          "descricao": "Comando, linha [OK]/[FAIL] da suíte, saída das chamadas e observações da execução"
+        }
+      ],
+      "motivo_bloqueio": null,
+      "criterio_ambiguo": false,
+      "duvida_criterio": null,
+      "defeito": null
     }
   ]
 }
