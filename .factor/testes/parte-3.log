@@ -1,0 +1,201 @@
+
+> pulso@1.0.0 build
+> vite build
+
+vite v6.4.6 building for production...
+transforming...
+✓ 1780 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                          0.73 kB │ gzip:   0.45 kB
+dist/assets/ibm-plex-mono-vietnamese-500-normal-C8zxqsMH.woff            5.62 kB
+dist/assets/ibm-plex-mono-vietnamese-400-normal-DDuiU_S-.woff            5.62 kB
+dist/assets/ibm-plex-mono-vietnamese-700-normal-Bs14ezHR.woff            5.64 kB
+dist/assets/ibm-plex-mono-vietnamese-600-normal-iLQfcSjf.woff            5.71 kB
+dist/assets/ibm-plex-mono-cyrillic-ext-700-normal-CtgKGIh5.woff          5.75 kB
+dist/assets/ibm-plex-mono-cyrillic-ext-500-normal-BIfNGwUT.woff          5.77 kB
+dist/assets/ibm-plex-mono-cyrillic-ext-600-normal-9HEixskS.woff          5.79 kB
+dist/assets/ibm-plex-mono-cyrillic-ext-400-normal-DMdlQ8Kv.woff          5.82 kB
+dist/assets/ibm-plex-mono-vietnamese-400-normal-BulugwFq.woff2           5.87 kB
+dist/assets/ibm-plex-mono-vietnamese-500-normal-DZ4AoWbu.woff2           6.04 kB
+dist/assets/ibm-plex-mono-vietnamese-700-normal-apsD3J7v.woff2           6.07 kB
+dist/assets/ibm-plex-mono-cyrillic-ext-400-normal-xuaO2J-f.woff2         6.91 kB
+dist/assets/ibm-plex-mono-vietnamese-600-normal-D2EvbN8M.woff2           6.93 kB
+dist/assets/ibm-plex-mono-cyrillic-ext-500-normal-BqneJy0T.woff2         6.97 kB
+dist/assets/ibm-plex-mono-cyrillic-ext-700-normal-BDQ-w_bc.woff2         7.18 kB
+dist/assets/ibm-plex-mono-cyrillic-400-normal-CEL4l2ZJ.woff              7.20 kB
+dist/assets/ibm-plex-mono-cyrillic-500-normal-Ael50iVv.woff              7.21 kB
+dist/assets/ibm-plex-mono-cyrillic-600-normal-fLZuRloM.woff              7.27 kB
+dist/assets/ibm-plex-mono-cyrillic-700-normal-O_YjL27c.woff              7.28 kB
+dist/assets/ibm-plex-mono-cyrillic-ext-600-normal-V-xxqcpd.woff2         7.69 kB
+dist/assets/plus-jakarta-sans-vietnamese-wght-normal-qRpaaN48.woff2      8.35 kB
+dist/assets/ibm-plex-mono-cyrillic-400-normal-BSMlKf0J.woff2             8.36 kB
+dist/assets/ibm-plex-mono-cyrillic-500-normal-Bq9vWWag.woff2             8.46 kB
+dist/assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2                8.52 kB
+dist/assets/ibm-plex-mono-cyrillic-700-normal-Bp80XfeI.woff2             8.68 kB
+dist/assets/ibm-plex-mono-cyrillic-600-normal-CTOM6hUh.woff2             9.35 kB
+dist/assets/manrope-greek-wght-normal-DL7QRZyv.woff2                     9.44 kB
+dist/assets/ibm-plex-mono-latin-ext-700-normal-Cwsjk1Jb.woff            11.65 kB
+dist/assets/ibm-plex-mono-latin-ext-500-normal-CZ70TYgx.woff            11.77 kB
+dist/assets/ibm-plex-mono-latin-ext-400-normal-D3D2R8hC.woff            11.77 kB
+dist/assets/ibm-plex-mono-latin-ext-600-normal-DmB0ttJJ.woff            11.83 kB
+dist/assets/ibm-plex-mono-latin-400-normal-CvHOgSBP.woff                13.14 kB
+dist/assets/ibm-plex-mono-latin-500-normal-CB9ihrfo.woff                13.16 kB
+dist/assets/ibm-plex-mono-latin-600-normal-DWFSQ4vo.woff                13.21 kB
+dist/assets/ibm-plex-mono-latin-700-normal-CNHXzs6v.woff                13.21 kB
+dist/assets/ibm-plex-mono-latin-ext-400-normal-BmRBH3aV.woff2           13.35 kB
+dist/assets/ibm-plex-mono-latin-ext-700-normal-Dhimjc7-.woff2           13.38 kB
+dist/assets/ibm-plex-mono-latin-ext-500-normal-CAhNIIs5.woff2           13.43 kB
+dist/assets/ibm-plex-mono-latin-ext-600-normal-D38SheWl.woff2           14.33 kB
+dist/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2                 14.50 kB
+dist/assets/ibm-plex-mono-latin-400-normal-DMJ8VG8y.woff2               14.71 kB
+dist/assets/ibm-plex-mono-latin-500-normal-DSY6xOcd.woff2               14.89 kB
+dist/assets/ibm-plex-mono-latin-700-normal-7sUh57Bg.woff2               14.91 kB
+dist/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2                15.12 kB
+dist/assets/ibm-plex-mono-latin-600-normal-BgSNZQsw.woff2               15.62 kB
+dist/assets/plus-jakarta-sans-latin-ext-wght-normal-DmpS2jIq.woff2      21.73 kB
+dist/assets/manrope-latin-wght-normal-DHIcAJRg.woff2                    24.84 kB
+dist/assets/plus-jakarta-sans-latin-wght-normal-eXO_dkmS.woff2          27.35 kB
+dist/assets/Paginacao-CyEkFduc.css                                       1.31 kB │ gzip:   0.58 kB
+dist/assets/FormaPagamento-CAjUqpy5.css                                  2.41 kB │ gzip:   0.95 kB
+dist/assets/AdminSiteStudio-OgRZ5A8r.css                                 2.92 kB │ gzip:   0.89 kB
+dist/assets/AdminRelatorios-DQh5sLGg.css                                 3.19 kB │ gzip:   0.97 kB
+dist/assets/AdminSusRadar-bfV0AnGd.css                                   3.42 kB │ gzip:   1.07 kB
+dist/assets/ConsultaSus-DDSI5Lsl.css                                     3.60 kB │ gzip:   1.01 kB
+dist/assets/AdminContratos-CuaeUKbS.css                                  3.63 kB │ gzip:   1.07 kB
+dist/assets/AdminConversas-DA9dIkNJ.css                                  3.67 kB │ gzip:   1.16 kB
+dist/assets/AdminPedagio-CZBzUVsH.css                                    4.67 kB │ gzip:   1.62 kB
+dist/assets/AdminConexoes-eHR0vU0D.css                                   5.00 kB │ gzip:   1.47 kB
+dist/assets/AdminAtendimentos-DdLXDg0x.css                               5.34 kB │ gzip:   1.66 kB
+dist/assets/MeuPerfil-DisRMY4_.css                                       6.51 kB │ gzip:   1.76 kB
+dist/assets/AdminIa-D7x5QPMz.css                                         6.62 kB │ gzip:   1.81 kB
+dist/assets/AdminBpa-D7VR8oaE.css                                        6.79 kB │ gzip:   1.71 kB
+dist/assets/Body3D-DAorWUnt.css                                          7.42 kB │ gzip:   2.15 kB
+dist/assets/AgentManager-C4nI1Km2.css                                   11.07 kB │ gzip:   2.65 kB
+dist/assets/AdminFinance-BtMmyh7Z.css                                   12.24 kB │ gzip:   2.79 kB
+dist/assets/PatientDrawer360-DZhWiOb3.css                               18.21 kB │ gzip:   4.03 kB
+dist/assets/NovidadesTela-XZwKncmp.css                                  18.36 kB │ gzip:   4.71 kB
+dist/assets/whatsapp-Ce_2sbJ2.css                                       22.24 kB │ gzip:   4.40 kB
+dist/assets/index-B1i34i7m.css                                         302.00 kB │ gzip:  52.23 kB
+dist/assets/AdminNps-Do7ehUIK.js                                         0.22 kB │ gzip:   0.19 kB
+dist/assets/PesquisaNps-BUbIWzvR.js                                      0.22 kB │ gzip:   0.18 kB
+dist/assets/AdminNpsComentarios-DGrPPeId.js                              0.25 kB │ gzip:   0.20 kB
+dist/assets/minus-Cng2aoUC.js                                            0.29 kB │ gzip:   0.24 kB
+dist/assets/play-BwnmJuhM.js                                             0.31 kB │ gzip:   0.26 kB
+dist/assets/money-BWtjS5BP.js                                            0.32 kB │ gzip:   0.23 kB
+dist/assets/arrow-up-right-CrAbfokn.js                                   0.34 kB │ gzip:   0.27 kB
+dist/assets/a4-print-DbbLLE5h.js                                         0.37 kB │ gzip:   0.26 kB
+dist/assets/smartphone-CNpq0Hzj.js                                       0.37 kB │ gzip:   0.29 kB
+dist/assets/circle-x-uC3M6Ldn.js                                         0.38 kB │ gzip:   0.28 kB
+dist/assets/download-DzUnLgEG.js                                         0.41 kB │ gzip:   0.30 kB
+dist/assets/globe-Bvs8ysNM.js                                            0.42 kB │ gzip:   0.30 kB
+dist/assets/camera-RsATUQli.js                                           0.42 kB │ gzip:   0.31 kB
+dist/assets/triangle-alert-1Ksm-obi.js                                   0.44 kB │ gzip:   0.32 kB
+dist/assets/inbox-3daAWSF4.js                                            0.46 kB │ gzip:   0.33 kB
+dist/assets/send-Fpu59XT0.js                                             0.46 kB │ gzip:   0.34 kB
+dist/assets/user-plus-BtQtjZfR.js                                        0.48 kB │ gzip:   0.33 kB
+dist/assets/printer-Dbm4WtOd.js                                          0.49 kB │ gzip:   0.34 kB
+dist/assets/save-x705Cr9P.js                                             0.50 kB │ gzip:   0.33 kB
+dist/assets/bot-BPN_VaDB.js                                              0.50 kB │ gzip:   0.33 kB
+dist/assets/shield-alert-C85fU_lq.js                                     0.53 kB │ gzip:   0.37 kB
+dist/assets/key-round-1frOgkBb.js                                        0.53 kB │ gzip:   0.36 kB
+dist/assets/volume-2-BRHT57JS.js                                         0.56 kB │ gzip:   0.38 kB
+dist/assets/Paginacao-DdgRhfvT.js                                        1.84 kB │ gzip:   0.90 kB
+dist/assets/FormaPagamento-zFaP-oOz.js                                   2.96 kB │ gzip:   1.33 kB
+dist/assets/Vitrine3D-BFPyLYaL.js                                        3.92 kB │ gzip:   2.06 kB
+dist/assets/AdminPedagio-4DfjBw1o.js                                     4.71 kB │ gzip:   1.93 kB
+dist/assets/Mouth3D-CLF6Mo2x.js                                          6.83 kB │ gzip:   2.90 kB
+dist/assets/Heart3D-Da9vvI3F.js                                          8.11 kB │ gzip:   3.51 kB
+dist/assets/AdminCrm-ZBRYq0NI.js                                         9.19 kB │ gzip:   3.06 kB
+dist/assets/AdminPacientes-A0AWszVd.js                                   9.60 kB │ gzip:   3.85 kB
+dist/assets/ExamesPanel-CRfyPmvJ.js                                      9.89 kB │ gzip:   3.61 kB
+dist/assets/ConsultaSus-E3PeWFSm.js                                      9.91 kB │ gzip:   3.33 kB
+dist/assets/especialidades-BH3SZPEN.js                                   9.98 kB │ gzip:   4.10 kB
+dist/assets/AdminRadar-BYgPGkoz.js                                      10.50 kB │ gzip:   3.30 kB
+dist/assets/AdminAgency-BGzjwEzU.js                                     10.82 kB │ gzip:   3.54 kB
+dist/assets/AdminServicos-BzE4t1g1.js                                   10.86 kB │ gzip:   3.71 kB
+dist/assets/NovidadesTela-BZUKmWt7.js                                   11.20 kB │ gzip:   4.21 kB
+dist/assets/AdminRelatorios-BpjlGHu2.js                                 11.34 kB │ gzip:   3.59 kB
+dist/assets/VascularBody3D-CagE2MMh.js                                  12.82 kB │ gzip:   4.25 kB
+dist/assets/TvPanelPage-BVNXlPoi.js                                     13.26 kB │ gzip:   4.35 kB
+dist/assets/ProposalPage-BwXiH3dO.js                                    14.44 kB │ gzip:   4.41 kB
+dist/assets/AdminDashboard-CzZeP8ql.js                                  15.32 kB │ gzip:   4.97 kB
+dist/assets/relatorio-executivo-BCluDgez.js                             16.29 kB │ gzip:   5.74 kB
+dist/assets/TriagePage-yWeFWGNf.js                                      16.33 kB │ gzip:   5.02 kB
+dist/assets/AdminSiteStudio-CTl_K0Fr.js                                 16.90 kB │ gzip:   5.25 kB
+dist/assets/AdminIa-D6lAJ286.js                                         17.05 kB │ gzip:   5.43 kB
+dist/assets/MeuPerfil-DD777Mxc.js                                       20.96 kB │ gzip:   6.38 kB
+dist/assets/ConfirmPage-jt7nQDJl.js                                     21.24 kB │ gzip:   6.28 kB
+dist/assets/AgentManager-CBVWGH5q.js                                    23.67 kB │ gzip:   7.22 kB
+dist/assets/AdminFinance-D8YJae72.js                                    27.41 kB │ gzip:   8.14 kB
+dist/assets/AdminBpa-DHrMJrek.js                                        32.69 kB │ gzip:   9.36 kB
+dist/assets/AdminSusRadar-DimxbhDI.js                                   34.49 kB │ gzip:   9.83 kB
+dist/assets/AdminAtendimentos-DTVKg2RJ.js                               36.63 kB │ gzip:  11.65 kB
+dist/assets/AdminConversas-BMyWgkUy.js                                  39.24 kB │ gzip:  11.68 kB
+dist/assets/ClinicStat-Dwk0OUPP.js                                      42.33 kB │ gzip:  15.12 kB
+dist/assets/AdminContratos-GzIo-wMQ.js                                  42.52 kB │ gzip:  12.82 kB
+dist/assets/Body3D-DIfJwYX_.js                                          46.10 kB │ gzip:  15.18 kB
+dist/assets/AdminAgenda-CIB3aUmW.js                                     54.52 kB │ gzip:  14.17 kB
+dist/assets/AdminConexoes-BoYzQdSz.js                                   64.66 kB │ gzip:  18.75 kB
+dist/assets/index-B5PYCl_A.js                                          420.38 kB │ gzip: 121.91 kB
+dist/assets/RoomEnvironment-DOeSMwwD.js                                644.47 kB │ gzip: 161.94 kB
+dist/assets/PatientDrawer360-B3q065vT.js                             1,189.43 kB │ gzip: 340.54 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 13.71s
+
+=== NPS: 3 arquivo(s) em scripts/nps-tests ===
+
+(node:37059) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  [OK] E1-E5 e E8 (NPS): tabelas, índices e users.phone existem no banco novo (1ms)
+  [OK] E2 e E3 (RN2, RN11, RN14): uma pesquisa por consulta, uma resposta por pesquisa e faixa coerente com a nota (1ms)
+  [OK] E4 e E5 (RN20, R26): item da fila só de 0 a 6, status válido e histórico que não se altera (1ms)
+  [OK] E1 (ADR17, RN42, RN40): banco que já existia sobe com o NPS desligado; clínica nova lê os padrões ligados (99ms)
+  [OK] E1-E5 (R38): apagar a clínica apaga todos os dados do NPS dela (3ms)
+  [OK] RN14 (módulo comum): faixa da nota de 0 a 10 (0ms)
+  [OK] ADR4 (módulo comum): data e hora no fuso America/Sao_Paulo (0ms)
+  [OK] RN28 (ADR3, D3, módulo comum): Atrasado é Novo com mais de 24 horas úteis, de segunda a sexta no fuso (1ms)
+  [OK] ADR10 e ADR19 (módulo comum): ordem da fila e dos Novo (1ms)
+  [OK] RN7 e D2 (módulo comum): cancelarAgendadas cancela só as agendadas da clínica, com motivo e data (787ms)
+  [OK] RN46 (ADR20): rotas novas do NPS negadas por padrão fora da lista; gestão passa sem estar listada (3ms)
+  [OK] CA58 (RN46, RN32): GET /api/admin/recovery dá 403 a recepção, enfermagem e profissional; Detratores dá 403 a enfermagem e profissional (2186ms)
+  [OK] CA41 (R34): Satisfação (NPS) está no grupo Pacientes da gestão, sem selo NOVO, e o clique abre o painel (1ms)
+  [OK] CA42 (R46, D1): menu de 54512f2 preservado por acesso; a mais só Satisfação (NPS) na gestão e os itens do D1 (1ms)
+  [OK] CA58 (front): radar e dashboard não aparecem em espaço novo; a recepção ganha só a seção detratores (0ms)
+  [OK] R5 (rota do paciente): /n/:token abre a pesquisa pública, fora do painel (0ms)
+  [OK] RN42: clínica que já existia fica com o NPS desligado e a nova ligada; nas duas 2 h, 90 dias, 7 dias e Gestão e profissional avaliado (1432ms)
+  [OK] RN41: o consentimento continua obrigatório mesmo quando o salvar pede para desligá-lo (731ms)
+  [OK] RN30: recepção, enfermagem e profissional recebem 403 ao ler e ao salvar; só a gestão mexe (1812ms)
+  [OK] CA61: gestão da clínica B e recepção, enfermagem e profissional da A recebem 403 e a configuração da A não muda; a gestão da A lê e salva (2649ms)
+  [OK] RN39: texto sem {link} é recusado com mensagem e o texto anterior continua valendo (771ms)
+  [OK] RN40: texto com {link} e 601 caracteres não é salvo; com {link} e 600 é salvo (832ms)
+  [OK] RN7: desligar o NPS cancela as pesquisas agendadas na mesma transação do salvar (862ms)
+  [OK] CA14: com duas pesquisas agendadas para daqui a 2 h, a gestão desliga e salva; passada a hora, as duas estão canceladas e nenhuma mensagem de pesquisa é enviada (675ms)
+  [OK] API12 e API13 (ADR8): Meu perfil lê e salva o telefone; inválido dá 400; sem o campo não muda (770ms)
+  [OK] CA63: Enviar teste para meu WhatsApp manda o texto configurado ao telefone da gestão pelo WhatsApp da clínica; nenhum paciente recebe (875ms)
+  [FAIL] CA59: a gestão muda os seis campos na tela, salva e, ao recarregar, vê os valores; consulta realizada às 10:00 agenda a pesquisa para 10:30: pesquisa criada para a consulta realizada
+  [OK] CA60: na tela, a clínica antiga vem com o NPS desligado e a nova ligada, ambas com 2 h, 90 dias, 7 dias e Gestão e profissional avaliado; o consentimento vem marcado e travado com a explicação e continua obrigatório (5356ms)
+  [OK] CA62: os botões {paciente}, {profissional}, {clinica} e {link} inserem a variável, a prévia e o contador acompanham; sem {link} é recusado; 601 caracteres não salva; 600 com {link} salva e volta ao recarregar (7790ms)
+  [OK] CA64: os blocos acessos, whatsapp, equipe e ia abrem pela âncora, mostram os mesmos campos de 54512f2 e salvam; a única diferença é o bloco Pesquisa de satisfação (NPS) (11560ms)
+
+Resultado: 29 passou, 1 falhou.
+
+DETALHE [CA59: a gestão muda os seis campos na tela, salva e, ao recarregar, vê os valores; consulta realizada às 10:00 agenda a pesquisa para 10:30]: AssertionError [ERR_ASSERTION]: pesquisa criada para a consulta realizada
+    at file:///root/construcao/pulso-express-parte-3/scripts/nps-tests/parte3-tela.mjs:218:14
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async test (file:///root/construcao/pulso-express-parte-3/scripts/run-nps-tests.mjs:16:5)
+    at async Module.default (file:///root/construcao/pulso-express-parte-3/scripts/nps-tests/parte3-tela.mjs:178:3)
+    at async rodarTestesNps (file:///root/construcao/pulso-express-parte-3/scripts/nps-tests/_carregador.mjs:40:5)
+    at async file:///root/construcao/pulso-express-parte-3/scripts/run-nps-tests.mjs:26:1 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: undefined,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+exit=1
