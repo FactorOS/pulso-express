@@ -1,0 +1,32 @@
+CT78 (CP5) · reteste-1 · V1-L1 · Chromium 1280x720 (playwright-core, /usr/bin/chromium-browser --no-sandbox)
+commit entrega 7f1eff0985ce7cf8613b0794998c722977d5ffb3 · referencia 54512f2 (:4321)
+script: /tmp/factor/v1/ct78.mjs
+
+== referencia (http://localhost:4321) · POST /api/auth/demo-login -> 200 · GET /admin/meu-perfil ==
+campos: ["Nome completo = \"Dra. Helena Vilar\"","E-mail de acesso = \"admin@pulso.clinic\" (desabilitado)","Especialidade = \"Clínica Médica & Longevidade\"","Registro (CRM, COREN…) = \"CRM-SP 184.920 · RQE 88.210\"","Sala = \"Consultório 01\"","Tempo de cada consulta = \"30\"","Apresentação no site = \"Formada pela USP com residência no Hospital das Clínicas. Foco em check-up profundo, saúde metabólica e prevenção personalizada.\""]
+acoes: ["Trocar minha foto","Trocar minha foto","PainelCaixa e indicadores","Site e fotosLogo, capa e equipe","ConfiguraçõesEquipe e acessos","Salvar alterações","Claro","Escuro","Ativar 2FA (App Autenticador)","Instalar certificado A1 (PEM)","Bloquear tela agora (Alt+L)","Sair de todos os aparelhos"]
+nome: "Dra. Helena Vilar" -> "Dra. Helena Vilar Teste"; salvar: PUT /api/admin/me/perfil -> 200 {"clinicName":"Dra. Helena Vilar · Clínica Médica","memberSince":"2026-12-17T17:56:17.558Z","stats":{"hoje":8,"mes":5,"pacientes":5},"user":{"name":"Dra. Helena Vilar Teste","email":"admin@pulso.clini
+nome após recarregar: "Dra. Helena Vilar Teste"
+restaura nome original; salvar: PUT /api/admin/me/perfil -> 200 {"clinicName":"Dra. Helena Vilar · Clínica Médica","memberSince":"2026-12-17T17:56:17.558Z","stats":{"hoje":8,"mes":5,"pacientes":5},"user":{"name":"Dra. Helena Vilar","email":"admin@pulso.clinic","av
+
+== entrega (http://localhost:4320) · POST /api/auth/demo-login -> 200 · GET /admin/meu-perfil ==
+campos: ["Nome completo = \"Dra. Helena Vilar\"","E-mail de acesso = \"admin@pulso.clinic\" (desabilitado)","Telefone = \"11912345678\"","Especialidade = \"Clínica Médica & Longevidade\"","Registro (CRM, COREN…) = \"CRM-SP 184.920 · RQE 88.210\"","Sala = \"Consultório 01\"","Tempo de cada consulta = \"30\"","Apresentação no site = \"Formada pela USP com residência no Hospital das Clínicas. Foco em check-up profundo, saúde metabólica e prevenção personalizada.\""]
+acoes: ["Trocar minha foto","Trocar minha foto","PainelCaixa e indicadores","Site e fotosLogo, capa e equipe","ConfiguraçõesEquipe e acessos","Salvar alterações","Claro","Escuro","Ativar 2FA (App Autenticador)","Instalar certificado A1 (PEM)","Bloquear tela agora (Alt+L)","Sair de todos os aparelhos"]
+nome: "Dra. Helena Vilar" -> "Dra. Helena Vilar Teste"; salvar: PUT /api/admin/me/perfil -> 200 {"clinicName":"Dra. Helena Vilar · Clínica Médica","memberSince":"2026-12-17T17:56:03.470Z","stats":{"hoje":8,"mes":16,"pacientes":14},"user":{"name":"Dra. Helena Vilar Teste","email":"admin@pulso.cli
+nome após recarregar: "Dra. Helena Vilar Teste"
+telefone válido (11) 91234-5678; salvar: PUT /api/admin/me/perfil -> 200 {"clinicName":"Dra. Helena Vilar · Clínica Médica","memberSince":"2026-12-17T17:56:03.470Z","stats":{"hoje":8,"mes":16,"pacientes":14},"user":{"name":"Dra. Helena Vilar Teste","email":"admin@pulso.cli
+após recarregar: telefone = "11912345678" nome = "Dra. Helena Vilar Teste"
+telefone inválido abc; salvar: PUT /api/admin/me/perfil -> 400 {"error":"Telefone inválido: use DDD e número, só com dígitos.","code":"INVALID_PHONE"}
+mensagens na tela: []
+texto INVALID_PHONE na página: não · trecho: "Telefone inválido: use DDD e número, só com dígitos."
+campos após o erro (sem recarregar): ["Nome completo = \"Dra. Helena Vilar Teste\"","E-mail de acesso = \"admin@pulso.clinic\" (desabilitado)","Telefone = \"abc\"","Especialidade = \"Clínica Médica & Longevidade\"","Registro (CRM, COREN…) = \"CRM-SP 184.920 · RQE 88.210\"","Sala = \"Consultório 01\"","Tempo de cada consulta = \"30\"","Apresentação no site = \"Formada pela USP com residência no Hospital das Clínicas. Foco em check-up profundo, saúde metabólica e prevenção personalizada.\""]
+elemento da mensagem visível: true · classe: mp2-err / pai mp2
+posição da mensagem (y) e do Telefone (y) na página: 628 1012
+mensagem dentro da janela 1280x720 após centralizar o Telefone: false
+após recarregar: telefone = "11912345678" nome = "Dra. Helena Vilar Teste"
+restaura nome original; salvar: PUT /api/admin/me/perfil -> 200 {"clinicName":"Dra. Helena Vilar · Clínica Médica","memberSince":"2026-12-17T17:56:03.470Z","stats":{"hoje":8,"mes":16,"pacientes":14},"user":{"name":"Dra. Helena Vilar","email":"admin@pulso.clinic","
+
+prints: [["referencia","tela inicial",{"caminho":"prints/CT78-referencia-campos.png","bytes":47251}],["referencia","nome após recarregar",{"caminho":"prints/CT78-referencia-nome-recarregado.png","bytes":48317}],["entrega","tela inicial",{"caminho":"prints/CT78-entrega-campos.png","bytes":47448}],["entrega","nome após recarregar",{"caminho":"prints/CT78-entrega-nome-recarregado.png","bytes":47649}],["entrega","telefone válido após recarregar",{"caminho":"prints/CT78-entrega-telefone-recarregado.png","bytes":48622}],["entrega","mensagem INVALID_PHONE na tela",{"caminho":"prints/CT78-entrega-mensagem-invalido.png","bytes":53333}],["entrega","mensagem do telefone inválido",{"caminho":"prints/CT78-entrega-telefone-invalido.png","bytes":47961}],["entrega","recarregado após o inválido",{"caminho":"prints/CT78-entrega-apos-invalido.png","bytes":48622}]]
+
+== Suite da Fase 4 (saidas/pulso-express-1.txt, npm run build && npm test, commit 7f1eff0), acompanha sem substituir a tela ==
+  [OK] DF10 (CT78, API12): Meu perfil com Telefone abc responde 400 INVALID_PHONE e não apaga o telefone salvo (915ms)

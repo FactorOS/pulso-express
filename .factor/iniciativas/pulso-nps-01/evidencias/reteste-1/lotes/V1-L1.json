@@ -26,6 +26,67 @@
     "executado_em": "2026-12-17T18:34:56Z",
     "motivo_bloqueio": "Massa de dados diferente entre a entrega (:4320) e a referência (:4321): consultas de hoje com quantidade e ids distintos; a comparação do overview exige a mesma massa."
    }
+  },
+  {
+   "caso": "CT78",
+   "caso_teste_id": "faba573c-0f4b-482d-9c0e-af6cd94d9ced",
+   "resultado": "aprovado",
+   "observado": "No Chromium a 1280 px, Meu perfil tem na referência e na entrega os mesmos campos (Nome completo, E-mail de acesso desabilitado, Especialidade, Registro, Sala, Tempo de cada consulta, Apresentação no site) e as mesmas ações; a entrega acrescenta só o campo Telefone. Nas duas versões, o nome mudado para 'Dra. Helena Vilar Teste' salvou (PUT /api/admin/me/perfil 200) e continuou após recarregar. Na entrega, o Telefone (11) 91234-5678 salvou e, ao recarregar, mostrou 11912345678. Com 'abc', o PUT respondeu 400 {code: INVALID_PHONE} e a tela mostrou 'Telefone inválido: use DDD e número, só com dígitos.'; nome e demais campos continuaram preenchidos, e ao recarregar o Telefone seguiu 11912345678. O nome original foi restaurado no fim.",
+   "executado_em": "2026-12-17T18:41:19Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT78-tela.txt",
+     "descricao": "Campos, ações, chamadas PUT e valores lidos após recarregar nas duas versões; trecho do teste DF10"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT78-referencia-campos.png",
+     "descricao": "Referência: Seus dados"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT78-referencia-nome-recarregado.png",
+     "descricao": "Referência: nome alterado após recarregar"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT78-entrega-campos.png",
+     "descricao": "Entrega: Seus dados com Telefone"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT78-entrega-nome-recarregado.png",
+     "descricao": "Entrega: nome alterado após recarregar"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT78-entrega-telefone-recarregado.png",
+     "descricao": "Entrega: Telefone 11912345678 após recarregar"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT78-entrega-mensagem-invalido.png",
+     "descricao": "Entrega: mensagem do telefone inválido com nome preenchido"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT78-entrega-telefone-invalido.png",
+     "descricao": "Entrega: campo com abc após salvar"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT78-entrega-apos-invalido.png",
+     "descricao": "Entrega: após recarregar, telefone salvo antes continua"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
   }
  ]
 }
