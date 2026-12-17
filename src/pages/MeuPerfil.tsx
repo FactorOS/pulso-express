@@ -55,6 +55,7 @@ const iniciais = (n: string) =>
 export const MeuPerfil: React.FC<{ theme: "light" | "dark"; onToggleTheme: () => void; onSaved?: () => void }> = ({ theme, onToggleTheme, onSaved }) => {
   const [p, setP] = useState<Perfil | null>(null);
   const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
   const [prof, setProf] = useState({ specialty: "", registry: "", roomName: "", bio: "", slotIntervalMin: 30 });
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [saving, setSaving] = useState(false);
@@ -93,6 +94,7 @@ export const MeuPerfil: React.FC<{ theme: "light" | "dark"; onToggleTheme: () =>
   const fill = (r: Perfil) => {
     setP(r);
     setName(r.user.name);
+    setPhone(r.user.phone || "");
     setFoto(r.user.avatarUrl || "");
     if (r.professional) {
       const { specialty, registry, roomName, bio, slotIntervalMin } = r.professional;
@@ -220,7 +222,7 @@ export const MeuPerfil: React.FC<{ theme: "light" | "dark"; onToggleTheme: () =>
     setSaving(true);
     setMsg(null);
     try {
-      const r = await api.admin.salvarMeuPerfil({ name: name.trim(), professional: p?.professional ? prof : undefined });
+      const r = await api.admin.salvarMeuPerfil({ name: name.trim(), phone: phone.trim(), professional: p?.professional ? prof : undefined });
       fill(r);
       setMsg({ ok: true, text: "Perfil salvo." });
       onSaved?.();
@@ -332,6 +334,20 @@ export const MeuPerfil: React.FC<{ theme: "light" | "dark"; onToggleTheme: () =>
               <span>E-mail de acesso</span>
               <input className="input" value={p.user.email} disabled />
               <small>Para trocar o e-mail, fale com quem cuida da gestão.</small>
+            </label>
+            <label className="mp2-field">
+              <span>Telefone</span>
+              <input
+                className="input"
+                type="tel"
+                inputMode="tel"
+                autoComplete="tel"
+                placeholder="(11) 98888-7777"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                maxLength={20}
+              />
+              <small>Com DDD. É para onde vai o teste da pesquisa de satisfação (NPS).</small>
             </label>
           </section>
 

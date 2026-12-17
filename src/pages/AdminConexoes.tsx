@@ -13,6 +13,7 @@ import {
   ChevronDown,
   Bot,
   Headset,
+  Star,
   UsersRound,
   Trash2,
   Wifi,
@@ -22,6 +23,7 @@ import {
   api,
   ApiError,
   type AdminContextResponse,
+  type NpsConfig,
   type WaConfig,
   type WaProviderId,
   type WaStatus,
@@ -30,6 +32,7 @@ import { navigate } from "../lib/router";
 import { AiAssistantPanel } from "../components/AiAssistantPanel";
 import { AcessosPanel } from "../components/AcessosPanel";
 import { TeamPanel } from "../components/TeamPanel";
+import { NpsConfigPanel } from "../components/NpsConfigPanel";
 import "../styles/whatsapp.css";
 import "../styles/configuracoes.css";
 
@@ -51,7 +54,7 @@ const STATUS_LABEL: Record<WaStatus["status"], string> = {
   disconnected: "Desconectado",
 };
 
-type BlocoId = "acessos" | "whatsapp" | "equipe" | "ia";
+type BlocoId = "acessos" | "whatsapp" | "equipe" | "ia" | "nps";
 
 /** Bloco de configuração: vem fechado; abre ao clicar ou quando o link aponta para ele (#whatsapp, #equipe…). */
 const Bloco: React.FC<{
@@ -84,7 +87,7 @@ const Bloco: React.FC<{
   </details>
 );
 
-const BLOCOS: BlocoId[] = ["acessos", "whatsapp", "equipe", "ia"];
+const BLOCOS: BlocoId[] = ["acessos", "whatsapp", "equipe", "ia", "nps"];
 const fromHash = (): BlocoId | null => {
   const h = window.location.hash.replace("#", "") as BlocoId;
   return BLOCOS.includes(h) ? h : null;
@@ -99,6 +102,8 @@ export const AdminConexoes: React.FC<{ context: AdminContextResponse }> = ({ con
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<{ tone: "ok" | "err"; text: string } | null>(null);
   const pollRef = useRef<number | null>(null);
+  // Pesquisa de satisfação (NPS): só a gestão lê (RN30); sem acesso, o bloco não aparece.
+  const [nps, setNps] = useState<NpsConfig | null>(null);
   const [aberto, setAberto] = useState<Set<BlocoId>>(() => new Set(fromHash() ? [fromHash()!] : []));
   const toggle = useCallback((id: BlocoId, open: boolean) => {
     setAberto((prev) => {
@@ -129,6 +134,18 @@ export const AdminConexoes: React.FC<{ context: AdminContextResponse }> = ({ con
   useEffect(() => {
     void load();
   }, [load, clinicId]);
+
+  useEffect(() => {
+    let vivo = true;
+    setNps(null);
+    api.nps
+      .configuracoes()
+      .then((c) => vivo && setNps(c))
+      .catch(() => vivo && setNps(null));
+    return () => {
+      vivo = false;
+    };
+  }, [clinicId]);
 
   // Enquanto o QR estiver na tela, acompanha o status a cada 2 s.
   useEffect(() => {
@@ -448,6 +465,20 @@ export const AdminConexoes: React.FC<{ context: AdminContextResponse }> = ({ con
       >
         <AiAssistantPanel clinicId={context.clinic?.id} onNotice={flash} />
       </Bloco>
+
+      {nps && (
+        <Bloco
+          id="nps"
+          icon={<Star size={18} />}
+          title="Pesquisa de satisfação (NPS)"
+          desc="Pergunta de 0 a 10 pelo WhatsApp depois que a consulta é marcada como realizada."
+          status={<span className={`cfg-pill ${nps.ativo ? "ok nps-pill-on" : "neutro"}`}>{nps.ativo ? "Ativa" : "Desligada"}</span>}
+          open={aberto.has("nps")}
+          onToggle={toggle}
+        >
+          <NpsConfigPanel key={clinicId} config={nps} clinicName={context.clinic?.name || ""} onSaved={setNps} />
+        </Bloco>
+      )}
       </div>
     </div>
   );
