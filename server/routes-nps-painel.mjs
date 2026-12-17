@@ -146,6 +146,104 @@ export function contarFaixas(db, clinicId, inicio, fim, filtros = {}) {
   return { total: num(row.total), promotores: num(row.promotores), neutros: num(row.neutros), detratores: num(row.detratores) };
 }
 
+/**
+ * RN25: taxa = respondidas ÷ enviadas, pelas pesquisas enviadas no período (data de envio; D4).
+ * Não enviadas não entram em nenhum dos dois. RN26: a linha de não enviadas conta, por motivo,
+ * as não enviadas do período (data da não enviada).
+ */
+export function calcularTaxa(db, clinicId, inicio, fim, filtros = {}) {
+  const args = [clinicId, iso(inicio), iso(fim)];
+  const sql =
+    `SELECT COUNT(*) AS enviadas, COUNT(r.id) AS respondidas
+       FROM nps_surveys s
+       LEFT JOIN nps_responses r ON r.survey_id = s.id AND r.clinic_id = s.clinic_id
+      WHERE s.clinic_id = ? AND s.enviada_em >= ? AND s.enviada_em < ?
+        AND s.status IN ('enviada', 'respondida')` + sqlFiltros("s", filtros, args);
+  const row = db.prepare(sql).get(...args) || {};
+  const enviadas = num(row.enviadas);
+  const respondidas = num(row.respondidas);
+
+  const argsNe = [clinicId, iso(inicio), iso(fim)];
+  const sqlNe =
+    `SELECT s.motivo AS motivo, COUNT(*) AS n
+       FROM nps_surveys s
+      WHERE s.clinic_id = ? AND s.status = 'nao_enviada' AND s.nao_enviada_em >= ? AND s.nao_enviada_em < ?` +
+    sqlFiltros("s", filtros, argsNe) +
+    " GROUP BY s.motivo";
+  const porMotivo = Object.fromEntries(db.prepare(sqlNe).all(...argsNe).map((x) => [x.motivo, num(x.n)]));
+  const naoEnviadas = {
+    semConsentimento: porMotivo.sem_consentimento || 0,
+    semTelefoneValido: porMotivo.sem_telefone_valido || 0,
+    whatsappDesconectado: porMotivo.whatsapp_desconectado || 0,
+    falhaEnvio: porMotivo.falha_envio || 0,
+  };
+  naoEnviadas.total = naoEnviadas.semConsentimento + naoEnviadas.semTelefoneValido + naoEnviadas.whatsappDesconectado + naoEnviadas.falhaEnvio;
+  return { enviadas, respondidas, pct: enviadas ? percentual(respondidas, enviadas) : null, naoEnviadas };
+}
+
+const doisDigitos = (n) => String(n).padStart(2, "0");
+
+/**
+ * Série dos 6 meses do calendário (fuso America/Sao_Paulo) que terminam no mês de referência,
+ * pela data de resposta. Mês sem resposta tem nps null (—), nunca 0 (RN22).
+ */
+export function serieSeisMeses(db, clinicId, { ano, mes }, filtros = {}) {
+  const limites = [];
+  for (let i = 0; i <= 6; i++) limites.push(instanteNoFuso(ano, mes - 5 + i, 1));
+  const casos = limites
+    .slice(1)
+    .map((_, i) => `WHEN r.respondida_em < ? THEN ${i}`)
+    .join(" ");
+  const args = [...limites.slice(1).map(iso), clinicId, iso(limites[0]), iso(limites[6])];
+  const sql =
+    `SELECT CASE ${casos} END AS faixa_mes,
+            COUNT(*) AS total,
+            SUM(CASE WHEN r.nota >= 9 THEN 1 ELSE 0 END) AS promotores,
+            SUM(CASE WHEN r.nota BETWEEN 7 AND 8 THEN 1 ELSE 0 END) AS neutros,
+            SUM(CASE WHEN r.nota <= 6 THEN 1 ELSE 0 END) AS detratores
+       FROM nps_responses r
+      WHERE r.clinic_id = ? AND r.respondida_em >= ? AND r.respondida_em < ?` +
+    sqlFiltros("r", filtros, args) +
+    " GROUP BY faixa_mes";
+  const porMes = new Map(db.prepare(sql).all(...args).map((x) => [num(x.faixa_mes), x]));
+  return limites.slice(0, 6).map((inicioMes, i) => {
+    const p = partesNoFuso(new Date(inicioMes.getTime() + 12 * 3_600_000));
+    const x = porMes.get(i);
+    const contagem = x
+      ? { promotores: num(x.promotores), neutros: num(x.neutros), detratores: num(x.detratores) }
+      : { promotores: 0, neutros: 0, detratores: 0 };
+    return { mes: `${p.ano}-${doisDigitos(p.mes)}`, nps: calcularNps(contagem), respostas: x ? num(x.total) : 0 };
+  });
+}
+
+/** Tabela por profissional (RN24): respostas, detratores e NPS de cada profissional no período. */
+export function tabelaPorProfissional(db, clinicId, inicio, fim, filtros = {}) {
+  const args = [clinicId, iso(inicio), iso(fim)];
+  const sql =
+    `SELECT r.professional_id AS profissional_id,
+            COALESCE(pr.name, '') AS nome,
+            COUNT(*) AS total,
+            SUM(CASE WHEN r.nota >= 9 THEN 1 ELSE 0 END) AS promotores,
+            SUM(CASE WHEN r.nota BETWEEN 7 AND 8 THEN 1 ELSE 0 END) AS neutros,
+            SUM(CASE WHEN r.nota <= 6 THEN 1 ELSE 0 END) AS detratores
+       FROM nps_responses r
+       LEFT JOIN professionals pr ON pr.id = r.professional_id AND pr.clinic_id = r.clinic_id
+      WHERE r.clinic_id = ? AND r.respondida_em >= ? AND r.respondida_em < ? AND r.professional_id IS NOT NULL` +
+    sqlFiltros("r", filtros, args) +
+    " GROUP BY r.professional_id, pr.name";
+  return db
+    .prepare(sql)
+    .all(...args)
+    .map((x) => ({
+      profissionalId: x.profissional_id,
+      nome: x.nome,
+      respostas: num(x.total),
+      detratores: num(x.detratores),
+      nps: calcularNps({ promotores: num(x.promotores), neutros: num(x.neutros), detratores: num(x.detratores) }),
+    }))
+    .sort((a, b) => b.respostas - a.respostas || a.nome.localeCompare(b.nome, "pt-BR") || (a.profissionalId < b.profissionalId ? -1 : 1));
+}
+
 /** Todos os blocos do painel numa ida (API4; ADR5). */
 export function montarPainel(db, clinicId, query = {}, agora) {
   const periodo = resolverPeriodo(query, agora);
@@ -182,6 +280,9 @@ export function montarPainel(db, clinicId, query = {}, agora) {
       pctNeutros: percentual(atual.neutros, atual.total),
       pctDetratores: percentual(atual.detratores, atual.total),
     },
+    taxa: calcularTaxa(db, clinicId, periodo.inicio, periodo.fim, filtros),
+    serie6Meses: serieSeisMeses(db, clinicId, periodo.mesReferencia, filtros),
+    porProfissional: tabelaPorProfissional(db, clinicId, periodo.inicio, periodo.fim, filtros),
   };
 }
 

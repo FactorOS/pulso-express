@@ -121,6 +121,101 @@ export default async function ({ test, assert, ajuda }) {
       const badMes = await get("/api/admin/nps/painel?periodo=mes&mes=2026-13", H);
       assert.equal(badMes.status, 400);
     });
+
+    // ------------------------------- G4.2 -------------------------------
+    await test("RN25 (NPS): taxa = respondidas ÷ enviadas pela data de envio; não enviadas fora do numerador e do denominador", async () => {
+      const c = await novaClinica("RN25");
+      const p = c.prof("Dr. Taxa");
+      c.resposta({ nota: 10, prof: p, em: haDias(2) });
+      c.resposta({ nota: 6, prof: p, em: haDias(5) });
+      c.enviada({ em: haDias(4), prof: p });
+      c.enviada({ em: haDias(6), prof: p });
+      c.naoEnviada({ motivo: "sem_consentimento", em: haDias(3), prof: p });
+      c.resposta({ nota: 9, prof: p, em: haDias(1), enviadaEm: haDias(45) }); // enviada fora do período
+      const t = painel.calcularTaxa(ctx.db, c.clinicId, new Date(haDias(30)), new Date(haDias(-1)));
+      assert.equal(t.enviadas, 4);
+      assert.equal(t.respondidas, 2);
+      assert.equal(t.pct, 50);
+      const vazio = painel.calcularTaxa(ctx.db, c.clinicId, new Date(haDias(400)), new Date(haDias(300)));
+      assert.equal(vazio.pct, null, "sem enviadas a taxa é —");
+    });
+
+    await test("RN26 (NPS): não enviadas do período contadas por motivo; as de fora do período não entram", async () => {
+      const c = await novaClinica("RN26");
+      const p = c.prof("Dr. Motivo");
+      c.naoEnviada({ motivo: "sem_consentimento", em: haDias(1), prof: p });
+      c.naoEnviada({ motivo: "sem_consentimento", em: haDias(2), prof: p });
+      c.naoEnviada({ motivo: "sem_telefone_valido", em: haDias(3), prof: p });
+      c.naoEnviada({ motivo: "whatsapp_desconectado", em: haDias(4), prof: p });
+      c.naoEnviada({ motivo: "falha_envio", em: haDias(5), prof: p });
+      c.naoEnviada({ motivo: "sem_consentimento", em: haDias(40), prof: p });
+      const t = painel.calcularTaxa(ctx.db, c.clinicId, new Date(haDias(30)), new Date(haDias(-1)));
+      assert.deepEqual(t.naoEnviadas, { semConsentimento: 2, semTelefoneValido: 1, whatsappDesconectado: 1, falhaEnvio: 1, total: 5 });
+      assert.equal(t.enviadas, 0);
+    });
+
+    await test("CA36 (NPS): taxa continua 63% (10 de 16) com a linha de não enviadas 2 sem consentimento, 1 sem telefone válido e 1 WhatsApp desconectado", async () => {
+      const c = await novaClinica("CA36");
+      const { p, s } = comCa30(c);
+      c.naoEnviada({ motivo: "sem_consentimento", em: haDias(2), prof: p, serv: s });
+      c.naoEnviada({ motivo: "sem_consentimento", em: haDias(9), prof: p, serv: s });
+      c.naoEnviada({ motivo: "sem_telefone_valido", em: haDias(12), prof: p, serv: s });
+      c.naoEnviada({ motivo: "whatsapp_desconectado", em: haDias(20), prof: p, serv: s });
+      const H = await c.usuario("gestao");
+      const r = await get("/api/admin/nps/painel?periodo=30", H);
+      assert.equal(r.status, 200, r.text);
+      assert.equal(r.json.taxa.enviadas, 16);
+      assert.equal(r.json.taxa.respondidas, 10);
+      assert.equal(r.json.taxa.pct, 63);
+      assert.equal(r.json.taxa.naoEnviadas.semConsentimento, 2);
+      assert.equal(r.json.taxa.naoEnviadas.semTelefoneValido, 1);
+      assert.equal(r.json.taxa.naoEnviadas.whatsappDesconectado, 1);
+      assert.equal(r.json.taxa.naoEnviadas.total, 4);
+      assert.ok(!/aparecem no relat/i.test(r.text), "o texto aparecem no relatório não aparece");
+    });
+
+    await test("CA37 (NPS): série mês a mês de julho a dezembro de 2026, com NPS 50 nos meses com resposta e novembro — (nunca 0)", async () => {
+      const c = await novaClinica("CA37");
+      const p = c.prof("Dr. Série");
+      const meses = { "2026-07": "2026-07-15T15:00:00.000Z", "2026-08": "2026-08-15T15:00:00.000Z", "2026-09": "2026-09-15T15:00:00.000Z", "2026-10": "2026-10-15T15:00:00.000Z", "2026-12": "2026-12-10T15:00:00.000Z" };
+      for (const em of Object.values(meses)) {
+        c.resposta({ nota: 10, prof: p, em });
+        c.resposta({ nota: 8, prof: p, em });
+      }
+      c.resposta({ nota: 0, prof: p, em: "2026-06-30T15:00:00.000Z" }); // fora dos 6 meses
+      const H = await c.usuario("gestao");
+      const r = await get("/api/admin/nps/painel", H);
+      assert.equal(r.status, 200, r.text);
+      assert.deepEqual(
+        r.json.serie6Meses.map((m) => m.mes),
+        ["2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12"],
+      );
+      for (const m of r.json.serie6Meses) {
+        if (m.mes === "2026-11") {
+          assert.equal(m.nps, null, "novembro sem valor");
+          assert.equal(m.respostas, 0);
+        } else {
+          assert.equal(m.nps, 50, m.mes);
+          assert.equal(m.respostas, 2, m.mes);
+        }
+      }
+      // A virada do mês é no fuso de São Paulo: 01/12 01:00 UTC ainda é novembro lá.
+      c.resposta({ nota: 10, prof: p, em: "2026-12-01T01:00:00.000Z" });
+      const r2 = await get("/api/admin/nps/painel", H);
+      assert.equal(r2.json.serie6Meses.find((m) => m.mes === "2026-11").nps, 100);
+    });
+
+    await test("CA38 (NPS): tabela por profissional com Dr. A 6 respostas, 1 detrator, NPS 67 e Dr. B 4 respostas, 0 detratores, NPS 50", async () => {
+      const c = await novaClinica("CA38");
+      const { a, b } = c.ca34();
+      const H = await c.usuario("gestao");
+      const r = await get("/api/admin/nps/painel?periodo=30", H);
+      assert.equal(r.status, 200, r.text);
+      const porId = Object.fromEntries(r.json.porProfissional.map((x) => [x.profissionalId, x]));
+      assert.equal(r.json.porProfissional.length, 2);
+      assert.deepEqual(porId[a], { profissionalId: a, nome: "Dr. A", respostas: 6, detratores: 1, nps: 67 });
+      assert.deepEqual(porId[b], { profissionalId: b, nome: "Dr. B", respostas: 4, detratores: 0, nps: 50 });
+    });
   } finally {
     await ctx.fechar();
   }
