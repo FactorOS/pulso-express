@@ -552,8 +552,10 @@ export function createGestaoRouter(db) {
     // Telefone da pessoa (ADR8, D6): recebe o teste do NPS. Vazio apaga; sem o campo, não muda.
     let phone;
     if (b.phone !== undefined && b.phone !== null) {
-      phone = String(b.phone).replace(/\D/g, "");
-      if (phone && (phone.length < 10 || phone.length > 15)) {
+      const bruto = String(b.phone).trim();
+      phone = bruto.replace(/\D/g, "");
+      // Texto digitado que não forma telefone (ex.: "abc") é inválido, não apaga o salvo. Só vazio apaga.
+      if (bruto && (/[^\d\s()+.\-]/.test(bruto) || phone.length < 10 || phone.length > 15)) {
         return res.status(400).json({ error: "Telefone inválido: use DDD e número, só com dígitos.", code: "INVALID_PHONE" });
       }
     }
