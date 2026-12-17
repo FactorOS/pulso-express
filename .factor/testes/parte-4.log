@@ -1,0 +1,43 @@
+
+=== NPS: 2 arquivo(s) em scripts/nps-tests ===
+
+(node:14120) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  [OK] E1-E5 e E8 (NPS): tabelas, índices e users.phone existem no banco novo (1ms)
+  [OK] E2 e E3 (RN2, RN11, RN14): uma pesquisa por consulta, uma resposta por pesquisa e faixa coerente com a nota (1ms)
+  [OK] E4 e E5 (RN20, R26): item da fila só de 0 a 6, status válido e histórico que não se altera (0ms)
+  [OK] E1 (ADR17, RN42, RN40): banco que já existia sobe com o NPS desligado; clínica nova lê os padrões ligados (80ms)
+  [OK] E1-E5 (R38): apagar a clínica apaga todos os dados do NPS dela (3ms)
+  [OK] RN14 (módulo comum): faixa da nota de 0 a 10 (0ms)
+  [OK] ADR4 (módulo comum): data e hora no fuso America/Sao_Paulo (1ms)
+  [OK] RN28 (ADR3, D3, módulo comum): Atrasado é Novo com mais de 24 horas úteis, de segunda a sexta no fuso (0ms)
+  [OK] ADR10 e ADR19 (módulo comum): ordem da fila e dos Novo (1ms)
+  [OK] RN7 e D2 (módulo comum): cancelarAgendadas cancela só as agendadas da clínica, com motivo e data (1231ms)
+  [OK] RN46 (ADR20): rotas novas do NPS negadas por padrão fora da lista; gestão passa sem estar listada (1ms)
+  [OK] CA58 (RN46, RN32): GET /api/admin/recovery dá 403 a recepção, enfermagem e profissional; Detratores dá 403 a enfermagem e profissional (2575ms)
+  [OK] CA41 (R34): Satisfação (NPS) está no grupo Pacientes da gestão, sem selo NOVO, e o clique abre o painel (1ms)
+  [OK] CA42 (R46, D1): menu de 54512f2 preservado por acesso; a mais só Satisfação (NPS) na gestão e os itens do D1 (1ms)
+  [OK] CA58 (front): radar e dashboard não aparecem em espaço novo; a recepção ganha só a seção detratores (0ms)
+  [OK] R5 (rota do paciente): /n/:token abre a pesquisa pública, fora do painel (0ms)
+  [OK] RN22 (NPS): (promotores − detratores) ÷ respondidas × 100, inteiro; sem respostas null (—), nunca 0 (0ms)
+  [OK] RN23 (NPS): aviso poucas respostas de 1 a 9 respostas; sem aviso com 0 ou com 10 ou mais (0ms)
+  [OK] RN24 (NPS): cada resposta conta só para o profissional e o serviço da consulta (1ms)
+  [OK] CA32 (NPS): 0 respostas dá NPS — (não 0); 1 e 9 respostas dão 100 com poucas respostas; 10 dão 100 sem o aviso (3727ms)
+  [OK] CA33 (NPS): NPS 60 nos últimos 30 dias e 30 nos 30 anteriores dão card 60 com variação de +30 pontos (919ms)
+  [OK] CA34 (NPS): filtro Dr. A dá NPS 67 (83%/0%/17%), serviço Retorno dá 50 (50%/50%/0%) e 7 dias dá — (962ms)
+  [OK] RN25 (NPS): taxa = respondidas ÷ enviadas pela data de envio; não enviadas fora do numerador e do denominador (2ms)
+  [OK] RN26 (NPS): não enviadas do período contadas por motivo; as de fora do período não entram (2ms)
+  [OK] CA36 (NPS): taxa continua 63% (10 de 16) com a linha de não enviadas 2 sem consentimento, 1 sem telefone válido e 1 WhatsApp desconectado (907ms)
+  [OK] CA37 (NPS): série mês a mês de julho a dezembro de 2026, com NPS 50 nos meses com resposta e novembro — (nunca 0) (927ms)
+  [OK] CA38 (NPS): tabela por profissional com Dr. A 6 respostas, 1 detrator, NPS 67 e Dr. B 4 respostas, 0 detratores, NPS 50 (948ms)
+  [OK] RN35 (NPS): nome abreviado é o primeiro nome e a inicial do sobrenome, com ponto (0ms)
+  [OK] RN34 (NPS): profissional vê só as respostas das próprias consultas, com nota, texto e nome abreviado, sem telefone (3805ms)
+  [OK] CA35 (NPS): gestão da clínica B, recepção, enfermagem e profissional da clínica A recebem 403 sem dados; a gestão da clínica A recebe os dados (6317ms)
+  [OK] CA39 (NPS): filtros Todos (10), Detratores (só a nota 3) e Com comentário (4); a nota 3 mostra 3, Esperei muito, Maria S., Consulta e 10/12/2026 (1123ms)
+  [OK] CA39 (NPS): Carregar mais com cursor (respondida_em, id) não repete nem pula itens com a mesma data, e os totais valem em toda página (1158ms)
+    CA31: massa 3212 ms; API4 14/12/80 ms (mediana 14); API5 página 2 3 ms
+  [OK] CA31 (NPS, RNF1): com 10.000 respostas, API4 devolve cards, série, tabela por profissional e comentários numa ida, bem abaixo de 2 s (5803ms)
+
+Resultado: 33 passou, 0 falhou.
+
+exit=0
