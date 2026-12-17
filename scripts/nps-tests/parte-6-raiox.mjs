@@ -2,7 +2,40 @@
  * Testes da parte 6 do NPS: resumo do Raio-X (API6, RN27, CA44), card e chip no Raio-X do Dia
  * (CA43, CA44, CA45) e dados de exemplo da clínica demo (CA66).
  */
+import { execFileSync } from "node:child_process";
+import fs from "node:fs";
+import path from "node:path";
 import { criarMes, criarResposta, idsDaClinica, limparNps } from "./_parte6-dados.mjs";
+
+const REF = "54512f2";
+
+/** Empacota um arquivo do front para o Node, com CSS e imagens vazios (o teste olha o HTML). */
+async function empacotar(RAIZ, { entrada, contents, resolveDir }) {
+  const esbuild = await import("esbuild");
+  const opts = {
+    bundle: true,
+    write: false,
+    format: "esm",
+    platform: "node",
+    jsx: "automatic",
+    external: ["react", "react-dom", "react/jsx-runtime", "lucide-react"],
+    loader: { ".css": "empty", ".png": "empty", ".webp": "empty", ".svg": "empty" },
+    logLevel: "silent",
+  };
+  const r = contents
+    ? await esbuild.build({ ...opts, stdin: { contents, resolveDir, loader: "tsx", sourcefile: "entrada.tsx" } })
+    : await esbuild.build({ ...opts, entryPoints: [entrada] });
+  const js = r.outputFiles.find((f) => f.path.endsWith(".js") || !f.path.endsWith(".css")) || r.outputFiles[0];
+  const pasta = path.join(RAIZ, "node_modules", ".cache", "nps-tests");
+  fs.mkdirSync(pasta, { recursive: true });
+  const arquivo = path.join(pasta, `p6-${process.pid}-${Math.random().toString(36).slice(2)}.mjs`);
+  fs.writeFileSync(arquivo, js.text);
+  try {
+    return await import(arquivo);
+  } finally {
+    fs.rmSync(arquivo, { force: true });
+  }
+}
 
 export default async function ({ test, assert, ajuda }) {
   const { criarAppNps, criarRelogio } = ajuda;
@@ -128,6 +161,128 @@ export default async function ({ test, assert, ajuda }) {
       assert.equal(vazio.mes.variacao, null);
       assert.deepEqual(vazio.detratores, { novos: 0, abertos: 0 });
       assert.deepEqual(vazio.itens, []);
+    });
+
+    // ------------------------------------------------------------------ G6.2
+    const { RAIZ } = ajuda;
+    const React = (await import("react")).default;
+    const { renderToStaticMarkup } = await import("react-dom/server");
+    const git = (arquivo) => execFileSync("git", ["show", `${REF}:${arquivo}`], { cwd: RAIZ, encoding: "utf8" });
+    const novoDash = await empacotar(RAIZ, { entrada: path.join(RAIZ, "src", "pages", "AdminDashboard.tsx") });
+    const antigoDash = await empacotar(RAIZ, { contents: git("src/pages/AdminDashboard.tsx"), resolveDir: path.join(RAIZ, "src", "pages") });
+    const componentes = await empacotar(RAIZ, { entrada: path.join(RAIZ, "src", "components", "RaioXNps.tsx") });
+    const semEspacos = (html) => html.replace(/<!-- -->/g, "");
+    const texto = (html) => semEspacos(html).replace(/<[^>]+>/g, " ").replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/\s+/g, " ");
+
+    async function telaRaioX(H, resumo) {
+      const ov = await http("/api/admin/overview", { headers: H });
+      const cx = await http("/api/admin/context", { headers: H });
+      assert.equal(ov.status, 200);
+      assert.equal(cx.status, 200);
+      const props = { ctx: cx.json, overview: ov.json, refreshing: false, onRefresh: () => {} };
+      return {
+        novo: renderToStaticMarkup(React.createElement(novoDash.AdminDashboard, { ...props, npsResumoInicial: resumo })),
+        novoSemNps: renderToStaticMarkup(React.createElement(novoDash.AdminDashboard, { ...props, npsResumoInicial: null })),
+        antigo: renderToStaticMarkup(React.createElement(antigoDash.AdminDashboard, props)),
+        overview: ov.json,
+      };
+    }
+
+    await test("CA43 (NPS, R20; RN27, RN22): o card Satisfação do mês mostra NPS 60, +30, barra 70/20/10, 3 detratores com o subtítulo Nota 0–6 aguardando contato e os dois atalhos", async () => {
+      limparNps(db);
+      criarMes(db, ids, "2026-12-10T15:00:00.000Z", { p: 7, n: 2 });
+      criarResposta(db, ids, { nota: 5, respondidaEm: "2026-12-16T21:10:00.000Z", comentario: "Esperei 40 minutos", status: "novo" });
+      criarMes(db, ids, "2026-11-10T15:00:00.000Z", { p: 5, n: 3 });
+      criarResposta(db, ids, { nota: 2, respondidaEm: diasAtras(20), comentario: "Ninguém retornou", status: "novo" }); // 27/11
+      criarResposta(db, ids, { nota: 4, respondidaEm: "2026-11-12T15:00:00.000Z", status: "contatado" });
+      criarResposta(db, ids, { nota: 3, respondidaEm: "2026-10-20T15:00:00.000Z", status: "novo" });
+      criarResposta(db, ids, { nota: 1, respondidaEm: "2026-10-21T15:00:00.000Z", status: "resolvido" });
+
+      const { H } = await entrar();
+      const r = await http("/api/admin/nps/resumo-raio-x", { headers: H });
+      assert.equal(r.status, 200, r.text);
+      assert.equal(r.json.mes.nps, 60);
+      assert.equal(r.json.mes.variacao, 30);
+      assert.deepEqual(r.json.mes.distribuicao, { promotores: 7, neutros: 2, detratores: 1 });
+      assert.equal(r.json.detratores.novos, 3);
+
+      const { novo } = await telaRaioX(H, r.json);
+      const card = semEspacos(novo).match(/<section class="bento-card raiox-nps-card"[\s\S]*?<\/section>/);
+      assert.ok(card, "o card Satisfação do mês está na coluna direita");
+      const t = texto(card[0]);
+      assert.match(t, /Satisfação do mês 10 respostas/);
+      assert.match(card[0], /data-testid="raiox-nps-valor">60</, "NPS 60");
+      assert.match(t, /\+30 vs\. mês anterior/, "variação +30");
+      assert.match(t, /NPS · zona de qualidade/, "classificação do D10");
+      assert.match(card[0], /width:70%[\s\S]*width:20%[\s\S]*width:10%/, "barra 70/20/10");
+      assert.match(t, /70% promotores 20% neutros 10% detratores/);
+      assert.match(t, /3 detratores aguardando contato Nota 0–6 aguardando contato/);
+      assert.doesNotMatch(t, /últimos 7 dias/, "sem janela de tempo (D9)");
+      assert.match(card[0], /<a href="\/admin\/nps" class="raiox-nps-link">Abrir painel NPS/, "atalho para o painel NPS");
+      assert.match(card[0], /<button type="button" class="raiox-nps-btn">Ver na Recuperação<\/button>/);
+      assert.ok(semEspacos(novo).indexOf("Agenda de hoje") < semEspacos(novo).indexOf("Satisfação do mês"), "depois de Agenda de hoje");
+      // Os atalhos levam à aba Detratores da Recuperação e ao painel NPS.
+      const fonte = fs.readFileSync(path.join(RAIZ, "src", "pages", "AdminDashboard.tsx"), "utf8");
+      assert.match(fonte, /onAbrirPainel=\{\(\) => navigate\(adminPathFor\("nps"\)\)\}/);
+      assert.match(fonte, /onVerRecuperacao=\{\(\) => navigate\(`\$\{adminPathFor\("radar"\)\}\?aba=detratores`\)\}/);
+    });
+
+    await test("CA44 (NPS, R21; RN27, RN15): o chip mostra Detratores (13) e cada linha da lista mostra nota, serviço, trecho e WhatsApp, sem o Contatado", async () => {
+      limparNps(db);
+      const novos = [];
+      for (let k = 0; k < 13; k += 1) {
+        novos.push(criarResposta(db, ids, { nota: k % 7, respondidaEm: diasAtras(0, 1 + k * 7), comentario: `Problema ${k} na consulta`, status: "novo", i: k }));
+      }
+      const contatado = criarResposta(db, ids, { nota: 3, respondidaEm: diasAtras(1), status: "contatado" });
+      const { H } = await entrar();
+      const r = await http("/api/admin/nps/resumo-raio-x", { headers: H });
+      const { novo } = await telaRaioX(H, r.json);
+      const chip = semEspacos(novo).match(/<button[^>]*class="bento-filter-pill is-det"[^>]*>([\s\S]*?)<\/button>/);
+      assert.ok(chip, "chip Detratores existe");
+      assert.equal(texto(chip[1]).trim(), "Detratores 13", "Detratores (13)");
+      assert.doesNotMatch(chip[1], /NOVO/, "sem o selo NOVO do protótipo");
+      const chips = [...semEspacos(novo).matchAll(/<button[^>]*class="bento-filter-pill[^"]*"[^>]*>([\s\S]*?)<\/button>/g)].map((m) => texto(m[1]).trim().split(" ")[0]);
+      assert.deepEqual(chips, ["Todas", "Sinal", "Recepção", "Orçamentos", "Retornos", "Detratores"], "último chip, depois de Retornos");
+
+      const lista = renderToStaticMarkup(React.createElement(componentes.ListaDetratores, { itens: r.json.itens, agora: relogio.agora() }));
+      const linhas = [...semEspacos(lista).matchAll(/<div class="bento-action-row raiox-nps-row"[^>]*data-id="([^"]+)">([\s\S]*?)<\/a><\/div><\/div>/g)];
+      assert.equal(linhas.length, 13, "13 linhas com 13 Novo, igual ao número do chip");
+      assert.deepEqual(linhas.map((l) => l[1]), r.json.itens.map((i) => i.id), "na ordem dos Novo da aba");
+      assert.ok(!linhas.some((l) => l[1] === contatado.detId), "o Contatado não aparece");
+      for (const [, id, html] of linhas) {
+        const item = r.json.itens.find((i) => i.id === id);
+        const t = texto(html);
+        assert.ok(t.includes(`Nota ${item.nota}`), "nota");
+        assert.ok(t.includes(item.servico), "serviço");
+        assert.ok(t.includes(`“${item.trecho}”`), "trecho do comentário");
+        assert.match(t, /Detrator respondeu (hoje|ontem|\d\d\/\d\d), \d\d:\d\d/);
+        assert.match(html, new RegExp(`href="https://wa.me/${item.telefone}"[^>]*>[\\s\\S]*WhatsApp`), "botão WhatsApp");
+      }
+      assert.equal(componentes.quandoRespondeu("2026-12-16T21:10:00.000Z", relogio.agora()), "ontem, 18:10");
+      assert.equal(componentes.quandoRespondeu("2026-12-17T12:05:00.000Z", relogio.agora()), "hoje, 09:05");
+      assert.equal(novos.length, 13);
+    });
+
+    await test("CA45 (NPS, R41): GET /api/admin/overview não muda e os cartões, os cinco chips e a lista de ações são os mesmos de 54512f2", async () => {
+      const atual = fs.readFileSync(path.join(RAIZ, "server", "routes-admin.mjs"), "utf8");
+      const antigo = git("server/routes-admin.mjs");
+      const handler = (src) => {
+        const i = src.indexOf('router.get("/overview"');
+        const j = src.indexOf("\n  router.", i + 10);
+        return src.slice(i, j);
+      };
+      assert.ok(handler(antigo).includes("immediateActions: immediateActions.slice(0, 12)"));
+      assert.equal(handler(atual), handler(antigo), "o handler de /overview é o mesmo de 54512f2");
+
+      const { H } = await entrar();
+      const r = await http("/api/admin/nps/resumo-raio-x", { headers: H });
+      const tela = await telaRaioX(H, r.json);
+      assert.ok(tela.overview.immediateActions.length <= 12, "immediateActions tem no máximo 12 itens");
+      assert.equal(tela.novoSemNps, tela.antigo, "sem o resumo do NPS, a tela é igual à de 54512f2");
+      const semNps = semEspacos(tela.novo)
+        .replace(/<section class="bento-card raiox-nps-card"[\s\S]*?<\/section>/, "")
+        .replace(/<button[^>]*class="bento-filter-pill is-det"[^>]*>[\s\S]*?<\/button>/, "");
+      assert.equal(semNps, semEspacos(tela.antigo), "fora do card e do chip Detratores, tudo igual a 54512f2");
     });
   } finally {
     await ctx.fechar();
