@@ -22,6 +22,27 @@
       "criterio_ambiguo": false,
       "duvida_criterio": null,
       "defeito": null
+    },
+    {
+      "caso": "CT2",
+      "caso_teste_id": "431b6051-d4e9-4bca-a83d-631452570cc3",
+      "resultado": "aprovado",
+      "observado": "O teste «CA2 (NPS): consultas cancelada, falta (no-show) e só agendada…» aparece em [OK]. O teste grava cancelled, no_show e mantém uma só agendada, avança o relógio 2 h 05 min, roda a varredura e confere 0 pesquisas em nps_surveys e 0 mensagens de pesquisa para os três pacientes.",
+      "executado_em": "2026-12-17T09:03:37Z",
+      "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+      "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+      "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT2.txt",
+          "descricao": "Comando, linha [OK] do teste CA2 na saída da suíte e o cenário do teste"
+        }
+      ],
+      "motivo_bloqueio": null,
+      "criterio_ambiguo": false,
+      "duvida_criterio": null,
+      "defeito": null
     }
   ]
 }
