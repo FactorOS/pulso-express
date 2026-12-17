@@ -1,0 +1,351 @@
+{
+ "caso": "CT59",
+ "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
+ "viewport": "1280x720",
+ "login": 200,
+ "passos": [
+  "valores ao abrir: {\"ativo\":true,\"tempo\":\"120\",\"intervalo\":\"90\",\"validade\":\"7\",\"google\":true,\"link_google\":\"https://g.page/r/pulso-clinica-demo/review\",\"quem_ve\":\"gestao_e_profissional\"}",
+  "tempo 30 min -> 30",
+  "intervalo 60 dias -> input",
+  "validade 14 dias -> input",
+  "antes de salvar: {\"ativo\":true,\"tempo\":\"30\",\"intervalo\":\"60\",\"validade\":\"14\",\"google\":true,\"link_google\":\"https://g.page/r/CT59-v1l1/review\",\"quem_ve\":\"toda_equipe\"}",
+  "Salvar: PUT /api/admin/nps/configuracoes -> 200",
+  "após recarregar: {\"ativo\":true,\"tempo\":\"30\",\"intervalo\":\"60\",\"validade\":\"14\",\"google\":true,\"link_google\":\"https://g.page/r/CT59-v1l1/review\",\"quem_ve\":\"toda_equipe\"}"
+ ],
+ "medidas": {
+  "T6_S01_L2_bloco": {
+   "sel": "#nps",
+   "x": 280,
+   "x2": 1251,
+   "y": 455,
+   "w": 972,
+   "h": 904,
+   "texto": "Pesquisa de satisfação (NPS) Pergunta de 0 a 10 pelo WhatsApp depois que a consulta é marcada como realizada. Ativa Enviar pesquisa depois da consulta Dispara quando a recepção ou o profissional marca “Realizada”. Enviar",
+   "fonte": "\"Manrope Variable\"",
+   "peso": "400",
+   "tamanho": "14px",
+   "cor": "rgb(13, 20, 36)",
+   "fundo": "rgb(255, 255, 255)",
+   "borda": "1px rgba(13, 20, 36, 0.07)",
+   "raio": "24px"
+  },
+  "T6_S01_L3_titulo": {
+   "sel": "#nps > summary strong",
+   "x": 357,
+   "x2": 1132,
+   "y": 472,
+   "w": 776,
+   "h": 23,
+   "texto": "Pesquisa de satisfação (NPS)",
+   "fonte": "\"Manrope Variable\"",
+   "peso": "600",
+   "tamanho": "15px",
+   "cor": "rgb(13, 20, 36)",
+   "fundo": "rgba(0, 0, 0, 0)",
+   "borda": "0px rgb(13, 20, 36)",
+   "raio": "0px"
+  },
+  "T6_S01_L3_subtitulo": {
+   "sel": "#nps > summary span (Pergunta de 0 a 10…)",
+   "x": 357,
+   "y": 472,
+   "w": 776,
+   "h": 44,
+   "texto": "Pesquisa de satisfação (NPS)Pergunta de 0 a 10 pelo WhatsApp depois que a consulta é marcada como realizada.",
+   "fonte": "\"Manrope Variable\"",
+   "peso": "400",
+   "tamanho": "14px",
+   "cor": "rgb(13, 20, 36)"
+  },
+  "T6_S01_L4_icone": {
+   "sel": "#nps > summary .cfg-bloco-icon",
+   "x": 301,
+   "x2": 340,
+   "y": 474,
+   "w": 40,
+   "h": 40,
+   "texto": "",
+   "fonte": "\"Manrope Variable\"",
+   "peso": "400",
+   "tamanho": "14px",
+   "cor": "rgb(31, 86, 255)",
+   "fundo": "rgb(233, 239, 255)",
+   "borda": "0px rgb(31, 86, 255)",
+   "raio": "12px"
+  },
+  "T6_S01_L5_selo": {
+   "sel": "#nps > summary .cfg-bloco-status",
+   "x": 1149,
+   "x2": 1196,
+   "y": 482,
+   "w": 49,
+   "h": 24,
+   "texto": "Ativa",
+   "fonte": "\"Manrope Variable\"",
+   "peso": "400",
+   "tamanho": "14px",
+   "cor": "rgb(13, 20, 36)",
+   "fundo": "rgba(0, 0, 0, 0)",
+   "borda": "0px rgb(13, 20, 36)",
+   "raio": "0px",
+   "fundo_pill_cfg": "rgb(231, 246, 236) (span.cfg-pill ok nps-pill-on)"
+  },
+  "T6_S01_summary_filhos": [
+   "svg. «» bg=rgba(0, 0, 0, 0) parentBg=rgb(233, 239, 255)",
+   "path. «» bg=rgba(0, 0, 0, 0) parentBg=rgba(0, 0, 0, 0)",
+   "strong. «Pesquisa de satisfação (NPS)» bg=rgba(0, 0, 0, 0) parentBg=rgba(0, 0, 0, 0)",
+   "span. «Pergunta de 0 a 10 pelo WhatsApp depois que a cons» bg=rgba(0, 0, 0, 0) parentBg=rgba(0, 0, 0, 0)",
+   "span.cfg-pill ok nps-pill-on «Ativa» bg=rgb(231, 246, 236) parentBg=rgba(0, 0, 0, 0)",
+   "svg. «» bg=rgba(0, 0, 0, 0) parentBg=rgba(0, 0, 0, 0)",
+   "path. «» bg=rgba(0, 0, 0, 0) parentBg=rgba(0, 0, 0, 0)"
+  ],
+  "T6_S02_interruptor": {
+   "sel": ".nps-sw",
+   "x": 692,
+   "x2": 735,
+   "y": 571,
+   "w": 44,
+   "h": 26,
+   "texto": "Enviar pesquisa depois da consulta",
+   "fonte": "\"Manrope Variable\"",
+   "peso": "400",
+   "tamanho": "14px",
+   "cor": "rgb(13, 20, 36)",
+   "fundo": "rgba(0, 0, 0, 0)",
+   "borda": "0px rgb(13, 20, 36)",
+   "raio": "0px"
+  },
+  "T6_S02_interruptor_trilho": [
+   {
+    "tag": "LABEL",
+    "cls": "wa-switch nps-sw",
+    "w": 44,
+    "h": 26,
+    "bg": "rgba(0, 0, 0, 0)",
+    "bgBefore": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "tag": "INPUT",
+    "cls": "",
+    "w": 44,
+    "h": 26,
+    "bg": "rgba(0, 0, 0, 0)",
+    "bgBefore": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "tag": "SPAN",
+    "cls": "",
+    "w": 44,
+    "h": 26,
+    "bg": "rgb(21, 128, 61)",
+    "bgBefore": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "tag": "SPAN",
+    "cls": "sr-only",
+    "w": 1,
+    "h": 1,
+    "bg": "rgba(0, 0, 0, 0)",
+    "bgBefore": "rgba(0, 0, 0, 0)"
+   }
+  ],
+  "T6_S02_opcoes_tempo": [
+   "30 min",
+   "2 horas",
+   "24 horas"
+  ],
+  "T6_S03_consentimento": {
+   "sel": ".nps-lock",
+   "x": 301,
+   "x2": 735,
+   "y": 813,
+   "w": 435,
+   "h": 120,
+   "texto": "Só para pacientes com consentimento de comunicação Exigido pela LGPD Sempre ligado: a lei só permite mensagens a quem autorizou contato. Pacientes sem consentimento ficam de fora e aparecem no relatório.",
+   "fonte": "\"Manrope Variable\"",
+   "peso": "400",
+   "tamanho": "14px",
+   "cor": "rgb(13, 20, 36)",
+   "fundo": "rgb(245, 247, 251)",
+   "borda": "0px rgb(13, 20, 36)",
+   "raio": "14px"
+  },
+  "T6_S03_consentimento_input": {
+   "checked": true,
+   "disabled": true
+  },
+  "T6_S03_explicacao": {
+   "sel": "#nps-lock-d",
+   "x": 347,
+   "x2": 721,
+   "y": 870,
+   "w": 375,
+   "h": 50,
+   "texto": "Sempre ligado: a lei só permite mensagens a quem autorizou contato. Pacientes sem consentimento ficam de fora e aparecem no relatório.",
+   "fonte": "\"Manrope Variable\"",
+   "peso": "500",
+   "tamanho": "12px",
+   "cor": "rgb(76, 86, 107)",
+   "fundo": "rgba(0, 0, 0, 0)",
+   "borda": "0px rgb(76, 86, 107)",
+   "raio": "0px"
+  },
+  "T6_S03_google": {
+   "sel": ".nps-row-google",
+   "x": 301,
+   "x2": 735,
+   "y": 941,
+   "w": 435,
+   "h": 62,
+   "texto": "Pedir avaliação no Google para notas 9 e 10 Mostra o botão “Avaliar no Google” na página de agradecimento. Pedir avaliação no Google para notas 9 e 10",
+   "fonte": "\"Manrope Variable\"",
+   "peso": "400",
+   "tamanho": "14px",
+   "cor": "rgb(13, 20, 36)",
+   "fundo": "rgba(0, 0, 0, 0)",
+   "borda": "0px rgb(13, 20, 36)",
+   "raio": "0px"
+  },
+  "T6_S03_quem": {
+   "sel": ".nps-quem",
+   "x": 301,
+   "x2": 735,
+   "y": 1091,
+   "w": 435,
+   "h": 174,
+   "texto": "Quem vê os comentários Gestão e profissional avaliado Cada profissional vê só o que falaram dele. Toda a equipe Recepção e todos os profissionais veem todos os comentários.",
+   "fonte": "\"Manrope Variable\"",
+   "peso": "400",
+   "tamanho": "14px",
+   "cor": "rgb(13, 20, 36)",
+   "fundo": "rgba(0, 0, 0, 0)",
+   "borda": "0px rgb(13, 20, 36)",
+   "raio": "0px"
+  },
+  "T6_S03_radio_selecionado": {
+   "sel": ".nps-radios label:has(input:checked)",
+   "x": 301,
+   "x2": 735,
+   "y": 1203,
+   "w": 435,
+   "h": 62,
+   "texto": "Toda a equipe Recepção e todos os profissionais veem todos os comentários.",
+   "fonte": "\"Manrope Variable\"",
+   "peso": "600",
+   "tamanho": "14px",
+   "cor": "rgb(13, 20, 36)",
+   "fundo": "rgb(243, 246, 255)",
+   "borda": "1px rgb(31, 86, 255)",
+   "raio": "14px"
+  },
+  "T6_S04_editor": {
+   "sel": "#nps-texto",
+   "x": 762,
+   "x2": 1230,
+   "y": 633,
+   "w": 469,
+   "h": 150,
+   "texto": "Olá {paciente}! Obrigado por vir hoje à consulta com {profissional}. Pode responder em 20 segundos? De 0 a 10, quanto você nos recomendaria? 👉 {link}",
+   "fonte": "\"Manrope Variable\"",
+   "peso": "400",
+   "tamanho": "14px",
+   "cor": "rgb(13, 20, 36)",
+   "fundo": "rgb(255, 255, 255)",
+   "borda": "1px rgb(197, 204, 217)",
+   "raio": "14px"
+  },
+  "T6_S04_vars": [
+   "{paciente} bg=rgb(238, 242, 255)",
+   "{profissional} bg=rgb(238, 242, 255)",
+   "{clinica} bg=rgb(238, 242, 255)",
+   "{link} bg=rgb(238, 242, 255)"
+  ],
+  "T6_S04_barra": {
+   "sel": ".nps-wa-bar",
+   "x": 763,
+   "x2": 1229,
+   "y": 853,
+   "w": 467,
+   "h": 61,
+   "texto": "Dra. Helena Vilar · Clínica Médica conta comercial",
+   "fonte": "\"Manrope Variable\"",
+   "peso": "400",
+   "tamanho": "14px",
+   "cor": "rgb(255, 255, 255)",
+   "fundo": "rgb(7, 94, 84)",
+   "borda": "0px rgb(255, 255, 255)",
+   "raio": "0px"
+  },
+  "T6_S04_chat": {
+   "sel": ".nps-wa-chat",
+   "x": 763,
+   "x2": 1229,
+   "y": 913,
+   "w": 467,
+   "h": 155,
+   "texto": "HOJE Olá Mariana! Obrigado por vir hoje à consulta com a Dra. Helena. Pode responder em 20 segundos? De 0 a 10, quanto você nos recomendaria? 👉 localhost:4326/n/8F2K 13:42",
+   "fonte": "\"Manrope Variable\"",
+   "peso": "400",
+   "tamanho": "14px",
+   "cor": "rgb(13, 20, 36)",
+   "fundo": "rgba(0, 0, 0, 0)",
+   "borda": "0px rgb(13, 20, 36)",
+   "raio": "0px"
+  },
+  "T6_S04_balao": {
+   "sel": ".nps-bubble",
+   "x": 829,
+   "x2": 1215,
+   "y": 958,
+   "w": 387,
+   "h": 93,
+   "texto": "Olá Mariana! Obrigado por vir hoje à consulta com a Dra. Helena. Pode responder em 20 segundos? De 0 a 10, quanto você nos recomendaria? 👉 localhost:4326/n/8F2K 13:42",
+   "fonte": "\"Manrope Variable\"",
+   "peso": "400",
+   "tamanho": "13.5px",
+   "cor": "rgb(13, 20, 36)",
+   "fundo": "rgb(220, 248, 198)",
+   "borda": "0px rgb(13, 20, 36)",
+   "raio": "12px 12px 2px"
+  },
+  "T6_S05_rodape": {
+   "sel": ".nps-foot",
+   "x": 301,
+   "x2": 1230,
+   "y": 1281,
+   "w": 930,
+   "h": 57,
+   "texto": "Última alteração: hoje, 15:50, por Dra. Helena Vilar. Enviar teste para meu WhatsApp Salvar",
+   "fonte": "\"Manrope Variable\"",
+   "peso": "400",
+   "tamanho": "14px",
+   "cor": "rgb(13, 20, 36)",
+   "fundo": "rgba(0, 0, 0, 0)",
+   "borda": "1px rgb(227, 231, 239)",
+   "raio": "0px"
+  },
+  "T6_S05_botoes": [
+   "Enviar teste para meu WhatsApp bg=rgb(255, 255, 255) borda=1px rgb(21, 128, 61) cor=rgb(21, 128, 61)",
+   "Salvar bg=rgb(31, 86, 255) borda=1px rgb(31, 86, 255) cor=rgb(255, 255, 255)"
+  ]
+ },
+ "prints": [
+  {
+   "caminho": "prints/CT59-padrao-2.png",
+   "bytes": 54846
+  },
+  {
+   "caminho": "prints/CT59-recarregado.png",
+   "bytes": 53694
+  },
+  {
+   "caminho": "prints/CT59-inferior.png",
+   "bytes": 47540
+  },
+  {
+   "caminho": "prints/CT59-rodape.png",
+   "bytes": 52696
+  }
+ ],
+ "nulos": []
+}

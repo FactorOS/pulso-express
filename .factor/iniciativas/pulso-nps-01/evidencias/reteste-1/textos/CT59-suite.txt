@@ -1,0 +1,3 @@
+CT59 · trecho da suíte da Fase 4 (saidas/pulso-express-1.txt, npm run build && npm test, commit 7f1eff0)
+257:  [OK] DF13 (CT59, CA59): a explicação do consentimento termina em 'ficam de fora e aparecem no relatório.' (435ms)
+404:  [OK] CA59: a gestão muda os seis campos na tela, salva e, ao recarregar, vê os valores; consulta realizada às 10:00 agenda a pesquisa para 10:30 (5922ms)

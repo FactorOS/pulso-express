@@ -305,6 +305,52 @@
    "criterio_ambiguo": false,
    "duvida_criterio": null,
    "defeito": null
+  },
+  {
+   "caso": "CT59",
+   "caso_teste_id": "01a9c83b-4b61-4499-ac9a-ecdd778be6b1",
+   "resultado": "aprovado",
+   "observado": "Em Configurações > Pesquisa de satisfação (NPS) (gestão, 1280x720): ao abrir, ligado, 2 horas, 90 dias, 7 dias, Google ligado com link demo, Gestão e profissional avaliado. Mudados para ligado, 30 min, 60 dias, 14 dias, Google ligado com https://g.page/r/CT59-v1l1/review e Toda a equipe; Salvar fez PUT /api/admin/nps/configuracoes 200 e, após recarregar, os seis campos mostram esses valores. Agendamento às 10:30 para a consulta realizada às 10:00 com relógio fixado: teste CA59 em [OK] na suíte (não refeito no navegador). Medidas: bloco x 280 a 1251 (esperado 272 a 1263, 8 e 12 px, ressalva); título 'Pesquisa de satisfação (NPS)' e subtítulo 'Pergunta de 0 a 10 pelo WhatsApp…' (14px, 400); ícone rgb(233, 239, 255) contra #eef2ff (dif 5, ressalva); selo Ativa rgb(231, 246, 236) = #e7f6ec; interruptor 44 x 26 rgb(21, 128, 61) contra 42 x 26 #15803d; opções 30 min, 2 horas, 24 horas; consentimento marcado e desabilitado, explicação terminando em 'ficam de fora e aparecem no relatório.'; rádio selecionado rgb(243, 246, 255) = #f3f6ff; barra rgb(7, 94, 84) = #075e54, balão rgb(220, 248, 198) = #dcf8c6, variáveis rgb(238, 242, 255) = #eef2ff ({paciente}, {profissional}, {clinica}, {link}; {clinica} mantido por decisão do PM no DF12); rodapé com Enviar teste para meu WhatsApp (borda rgb(21, 128, 61)) e Salvar rgb(31, 86, 255) = #1f56ff. A parte inferior inteira aparece em prints/CT59-rodape.png. T6-S01-L1 (grade) fora, por decisão do PM. Fundo do chat da prévia não medido (elemento transparente); aparece bege no print.",
+   "executado_em": "2026-12-17T18:51:02Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT59-estilo-2.json",
+     "descricao": "Valores dos seis campos antes e depois de recarregar, PUT de gravação e medidas de T6-S01 a T6-S05 sem nulos"
+    },
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT59-suite.txt",
+     "descricao": "Linhas [OK] de CA59 (10:00 agenda 10:30) e DF13 na suíte da Fase 4"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT59-padrao-2.png",
+     "descricao": "Seção NPS com os valores ao abrir"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT59-recarregado.png",
+     "descricao": "Seção NPS após salvar e recarregar"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT59-inferior.png",
+     "descricao": "Parte inferior: Quem vê os comentários, editor e prévia"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT59-rodape.png",
+     "descricao": "Fim da seção: consentimento, Google, Quem vê os comentários com Toda a equipe, prévia e rodapé com os dois botões"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
   }
  ]
 }
