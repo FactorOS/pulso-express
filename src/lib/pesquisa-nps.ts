@@ -51,3 +51,62 @@ export function textoRodape(validadeDias: number): string {
   const n = Math.max(1, Math.round(Number(validadeDias) || 0));
   return `Sua resposta vai só para a clínica. Este link vale para uma resposta e expira em ${n} ${n === 1 ? "dia" : "dias"}.`;
 }
+
+export type FaixaNota = "promotor" | "neutro" | "detrator";
+
+/** Faixa da nota (RN14): 9 e 10 promotor, 7 e 8 neutro, 0 a 6 detrator. */
+export function faixaDaNota(nota: number): FaixaNota {
+  if (!Number.isInteger(nota) || nota < 0 || nota > 10) throw new RangeError(`nota fora de 0 a 10: ${nota}`);
+  if (nota >= 9) return "promotor";
+  if (nota >= 7) return "neutro";
+  return "detrator";
+}
+
+/** Pergunta seguinte (RN21): 9 e 10 "O que você mais gostou?"; 0 a 8 "O que podemos melhorar?". */
+export function perguntaSeguinte(nota: number): string {
+  return faixaDaNota(nota) === "promotor" ? "O que você mais gostou?" : "O que podemos melhorar?";
+}
+
+/** Título do cartão (T2-S04-L2): nas notas 9 e 10 vem com "Que bom!" antes da pergunta. */
+export function tituloCartao(nota: number): string {
+  return faixaDaNota(nota) === "promotor" ? `Que bom! ${perguntaSeguinte(nota)}` : perguntaSeguinte(nota);
+}
+
+export interface OpcaoRapida {
+  codigo: string;
+  rotulo: string;
+}
+
+/** Lista de opções rápidas da faixa (RN21, D7): promotor nas notas 9 e 10, melhorar de 0 a 8. */
+export function opcoesDaNota(nota: number, opcoes: { promotor: OpcaoRapida[]; melhorar: OpcaoRapida[] }): OpcaoRapida[] {
+  return faixaDaNota(nota) === "promotor" ? opcoes?.promotor ?? [] : opcoes?.melhorar ?? [];
+}
+
+/** Marca ou desmarca uma opção (múltipla escolha), mantendo a ordem da lista. */
+export function alternarOpcao(marcadas: string[], codigo: string, lista: OpcaoRapida[]): string[] {
+  const set = new Set(marcadas);
+  if (set.has(codigo)) set.delete(codigo);
+  else set.add(codigo);
+  return lista.map((o) => o.codigo).filter((c) => set.has(c));
+}
+
+/** Ao trocar de nota, ficam só as opções que existem na lista da nova faixa. */
+export function manterOpcoesDaLista(marcadas: string[], lista: OpcaoRapida[]): string[] {
+  const validas = new Set(lista.map((o) => o.codigo));
+  return marcadas.filter((c) => validas.has(c));
+}
+
+const milhar = (n: number) => n.toLocaleString("pt-BR");
+
+/** Contador do comentário (CA18): "0/1.000". */
+export function contadorComentario(tamanho: number, maximo: number): string {
+  return `${milhar(tamanho)}/${milhar(maximo)}`;
+}
+
+/** Corpo de API10: comentário vazio não vai (opcional; CA18). */
+export function corpoResposta(nota: number, opcoes: string[], comentario: string, maximo = 1000) {
+  const texto = (comentario || "").slice(0, maximo);
+  const corpo: { nota: number; opcoes: string[]; comentario?: string } = { nota, opcoes: [...opcoes] };
+  if (texto.trim()) corpo.comentario = texto;
+  return corpo;
+}

@@ -148,3 +148,159 @@
   color: #4c566b;
   margin-top: 8px;
 }
+
+/* T2-S04: cartão da pergunta seguinte */
+.pnps-cartao {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border: 1px solid #e3e7ef;
+}
+
+.pnps-cartao-titulo {
+  margin: 0;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 15px;
+  line-height: normal;
+  color: #0d1424;
+}
+
+.pnps-opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pnps-opcao {
+  font: inherit;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: normal;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid #d7dce6;
+  background: #ffffff;
+  color: #2b3447;
+  cursor: pointer;
+}
+
+.pnps-opcao[aria-pressed="true"] {
+  border-color: #1f56ff;
+  background: #e9efff;
+  color: #1446e6;
+}
+
+.pnps-opcao:focus-visible,
+.pnps-enviar:focus-visible,
+.pnps-link:focus-visible,
+.pnps-google:focus-visible {
+  outline: 3px solid #1446e6;
+  outline-offset: 2px;
+}
+
+.pnps-comentario {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: normal;
+  color: #4c566b;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pnps-comentario-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.pnps-contador {
+  font-size: 12px;
+  font-weight: 600;
+  color: #7a8396;
+  font-variant-numeric: tabular-nums;
+}
+
+.pnps-comentario textarea {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: normal;
+  color: #0d1424;
+  border: 1px solid #d7dce6;
+  border-radius: 12px;
+  padding: 10px 12px;
+  resize: none;
+  background: #ffffff;
+  width: 100%;
+}
+
+.pnps-comentario textarea:focus {
+  outline: 2px solid #1f56ff;
+  outline-offset: 0;
+  border-color: #1f56ff;
+}
+
+.pnps-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* T2-S05: enviar e rodapé */
+.pnps-pe {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.pnps-enviar {
+  font: inherit;
+  display: block;
+  width: 100%;
+  margin: 0;
+  text-align: center;
+  background: #1f56ff;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 16px;
+  line-height: normal;
+  padding: 16px;
+  border: 0;
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+.pnps-enviar:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pnps-rodape {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #4c566b;
+  text-align: center;
+}
+
+.pnps-erro {
+  margin: 0 0 -8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #b42318;
+  text-align: center;
+}

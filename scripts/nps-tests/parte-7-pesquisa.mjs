@@ -81,6 +81,79 @@ export default async function ({ test, assert, ajuda }) {
       assert.deepEqual(escolhidos, ["8"], "só a nota 8 fica escolhida");
       await pagina.esperar(`document.body.innerText.includes('O que podemos melhorar?')`, { oque: "pergunta seguinte da nota 8" });
     });
+
+    await test("CA18 (R6, RN21, RN14): nota 9 mostra \"O que você mais gostou?\", nota 5 \"O que podemos melhorar?\"; duas opções marcadas juntas; limite de 1.000 no comentário; envio com comentário vazio", async () => {
+      for (const [nota, pergunta] of [
+        [9, "O que você mais gostou?"],
+        [5, "O que podemos melhorar?"],
+      ]) {
+        const { token, surveyId } = prepararPesquisa(ctx.db, { paciente: "Maria Souza" });
+        await abrirPesquisa(token);
+        await pagina.clicar(`[aria-label="Nota ${nota} de 10"]`);
+        await pagina.esperar(`document.querySelector('.pnps-cartao-titulo')?.innerText.includes(${JSON.stringify(pergunta)})`, { oque: `pergunta da nota ${nota}` });
+        await pagina.clicar(".pnps-opcao:nth-of-type(1)");
+        await pagina.clicar(".pnps-opcao:nth-of-type(2)");
+        const marcadas = await pagina.avaliar(`[...document.querySelectorAll('.pnps-opcao[aria-pressed="true"]')].length`);
+        assert.equal(marcadas, 2, `nota ${nota}: as duas opções marcadas ao mesmo tempo`);
+        const campo = await pagina.avaliar(`(() => {
+          const t = document.querySelector('.pnps-comentario textarea');
+          return { max: t.maxLength, valor: t.value, contador: document.querySelector('.pnps-contador').innerText };
+        })()`);
+        assert.equal(campo.max, 1000, "o campo aceita até 1.000 caracteres");
+        assert.equal(campo.valor, "", "comentário vazio");
+        assert.match(campo.contador, /1\.000/, "o campo mostra o limite de 1.000 caracteres");
+        await pagina.clicar(".pnps-enviar");
+        await pagina.esperar(`document.body.innerText.includes('Obrigado')`, { oque: `agradecimento após enviar a nota ${nota} sem comentário` });
+        const r = ctx.db.prepare("SELECT nota, comentario, opcoes_json FROM nps_responses WHERE survey_id = ?").get(surveyId);
+        assert.ok(r, "resposta gravada");
+        assert.equal(r.nota, nota);
+        assert.ok(!r.comentario, "sem comentário");
+        assert.equal(JSON.parse(r.opcoes_json).length, 2, "as duas opções gravadas");
+      }
+    });
+
+    await test("CA19 (R7, RN17): nota 9 com pontualidade e \"Ótimo atendimento\" deixa a pesquisa respondida com tudo gravado e a resposta nos comentários do painel da gestão", async () => {
+      const { token, surveyId } = prepararPesquisa(ctx.db, { paciente: "Maria Souza" });
+      await abrirPesquisa(token);
+      await pagina.clicar('[aria-label="Nota 9 de 10"]');
+      await pagina.esperar(`[...document.querySelectorAll('.pnps-opcao')].some((b) => b.innerText === 'Pontualidade')`, { oque: "opção Pontualidade" });
+      await pagina.avaliar(`[...document.querySelectorAll('.pnps-opcao')].find((b) => b.innerText === 'Pontualidade').click()`);
+      await pagina.avaliar(`document.querySelector('.pnps-comentario textarea').focus()`);
+      await pagina.digitar("Ótimo atendimento");
+      await pagina.esperar(`document.querySelector('.pnps-contador').innerText.startsWith('17/')`, { oque: "contador com 17 caracteres" });
+      await pagina.clicar(".pnps-enviar");
+      await pagina.esperar(`document.body.innerText.includes('Obrigado')`, { oque: "agradecimento" });
+      const s = ctx.db.prepare("SELECT status FROM nps_surveys WHERE id = ?").get(surveyId);
+      assert.equal(s.status, "respondida", "pesquisa respondida");
+      const r = ctx.db.prepare("SELECT id, nota, comentario, opcoes_json FROM nps_responses WHERE survey_id = ?").get(surveyId);
+      assert.equal(r.nota, 9);
+      assert.equal(r.comentario, "Ótimo atendimento");
+      assert.deepEqual(JSON.parse(r.opcoes_json), ["pontualidade"]);
+      const gestao = await ctx.entrar();
+      const c = await ctx.http("/api/admin/nps/comentarios?filtro=com_comentario", { headers: gestao.H });
+      assert.equal(c.status, 200, "comentários do painel (API5) para a gestão");
+      const item = (c.json?.itens || []).find((i) => i.id === r.id || i.comentario === "Ótimo atendimento");
+      assert.ok(item, "a resposta aparece nos comentários do painel");
+      assert.equal(item.nota, 9);
+    });
+
+    await test("RN21 (R6): pergunta seguinte de 9 a 10 \"O que você mais gostou?\" e de 0 a 8 \"O que podemos melhorar?\", com a lista de opções da faixa", () => {
+      const opcoes = { promotor: [{ codigo: "pontualidade", rotulo: "Pontualidade" }], melhorar: [{ codigo: "tempo_espera", rotulo: "Tempo de espera" }] };
+      for (const n of [9, 10]) {
+        assert.equal(lib.perguntaSeguinte(n), "O que você mais gostou?");
+        assert.equal(lib.tituloCartao(n), "Que bom! O que você mais gostou?");
+        assert.deepEqual(lib.opcoesDaNota(n, opcoes), opcoes.promotor);
+      }
+      for (let n = 0; n <= 8; n++) {
+        assert.equal(lib.perguntaSeguinte(n), "O que podemos melhorar?");
+        assert.deepEqual(lib.opcoesDaNota(n, opcoes), opcoes.melhorar);
+      }
+      assert.throws(() => lib.perguntaSeguinte(11), RangeError);
+      assert.deepEqual(lib.alternarOpcao(["a"], "b", [{ codigo: "a" }, { codigo: "b" }]), ["a", "b"], "múltipla escolha");
+      assert.deepEqual(lib.alternarOpcao(["a", "b"], "a", [{ codigo: "a" }, { codigo: "b" }]), ["b"]);
+      assert.deepEqual(lib.corpoResposta(5, ["a"], "   "), { nota: 5, opcoes: ["a"] }, "comentário vazio não vai no corpo");
+      assert.equal(lib.corpoResposta(5, [], "x".repeat(1001)).comentario.length, 1000, "comentário cortado em 1.000");
+    });
   } finally {
     await nav.fechar();
     await ctx.fechar();
