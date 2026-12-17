@@ -409,6 +409,60 @@
    "criterio_ambiguo": false,
    "duvida_criterio": null,
    "defeito": null
+  },
+  {
+   "caso": "CT72",
+   "caso_teste_id": "cad4dbdd-2843-4f8b-a057-40b3990dbdc9",
+   "resultado": "aprovado",
+   "observado": "Após o desbloqueio (build novo da 9761d5e2, npm run demo na 4320, token válido com GET /api/public/nps/<token> 200): a 1280 px, painel Satisfação (NPS), Raio-X do Dia, Recuperação (aba Detratores (NPS)) e Configurações (seção Pesquisa de satisfação (NPS)) abrem com innerWidth 1280, sem rolagem horizontal e sem selo NOVO. A 390 px, /n/<token> responde 200 e mostra os 11 botões de nota em 894 ms, com cabeçalho da clínica, consulta, pergunta, escala 0 · Nada provável / 10 · Com certeza, Enviar avaliação e rodapé; depois da nota 10 e do envio, o agradecimento 'Obrigado, Juliana!' com Avaliar no Google e Agora não; innerWidth 390, sem rolagem horizontal, sem as marcas do protótipo; console sem mensagens.",
+   "executado_em": "2026-12-17T09:58:05Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT72.txt",
+     "descricao": "Subida (build novo e npm run demo), chamada à API pública com 200, leituras de innerWidth e rolagem das 6 telas e console"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT72-painel-2.png",
+     "descricao": "Satisfação (NPS) no Chromium a 1280 px (npm run demo, build novo)"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT72-raio-x-2.png",
+     "descricao": "Raio-X do Dia no Chromium a 1280 px (npm run demo, build novo)"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT72-recuperacao-detratores-2.png",
+     "descricao": "Detratores no Chromium a 1280 px (npm run demo, build novo)"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT72-configuracoes-nps-2.png",
+     "descricao": "Pesquisa de satisfação (NPS) no Chromium a 1280 px (npm run demo, build novo)"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT72-pesquisa.png",
+     "descricao": "Pesquisa do paciente no Chromium a 390 px: cabeçalho da clínica, consulta, pergunta, 11 botões de nota, Enviar avaliação e rodapé"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT72-agradecimento.png",
+     "descricao": "Agradecimento depois da nota 10 no Chromium a 390 px, com o pedido de avaliação no Google"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null,
+   "retoma_bloqueado": true,
+   "evidencia_desbloqueio": "textos/CT72.txt: npm run build (build_exit=0) e npm run demo na 4320 com banco novo da demo; GET /api/public/nps/<token> HTTP 200 estado aberta; /n/<token> HTTP 200 e botões de nota em 894 ms"
   }
- ]
+ ],
+ "retomadas": 1
 }
