@@ -10,8 +10,8 @@ Rodada 2 (reteste) · pasta reteste-1
 - **Aprovados:** 18
 - **Reprovados:** 1
 - **Bloqueados:** 2
-- **Defeitos:** 7 (1 em aberto)
-- **Aceite do PM:** aguardando a decisão do PM
+- **Defeitos:** 7 (0 em aberto)
+- **Aceite do PM:** Aceito com ressalvas
 
 **Critério de aprovação:** Todos os casos de aceite aprovados e nenhum Defeito aberto de severidade média, alta ou crítica.
 
@@ -1767,17 +1767,28 @@ _Sem evidência: o caso não chegou a ser observado._
 
 ## Defeitos
 
-- **DF6** · severidade Alta · Verificado · caso CT39: Obtido na versão 9761d5e2 (rodada-1, evidências daquela rodada): Em Comentários recentes, a linha da nota 3 mostra 3, “Esperei muito”, Maria S. · Consulta · 10/12, 12:00 e o selo Detrator: a data aparece como 10/12, 12:00, sem o ano 2026 que o resultado esperado escreve (10/12/2026). Os filtros mostram Todos 10, Detratores 1 e Com comentário 4 (prints/CT39-todos.png, prints/CT39-detratores.png, prints/CT39-com-comentario.png). O critério admite duas leituras (registradas na execução). Reteste em 7f1eff0: caso aprovado, defeito verificado.
-- **DF7** · severidade Média · Verificado · caso CT43: Obtido na versão 9761d5e2 (rodada-1, evidências daquela rodada): No Raio-X do Dia, o atalho Ver na Recuperação do card Satisfação do mês abre /admin/radar?aba=detratores com a aba Anti-No-Show 24h selecionada e a lista Anti-No-Show; a aba Detratores (NPS) não fica aberta (prints/CT43-ver-recuperacao.png). O atalho Abrir painel NPS abre /admin/nps. Reteste em 7f1eff0 (lote V1-L1): defeito verificado.
-- **DF8** · severidade Alta · Verificado · caso CT47: Obtido na versão 9761d5e2 (rodada-1, evidências daquela rodada): Na Recuperação (gestão, 1280 px), o indicador Detratores sem contato aparece como quarta linha empilhada do card Dinheiro em risco agora, com 516 x 54 px em x 301 a 817, y 506 a 560; no Material M8 os quatro indicadores ficam lado a lado e o de detratores é um bloco de 137 x 74 px em x 717 a 853, y 218 a 291. Fundo #fff3ea, número 1 de 1 pacientes em #b5470c e texto conferem (prints/CT47.png, prints/material-T5.png, textos/CT47-complemento.json). O critério admite duas leituras (registradas na execução). Reteste em 7f1eff0 (lote V1-L1): defeito verificado.
-- **DF10** · severidade Alta · Verificado · caso CT78: Obtido na versão 9761d5e2 (rodada-1, evidências daquela rodada): Com Telefone abc, a tela mostra 'Perfil salvo.' e nenhuma mensagem INVALID\_PHONE; o campo Telefone fica vazio e, depois de recarregar, o telefone salvo antes (11912345678) não aparece mais. Nome, e-mail, especialidade, registro e consultório continuam preenchidos. PUT /api/admin/me/perfil com phone 'abc' responde 200 com phone vazio (prints/CT78-invalido.png, textos/CT78.txt). Reteste em 7f1eff0 (lote V1-L1): defeito verificado.
-- **DF11** · severidade Alta · Verificado · caso CT42: Obtido na versão 9761d5e2 (rodada-1, evidências daquela rodada): Grupos e itens de 54512f2 continuam na mesma ordem nos quatro acessos, e a gestão ganha só Satisfação (NPS) no grupo Pacientes. Mas a recepção (Rita Souza) também ganha Detratores (NPS) e Comentários NPS no grupo Pacientes (referência: Pacientes, CRM Kanban; entrega: Pacientes, CRM Kanban, Detratores (NPS), Comentários NPS) e o profissional (Dr. Rafael Nogueira) ganha Comentários NPS; a enfermagem fica igual (textos/CT42.txt; prints/CT42-ref-recepcao.png e prints/CT42-entrega-recepcao.png; prints/CT42-ref-medico.png e prints/CT42-entrega-medico.png). O critério admite duas leituras (registradas na execução). Reteste em 7f1eff0: caso aprovado, defeito verificado.
-- **DF13** · severidade Alta · Verificado · caso CT59: Obtido na versão 9761d5e2 (rodada-1, evidências daquela rodada): A explicação do consentimento termina em 'Pacientes sem consentimento ficam de fora.'; no Material 06 termina em 'Pacientes sem consentimento ficam de fora e aparecem no relatório.' (prints/CT59-salvo-2.png, prints/material-T6.png). Reteste em 7f1eff0 (lote V1-L1): defeito verificado.
-- **DF15** · severidade Alta · Aberto · caso CT47: Na Recuperação (gestão, 1280 px), os quatro indicadores do card Dinheiro em risco agora ficam lado a lado e Detratores sem contato é o quarto, mas mede 123 x 128 px (x 694 a 816, y 246 a 373); T5-S01-L1 da Especificação escreve 137 x 74 px (x 717 a 853, y 218 a 291): a altura tem 54 px a mais. Os outros três indicadores também têm 123 x 128 px (textos/CT47-estilo-2.json; prints/CT47-indicador.png).
+- **DF6** · severidade Alta · Encerrado · caso CT39: Obtido na versão 9761d5e2 (rodada-1, evidências daquela rodada): Em Comentários recentes, a linha da nota 3 mostra 3, “Esperei muito”, Maria S. · Consulta · 10/12, 12:00 e o selo Detrator: a data aparece como 10/12, 12:00, sem o ano 2026 que o resultado esperado escreve (10/12/2026). Os filtros mostram Todos 10, Detratores 1 e Com comentário 4 (prints/CT39-todos.png, prints/CT39-detratores.png, prints/CT39-com-comentario.png). O critério admite duas leituras (registradas na execução). Reteste em 7f1eff0: caso aprovado, defeito verificado.
+- **DF7** · severidade Média · Encerrado · caso CT43: Obtido na versão 9761d5e2 (rodada-1, evidências daquela rodada): No Raio-X do Dia, o atalho Ver na Recuperação do card Satisfação do mês abre /admin/radar?aba=detratores com a aba Anti-No-Show 24h selecionada e a lista Anti-No-Show; a aba Detratores (NPS) não fica aberta (prints/CT43-ver-recuperacao.png). O atalho Abrir painel NPS abre /admin/nps. Reteste em 7f1eff0 (lote V1-L1): defeito verificado.
+- **DF8** · severidade Alta · Encerrado · caso CT47: Obtido na versão 9761d5e2 (rodada-1, evidências daquela rodada): Na Recuperação (gestão, 1280 px), o indicador Detratores sem contato aparece como quarta linha empilhada do card Dinheiro em risco agora, com 516 x 54 px em x 301 a 817, y 506 a 560; no Material M8 os quatro indicadores ficam lado a lado e o de detratores é um bloco de 137 x 74 px em x 717 a 853, y 218 a 291. Fundo #fff3ea, número 1 de 1 pacientes em #b5470c e texto conferem (prints/CT47.png, prints/material-T5.png, textos/CT47-complemento.json). O critério admite duas leituras (registradas na execução). Reteste em 7f1eff0 (lote V1-L1): defeito verificado.
+- **DF10** · severidade Alta · Encerrado · caso CT78: Obtido na versão 9761d5e2 (rodada-1, evidências daquela rodada): Com Telefone abc, a tela mostra 'Perfil salvo.' e nenhuma mensagem INVALID\_PHONE; o campo Telefone fica vazio e, depois de recarregar, o telefone salvo antes (11912345678) não aparece mais. Nome, e-mail, especialidade, registro e consultório continuam preenchidos. PUT /api/admin/me/perfil com phone 'abc' responde 200 com phone vazio (prints/CT78-invalido.png, textos/CT78.txt). Reteste em 7f1eff0 (lote V1-L1): defeito verificado.
+- **DF11** · severidade Alta · Encerrado · caso CT42: Obtido na versão 9761d5e2 (rodada-1, evidências daquela rodada): Grupos e itens de 54512f2 continuam na mesma ordem nos quatro acessos, e a gestão ganha só Satisfação (NPS) no grupo Pacientes. Mas a recepção (Rita Souza) também ganha Detratores (NPS) e Comentários NPS no grupo Pacientes (referência: Pacientes, CRM Kanban; entrega: Pacientes, CRM Kanban, Detratores (NPS), Comentários NPS) e o profissional (Dr. Rafael Nogueira) ganha Comentários NPS; a enfermagem fica igual (textos/CT42.txt; prints/CT42-ref-recepcao.png e prints/CT42-entrega-recepcao.png; prints/CT42-ref-medico.png e prints/CT42-entrega-medico.png). O critério admite duas leituras (registradas na execução). Reteste em 7f1eff0: caso aprovado, defeito verificado.
+- **DF13** · severidade Alta · Encerrado · caso CT59: Obtido na versão 9761d5e2 (rodada-1, evidências daquela rodada): A explicação do consentimento termina em 'Pacientes sem consentimento ficam de fora.'; no Material 06 termina em 'Pacientes sem consentimento ficam de fora e aparecem no relatório.' (prints/CT59-salvo-2.png, prints/material-T6.png). Reteste em 7f1eff0 (lote V1-L1): defeito verificado.
+- **DF15** · severidade Alta · Encerrado · caso CT47: Na Recuperação (gestão, 1280 px), os quatro indicadores do card Dinheiro em risco agora ficam lado a lado e Detratores sem contato é o quarto, mas mede 123 x 128 px (x 694 a 816, y 246 a 373); T5-S01-L1 da Especificação escreve 137 x 74 px (x 717 a 853, y 218 a 291): a altura tem 54 px a mais. Os outros três indicadores também têm 123 x 128 px (textos/CT47-estilo-2.json; prints/CT47-indicador.png).
 
 ## Aceite do PM
 
-Aguardando a decisão do PM.
+- **Resultado:** Aceito com ressalvas
+- **Avaliador:** Italo, PM da iniciativa
+- **Data:** 2026-12-17T16:40:00
+- **Observações:** Homologação antes de produção: envio real pelo WhatsApp (CA63, CT89), Raio-X com dados reais (CT82), ordem das linhas de detratores e agendamento às 10:30. DF15 não é defeito (o visual atual do Pulso prevalece sobre o Material).
+
+- **RS1**: Pendência 1 do juiz (CT43): card +44 px e alerta +37 px, posição; seguem a grade do Raio-X atual do Pulso.
+- **RS2**: Pendência 2 do juiz (CT43): ordem das linhas do chip Detratores x aba Detratores a conferir na homologação.
+- **RS3**: Pendência 5 do juiz (CT59): agendamento às 10:30 não repetido na tela; conferência ao vivo na homologação.
+- **RS4**: Pendência 6 do juiz (CT81): esperado exportado desatualizado; ressalva documental.
+- **RS5**: CT82 e CT89 bloqueados por ambiente; conferência na homologação.
+- **RS6**: CA30 e envio real do CA63 pelo WhatsApp, aceitos na rodada-1; homologação do envio real.
+- **RS7**: T6-S01 em coluna, já aceito como não sendo defeito.
 
 ---
 

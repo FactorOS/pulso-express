@@ -1,1032 +1,1068 @@
 {
- "formato": "resultados-verificacao@1",
- "iniciativa": {
-  "id": "PULSO-NPS-01",
-  "nome": "PULSO-NPS-01"
- },
- "rodada": {
-  "codigo": "reteste-1",
-  "numero": 2,
-  "tipo": "reteste",
-  "rodada_verificacao_id": "400161b4-f274-4415-aa52-a726e83e0f84"
- },
- "data": "2026-12-17",
- "criterio_aprovacao": "Todos os casos de aceite aprovados e nenhum Defeito aberto de severidade média, alta ou crítica.",
- "versao_testada": [
-  {
-   "repositorio": "pulso-express",
-   "branch": "factor/pulso-nps-01-202612170413",
-   "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
-   "pr": 1
+  "formato": "resultados-verificacao@1",
+  "iniciativa": {
+    "id": "PULSO-NPS-01",
+    "nome": "PULSO-NPS-01"
+  },
+  "rodada": {
+    "codigo": "reteste-1",
+    "numero": 2,
+    "tipo": "reteste",
+    "rodada_verificacao_id": "400161b4-f274-4415-aa52-a726e83e0f84"
+  },
+  "data": "2026-12-17",
+  "criterio_aprovacao": "Todos os casos de aceite aprovados e nenhum Defeito aberto de severidade média, alta ou crítica.",
+  "versao_testada": [
+    {
+      "repositorio": "pulso-express",
+      "branch": "factor/pulso-nps-01-202612170413",
+      "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
+      "pr": 1
+    }
+  ],
+  "historias": [
+    {
+      "codigo": "H30",
+      "titulo": "Como gestão, quero ler os comentários recentes com os filtros Todos, Detratores e Com comentário, com nota, texto, nome abreviado, serviço e data."
+    },
+    {
+      "codigo": "H34",
+      "titulo": "Como equipe, quero que o menu lateral mantenha os grupos e itens existentes, com Recuperação no grupo Pacientes (preservar)."
+    },
+    {
+      "codigo": "H35",
+      "titulo": "Como gestão, quero o card Satisfação do mês no Raio-X do Dia, com NPS e variação, distribuição, detratores aguardando contato (\"Nota 0–6 aguardando contato\") e atalhos para a Recuperação e o painel."
+    },
+    {
+      "codigo": "H39",
+      "titulo": "Como gestão, quero a aba Detratores (NPS) ao lado das três filas, com os dados de cada item, e o indicador Detratores sem contato no card Dinheiro em risco."
+    },
+    {
+      "codigo": "H47",
+      "titulo": "Como gestão, quero configurar por clínica liga e desliga, tempo de envio, intervalo, validade do link, consentimento (obrigatório e travado), avaliação no Google com o link e quem vê os comentários, e ver os valores salvos e aplicados."
+    },
+    {
+      "codigo": "H49",
+      "titulo": "Como gestão, quero o botão Enviar teste para meu WhatsApp, para ver a mensagem como o paciente a recebe."
+    },
+    {
+      "codigo": "H50",
+      "titulo": "Como gestão, quero que os blocos acessos, whatsapp, equipe e ia de Configurações continuem funcionando como hoje (preservar)."
+    }
+  ],
+  "casos": [
+    {
+      "codigo": "CT39",
+      "tipo": "aceite",
+      "requisito": {
+        "codigo": "CA39",
+        "texto": "Todos lista as 10 respostas; Detratores lista só a de nota 3; Com comentário lista as 4 com comentário; a de nota 3 mostra nota 3, \"Esperei muito\", Maria S., Consulta e 10/12/2026."
+      },
+      "passos": [
+        "Usar a saída da suíte do lote 1; teste [FAIL] é falha do produto, suíte que não rodou é impedimento",
+        "Localizar os dois testes «CA39 (NPS)…» de scripts/nps-tests/parte-4-painel.mjs (Carregar mais com cursor; filtros Todos, Detratores e Com comentário)",
+        "Aplicar, um de cada vez, os filtros Todos, Detratores e Com comentário nos comentários recentes; tirar print de cada",
+        "Ler a lista de cada filtro e o item de nota 3"
+      ],
+      "resultado_esperado": "Todos lista as 10 respostas; Detratores lista só a de nota 3; Com comentário lista as 4 com comentário; a de nota 3 mostra nota 3, \"Esperei muito\", Maria S., Consulta e 10/12/2026.",
+      "observado": "Testes [OK] na suíte: DF6 (CT39, CA39) e os dois CA39 (NPS). No Chromium a 1280 px, painel Satisfação (NPS) da clínica de teste (assistente de configuração inicial concluído por POST /api/admin/primeiro-acesso/concluir, 200), período 30 dias: pílulas Todos 10, Detratores 1, Com comentário 4; Todos lista 10 respostas, Detratores só a de nota 3, Com comentário as 4 com comentário. A linha da nota 3 mostra 3, “Esperei muito”, Maria S. · Consulta · 10/12/2026, 12:00 e o selo Detrator: a data aparece com o ano (DF6 não se repete).",
+      "resultado": "aprovado",
+      "evidencias": [
+        {
+          "tipo": "print",
+          "caminho": "prints/CT39-todos.png",
+          "descricao": "Comentários recentes, filtro Todos (10)"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT39-detratores.png",
+          "descricao": "Filtro Detratores: só a nota 3 com 10/12/2026, 12:00"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT39-com-comentario.png",
+          "descricao": "Filtro Com comentário (4)"
+        },
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT39.txt",
+          "descricao": "Comando, trecho da suíte e listas lidas"
+        }
+      ],
+      "executado_em": "2026-12-17T18:08:30Z",
+      "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
+      "execucao_verificacao_id": "605d0fe3-b960-4140-8da3-a27164770b37",
+      "criterio_ambiguo": false,
+      "historia": "H30"
+    },
+    {
+      "codigo": "CT43",
+      "tipo": "aceite",
+      "requisito": {
+        "codigo": "CA43",
+        "texto": "O card Satisfação do mês mostra NPS 60, variação +30 e a barra 70/20/10, iguais ao painel filtrado pelo mês de dezembro; mostra 3 detratores com o subtítulo \"Nota 0–6 aguardando contato\"; os atalhos abrem a aba Detratores da Recuperação e o painel NPS; cada seção T4-S01 a T4-S03 é igual às linhas da Especificação e ao Material (tolerância: até 4 px, peso de fonte vizinho, cor com até 8 de diferença por canal)."
+      },
+      "passos": [
+        "Usar a saída da suíte do lote 1; teste [FAIL] é falha do produto, suíte que não rodou é impedimento; localizar o teste «CA43 (NPS, R20; RN27, RN22): o card Satisfação do…» de scripts/nps-tests/parte-6-raiox.mjs",
+        "Abrir o Raio-X do Dia a 1280 px; tirar print da página inteira; ler NPS, variação, barra de distribuição e detratores no card Satisfação do mês",
+        "Abrir o painel NPS filtrado pelo mês de dezembro e comparar NPS e distribuição com o card",
+        "Conferir cada seção da Especificação (T4-S01 a T4-S03: card Satisfação do mês, chip e linha de detrator) com getComputedStyle e getBoundingClientRect, e que o resto da tela é o atual",
+        "Clicar em Ver na Recuperação; voltar e clicar em Abrir painel NPS; tirar print de onde cada atalho abre"
+      ],
+      "resultado_esperado": "O card Satisfação do mês mostra NPS 60, variação +30 e a barra 70/20/10, iguais ao painel filtrado pelo mês de dezembro; mostra 3 detratores com o subtítulo \"Nota 0–6 aguardando contato\"; os atalhos abrem a aba Detratores da Recuperação e o painel NPS; cada seção T4-S01 a T4-S03 é igual às linhas da Especificação e ao Material (tolerância: até 4 px, peso de fonte vizinho, cor com até 8 de diferença por canal).",
+      "observado": "No Raio-X do Dia (gestão, 1280x720, entrega na porta 4325 com a massa de CA43 gravada por _parte6-dados.mjs): o card Satisfação do mês mostra 10 respostas, 60, +30 vs. mês anterior, NPS · zona de qualidade, barra 70%/20%/10% e legenda 70% promotores 20% neutros 10% detratores; o painel filtrado por dezembro (GET /api/admin/nps/painel?periodo=mes&mes=2026-12) dá NPS 60, variação 30, 7/2/1 (70/20/10). O alerta mostra 3 detratores aguardando contato, Nota 0–6 aguardando contato. Na Fila de ação imediata, os chips são Todas 12, Sinal Pix 6, Recepção 4, Orçamentos 2, Retornos 0, Detratores 3: o de Detratores é o último (quebra para a segunda linha), 34 px de altura, fundo rgb(255, 245, 246), sem selo NOVO. Ativado, lista 3 linhas (igual ao chip e aos 3 itens Novo), cada uma com nota, Nota {n} · serviço · trecho, selo Detrator, respondeu {quando} e botão WhatsApp; fundo rgb(255, 248, 245), quadrado da nota 32x32 rgb(255, 243, 234) com número rgb(181, 71, 12). Ver na Recuperação abre /admin/radar?aba=detratores com a aba Detratores (NPS) selecionada (o contador da aba mostra 4: Novo e Contatado); Abrir painel NPS abre /admin/nps (Satisfação (NPS)). Medidas do card e do alerta gravadas sem nulos. Ordem das linhas: respondidas em 20/10, 27/11 e ontem; a ordem da aba Detratores não foi comparada nesta execução. Teste CA43 em [OK] na suíte.",
+      "resultado": "aprovado",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT43-estilo-2.json",
+          "descricao": "Medidas de T4-S01 a T4-S03 no Raio-X, comparações do chip e das linhas de detrator, destinos dos atalhos e painel de dezembro"
+        },
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT43-suite.txt",
+          "descricao": "Linha [OK] do teste CA43 na suíte da Fase 4"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT43-card-2.png",
+          "descricao": "Card Satisfação do mês no Raio-X"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT43-chip.png",
+          "descricao": "Fila de ação imediata com o chip Detratores 3 por último"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT43-linha-detrator.png",
+          "descricao": "Chip Detratores ativo com as três linhas de detrator no Raio-X"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT43-ver-recuperacao-2.png",
+          "descricao": "Destino do atalho Ver na Recuperação: aba Detratores (NPS)"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT43-abrir-painel-2.png",
+          "descricao": "Destino do atalho Abrir painel NPS"
+        }
+      ],
+      "executado_em": "2026-12-17T18:48:49Z",
+      "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
+      "execucao_verificacao_id": "ad2a7670-68ff-4490-943e-ad25ff0ed1a8",
+      "criterio_ambiguo": false,
+      "historia": "H35",
+      "lote": "V1-L1"
+    },
+    {
+      "codigo": "CT47",
+      "tipo": "aceite",
+      "requisito": {
+        "codigo": "CA47",
+        "texto": "A aba aparece ao lado de Anti-No-Show, Orçamentos Parados e Retornos Vencidos; o item mostra nota 4 e Maria Souza, Retorno, Dr. Paulo e 16/12/2026, \"Demorou muito\", há quanto tempo respondeu (3 horas) e o status Novo; cada seção T5-S01 a T5-S04 é igual às linhas da Especificação e ao Material (tolerância: até 4 px, peso de fonte vizinho, cor com até 8 de diferença por canal)."
+      },
+      "passos": [
+        "Usar a saída da suíte do lote 1; teste [FAIL] é falha do produto, suíte que não rodou é impedimento; localizar o teste «CA47 (aceite, RN33): a aba fica ao lado das outra…» de scripts/nps-tests/parte-5-g3-tela.mjs",
+        "Como gestão, abrir a Recuperação e clicar na aba Detratores (NPS); tirar print da página inteira",
+        "Ler a ordem das abas e os dados do item",
+        "Conferir cada seção da Especificação (T5-S01 a T5-S04: abas, lista de detratores, itens com status e painel de contato) com getComputedStyle e getBoundingClientRect e comparar com as linhas e com o Material; mensagem pronta pelo modelo fixo (T5-S04-L6)"
+      ],
+      "resultado_esperado": "A aba aparece ao lado de Anti-No-Show, Orçamentos Parados e Retornos Vencidos; o item mostra nota 4 e Maria Souza, Retorno, Dr. Paulo e 16/12/2026, \"Demorou muito\", há quanto tempo respondeu (3 horas) e o status Novo; cada seção T5-S01 a T5-S04 é igual às linhas da Especificação e ao Material (tolerância: até 4 px, peso de fonte vizinho, cor com até 8 de diferença por canal).",
+      "observado": "Na Recuperação (gestão, 1280x720, entrega na porta 4326 com o item Novo de Maria Souza criado por criarDetrator de scripts/nps-tests/_parte5.mjs), as abas são Anti-No-Show 24h, Orçamentos Parados, Retornos Vencidos, Detratores (NPS), Histórico; o item mostra 4 de 10, Maria Souza, Retorno · Dr. Paulo · 16/12/2026 às 14:00, Novo, “Demorou muito”, Respondeu há 3 horas. Os quatro indicadores do card Dinheiro em risco agora estão lado a lado (x 301, 432, 563, 694; y 246) e Detratores sem contato é o quarto, mas mede 123 x 128 px (x 694 a 816, y 246 a 373) contra 137 x 74 px (x 717 a 853, y 218 a 291) de T5-S01-L1: altura 54 px acima, além da tolerância de 30 px; largura -14, x -23 e y +28 ficam dentro da tolerância. Painel de contato: 372 px, x 880 a 1251 (esperado 892 a 1263, 12 px, ressalva), borda 2px rgb(31, 86, 255); título Contato com Maria Souza e (11) 98765-4321; mensagem pronta em caixa rgb(244, 246, 250); botões Enviar pelo WhatsApp e Copiar script; anotação com 'visível só para a equipe'. Teste CA47 em [OK] na suíte.",
+      "resultado": "reprovado",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT47-estilo-2.json",
+          "descricao": "getBoundingClientRect e getComputedStyle de T5-S01 a T5-S04, com a comparação de T5-S01-L1 e do painel"
+        },
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT47-suite.txt",
+          "descricao": "Linha [OK] do teste CA47 na suíte da Fase 4"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT47-indicador.png",
+          "descricao": "Card Dinheiro em risco agora com os quatro indicadores; Detratores sem contato mais alto que o esperado"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT47-aba-detratores.png",
+          "descricao": "Aba Detratores (NPS) com o item e o painel de contato aberto"
+        }
+      ],
+      "executado_em": "2026-12-17T18:46:41Z",
+      "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
+      "execucao_verificacao_id": "c25d4e19-3aa1-4946-8070-b257fcb37f99",
+      "criterio_ambiguo": false,
+      "historia": "H39",
+      "lote": "V1-L1",
+      "defeitos": [
+        "DF15"
+      ]
+    },
+    {
+      "codigo": "CT59",
+      "tipo": "aceite",
+      "requisito": {
+        "codigo": "CA59",
+        "texto": "Após recarregar, os seis campos mostram os valores salvos (ligado, 30 min, 60 dias, 14 dias, pedido no Google ligado com o link, Toda a equipe); a pesquisa da consulta fica agendada para 10:30; cada seção T6-S01 (menos L1), T6-S02, T6-S03, T6-S04 e T6-S05 é igual às linhas da Especificação e ao Material (tolerância: até 4 px, peso de fonte vizinho, cor com até 8 de diferença por canal), sem o selo NOVO."
+      },
+      "passos": [
+        "Usar a saída da suíte do lote 1; teste [FAIL] é falha do produto, suíte que não rodou é impedimento; localizar o teste «CA59: a gestão muda os seis campos na tela, salva e, ao recarregar…» de scripts/nps-tests/parte3-tela.mjs e conferir que ele está em [OK] na branch integrada",
+        "Tirar print da seção NPS com os valores padrão; mudar liga e desliga para ligado, tempo de envio para 30 min, intervalo para 60 dias, validade para 14 dias, ligar o pedido de avaliação no Google com um link do Google e quem vê os comentários para Toda a equipe; salvar; recarregar a página; tirar print dos seis campos",
+        "Marcar uma consulta como realizada às 10:00 e ler a pesquisa criada (status e horário de envio)",
+        "Conferir cada seção da Especificação: T6-S01 (L2 a L5: bloco NPS x 272 a 1263, título e subtítulo, ícone #eef2ff, selo Ativa #e7f6ec), T6-S02 regras de envio (interruptor 42 x 26 #15803d, opções 30 min, 2 horas, 24 horas), T6-S03 consentimento marcado e desabilitado com a explicação, Google, Quem vê os comentários (rádio selecionado #f3f6ff), T6-S04 editor e prévia (barra #075e54, fundo #efeae2, balão #dcf8c6, botões de variável #eef2ff), T6-S05 rodapé (Enviar teste para meu WhatsApp com borda #15803d e Salvar #1f56ff); ler com getComputedStyle e getBoundingClientRect e comparar com as linhas e com o Material"
+      ],
+      "resultado_esperado": "Após recarregar, os seis campos mostram os valores salvos (ligado, 30 min, 60 dias, 14 dias, pedido no Google ligado com o link, Toda a equipe); a pesquisa da consulta fica agendada para 10:30; cada seção T6-S01 (menos L1), T6-S02, T6-S03, T6-S04 e T6-S05 é igual às linhas da Especificação e ao Material (tolerância: até 4 px, peso de fonte vizinho, cor com até 8 de diferença por canal), sem o selo NOVO.",
+      "observado": "Em Configurações > Pesquisa de satisfação (NPS) (gestão, 1280x720): ao abrir, ligado, 2 horas, 90 dias, 7 dias, Google ligado com link demo, Gestão e profissional avaliado. Mudados para ligado, 30 min, 60 dias, 14 dias, Google ligado com https://g.page/r/CT59-v1l1/review e Toda a equipe; Salvar fez PUT /api/admin/nps/configuracoes 200 e, após recarregar, os seis campos mostram esses valores. Agendamento às 10:30 para a consulta realizada às 10:00 com relógio fixado: teste CA59 em [OK] na suíte (não refeito no navegador). Medidas: bloco x 280 a 1251 (esperado 272 a 1263, 8 e 12 px, ressalva); título 'Pesquisa de satisfação (NPS)' e subtítulo 'Pergunta de 0 a 10 pelo WhatsApp…' (14px, 400); ícone rgb(233, 239, 255) contra #eef2ff (dif 5, ressalva); selo Ativa rgb(231, 246, 236) = #e7f6ec; interruptor 44 x 26 rgb(21, 128, 61) contra 42 x 26 #15803d; opções 30 min, 2 horas, 24 horas; consentimento marcado e desabilitado, explicação terminando em 'ficam de fora e aparecem no relatório.'; rádio selecionado rgb(243, 246, 255) = #f3f6ff; barra rgb(7, 94, 84) = #075e54, balão rgb(220, 248, 198) = #dcf8c6, variáveis rgb(238, 242, 255) = #eef2ff ({paciente}, {profissional}, {clinica}, {link}; {clinica} mantido por decisão do PM no DF12); rodapé com Enviar teste para meu WhatsApp (borda rgb(21, 128, 61)) e Salvar rgb(31, 86, 255) = #1f56ff. A parte inferior inteira aparece em prints/CT59-rodape.png. T6-S01-L1 (grade) fora, por decisão do PM. Fundo do chat da prévia não medido (elemento transparente); aparece bege no print.",
+      "resultado": "aprovado",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT59-estilo-2.json",
+          "descricao": "Valores dos seis campos antes e depois de recarregar, PUT de gravação e medidas de T6-S01 a T6-S05 sem nulos"
+        },
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT59-suite.txt",
+          "descricao": "Linhas [OK] de CA59 (10:00 agenda 10:30) e DF13 na suíte da Fase 4"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT59-padrao-2.png",
+          "descricao": "Seção NPS com os valores ao abrir"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT59-recarregado.png",
+          "descricao": "Seção NPS após salvar e recarregar"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT59-inferior.png",
+          "descricao": "Parte inferior: Quem vê os comentários, editor e prévia"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT59-rodape.png",
+          "descricao": "Fim da seção: consentimento, Google, Quem vê os comentários com Toda a equipe, prévia e rodapé com os dois botões"
+        }
+      ],
+      "executado_em": "2026-12-17T18:51:02Z",
+      "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
+      "execucao_verificacao_id": "4e58fbb9-486e-4a97-83c1-b76e1c303607",
+      "criterio_ambiguo": false,
+      "historia": "H47",
+      "lote": "V1-L1"
+    },
+    {
+      "codigo": "CT42",
+      "tipo": "aceite",
+      "requisito": {
+        "codigo": "CA42",
+        "texto": "Os grupos operacao, pacientes, faturamento, crescimento e sistema e todos os itens de 54512f2 continuam, na mesma ordem, com Recuperação no grupo Pacientes; a única diferença é o item Satisfação (NPS) no grupo Pacientes da gestão."
+      },
+      "passos": [
+        "Em cada versão e para cada um dos quatro acessos, abrir o menu lateral e registrar a lista de grupos e itens, na ordem; tirar print do menu de cada par",
+        "Comparar, acesso a acesso, os grupos operacao, pacientes, faturamento, crescimento e sistema e todos os itens de 54512f2",
+        "Conferir a posição de Recuperação e a única diferença entre as listas"
+      ],
+      "resultado_esperado": "Os grupos operacao, pacientes, faturamento, crescimento e sistema e todos os itens de 54512f2 continuam, na mesma ordem, com Recuperação no grupo Pacientes; a única diferença é o item Satisfação (NPS) no grupo Pacientes da gestão.",
+      "observado": "Menu lateral a 1280 px, quatro acessos nas duas versões. Gestão: referência OPERAÇÃO (Raio-X do Dia, Atendimentos, Agenda Blindada, Conversas), PACIENTES (Pacientes, CRM Kanban, Recuperação), CAIXA & SUS (Financeiro & Pix, Serviços, Contratos, Relatórios, Radar SUS, BPA automático), CRESCIMENTO (Estúdio do Site, Agência & API, Pedágio), SISTEMA (Meu perfil, IA da clínica, Configurações); entrega igual, na mesma ordem, com Satisfação (NPS) a mais no grupo Pacientes, logo depois de Recuperação. Recepção, enfermagem e profissional: listas idênticas nas duas versões (sem Detratores (NPS) nem Comentários NPS no menu; DF11 não se repete).",
+      "resultado": "aprovado",
+      "evidencias": [
+        {
+          "tipo": "print",
+          "caminho": "prints/CT42-referencia-gestao.png",
+          "descricao": "Menu da gestão na referência"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT42-entrega-gestao.png",
+          "descricao": "Menu da gestão na entrega, com Satisfação (NPS)"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT42-referencia-recepcao.png",
+          "descricao": "Print CT42-referencia-recepcao"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT42-entrega-recepcao.png",
+          "descricao": "Print CT42-entrega-recepcao"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT42-referencia-enfermagem.png",
+          "descricao": "Print CT42-referencia-enfermagem"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT42-entrega-enfermagem.png",
+          "descricao": "Print CT42-entrega-enfermagem"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT42-referencia-profissional.png",
+          "descricao": "Print CT42-referencia-profissional"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT42-entrega-profissional.png",
+          "descricao": "Print CT42-entrega-profissional"
+        },
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT42.txt",
+          "descricao": "Listas de grupos e itens por acesso e versão"
+        }
+      ],
+      "executado_em": "2026-12-17T18:10:40Z",
+      "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
+      "execucao_verificacao_id": "8d72422a-b1e6-4760-850e-533785801bc0",
+      "criterio_ambiguo": false,
+      "historia": "H34"
+    },
+    {
+      "codigo": "CT74",
+      "tipo": "regressao",
+      "requisito": {
+        "codigo": "CP1",
+        "texto": "Na entrega, a rota devolve o mesmo código HTTP e { appointment } da referência, grava last_visit_at, promove o paciente no CRM e dispara o webhook appointment.completed, mesmo com a criação da pesquisa falhando."
+      },
+      "passos": [
+        "Usar a saída da suíte do lote 1; teste [FAIL] é falha do produto, suíte que não rodou é impedimento; localizar os testes CA6 e CA7 de scripts/nps-tests/parte1-g1-criacao.mjs",
+        "Chamar POST /api/admin/appointments/:id/status com status completed nas duas versões",
+        "Comparar código HTTP, corpo { appointment }, patients.last_visit_at, promoção no CRM e o webhook appointment.completed"
+      ],
+      "resultado_esperado": "Na entrega, a rota devolve o mesmo código HTTP e { appointment } da referência, grava last_visit_at, promove o paciente no CRM e dispara o webhook appointment.completed, mesmo com a criação da pesquisa falhando.",
+      "observado": "Na saída da suíte no commit 7f1eff0 (207 [OK], 8 [FAIL] de DATASUS/SUS), os testes CA6 (NPS) e CA7 (NPS) de parte1-g1-criacao.mjs estão [OK]: POST /status completed devolve o mesmo código e { appointment } da referência, grava last_visit_at, promove no CRM e dispara appointment.completed com a criação da pesquisa falhando.",
+      "resultado": "aprovado",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT74.txt",
+          "descricao": "Comando e trecho literal da suíte"
+        }
+      ],
+      "executado_em": "2026-12-17T18:09:45Z",
+      "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
+      "execucao_verificacao_id": "e5987a79-86c6-4bdf-91d9-d14308ffc53e",
+      "criterio_ambiguo": false
+    },
+    {
+      "codigo": "CT75",
+      "tipo": "regressao",
+      "requisito": {
+        "codigo": "CP2",
+        "texto": "Na entrega, o PATCH devolve o mesmo { appointment } da referência, grava last_visit_at, promove no CRM e dispara appointment.completed só na mudança de status, com a pesquisa falhando."
+      },
+      "passos": [
+        "Usar a saída da suíte do lote 1; teste [FAIL] é falha do produto, suíte que não rodou é impedimento; localizar o teste CA7 de scripts/nps-tests/parte1-g1-criacao.mjs",
+        "Chamar PATCH /api/admin/appointments/:id mudando o status para completed nas duas versões",
+        "Comparar código HTTP, { appointment }, last_visit_at, CRM e o webhook; depois repetir o PATCH sem mudar o status e conferir que o webhook não dispara de novo"
+      ],
+      "resultado_esperado": "Na entrega, o PATCH devolve o mesmo { appointment } da referência, grava last_visit_at, promove no CRM e dispara appointment.completed só na mudança de status, com a pesquisa falhando.",
+      "observado": "Na saída da suíte no commit 7f1eff0, o teste CA7 (NPS) de parte1-g1-criacao.mjs está [OK]: PATCH /appointments/:id com completed igual à referência, last_visit_at, CRM e webhook só na mudança de status, com a pesquisa falhando.",
+      "resultado": "aprovado",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT75.txt",
+          "descricao": "Comando e trecho literal da suíte"
+        }
+      ],
+      "executado_em": "2026-12-17T18:09:45Z",
+      "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
+      "execucao_verificacao_id": "a1b1d502-2bd4-4aef-b792-511056e84d5f",
+      "criterio_ambiguo": false
+    },
+    {
+      "codigo": "CT76",
+      "tipo": "regressao",
+      "requisito": {
+        "codigo": "CP3",
+        "texto": "Na entrega, a rota devolve o mesmo { item }, finished_at, desfecho, last_visit_at e tarefas da referência, sem webhook e sem CRM, com a pesquisa falhando."
+      },
+      "passos": [
+        "Usar a saída da suíte do lote 1; teste [FAIL] é falha do produto, suíte que não rodou é impedimento; localizar o teste CA7 de scripts/nps-tests/parte1-g1-criacao.mjs (parte da fila)",
+        "Chamar POST /api/admin/fila/:id/finalizar nas duas versões",
+        "Comparar código HTTP, { item }, finished_at, desfecho, last_visit_at e tarefas; conferir que não há webhook nem CRM"
+      ],
+      "resultado_esperado": "Na entrega, a rota devolve o mesmo { item }, finished_at, desfecho, last_visit_at e tarefas da referência, sem webhook e sem CRM, com a pesquisa falhando.",
+      "observado": "Na saída da suíte no commit 7f1eff0, o teste CA7 (NPS) de parte1-g1-criacao.mjs (parte da fila) está [OK]: finalizar na fila devolve o mesmo { item }, finished_at, desfecho, last_visit_at e tarefas da referência, sem webhook e sem CRM, com a pesquisa falhando.",
+      "resultado": "aprovado",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT76.txt",
+          "descricao": "Comando e trecho literal da suíte"
+        }
+      ],
+      "executado_em": "2026-12-17T18:09:45Z",
+      "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
+      "execucao_verificacao_id": "e6ac8ac1-4a93-46d5-9e3a-f51e324f3b94",
+      "criterio_ambiguo": false
+    },
+    {
+      "codigo": "CT77",
+      "tipo": "regressao",
+      "requisito": {
+        "codigo": "CP4",
+        "texto": "Sem telefone cadastrado, o GET devolve phone vazio; o PUT sem phone mantém nome, dados do profissional e telefone como na referência; a coluna users.phone não muda outros dados do usuário."
+      },
+      "passos": [
+        "Chamar GET /api/admin/me/perfil nas duas versões e ler o campo phone (na referência o campo pode não existir)",
+        "Chamar PUT /api/admin/me/perfil sem o campo phone, mudando só um dado do usuário, nas duas versões",
+        "Chamar GET de novo e comparar nome, dados do profissional e telefone; conferir que os demais dados de users não mudaram"
+      ],
+      "resultado_esperado": "Sem telefone cadastrado, o GET devolve phone vazio; o PUT sem phone mantém nome, dados do profissional e telefone como na referência; a coluna users.phone não muda outros dados do usuário.",
+      "observado": "Usuário enfermagem (sem telefone). GET /api/admin/me/perfil: entrega 200 com phone \"\" (referência sem o campo); PUT só com o nome: 200 nas duas; GET depois: nome 'Enf. Lia Martins QA', e-mail e avatar iguais nas duas versões, phone continua \"\" na entrega.",
+      "resultado": "aprovado",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT77.txt",
+          "descricao": "Chamadas e respostas literais nas duas versões"
+        }
+      ],
+      "executado_em": "2026-12-17T18:09:50Z",
+      "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
+      "execucao_verificacao_id": "79349491-fca1-42fc-8b30-28227f582a46",
+      "criterio_ambiguo": false
+    },
+    {
+      "codigo": "CT78",
+      "tipo": "regressao",
+      "requisito": {
+        "codigo": "CP5",
+        "texto": "A tela mantém os campos e ações da referência no visual atual e salva como antes; o Telefone salva e recarrega com o número válido; com número inválido mostra INVALID_PHONE sem perder os outros campos."
+      },
+      "passos": [
+        "Em cada versão, abrir Meu perfil; tirar print; listar campos e ações",
+        "Mudar um campo existente (nome), salvar e recarregar; ler o valor",
+        "Na entrega, preencher o campo Telefone com um número válido, salvar e recarregar; tirar print",
+        "Preencher o Telefone com um número inválido (abc) e salvar; ler a mensagem e conferir se os outros campos continuam preenchidos; tirar print"
+      ],
+      "resultado_esperado": "A tela mantém os campos e ações da referência no visual atual e salva como antes; o Telefone salva e recarrega com o número válido; com número inválido mostra INVALID_PHONE sem perder os outros campos.",
+      "observado": "No Chromium a 1280 px, Meu perfil tem na referência e na entrega os mesmos campos (Nome completo, E-mail de acesso desabilitado, Especialidade, Registro, Sala, Tempo de cada consulta, Apresentação no site) e as mesmas ações; a entrega acrescenta só o campo Telefone. Nas duas versões, o nome mudado para 'Dra. Helena Vilar Teste' salvou (PUT /api/admin/me/perfil 200) e continuou após recarregar. Na entrega, o Telefone (11) 91234-5678 salvou e, ao recarregar, mostrou 11912345678. Com 'abc', o PUT respondeu 400 {code: INVALID_PHONE} e a tela mostrou 'Telefone inválido: use DDD e número, só com dígitos.'; nome e demais campos continuaram preenchidos, e ao recarregar o Telefone seguiu 11912345678. O nome original foi restaurado no fim.",
+      "resultado": "aprovado",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT78-tela.txt",
+          "descricao": "Campos, ações, chamadas PUT e valores lidos após recarregar nas duas versões; trecho do teste DF10"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT78-referencia-campos.png",
+          "descricao": "Referência: Seus dados"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT78-referencia-nome-recarregado.png",
+          "descricao": "Referência: nome alterado após recarregar"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT78-entrega-campos.png",
+          "descricao": "Entrega: Seus dados com Telefone"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT78-entrega-nome-recarregado.png",
+          "descricao": "Entrega: nome alterado após recarregar"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT78-entrega-telefone-recarregado.png",
+          "descricao": "Entrega: Telefone 11912345678 após recarregar"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT78-entrega-mensagem-invalido.png",
+          "descricao": "Entrega: mensagem do telefone inválido com nome preenchido"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT78-entrega-telefone-invalido.png",
+          "descricao": "Entrega: campo com abc após salvar"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT78-entrega-apos-invalido.png",
+          "descricao": "Entrega: após recarregar, telefone salvo antes continua"
+        }
+      ],
+      "executado_em": "2026-12-17T18:41:19Z",
+      "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
+      "execucao_verificacao_id": "5377cffc-fb5d-4e2c-aa22-566ecd2b0dbe",
+      "criterio_ambiguo": false,
+      "historia": "H49",
+      "lote": "V1-L1"
+    },
+    {
+      "codigo": "CT79",
+      "tipo": "regressao",
+      "requisito": {
+        "codigo": "CP6",
+        "texto": "GET /api/admin/recovery devolve 403 à recepção, enfermagem e profissional; a recepção continua sem as outras filas, sem overview e sem prontuário; recurso sem regra continua negado por padrão, como na referência."
+      },
+      "passos": [
+        "Usar a saída da suíte do lote 1; teste [FAIL] é falha do produto, suíte que não rodou é impedimento; localizar o teste CA58 de scripts/nps-tests/base-comum.mjs",
+        "Chamar GET /api/admin/recovery com os três usuários nas duas versões e ler o código",
+        "Chamar overview e a rota do prontuário com a recepção e ler o código; testar um recurso sem regra de acesso (isAllowedByAccess)"
+      ],
+      "resultado_esperado": "GET /api/admin/recovery devolve 403 à recepção, enfermagem e profissional; a recepção continua sem as outras filas, sem overview e sem prontuário; recurso sem regra continua negado por padrão, como na referência.",
+      "observado": "CA58 [OK] na suíte. Por HTTP nas duas versões: GET /api/admin/recovery 403 para recepção, enfermagem e profissional (200 gestão); overview 403 para os três; prontuário com a recepção 403; rota sem regra com a recepção 403, igual à referência.",
+      "resultado": "aprovado",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT79.txt",
+          "descricao": "Trecho da suíte e códigos HTTP literais"
+        }
+      ],
+      "executado_em": "2026-12-17T18:09:50Z",
+      "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
+      "execucao_verificacao_id": "c2886f42-73d0-40b7-bcb9-18850ebda407",
+      "criterio_ambiguo": false
+    },
+    {
+      "codigo": "CT80",
+      "tipo": "regressao",
+      "requisito": {
+        "codigo": "CP7",
+        "texto": "As rotas e links existentes abrem e gravam como na referência; dos 21 POST do mesmo IP em 15 min, só o 21º é recusado."
+      },
+      "passos": [
+        "Usar a saída da suíte do lote 1; teste [FAIL] é falha do produto, suíte que não rodou é impedimento; localizar o teste CA68 de scripts/nps-tests/integracao.mjs",
+        "Chamar book, confirm, triage e proposal e abrir /confirmar, /triagem e /p nas duas versões; comparar o que foi gravado",
+        "Do mesmo IP, em menos de 15 min, fazer 21 POST públicos somados e ler o resultado de cada um"
+      ],
+      "resultado_esperado": "As rotas e links existentes abrem e gravam como na referência; dos 21 POST do mesmo IP em 15 min, só o 21º é recusado.",
+      "observado": "Na saída da suíte no commit 7f1eff0, o teste CA68 de integracao.mjs está [OK]: book, confirm, triage e proposal gravam como em 54512f2, /confirmar, /triagem e /p iguais, e dos 21 POST somados só o 21º é recusado.",
+      "resultado": "aprovado",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT80.txt",
+          "descricao": "Comando e trecho literal da suíte"
+        }
+      ],
+      "executado_em": "2026-12-17T18:09:45Z",
+      "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
+      "execucao_verificacao_id": "7b84e710-2e5b-42f8-900f-7d76a76f9a25",
+      "criterio_ambiguo": false
+    },
+    {
+      "codigo": "CT81",
+      "tipo": "regressao",
+      "requisito": {
+        "codigo": "CP8",
+        "texto": "A resposta tem as mesmas chaves e valores da referência (a chave nova do NPS é a única a mais), immediateActions tem no máximo 12 itens e os cinco chips existentes são iguais."
+      },
+      "passos": [
+        "Usar a saída da suíte do lote 1; teste [FAIL] é falha do produto, suíte que não rodou é impedimento; localizar o teste CA45 de scripts/nps-tests/parte-6-raiox.mjs",
+        "Chamar GET /api/admin/overview nas duas versões e comparar chave a chave",
+        "Contar immediateActions e comparar os cinco chips existentes"
+      ],
+      "resultado_esperado": "A resposta tem as mesmas chaves e valores da referência (a chave nova do NPS é a única a mais), immediateActions tem no máximo 12 itens e os cinco chips existentes são iguais.",
+      "observado": "Primeira tentativa com cada versão no próprio banco demo (:4320 e :4321) teve massa diferente (consultas de hoje com quantidade e ids distintos): impedimento. Restabelecida a mesma massa (cópia idêntica do banco, mesmo sha256, cada versão na porta 4324, uma de cada vez): GET /api/admin/overview tem as mesmas 9 chaves de topo e as mesmas 1724 folhas nas duas versões, nenhuma chave só na entrega nem só na referência; a única diferença de valor é generatedAt, que também muda entre duas chamadas da mesma versão. immediateActions tem 12 itens nas duas, com os mesmos kinds (2 stalled_proposal, 6 pending_deposit, 4 waiting_room) na mesma ordem. Teste CA45 em [OK] na suíte da Fase 4.",
+      "resultado": "aprovado",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT81-2.txt",
+          "descricao": "Tentativa com massa diferente, restabelecimento da mesma massa e comparação chave a chave do overview nas duas versões, com duas chamadas por versão"
+        }
+      ],
+      "executado_em": "2026-12-17T18:37:05Z",
+      "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
+      "execucao_verificacao_id": "55b8fe8e-36f2-4dd0-ab81-b62ac577f781",
+      "criterio_ambiguo": false,
+      "lote": "V1-L1",
+      "execucao_bloqueada_id": "63baca4e-bd4f-437d-9ac7-b03da87381e8",
+      "evidencia_desbloqueio": "textos/CT81-2.txt: cópia idêntica do banco para as duas versões, servidas uma de cada vez na porta 4324"
+    },
+    {
+      "codigo": "CT82",
+      "tipo": "regressao",
+      "requisito": {
+        "codigo": "CP9",
+        "texto": "Os cartões e os cinco chips existentes mostram os mesmos números e itens da referência, e o dia demo existente continua com os mesmos dados, no visual atual."
+      },
+      "passos": [
+        "Abrir o Raio-X do Dia nas duas versões; tirar print de cada",
+        "Ler os cartões, os cinco chips existentes e seus itens e números",
+        "Comparar, fora o card Satisfação do mês e o chip Detratores (partes novas), os números e itens e o visual (getComputedStyle) com a referência"
+      ],
+      "resultado_esperado": "Os cartões e os cinco chips existentes mostram os mesmos números e itens da referência, e o dia demo existente continua com os mesmos dados, no visual atual.",
+      "observado": "Raio-X do Dia aberto nas duas versões (prints); a massa inicial das duas demos difere (consultas do dia e concluídas), como mostra o overview do CT81. Compensação pedida pelo PM: na entrega o Raio-X do Dia carrega sem erro de JavaScript, sem chamada /api/ com status >= 400 e sem texto de erro; os títulos da referência aparecem na mesma ordem e a entrega acrescenta só o card Satisfação do mês, o chip Detratores e os atalhos Abrir painel NPS e Ver na Recuperação; a diferença restante na lista é de linha da agenda do dia (massa); números não comparados.",
+      "resultado": "bloqueado",
+      "evidencias": [
+        {
+          "tipo": "print",
+          "caminho": "prints/CT82-referencia.png",
+          "descricao": "Print CT82-referencia"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT82-entrega.png",
+          "descricao": "Print CT82-entrega"
+        },
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT82.txt",
+          "descricao": "Texto CT82"
+        },
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT82-estrutura.txt",
+          "descricao": "Compensação do PM: Raio-X carrega sem erro na entrega e estrutura igual à da referência, sem comparar números"
+        }
+      ],
+      "executado_em": "2026-12-17T18:10:45Z",
+      "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
+      "execucao_verificacao_id": "b0d8d96b-0275-4c16-8896-2aa62e735a1c",
+      "criterio_ambiguo": false,
+      "historia": "H35",
+      "motivo_bloqueio": "As duas demos do Ambiente não sobem com a mesma massa inicial (precondição do caso); sem massa equivalente, os números dos cartões e chips não se comparam. Decisão do PM (resposta 27373d81-093f-427b-8bc9-00cd1c0d3e97): segue bloqueado no pacote; responsável PM (Italo), conferência na homologação."
+    },
+    {
+      "codigo": "CT83",
+      "tipo": "regressao",
+      "requisito": {
+        "codigo": "CP10",
+        "texto": "Filas, histórico e totais iguais aos da referência com detratores na fila; recovery-send devolve 403 à recepção e recusa fila fora das três."
+      },
+      "passos": [
+        "Usar a saída da suíte do lote 1; teste [FAIL] é falha do produto, suíte que não rodou é impedimento; localizar os testes CA57 de scripts/nps-tests/parte-5-g5-radar.mjs",
+        "Chamar GET /api/admin/recovery nas duas versões e comparar as três filas, o histórico e os totais Dinheiro em risco e Recuperado pelo Radar",
+        "Chamar recovery-send com a recepção e com uma fila fora das três; ler o código"
+      ],
+      "resultado_esperado": "Filas, histórico e totais iguais aos da referência com detratores na fila; recovery-send devolve 403 à recepção e recusa fila fora das três.",
+      "observado": "CA57 [OK] na suíte. GET /api/admin/recovery: mesmas chaves (clinicId, generatedAt, params, summary, queues, history), mesmas filas, histórico e totais; só diferem URLs públicas, scriptText e whatsappUrl com o token de cada link. recovery-send: 403 à recepção e 404 a fila fora das três, igual nas duas versões.",
+      "resultado": "aprovado",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT83.txt",
+          "descricao": "Texto CT83"
+        }
+      ],
+      "executado_em": "2026-12-17T18:09:58Z",
+      "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
+      "execucao_verificacao_id": "cdc6d725-3d3a-4522-aead-4d31ce930172",
+      "criterio_ambiguo": false
+    },
+    {
+      "codigo": "CT84",
+      "tipo": "regressao",
+      "requisito": {
+        "codigo": "CP11",
+        "texto": "As abas Anti-No-Show, Orçamentos Parados, Retornos Vencidos e Histórico e o card Dinheiro em risco mantêm os valores da referência; a única aba a mais é Detratores (NPS), no visual atual."
+      },
+      "passos": [
+        "Abrir a Recuperação nas duas versões; tirar print da página de cada",
+        "Abrir uma a uma as abas Anti-No-Show, Orçamentos Parados, Retornos Vencidos e Histórico; tirar print de cada",
+        "Ler o card Dinheiro em risco e os valores; comparar com a referência"
+      ],
+      "resultado_esperado": "As abas Anti-No-Show, Orçamentos Parados, Retornos Vencidos e Histórico e o card Dinheiro em risco mantêm os valores da referência; a única aba a mais é Detratores (NPS), no visual atual.",
+      "observado": "Recuperação a 1280 px: Dinheiro em risco agora R$ 7.430,00, Faltas a evitar R$ 3.430,00 46%, Orçamentos parados R$ 4.000,00 54%, Retornos atrasados R$ 0,00 nas duas versões; abas Anti-No-Show 24h 7, Orçamentos Parados 2, Retornos Vencidos 0, Histórico 2 iguais, com Detratores (NPS) 3 a mais na entrega, no visual atual.",
+      "resultado": "aprovado",
+      "evidencias": [
+        {
+          "tipo": "print",
+          "caminho": "prints/CT84-referencia.png",
+          "descricao": "Print CT84-referencia"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT84-entrega.png",
+          "descricao": "Print CT84-entrega"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT84-referencia-historico.png",
+          "descricao": "Print CT84-referencia-historico"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT84-entrega-historico.png",
+          "descricao": "Print CT84-entrega-historico"
+        },
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT84.txt",
+          "descricao": "Texto CT84"
+        }
+      ],
+      "executado_em": "2026-12-17T18:10:50Z",
+      "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
+      "execucao_verificacao_id": "9e7422d3-9be9-4a30-97f7-bf230b77a622",
+      "criterio_ambiguo": false,
+      "historia": "H39"
+    },
+    {
+      "codigo": "CT85",
+      "tipo": "regressao",
+      "requisito": {
+        "codigo": "CP12",
+        "texto": "Os blocos acessos, whatsapp, equipe e ia abrem pela âncora e pelo clique, mostram os mesmos campos da referência e salvam o valor mudado."
+      },
+      "passos": [
+        "Usar a saída da suíte do lote 1; teste [FAIL] é falha do produto, suíte que não rodou é impedimento; localizar o teste CA64 de scripts/nps-tests/parte3-tela.mjs",
+        "Abrir os blocos acessos, whatsapp, equipe e ia pela âncora e pelo clique nas duas versões; tirar print de cada",
+        "Mudar um valor em cada bloco, salvar, recarregar e ler"
+      ],
+      "resultado_esperado": "Os blocos acessos, whatsapp, equipe e ia abrem pela âncora e pelo clique, mostram os mesmos campos da referência e salvam o valor mudado.",
+      "observado": "Nas duas versões, cada bloco (acessos, whatsapp, equipe, ia) abre pela âncora /admin/configuracoes#<bloco> e pelo clique no título a partir da tela sem âncora, com os mesmos campos e botões na referência e na entrega. Na entrega, cada bloco salvou o valor mudado e o manteve após recarregar: acessos, 'Somente própria carteira' (PATCH /api/admin/clinic/visibility 200, botão ativo após recarregar; depois restaurado 'Toda a clínica'); whatsapp, Evolution API com URL https://evo.exemplo.com.br e instância clinica-v1l1 (PUT /api/admin/whatsapp/config 200, campos com esses valores após recarregar; configuração deixada assim); equipe, mensagem de encerramento com ' [V1-L1]' (PUT /api/admin/whatsapp/team/settings 200, lida após recarregar; restaurada); ia, Esperar o paciente terminar 8 -> 15 (PUT /api/admin/whatsapp/ai/settings 200, 15 após recarregar; restaurado). Teste CA64 em [OK] na suíte.",
+      "resultado": "aprovado",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT85-blocos.txt",
+          "descricao": "Abertura por âncora e por clique, campos e botões dos quatro blocos nas duas versões; trecho do teste CA64"
+        },
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT85-persistencia.txt",
+          "descricao": "Na entrega, valor mudado, chamada de gravação e valor lido após recarregar em cada bloco"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT85-referencia-acessos-ancora.png",
+          "descricao": "referencia: bloco acessos aberto pela âncora"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT85-referencia-acessos-clique.png",
+          "descricao": "referencia: bloco acessos aberto pelo clique"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT85-referencia-whatsapp-ancora.png",
+          "descricao": "referencia: bloco whatsapp aberto pela âncora"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT85-referencia-whatsapp-clique.png",
+          "descricao": "referencia: bloco whatsapp aberto pelo clique"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT85-referencia-equipe-ancora.png",
+          "descricao": "referencia: bloco equipe aberto pela âncora"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT85-referencia-equipe-clique.png",
+          "descricao": "referencia: bloco equipe aberto pelo clique"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT85-referencia-ia-ancora.png",
+          "descricao": "referencia: bloco ia aberto pela âncora"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT85-referencia-ia-clique.png",
+          "descricao": "referencia: bloco ia aberto pelo clique"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT85-entrega-acessos-ancora.png",
+          "descricao": "entrega: bloco acessos aberto pela âncora"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT85-entrega-acessos-clique.png",
+          "descricao": "entrega: bloco acessos aberto pelo clique"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT85-entrega-whatsapp-ancora.png",
+          "descricao": "entrega: bloco whatsapp aberto pela âncora"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT85-entrega-whatsapp-clique.png",
+          "descricao": "entrega: bloco whatsapp aberto pelo clique"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT85-entrega-equipe-ancora.png",
+          "descricao": "entrega: bloco equipe aberto pela âncora"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT85-entrega-equipe-clique.png",
+          "descricao": "entrega: bloco equipe aberto pelo clique"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT85-entrega-ia-ancora.png",
+          "descricao": "entrega: bloco ia aberto pela âncora"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT85-entrega-ia-clique.png",
+          "descricao": "entrega: bloco ia aberto pelo clique"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT85-entrega-acessos-recarregado.png",
+          "descricao": "entrega: bloco acessos após salvar e recarregar"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT85-entrega-whatsapp-recarregado.png",
+          "descricao": "entrega: bloco whatsapp após salvar e recarregar"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT85-entrega-equipe-recarregado.png",
+          "descricao": "entrega: bloco equipe após salvar e recarregar"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT85-entrega-ia-recarregado.png",
+          "descricao": "entrega: bloco ia após salvar e recarregar"
+        }
+      ],
+      "executado_em": "2026-12-17T18:44:18Z",
+      "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
+      "execucao_verificacao_id": "71b85348-cbe7-40d9-a443-a1ddb049ba3a",
+      "criterio_ambiguo": false,
+      "historia": "H50",
+      "lote": "V1-L1"
+    },
+    {
+      "codigo": "CT86",
+      "tipo": "regressao",
+      "requisito": {
+        "codigo": "CP13",
+        "texto": "Os grupos e todos os itens existentes continuam, na mesma ordem, com Recuperação no grupo Pacientes, para cada acesso; a única diferença é o item novo Satisfação (NPS) para a gestão."
+      },
+      "passos": [
+        "Para cada acesso e cada versão, abrir o menu lateral; tirar print",
+        "Listar grupos (operacao, pacientes, faturamento, crescimento, sistema) e itens, na ordem",
+        "Comparar as listas e conferir Recuperação no grupo Pacientes"
+      ],
+      "resultado_esperado": "Os grupos e todos os itens existentes continuam, na mesma ordem, com Recuperação no grupo Pacientes, para cada acesso; a única diferença é o item novo Satisfação (NPS) para a gestão.",
+      "observado": "Mesmas listas do CT42: grupos e itens iguais e na mesma ordem para os quatro acessos, Recuperação no grupo Pacientes; a única diferença é Satisfação (NPS) na gestão.",
+      "resultado": "aprovado",
+      "evidencias": [
+        {
+          "tipo": "print",
+          "caminho": "prints/CT42-referencia-gestao.png",
+          "descricao": "Print CT42-referencia-gestao"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT42-entrega-gestao.png",
+          "descricao": "Print CT42-entrega-gestao"
+        },
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT86.txt",
+          "descricao": "Texto CT86"
+        }
+      ],
+      "executado_em": "2026-12-17T18:10:40Z",
+      "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
+      "execucao_verificacao_id": "cde30db8-a933-41df-8963-53106535de5d",
+      "criterio_ambiguo": false,
+      "historia": "H34"
+    },
+    {
+      "codigo": "CT87",
+      "tipo": "regressao",
+      "requisito": {
+        "codigo": "CP14",
+        "texto": "A clínica antiga sobe com o esquema novo sem perder dados, com o NPS desligado, e as tabelas existentes por clínica seguem iguais."
+      },
+      "passos": [
+        "Copiar as tabelas existentes da clínica (contagem de linhas e uma amostra de cada) antes de subir a entrega",
+        "Subir a entrega (npm run demo) sobre o mesmo banco e ler o log de migração",
+        "Comparar contagens e amostras das tabelas existentes e ler a configuração do NPS da clínica"
+      ],
+      "resultado_esperado": "A clínica antiga sobe com o esquema novo sem perder dados, com o NPS desligado, e as tabelas existentes por clínica seguem iguais.",
+      "observado": "Banco criado pela referência 54512f2 (demo): clinics 2, users 1, clinic_members 2, patients 20, appointments 42, professionals 5, services 11, sem tabelas nps. A entrega subiu sobre o mesmo banco ('Pulso rodando'), as contagens e amostras ficaram iguais, ganhou nps_settings, nps_surveys, nps_responses, nps_detractors e nps_detractor_events, e nps_settings das duas clínicas com ativo 0.",
+      "resultado": "aprovado",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT87.txt",
+          "descricao": "Texto CT87"
+        }
+      ],
+      "executado_em": "2026-12-17T18:12:10Z",
+      "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
+      "execucao_verificacao_id": "0e6be58c-ecd3-492e-bff5-468c2bd2fb8d",
+      "criterio_ambiguo": false
+    },
+    {
+      "codigo": "CT88",
+      "tipo": "regressao",
+      "requisito": {
+        "codigo": "CP15",
+        "texto": "Os 57 testes da linha de base continuam em [OK]; as únicas falhas são as 8 de DATASUS/SUS por falta de sus.sqlite; a varredura do NPS não roda em createApp dos testes."
+      },
+      "passos": [
+        "Ler o resumo [OK]/[FAIL] da suite (o código de saída do npm test é 0 mesmo com falhas e não vale)",
+        "Conferir as 57 linhas [OK] da referência e listar os [FAIL]",
+        "Ler em createApp dos testes que a varredura do NPS não roda (nenhum envio de pesquisa sem a chamada explícita)"
+      ],
+      "resultado_esperado": "Os 57 testes da linha de base continuam em [OK]; as únicas falhas são as 8 de DATASUS/SUS por falta de sus.sqlite; a varredura do NPS não roda em createApp dos testes.",
+      "observado": "Referência: 57 [OK] e 8 [FAIL]; entrega: 207 [OK] e 8 [FAIL], as mesmas 8 de DATASUS/SUS; nenhum [OK] da referência falta em [OK] na entrega (comm -23 vazio). iniciarVarreduraNps só é chamada no bloco de execução direta de server/index.mjs (linha 276), não em createApp.",
+      "resultado": "aprovado",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT88.txt",
+          "descricao": "Texto CT88"
+        }
+      ],
+      "executado_em": "2026-12-17T18:11:10Z",
+      "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
+      "execucao_verificacao_id": "ee5dc8b8-1b32-41ad-af0d-61ce39404f3b",
+      "criterio_ambiguo": false
+    },
+    {
+      "codigo": "CT89",
+      "tipo": "regressao",
+      "requisito": {
+        "codigo": "CP16",
+        "texto": "O envio pelo gateway, a Recuperação pelo WhatsApp, as conversas e o webhook do WhatsApp se comportam como na referência, sem serem alterados pelo envio da pesquisa."
+      },
+      "passos": [
+        "Nas duas versões, enviar uma mensagem pela Recuperação (recovery-send) e gravar o que o gateway recebeu",
+        "Enviar uma mensagem de entrada ao webhook do WhatsApp e ler as conversas gravadas",
+        "Na entrega, rodar a varredura de envios do NPS e conferir que o gateway, as conversas e o webhook não mudaram de comportamento"
+      ],
+      "resultado_esperado": "O envio pelo gateway, a Recuperação pelo WhatsApp, as conversas e o webhook do WhatsApp se comportam como na referência, sem serem alterados pelo envio da pesquisa.",
+      "observado": "Não executado: as demos do Ambiente estão com o WhatsApp desconectado e sem gateway que registre o recebido.",
+      "resultado": "bloqueado",
+      "evidencias": [],
+      "executado_em": "2026-12-17T18:13:00Z",
+      "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
+      "execucao_verificacao_id": "54eae087-b956-4e70-8395-f06b2163898d",
+      "criterio_ambiguo": false,
+      "motivo_bloqueio": "O Ambiente não traz o gateway Evolution falso nem as conversas e webhook com mensagem de entrada que a precondição pede; sem eles, o que o gateway recebe não se observa. Decisão do PM (resposta 27373d81-093f-427b-8bc9-00cd1c0d3e97): segue bloqueado no pacote; responsável PM (Italo), conferência na homologação."
+    }
+  ],
+  "defeitos": [
+    {
+      "codigo": "DF6",
+      "severidade": "alta",
+      "status": "encerrado",
+      "caso_teste_codigo": "CT39",
+      "resumo": "Obtido na versão 9761d5e2 (rodada-1, evidências daquela rodada): Em Comentários recentes, a linha da nota 3 mostra 3, “Esperei muito”, Maria S. · Consulta · 10/12, 12:00 e o selo Detrator: a data aparece como 10/12, 12:00, sem o ano 2026 que o resultado esperado escreve (10/12/2026). Os filtros mostram Todos 10, Detratores 1 e Com comentário 4 (prints/CT39-todos.png, prints/CT39-detratores.png, prints/CT39-com-comentario.png). O critério admite duas leituras (registradas na execução). Reteste em 7f1eff0: caso aprovado, defeito verificado.",
+      "defeito_id": "08203e18-3fdb-4a1e-a38a-52f6c8e660f8"
+    },
+    {
+      "codigo": "DF7",
+      "severidade": "media",
+      "status": "encerrado",
+      "caso_teste_codigo": "CT43",
+      "resumo": "Obtido na versão 9761d5e2 (rodada-1, evidências daquela rodada): No Raio-X do Dia, o atalho Ver na Recuperação do card Satisfação do mês abre /admin/radar?aba=detratores com a aba Anti-No-Show 24h selecionada e a lista Anti-No-Show; a aba Detratores (NPS) não fica aberta (prints/CT43-ver-recuperacao.png). O atalho Abrir painel NPS abre /admin/nps. Reteste em 7f1eff0 (lote V1-L1): defeito verificado.",
+      "defeito_id": "e5cf7c6b-906a-4da1-8c44-9049adffb867"
+    },
+    {
+      "codigo": "DF8",
+      "severidade": "alta",
+      "status": "encerrado",
+      "caso_teste_codigo": "CT47",
+      "resumo": "Obtido na versão 9761d5e2 (rodada-1, evidências daquela rodada): Na Recuperação (gestão, 1280 px), o indicador Detratores sem contato aparece como quarta linha empilhada do card Dinheiro em risco agora, com 516 x 54 px em x 301 a 817, y 506 a 560; no Material M8 os quatro indicadores ficam lado a lado e o de detratores é um bloco de 137 x 74 px em x 717 a 853, y 218 a 291. Fundo #fff3ea, número 1 de 1 pacientes em #b5470c e texto conferem (prints/CT47.png, prints/material-T5.png, textos/CT47-complemento.json). O critério admite duas leituras (registradas na execução). Reteste em 7f1eff0 (lote V1-L1): defeito verificado.",
+      "defeito_id": "03a80351-5b2d-498e-984c-86a1ec24451e"
+    },
+    {
+      "codigo": "DF10",
+      "severidade": "alta",
+      "status": "encerrado",
+      "caso_teste_codigo": "CT78",
+      "resumo": "Obtido na versão 9761d5e2 (rodada-1, evidências daquela rodada): Com Telefone abc, a tela mostra 'Perfil salvo.' e nenhuma mensagem INVALID_PHONE; o campo Telefone fica vazio e, depois de recarregar, o telefone salvo antes (11912345678) não aparece mais. Nome, e-mail, especialidade, registro e consultório continuam preenchidos. PUT /api/admin/me/perfil com phone 'abc' responde 200 com phone vazio (prints/CT78-invalido.png, textos/CT78.txt). Reteste em 7f1eff0 (lote V1-L1): defeito verificado.",
+      "defeito_id": "184f0bf6-3991-4744-a8c2-e9e41934e243"
+    },
+    {
+      "codigo": "DF11",
+      "severidade": "alta",
+      "status": "encerrado",
+      "caso_teste_codigo": "CT42",
+      "resumo": "Obtido na versão 9761d5e2 (rodada-1, evidências daquela rodada): Grupos e itens de 54512f2 continuam na mesma ordem nos quatro acessos, e a gestão ganha só Satisfação (NPS) no grupo Pacientes. Mas a recepção (Rita Souza) também ganha Detratores (NPS) e Comentários NPS no grupo Pacientes (referência: Pacientes, CRM Kanban; entrega: Pacientes, CRM Kanban, Detratores (NPS), Comentários NPS) e o profissional (Dr. Rafael Nogueira) ganha Comentários NPS; a enfermagem fica igual (textos/CT42.txt; prints/CT42-ref-recepcao.png e prints/CT42-entrega-recepcao.png; prints/CT42-ref-medico.png e prints/CT42-entrega-medico.png). O critério admite duas leituras (registradas na execução). Reteste em 7f1eff0: caso aprovado, defeito verificado.",
+      "defeito_id": "a80031db-113d-497a-9f37-901361866f04"
+    },
+    {
+      "codigo": "DF13",
+      "severidade": "alta",
+      "status": "encerrado",
+      "caso_teste_codigo": "CT59",
+      "resumo": "Obtido na versão 9761d5e2 (rodada-1, evidências daquela rodada): A explicação do consentimento termina em 'Pacientes sem consentimento ficam de fora.'; no Material 06 termina em 'Pacientes sem consentimento ficam de fora e aparecem no relatório.' (prints/CT59-salvo-2.png, prints/material-T6.png). Reteste em 7f1eff0 (lote V1-L1): defeito verificado.",
+      "defeito_id": "81ad27c3-5450-4d1f-9179-08241802c10d"
+    },
+    {
+      "codigo": "DF15",
+      "severidade": "alta",
+      "status": "encerrado",
+      "caso_teste_codigo": "CT47",
+      "secao_tela_codigo": "T5-S01",
+      "resumo": "Na Recuperação (gestão, 1280 px), os quatro indicadores do card Dinheiro em risco agora ficam lado a lado e Detratores sem contato é o quarto, mas mede 123 x 128 px (x 694 a 816, y 246 a 373); T5-S01-L1 da Especificação escreve 137 x 74 px (x 717 a 853, y 218 a 291): a altura tem 54 px a mais. Os outros três indicadores também têm 123 x 128 px (textos/CT47-estilo-2.json; prints/CT47-indicador.png).",
+      "defeito_id": "e73b7f15-09f3-4465-9fe8-5dc7c1650d72",
+      "execucao_origem_id": "c25d4e19-3aa1-4946-8070-b257fcb37f99",
+      "versao_afetada": "7f1eff0985ce7cf8613b0794998c722977d5ffb3"
+    }
+  ],
+  "defeitos_fora_do_pacote": [
+    {
+      "defeito_id": "1256cad9-2afa-40bb-af40-4db7e4fce15b",
+      "codigo_registrado": "DF4",
+      "severidade": "baixa",
+      "caso_teste_codigo": "CT39",
+      "execucao_origem_id": "fe63728b-7385-4e4c-b323-cd537e9d3dd3",
+      "motivo": "Duplicado: repete o DF6 (08203e18-3fdb-4a1e-a38a-52f6c8e660f8). Registro mantido na ontologia, fora do pacote por decisão do PM (resposta 5b30b74a-5559-4cac-84f5-ec7d66964699).",
+      "status": "em_correcao"
+    }
+  ],
+  "aceite_pm": {
+    "resultado": "aceito_com_ressalvas",
+    "avaliador": "Italo, PM da iniciativa",
+    "data": "2026-12-17T16:40:00",
+    "observacoes": "Homologação antes de produção: envio real pelo WhatsApp (CA63, CT89), Raio-X com dados reais (CT82), ordem das linhas de detratores e agendamento às 10:30. DF15 não é defeito (o visual atual do Pulso prevalece sobre o Material).",
+    "ressalvas": [
+      {
+        "codigo": "RS1",
+        "descricao": "Pendência 1 do juiz (CT43): card +44 px e alerta +37 px, posição; seguem a grade do Raio-X atual do Pulso."
+      },
+      {
+        "codigo": "RS2",
+        "descricao": "Pendência 2 do juiz (CT43): ordem das linhas do chip Detratores x aba Detratores a conferir na homologação."
+      },
+      {
+        "codigo": "RS3",
+        "descricao": "Pendência 5 do juiz (CT59): agendamento às 10:30 não repetido na tela; conferência ao vivo na homologação."
+      },
+      {
+        "codigo": "RS4",
+        "descricao": "Pendência 6 do juiz (CT81): esperado exportado desatualizado; ressalva documental."
+      },
+      {
+        "codigo": "RS5",
+        "descricao": "CT82 e CT89 bloqueados por ambiente; conferência na homologação."
+      },
+      {
+        "codigo": "RS6",
+        "descricao": "CA30 e envio real do CA63 pelo WhatsApp, aceitos na rodada-1; homologação do envio real."
+      },
+      {
+        "codigo": "RS7",
+        "descricao": "T6-S01 em coluna, já aceito como não sendo defeito."
+      }
+    ]
   }
- ],
- "historias": [
-  {
-   "codigo": "H30",
-   "titulo": "Como gestão, quero ler os comentários recentes com os filtros Todos, Detratores e Com comentário, com nota, texto, nome abreviado, serviço e data."
-  },
-  {
-   "codigo": "H34",
-   "titulo": "Como equipe, quero que o menu lateral mantenha os grupos e itens existentes, com Recuperação no grupo Pacientes (preservar)."
-  },
-  {
-   "codigo": "H35",
-   "titulo": "Como gestão, quero o card Satisfação do mês no Raio-X do Dia, com NPS e variação, distribuição, detratores aguardando contato (\"Nota 0–6 aguardando contato\") e atalhos para a Recuperação e o painel."
-  },
-  {
-   "codigo": "H39",
-   "titulo": "Como gestão, quero a aba Detratores (NPS) ao lado das três filas, com os dados de cada item, e o indicador Detratores sem contato no card Dinheiro em risco."
-  },
-  {
-   "codigo": "H47",
-   "titulo": "Como gestão, quero configurar por clínica liga e desliga, tempo de envio, intervalo, validade do link, consentimento (obrigatório e travado), avaliação no Google com o link e quem vê os comentários, e ver os valores salvos e aplicados."
-  },
-  {
-   "codigo": "H49",
-   "titulo": "Como gestão, quero o botão Enviar teste para meu WhatsApp, para ver a mensagem como o paciente a recebe."
-  },
-  {
-   "codigo": "H50",
-   "titulo": "Como gestão, quero que os blocos acessos, whatsapp, equipe e ia de Configurações continuem funcionando como hoje (preservar)."
-  }
- ],
- "casos": [
-  {
-   "codigo": "CT39",
-   "tipo": "aceite",
-   "requisito": {
-    "codigo": "CA39",
-    "texto": "Todos lista as 10 respostas; Detratores lista só a de nota 3; Com comentário lista as 4 com comentário; a de nota 3 mostra nota 3, \"Esperei muito\", Maria S., Consulta e 10/12/2026."
-   },
-   "passos": [
-    "Usar a saída da suíte do lote 1; teste [FAIL] é falha do produto, suíte que não rodou é impedimento",
-    "Localizar os dois testes «CA39 (NPS)…» de scripts/nps-tests/parte-4-painel.mjs (Carregar mais com cursor; filtros Todos, Detratores e Com comentário)",
-    "Aplicar, um de cada vez, os filtros Todos, Detratores e Com comentário nos comentários recentes; tirar print de cada",
-    "Ler a lista de cada filtro e o item de nota 3"
-   ],
-   "resultado_esperado": "Todos lista as 10 respostas; Detratores lista só a de nota 3; Com comentário lista as 4 com comentário; a de nota 3 mostra nota 3, \"Esperei muito\", Maria S., Consulta e 10/12/2026.",
-   "observado": "Testes [OK] na suíte: DF6 (CT39, CA39) e os dois CA39 (NPS). No Chromium a 1280 px, painel Satisfação (NPS) da clínica de teste (assistente de configuração inicial concluído por POST /api/admin/primeiro-acesso/concluir, 200), período 30 dias: pílulas Todos 10, Detratores 1, Com comentário 4; Todos lista 10 respostas, Detratores só a de nota 3, Com comentário as 4 com comentário. A linha da nota 3 mostra 3, “Esperei muito”, Maria S. · Consulta · 10/12/2026, 12:00 e o selo Detrator: a data aparece com o ano (DF6 não se repete).",
-   "resultado": "aprovado",
-   "evidencias": [
-    {
-     "tipo": "print",
-     "caminho": "prints/CT39-todos.png",
-     "descricao": "Comentários recentes, filtro Todos (10)"
-    },
-    {
-     "tipo": "print",
-     "caminho": "prints/CT39-detratores.png",
-     "descricao": "Filtro Detratores: só a nota 3 com 10/12/2026, 12:00"
-    },
-    {
-     "tipo": "print",
-     "caminho": "prints/CT39-com-comentario.png",
-     "descricao": "Filtro Com comentário (4)"
-    },
-    {
-     "tipo": "texto",
-     "caminho": "textos/CT39.txt",
-     "descricao": "Comando, trecho da suíte e listas lidas"
-    }
-   ],
-   "executado_em": "2026-12-17T18:08:30Z",
-   "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
-   "execucao_verificacao_id": "605d0fe3-b960-4140-8da3-a27164770b37",
-   "criterio_ambiguo": false,
-   "historia": "H30"
-  },
-  {
-   "codigo": "CT43",
-   "tipo": "aceite",
-   "requisito": {
-    "codigo": "CA43",
-    "texto": "O card Satisfação do mês mostra NPS 60, variação +30 e a barra 70/20/10, iguais ao painel filtrado pelo mês de dezembro; mostra 3 detratores com o subtítulo \"Nota 0–6 aguardando contato\"; os atalhos abrem a aba Detratores da Recuperação e o painel NPS; cada seção T4-S01 a T4-S03 é igual às linhas da Especificação e ao Material (tolerância: até 4 px, peso de fonte vizinho, cor com até 8 de diferença por canal)."
-   },
-   "passos": [
-    "Usar a saída da suíte do lote 1; teste [FAIL] é falha do produto, suíte que não rodou é impedimento; localizar o teste «CA43 (NPS, R20; RN27, RN22): o card Satisfação do…» de scripts/nps-tests/parte-6-raiox.mjs",
-    "Abrir o Raio-X do Dia a 1280 px; tirar print da página inteira; ler NPS, variação, barra de distribuição e detratores no card Satisfação do mês",
-    "Abrir o painel NPS filtrado pelo mês de dezembro e comparar NPS e distribuição com o card",
-    "Conferir cada seção da Especificação (T4-S01 a T4-S03: card Satisfação do mês, chip e linha de detrator) com getComputedStyle e getBoundingClientRect, e que o resto da tela é o atual",
-    "Clicar em Ver na Recuperação; voltar e clicar em Abrir painel NPS; tirar print de onde cada atalho abre"
-   ],
-   "resultado_esperado": "O card Satisfação do mês mostra NPS 60, variação +30 e a barra 70/20/10, iguais ao painel filtrado pelo mês de dezembro; mostra 3 detratores com o subtítulo \"Nota 0–6 aguardando contato\"; os atalhos abrem a aba Detratores da Recuperação e o painel NPS; cada seção T4-S01 a T4-S03 é igual às linhas da Especificação e ao Material (tolerância: até 4 px, peso de fonte vizinho, cor com até 8 de diferença por canal).",
-   "observado": "No Raio-X do Dia (gestão, 1280x720, entrega na porta 4325 com a massa de CA43 gravada por _parte6-dados.mjs): o card Satisfação do mês mostra 10 respostas, 60, +30 vs. mês anterior, NPS · zona de qualidade, barra 70%/20%/10% e legenda 70% promotores 20% neutros 10% detratores; o painel filtrado por dezembro (GET /api/admin/nps/painel?periodo=mes&mes=2026-12) dá NPS 60, variação 30, 7/2/1 (70/20/10). O alerta mostra 3 detratores aguardando contato, Nota 0–6 aguardando contato. Na Fila de ação imediata, os chips são Todas 12, Sinal Pix 6, Recepção 4, Orçamentos 2, Retornos 0, Detratores 3: o de Detratores é o último (quebra para a segunda linha), 34 px de altura, fundo rgb(255, 245, 246), sem selo NOVO. Ativado, lista 3 linhas (igual ao chip e aos 3 itens Novo), cada uma com nota, Nota {n} · serviço · trecho, selo Detrator, respondeu {quando} e botão WhatsApp; fundo rgb(255, 248, 245), quadrado da nota 32x32 rgb(255, 243, 234) com número rgb(181, 71, 12). Ver na Recuperação abre /admin/radar?aba=detratores com a aba Detratores (NPS) selecionada (o contador da aba mostra 4: Novo e Contatado); Abrir painel NPS abre /admin/nps (Satisfação (NPS)). Medidas do card e do alerta gravadas sem nulos. Ordem das linhas: respondidas em 20/10, 27/11 e ontem; a ordem da aba Detratores não foi comparada nesta execução. Teste CA43 em [OK] na suíte.",
-   "resultado": "aprovado",
-   "evidencias": [
-    {
-     "tipo": "texto",
-     "caminho": "textos/CT43-estilo-2.json",
-     "descricao": "Medidas de T4-S01 a T4-S03 no Raio-X, comparações do chip e das linhas de detrator, destinos dos atalhos e painel de dezembro"
-    },
-    {
-     "tipo": "texto",
-     "caminho": "textos/CT43-suite.txt",
-     "descricao": "Linha [OK] do teste CA43 na suíte da Fase 4"
-    },
-    {
-     "tipo": "print",
-     "caminho": "prints/CT43-card-2.png",
-     "descricao": "Card Satisfação do mês no Raio-X"
-    },
-    {
-     "tipo": "print",
-     "caminho": "prints/CT43-chip.png",
-     "descricao": "Fila de ação imediata com o chip Detratores 3 por último"
-    },
-    {
-     "tipo": "print",
-     "caminho": "prints/CT43-linha-detrator.png",
-     "descricao": "Chip Detratores ativo com as três linhas de detrator no Raio-X"
-    },
-    {
-     "tipo": "print",
-     "caminho": "prints/CT43-ver-recuperacao-2.png",
-     "descricao": "Destino do atalho Ver na Recuperação: aba Detratores (NPS)"
-    },
-    {
-     "tipo": "print",
-     "caminho": "prints/CT43-abrir-painel-2.png",
-     "descricao": "Destino do atalho Abrir painel NPS"
-    }
-   ],
-   "executado_em": "2026-12-17T18:48:49Z",
-   "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
-   "execucao_verificacao_id": "ad2a7670-68ff-4490-943e-ad25ff0ed1a8",
-   "criterio_ambiguo": false,
-   "historia": "H35",
-   "lote": "V1-L1"
-  },
-  {
-   "codigo": "CT47",
-   "tipo": "aceite",
-   "requisito": {
-    "codigo": "CA47",
-    "texto": "A aba aparece ao lado de Anti-No-Show, Orçamentos Parados e Retornos Vencidos; o item mostra nota 4 e Maria Souza, Retorno, Dr. Paulo e 16/12/2026, \"Demorou muito\", há quanto tempo respondeu (3 horas) e o status Novo; cada seção T5-S01 a T5-S04 é igual às linhas da Especificação e ao Material (tolerância: até 4 px, peso de fonte vizinho, cor com até 8 de diferença por canal)."
-   },
-   "passos": [
-    "Usar a saída da suíte do lote 1; teste [FAIL] é falha do produto, suíte que não rodou é impedimento; localizar o teste «CA47 (aceite, RN33): a aba fica ao lado das outra…» de scripts/nps-tests/parte-5-g3-tela.mjs",
-    "Como gestão, abrir a Recuperação e clicar na aba Detratores (NPS); tirar print da página inteira",
-    "Ler a ordem das abas e os dados do item",
-    "Conferir cada seção da Especificação (T5-S01 a T5-S04: abas, lista de detratores, itens com status e painel de contato) com getComputedStyle e getBoundingClientRect e comparar com as linhas e com o Material; mensagem pronta pelo modelo fixo (T5-S04-L6)"
-   ],
-   "resultado_esperado": "A aba aparece ao lado de Anti-No-Show, Orçamentos Parados e Retornos Vencidos; o item mostra nota 4 e Maria Souza, Retorno, Dr. Paulo e 16/12/2026, \"Demorou muito\", há quanto tempo respondeu (3 horas) e o status Novo; cada seção T5-S01 a T5-S04 é igual às linhas da Especificação e ao Material (tolerância: até 4 px, peso de fonte vizinho, cor com até 8 de diferença por canal).",
-   "observado": "Na Recuperação (gestão, 1280x720, entrega na porta 4326 com o item Novo de Maria Souza criado por criarDetrator de scripts/nps-tests/_parte5.mjs), as abas são Anti-No-Show 24h, Orçamentos Parados, Retornos Vencidos, Detratores (NPS), Histórico; o item mostra 4 de 10, Maria Souza, Retorno · Dr. Paulo · 16/12/2026 às 14:00, Novo, “Demorou muito”, Respondeu há 3 horas. Os quatro indicadores do card Dinheiro em risco agora estão lado a lado (x 301, 432, 563, 694; y 246) e Detratores sem contato é o quarto, mas mede 123 x 128 px (x 694 a 816, y 246 a 373) contra 137 x 74 px (x 717 a 853, y 218 a 291) de T5-S01-L1: altura 54 px acima, além da tolerância de 30 px; largura -14, x -23 e y +28 ficam dentro da tolerância. Painel de contato: 372 px, x 880 a 1251 (esperado 892 a 1263, 12 px, ressalva), borda 2px rgb(31, 86, 255); título Contato com Maria Souza e (11) 98765-4321; mensagem pronta em caixa rgb(244, 246, 250); botões Enviar pelo WhatsApp e Copiar script; anotação com 'visível só para a equipe'. Teste CA47 em [OK] na suíte.",
-   "resultado": "reprovado",
-   "evidencias": [
-    {
-     "tipo": "texto",
-     "caminho": "textos/CT47-estilo-2.json",
-     "descricao": "getBoundingClientRect e getComputedStyle de T5-S01 a T5-S04, com a comparação de T5-S01-L1 e do painel"
-    },
-    {
-     "tipo": "texto",
-     "caminho": "textos/CT47-suite.txt",
-     "descricao": "Linha [OK] do teste CA47 na suíte da Fase 4"
-    },
-    {
-     "tipo": "print",
-     "caminho": "prints/CT47-indicador.png",
-     "descricao": "Card Dinheiro em risco agora com os quatro indicadores; Detratores sem contato mais alto que o esperado"
-    },
-    {
-     "tipo": "print",
-     "caminho": "prints/CT47-aba-detratores.png",
-     "descricao": "Aba Detratores (NPS) com o item e o painel de contato aberto"
-    }
-   ],
-   "executado_em": "2026-12-17T18:46:41Z",
-   "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
-   "execucao_verificacao_id": "c25d4e19-3aa1-4946-8070-b257fcb37f99",
-   "criterio_ambiguo": false,
-   "historia": "H39",
-   "lote": "V1-L1",
-   "defeitos": [
-    "DF15"
-   ]
-  },
-  {
-   "codigo": "CT59",
-   "tipo": "aceite",
-   "requisito": {
-    "codigo": "CA59",
-    "texto": "Após recarregar, os seis campos mostram os valores salvos (ligado, 30 min, 60 dias, 14 dias, pedido no Google ligado com o link, Toda a equipe); a pesquisa da consulta fica agendada para 10:30; cada seção T6-S01 (menos L1), T6-S02, T6-S03, T6-S04 e T6-S05 é igual às linhas da Especificação e ao Material (tolerância: até 4 px, peso de fonte vizinho, cor com até 8 de diferença por canal), sem o selo NOVO."
-   },
-   "passos": [
-    "Usar a saída da suíte do lote 1; teste [FAIL] é falha do produto, suíte que não rodou é impedimento; localizar o teste «CA59: a gestão muda os seis campos na tela, salva e, ao recarregar…» de scripts/nps-tests/parte3-tela.mjs e conferir que ele está em [OK] na branch integrada",
-    "Tirar print da seção NPS com os valores padrão; mudar liga e desliga para ligado, tempo de envio para 30 min, intervalo para 60 dias, validade para 14 dias, ligar o pedido de avaliação no Google com um link do Google e quem vê os comentários para Toda a equipe; salvar; recarregar a página; tirar print dos seis campos",
-    "Marcar uma consulta como realizada às 10:00 e ler a pesquisa criada (status e horário de envio)",
-    "Conferir cada seção da Especificação: T6-S01 (L2 a L5: bloco NPS x 272 a 1263, título e subtítulo, ícone #eef2ff, selo Ativa #e7f6ec), T6-S02 regras de envio (interruptor 42 x 26 #15803d, opções 30 min, 2 horas, 24 horas), T6-S03 consentimento marcado e desabilitado com a explicação, Google, Quem vê os comentários (rádio selecionado #f3f6ff), T6-S04 editor e prévia (barra #075e54, fundo #efeae2, balão #dcf8c6, botões de variável #eef2ff), T6-S05 rodapé (Enviar teste para meu WhatsApp com borda #15803d e Salvar #1f56ff); ler com getComputedStyle e getBoundingClientRect e comparar com as linhas e com o Material"
-   ],
-   "resultado_esperado": "Após recarregar, os seis campos mostram os valores salvos (ligado, 30 min, 60 dias, 14 dias, pedido no Google ligado com o link, Toda a equipe); a pesquisa da consulta fica agendada para 10:30; cada seção T6-S01 (menos L1), T6-S02, T6-S03, T6-S04 e T6-S05 é igual às linhas da Especificação e ao Material (tolerância: até 4 px, peso de fonte vizinho, cor com até 8 de diferença por canal), sem o selo NOVO.",
-   "observado": "Em Configurações > Pesquisa de satisfação (NPS) (gestão, 1280x720): ao abrir, ligado, 2 horas, 90 dias, 7 dias, Google ligado com link demo, Gestão e profissional avaliado. Mudados para ligado, 30 min, 60 dias, 14 dias, Google ligado com https://g.page/r/CT59-v1l1/review e Toda a equipe; Salvar fez PUT /api/admin/nps/configuracoes 200 e, após recarregar, os seis campos mostram esses valores. Agendamento às 10:30 para a consulta realizada às 10:00 com relógio fixado: teste CA59 em [OK] na suíte (não refeito no navegador). Medidas: bloco x 280 a 1251 (esperado 272 a 1263, 8 e 12 px, ressalva); título 'Pesquisa de satisfação (NPS)' e subtítulo 'Pergunta de 0 a 10 pelo WhatsApp…' (14px, 400); ícone rgb(233, 239, 255) contra #eef2ff (dif 5, ressalva); selo Ativa rgb(231, 246, 236) = #e7f6ec; interruptor 44 x 26 rgb(21, 128, 61) contra 42 x 26 #15803d; opções 30 min, 2 horas, 24 horas; consentimento marcado e desabilitado, explicação terminando em 'ficam de fora e aparecem no relatório.'; rádio selecionado rgb(243, 246, 255) = #f3f6ff; barra rgb(7, 94, 84) = #075e54, balão rgb(220, 248, 198) = #dcf8c6, variáveis rgb(238, 242, 255) = #eef2ff ({paciente}, {profissional}, {clinica}, {link}; {clinica} mantido por decisão do PM no DF12); rodapé com Enviar teste para meu WhatsApp (borda rgb(21, 128, 61)) e Salvar rgb(31, 86, 255) = #1f56ff. A parte inferior inteira aparece em prints/CT59-rodape.png. T6-S01-L1 (grade) fora, por decisão do PM. Fundo do chat da prévia não medido (elemento transparente); aparece bege no print.",
-   "resultado": "aprovado",
-   "evidencias": [
-    {
-     "tipo": "texto",
-     "caminho": "textos/CT59-estilo-2.json",
-     "descricao": "Valores dos seis campos antes e depois de recarregar, PUT de gravação e medidas de T6-S01 a T6-S05 sem nulos"
-    },
-    {
-     "tipo": "texto",
-     "caminho": "textos/CT59-suite.txt",
-     "descricao": "Linhas [OK] de CA59 (10:00 agenda 10:30) e DF13 na suíte da Fase 4"
-    },
-    {
-     "tipo": "print",
-     "caminho": "prints/CT59-padrao-2.png",
-     "descricao": "Seção NPS com os valores ao abrir"
-    },
-    {
-     "tipo": "print",
-     "caminho": "prints/CT59-recarregado.png",
-     "descricao": "Seção NPS após salvar e recarregar"
-    },
-    {
-     "tipo": "print",
-     "caminho": "prints/CT59-inferior.png",
-     "descricao": "Parte inferior: Quem vê os comentários, editor e prévia"
-    },
-    {
-     "tipo": "print",
-     "caminho": "prints/CT59-rodape.png",
-     "descricao": "Fim da seção: consentimento, Google, Quem vê os comentários com Toda a equipe, prévia e rodapé com os dois botões"
-    }
-   ],
-   "executado_em": "2026-12-17T18:51:02Z",
-   "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
-   "execucao_verificacao_id": "4e58fbb9-486e-4a97-83c1-b76e1c303607",
-   "criterio_ambiguo": false,
-   "historia": "H47",
-   "lote": "V1-L1"
-  },
-  {
-   "codigo": "CT42",
-   "tipo": "aceite",
-   "requisito": {
-    "codigo": "CA42",
-    "texto": "Os grupos operacao, pacientes, faturamento, crescimento e sistema e todos os itens de 54512f2 continuam, na mesma ordem, com Recuperação no grupo Pacientes; a única diferença é o item Satisfação (NPS) no grupo Pacientes da gestão."
-   },
-   "passos": [
-    "Em cada versão e para cada um dos quatro acessos, abrir o menu lateral e registrar a lista de grupos e itens, na ordem; tirar print do menu de cada par",
-    "Comparar, acesso a acesso, os grupos operacao, pacientes, faturamento, crescimento e sistema e todos os itens de 54512f2",
-    "Conferir a posição de Recuperação e a única diferença entre as listas"
-   ],
-   "resultado_esperado": "Os grupos operacao, pacientes, faturamento, crescimento e sistema e todos os itens de 54512f2 continuam, na mesma ordem, com Recuperação no grupo Pacientes; a única diferença é o item Satisfação (NPS) no grupo Pacientes da gestão.",
-   "observado": "Menu lateral a 1280 px, quatro acessos nas duas versões. Gestão: referência OPERAÇÃO (Raio-X do Dia, Atendimentos, Agenda Blindada, Conversas), PACIENTES (Pacientes, CRM Kanban, Recuperação), CAIXA & SUS (Financeiro & Pix, Serviços, Contratos, Relatórios, Radar SUS, BPA automático), CRESCIMENTO (Estúdio do Site, Agência & API, Pedágio), SISTEMA (Meu perfil, IA da clínica, Configurações); entrega igual, na mesma ordem, com Satisfação (NPS) a mais no grupo Pacientes, logo depois de Recuperação. Recepção, enfermagem e profissional: listas idênticas nas duas versões (sem Detratores (NPS) nem Comentários NPS no menu; DF11 não se repete).",
-   "resultado": "aprovado",
-   "evidencias": [
-    {
-     "tipo": "print",
-     "caminho": "prints/CT42-referencia-gestao.png",
-     "descricao": "Menu da gestão na referência"
-    },
-    {
-     "tipo": "print",
-     "caminho": "prints/CT42-entrega-gestao.png",
-     "descricao": "Menu da gestão na entrega, com Satisfação (NPS)"
-    },
-    {
-     "tipo": "print",
-     "caminho": "prints/CT42-referencia-recepcao.png",
-     "descricao": "Print CT42-referencia-recepcao"
-    },
-    {
-     "tipo": "print",
-     "caminho": "prints/CT42-entrega-recepcao.png",
-     "descricao": "Print CT42-entrega-recepcao"
-    },
-    {
-     "tipo": "print",
-     "caminho": "prints/CT42-referencia-enfermagem.png",
-     "descricao": "Print CT42-referencia-enfermagem"
-    },
-    {
-     "tipo": "print",
-     "caminho": "prints/CT42-entrega-enfermagem.png",
-     "descricao": "Print CT42-entrega-enfermagem"
-    },
-    {
-     "tipo": "print",
-     "caminho": "prints/CT42-referencia-profissional.png",
-     "descricao": "Print CT42-referencia-profissional"
-    },
-    {
-     "tipo": "print",
-     "caminho": "prints/CT42-entrega-profissional.png",
-     "descricao": "Print CT42-entrega-profissional"
-    },
-    {
-     "tipo": "texto",
-     "caminho": "textos/CT42.txt",
-     "descricao": "Listas de grupos e itens por acesso e versão"
-    }
-   ],
-   "executado_em": "2026-12-17T18:10:40Z",
-   "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
-   "execucao_verificacao_id": "8d72422a-b1e6-4760-850e-533785801bc0",
-   "criterio_ambiguo": false,
-   "historia": "H34"
-  },
-  {
-   "codigo": "CT74",
-   "tipo": "regressao",
-   "requisito": {
-    "codigo": "CP1",
-    "texto": "Na entrega, a rota devolve o mesmo código HTTP e { appointment } da referência, grava last_visit_at, promove o paciente no CRM e dispara o webhook appointment.completed, mesmo com a criação da pesquisa falhando."
-   },
-   "passos": [
-    "Usar a saída da suíte do lote 1; teste [FAIL] é falha do produto, suíte que não rodou é impedimento; localizar os testes CA6 e CA7 de scripts/nps-tests/parte1-g1-criacao.mjs",
-    "Chamar POST /api/admin/appointments/:id/status com status completed nas duas versões",
-    "Comparar código HTTP, corpo { appointment }, patients.last_visit_at, promoção no CRM e o webhook appointment.completed"
-   ],
-   "resultado_esperado": "Na entrega, a rota devolve o mesmo código HTTP e { appointment } da referência, grava last_visit_at, promove o paciente no CRM e dispara o webhook appointment.completed, mesmo com a criação da pesquisa falhando.",
-   "observado": "Na saída da suíte no commit 7f1eff0 (207 [OK], 8 [FAIL] de DATASUS/SUS), os testes CA6 (NPS) e CA7 (NPS) de parte1-g1-criacao.mjs estão [OK]: POST /status completed devolve o mesmo código e { appointment } da referência, grava last_visit_at, promove no CRM e dispara appointment.completed com a criação da pesquisa falhando.",
-   "resultado": "aprovado",
-   "evidencias": [
-    {
-     "tipo": "texto",
-     "caminho": "textos/CT74.txt",
-     "descricao": "Comando e trecho literal da suíte"
-    }
-   ],
-   "executado_em": "2026-12-17T18:09:45Z",
-   "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
-   "execucao_verificacao_id": "e5987a79-86c6-4bdf-91d9-d14308ffc53e",
-   "criterio_ambiguo": false
-  },
-  {
-   "codigo": "CT75",
-   "tipo": "regressao",
-   "requisito": {
-    "codigo": "CP2",
-    "texto": "Na entrega, o PATCH devolve o mesmo { appointment } da referência, grava last_visit_at, promove no CRM e dispara appointment.completed só na mudança de status, com a pesquisa falhando."
-   },
-   "passos": [
-    "Usar a saída da suíte do lote 1; teste [FAIL] é falha do produto, suíte que não rodou é impedimento; localizar o teste CA7 de scripts/nps-tests/parte1-g1-criacao.mjs",
-    "Chamar PATCH /api/admin/appointments/:id mudando o status para completed nas duas versões",
-    "Comparar código HTTP, { appointment }, last_visit_at, CRM e o webhook; depois repetir o PATCH sem mudar o status e conferir que o webhook não dispara de novo"
-   ],
-   "resultado_esperado": "Na entrega, o PATCH devolve o mesmo { appointment } da referência, grava last_visit_at, promove no CRM e dispara appointment.completed só na mudança de status, com a pesquisa falhando.",
-   "observado": "Na saída da suíte no commit 7f1eff0, o teste CA7 (NPS) de parte1-g1-criacao.mjs está [OK]: PATCH /appointments/:id com completed igual à referência, last_visit_at, CRM e webhook só na mudança de status, com a pesquisa falhando.",
-   "resultado": "aprovado",
-   "evidencias": [
-    {
-     "tipo": "texto",
-     "caminho": "textos/CT75.txt",
-     "descricao": "Comando e trecho literal da suíte"
-    }
-   ],
-   "executado_em": "2026-12-17T18:09:45Z",
-   "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
-   "execucao_verificacao_id": "a1b1d502-2bd4-4aef-b792-511056e84d5f",
-   "criterio_ambiguo": false
-  },
-  {
-   "codigo": "CT76",
-   "tipo": "regressao",
-   "requisito": {
-    "codigo": "CP3",
-    "texto": "Na entrega, a rota devolve o mesmo { item }, finished_at, desfecho, last_visit_at e tarefas da referência, sem webhook e sem CRM, com a pesquisa falhando."
-   },
-   "passos": [
-    "Usar a saída da suíte do lote 1; teste [FAIL] é falha do produto, suíte que não rodou é impedimento; localizar o teste CA7 de scripts/nps-tests/parte1-g1-criacao.mjs (parte da fila)",
-    "Chamar POST /api/admin/fila/:id/finalizar nas duas versões",
-    "Comparar código HTTP, { item }, finished_at, desfecho, last_visit_at e tarefas; conferir que não há webhook nem CRM"
-   ],
-   "resultado_esperado": "Na entrega, a rota devolve o mesmo { item }, finished_at, desfecho, last_visit_at e tarefas da referência, sem webhook e sem CRM, com a pesquisa falhando.",
-   "observado": "Na saída da suíte no commit 7f1eff0, o teste CA7 (NPS) de parte1-g1-criacao.mjs (parte da fila) está [OK]: finalizar na fila devolve o mesmo { item }, finished_at, desfecho, last_visit_at e tarefas da referência, sem webhook e sem CRM, com a pesquisa falhando.",
-   "resultado": "aprovado",
-   "evidencias": [
-    {
-     "tipo": "texto",
-     "caminho": "textos/CT76.txt",
-     "descricao": "Comando e trecho literal da suíte"
-    }
-   ],
-   "executado_em": "2026-12-17T18:09:45Z",
-   "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
-   "execucao_verificacao_id": "e6ac8ac1-4a93-46d5-9e3a-f51e324f3b94",
-   "criterio_ambiguo": false
-  },
-  {
-   "codigo": "CT77",
-   "tipo": "regressao",
-   "requisito": {
-    "codigo": "CP4",
-    "texto": "Sem telefone cadastrado, o GET devolve phone vazio; o PUT sem phone mantém nome, dados do profissional e telefone como na referência; a coluna users.phone não muda outros dados do usuário."
-   },
-   "passos": [
-    "Chamar GET /api/admin/me/perfil nas duas versões e ler o campo phone (na referência o campo pode não existir)",
-    "Chamar PUT /api/admin/me/perfil sem o campo phone, mudando só um dado do usuário, nas duas versões",
-    "Chamar GET de novo e comparar nome, dados do profissional e telefone; conferir que os demais dados de users não mudaram"
-   ],
-   "resultado_esperado": "Sem telefone cadastrado, o GET devolve phone vazio; o PUT sem phone mantém nome, dados do profissional e telefone como na referência; a coluna users.phone não muda outros dados do usuário.",
-   "observado": "Usuário enfermagem (sem telefone). GET /api/admin/me/perfil: entrega 200 com phone \"\" (referência sem o campo); PUT só com o nome: 200 nas duas; GET depois: nome 'Enf. Lia Martins QA', e-mail e avatar iguais nas duas versões, phone continua \"\" na entrega.",
-   "resultado": "aprovado",
-   "evidencias": [
-    {
-     "tipo": "texto",
-     "caminho": "textos/CT77.txt",
-     "descricao": "Chamadas e respostas literais nas duas versões"
-    }
-   ],
-   "executado_em": "2026-12-17T18:09:50Z",
-   "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
-   "execucao_verificacao_id": "79349491-fca1-42fc-8b30-28227f582a46",
-   "criterio_ambiguo": false
-  },
-  {
-   "codigo": "CT78",
-   "tipo": "regressao",
-   "requisito": {
-    "codigo": "CP5",
-    "texto": "A tela mantém os campos e ações da referência no visual atual e salva como antes; o Telefone salva e recarrega com o número válido; com número inválido mostra INVALID_PHONE sem perder os outros campos."
-   },
-   "passos": [
-    "Em cada versão, abrir Meu perfil; tirar print; listar campos e ações",
-    "Mudar um campo existente (nome), salvar e recarregar; ler o valor",
-    "Na entrega, preencher o campo Telefone com um número válido, salvar e recarregar; tirar print",
-    "Preencher o Telefone com um número inválido (abc) e salvar; ler a mensagem e conferir se os outros campos continuam preenchidos; tirar print"
-   ],
-   "resultado_esperado": "A tela mantém os campos e ações da referência no visual atual e salva como antes; o Telefone salva e recarrega com o número válido; com número inválido mostra INVALID_PHONE sem perder os outros campos.",
-   "observado": "No Chromium a 1280 px, Meu perfil tem na referência e na entrega os mesmos campos (Nome completo, E-mail de acesso desabilitado, Especialidade, Registro, Sala, Tempo de cada consulta, Apresentação no site) e as mesmas ações; a entrega acrescenta só o campo Telefone. Nas duas versões, o nome mudado para 'Dra. Helena Vilar Teste' salvou (PUT /api/admin/me/perfil 200) e continuou após recarregar. Na entrega, o Telefone (11) 91234-5678 salvou e, ao recarregar, mostrou 11912345678. Com 'abc', o PUT respondeu 400 {code: INVALID_PHONE} e a tela mostrou 'Telefone inválido: use DDD e número, só com dígitos.'; nome e demais campos continuaram preenchidos, e ao recarregar o Telefone seguiu 11912345678. O nome original foi restaurado no fim.",
-   "resultado": "aprovado",
-   "evidencias": [
-    {
-     "tipo": "texto",
-     "caminho": "textos/CT78-tela.txt",
-     "descricao": "Campos, ações, chamadas PUT e valores lidos após recarregar nas duas versões; trecho do teste DF10"
-    },
-    {
-     "tipo": "print",
-     "caminho": "prints/CT78-referencia-campos.png",
-     "descricao": "Referência: Seus dados"
-    },
-    {
-     "tipo": "print",
-     "caminho": "prints/CT78-referencia-nome-recarregado.png",
-     "descricao": "Referência: nome alterado após recarregar"
-    },
-    {
-     "tipo": "print",
-     "caminho": "prints/CT78-entrega-campos.png",
-     "descricao": "Entrega: Seus dados com Telefone"
-    },
-    {
-     "tipo": "print",
-     "caminho": "prints/CT78-entrega-nome-recarregado.png",
-     "descricao": "Entrega: nome alterado após recarregar"
-    },
-    {
-     "tipo": "print",
-     "caminho": "prints/CT78-entrega-telefone-recarregado.png",
-     "descricao": "Entrega: Telefone 11912345678 após recarregar"
-    },
-    {
-     "tipo": "print",
-     "caminho": "prints/CT78-entrega-mensagem-invalido.png",
-     "descricao": "Entrega: mensagem do telefone inválido com nome preenchido"
-    },
-    {
-     "tipo": "print",
-     "caminho": "prints/CT78-entrega-telefone-invalido.png",
-     "descricao": "Entrega: campo com abc após salvar"
-    },
-    {
-     "tipo": "print",
-     "caminho": "prints/CT78-entrega-apos-invalido.png",
-     "descricao": "Entrega: após recarregar, telefone salvo antes continua"
-    }
-   ],
-   "executado_em": "2026-12-17T18:41:19Z",
-   "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
-   "execucao_verificacao_id": "5377cffc-fb5d-4e2c-aa22-566ecd2b0dbe",
-   "criterio_ambiguo": false,
-   "historia": "H49",
-   "lote": "V1-L1"
-  },
-  {
-   "codigo": "CT79",
-   "tipo": "regressao",
-   "requisito": {
-    "codigo": "CP6",
-    "texto": "GET /api/admin/recovery devolve 403 à recepção, enfermagem e profissional; a recepção continua sem as outras filas, sem overview e sem prontuário; recurso sem regra continua negado por padrão, como na referência."
-   },
-   "passos": [
-    "Usar a saída da suíte do lote 1; teste [FAIL] é falha do produto, suíte que não rodou é impedimento; localizar o teste CA58 de scripts/nps-tests/base-comum.mjs",
-    "Chamar GET /api/admin/recovery com os três usuários nas duas versões e ler o código",
-    "Chamar overview e a rota do prontuário com a recepção e ler o código; testar um recurso sem regra de acesso (isAllowedByAccess)"
-   ],
-   "resultado_esperado": "GET /api/admin/recovery devolve 403 à recepção, enfermagem e profissional; a recepção continua sem as outras filas, sem overview e sem prontuário; recurso sem regra continua negado por padrão, como na referência.",
-   "observado": "CA58 [OK] na suíte. Por HTTP nas duas versões: GET /api/admin/recovery 403 para recepção, enfermagem e profissional (200 gestão); overview 403 para os três; prontuário com a recepção 403; rota sem regra com a recepção 403, igual à referência.",
-   "resultado": "aprovado",
-   "evidencias": [
-    {
-     "tipo": "texto",
-     "caminho": "textos/CT79.txt",
-     "descricao": "Trecho da suíte e códigos HTTP literais"
-    }
-   ],
-   "executado_em": "2026-12-17T18:09:50Z",
-   "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
-   "execucao_verificacao_id": "c2886f42-73d0-40b7-bcb9-18850ebda407",
-   "criterio_ambiguo": false
-  },
-  {
-   "codigo": "CT80",
-   "tipo": "regressao",
-   "requisito": {
-    "codigo": "CP7",
-    "texto": "As rotas e links existentes abrem e gravam como na referência; dos 21 POST do mesmo IP em 15 min, só o 21º é recusado."
-   },
-   "passos": [
-    "Usar a saída da suíte do lote 1; teste [FAIL] é falha do produto, suíte que não rodou é impedimento; localizar o teste CA68 de scripts/nps-tests/integracao.mjs",
-    "Chamar book, confirm, triage e proposal e abrir /confirmar, /triagem e /p nas duas versões; comparar o que foi gravado",
-    "Do mesmo IP, em menos de 15 min, fazer 21 POST públicos somados e ler o resultado de cada um"
-   ],
-   "resultado_esperado": "As rotas e links existentes abrem e gravam como na referência; dos 21 POST do mesmo IP em 15 min, só o 21º é recusado.",
-   "observado": "Na saída da suíte no commit 7f1eff0, o teste CA68 de integracao.mjs está [OK]: book, confirm, triage e proposal gravam como em 54512f2, /confirmar, /triagem e /p iguais, e dos 21 POST somados só o 21º é recusado.",
-   "resultado": "aprovado",
-   "evidencias": [
-    {
-     "tipo": "texto",
-     "caminho": "textos/CT80.txt",
-     "descricao": "Comando e trecho literal da suíte"
-    }
-   ],
-   "executado_em": "2026-12-17T18:09:45Z",
-   "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
-   "execucao_verificacao_id": "7b84e710-2e5b-42f8-900f-7d76a76f9a25",
-   "criterio_ambiguo": false
-  },
-  {
-   "codigo": "CT81",
-   "tipo": "regressao",
-   "requisito": {
-    "codigo": "CP8",
-    "texto": "A resposta tem as mesmas chaves e valores da referência (a chave nova do NPS é a única a mais), immediateActions tem no máximo 12 itens e os cinco chips existentes são iguais."
-   },
-   "passos": [
-    "Usar a saída da suíte do lote 1; teste [FAIL] é falha do produto, suíte que não rodou é impedimento; localizar o teste CA45 de scripts/nps-tests/parte-6-raiox.mjs",
-    "Chamar GET /api/admin/overview nas duas versões e comparar chave a chave",
-    "Contar immediateActions e comparar os cinco chips existentes"
-   ],
-   "resultado_esperado": "A resposta tem as mesmas chaves e valores da referência (a chave nova do NPS é a única a mais), immediateActions tem no máximo 12 itens e os cinco chips existentes são iguais.",
-   "observado": "Primeira tentativa com cada versão no próprio banco demo (:4320 e :4321) teve massa diferente (consultas de hoje com quantidade e ids distintos): impedimento. Restabelecida a mesma massa (cópia idêntica do banco, mesmo sha256, cada versão na porta 4324, uma de cada vez): GET /api/admin/overview tem as mesmas 9 chaves de topo e as mesmas 1724 folhas nas duas versões, nenhuma chave só na entrega nem só na referência; a única diferença de valor é generatedAt, que também muda entre duas chamadas da mesma versão. immediateActions tem 12 itens nas duas, com os mesmos kinds (2 stalled_proposal, 6 pending_deposit, 4 waiting_room) na mesma ordem. Teste CA45 em [OK] na suíte da Fase 4.",
-   "resultado": "aprovado",
-   "evidencias": [
-    {
-     "tipo": "texto",
-     "caminho": "textos/CT81-2.txt",
-     "descricao": "Tentativa com massa diferente, restabelecimento da mesma massa e comparação chave a chave do overview nas duas versões, com duas chamadas por versão"
-    }
-   ],
-   "executado_em": "2026-12-17T18:37:05Z",
-   "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
-   "execucao_verificacao_id": "55b8fe8e-36f2-4dd0-ab81-b62ac577f781",
-   "criterio_ambiguo": false,
-   "lote": "V1-L1",
-   "execucao_bloqueada_id": "63baca4e-bd4f-437d-9ac7-b03da87381e8",
-   "evidencia_desbloqueio": "textos/CT81-2.txt: cópia idêntica do banco para as duas versões, servidas uma de cada vez na porta 4324"
-  },
-  {
-   "codigo": "CT82",
-   "tipo": "regressao",
-   "requisito": {
-    "codigo": "CP9",
-    "texto": "Os cartões e os cinco chips existentes mostram os mesmos números e itens da referência, e o dia demo existente continua com os mesmos dados, no visual atual."
-   },
-   "passos": [
-    "Abrir o Raio-X do Dia nas duas versões; tirar print de cada",
-    "Ler os cartões, os cinco chips existentes e seus itens e números",
-    "Comparar, fora o card Satisfação do mês e o chip Detratores (partes novas), os números e itens e o visual (getComputedStyle) com a referência"
-   ],
-   "resultado_esperado": "Os cartões e os cinco chips existentes mostram os mesmos números e itens da referência, e o dia demo existente continua com os mesmos dados, no visual atual.",
-   "observado": "Raio-X do Dia aberto nas duas versões (prints); a massa inicial das duas demos difere (consultas do dia e concluídas), como mostra o overview do CT81. Compensação pedida pelo PM: na entrega o Raio-X do Dia carrega sem erro de JavaScript, sem chamada /api/ com status >= 400 e sem texto de erro; os títulos da referência aparecem na mesma ordem e a entrega acrescenta só o card Satisfação do mês, o chip Detratores e os atalhos Abrir painel NPS e Ver na Recuperação; a diferença restante na lista é de linha da agenda do dia (massa); números não comparados.",
-   "resultado": "bloqueado",
-   "evidencias": [
-    {
-     "tipo": "print",
-     "caminho": "prints/CT82-referencia.png",
-     "descricao": "Print CT82-referencia"
-    },
-    {
-     "tipo": "print",
-     "caminho": "prints/CT82-entrega.png",
-     "descricao": "Print CT82-entrega"
-    },
-    {
-     "tipo": "texto",
-     "caminho": "textos/CT82.txt",
-     "descricao": "Texto CT82"
-    },
-    {
-     "tipo": "texto",
-     "caminho": "textos/CT82-estrutura.txt",
-     "descricao": "Compensação do PM: Raio-X carrega sem erro na entrega e estrutura igual à da referência, sem comparar números"
-    }
-   ],
-   "executado_em": "2026-12-17T18:10:45Z",
-   "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
-   "execucao_verificacao_id": "b0d8d96b-0275-4c16-8896-2aa62e735a1c",
-   "criterio_ambiguo": false,
-   "historia": "H35",
-   "motivo_bloqueio": "As duas demos do Ambiente não sobem com a mesma massa inicial (precondição do caso); sem massa equivalente, os números dos cartões e chips não se comparam. Decisão do PM (resposta 27373d81-093f-427b-8bc9-00cd1c0d3e97): segue bloqueado no pacote; responsável PM (Italo), conferência na homologação."
-  },
-  {
-   "codigo": "CT83",
-   "tipo": "regressao",
-   "requisito": {
-    "codigo": "CP10",
-    "texto": "Filas, histórico e totais iguais aos da referência com detratores na fila; recovery-send devolve 403 à recepção e recusa fila fora das três."
-   },
-   "passos": [
-    "Usar a saída da suíte do lote 1; teste [FAIL] é falha do produto, suíte que não rodou é impedimento; localizar os testes CA57 de scripts/nps-tests/parte-5-g5-radar.mjs",
-    "Chamar GET /api/admin/recovery nas duas versões e comparar as três filas, o histórico e os totais Dinheiro em risco e Recuperado pelo Radar",
-    "Chamar recovery-send com a recepção e com uma fila fora das três; ler o código"
-   ],
-   "resultado_esperado": "Filas, histórico e totais iguais aos da referência com detratores na fila; recovery-send devolve 403 à recepção e recusa fila fora das três.",
-   "observado": "CA57 [OK] na suíte. GET /api/admin/recovery: mesmas chaves (clinicId, generatedAt, params, summary, queues, history), mesmas filas, histórico e totais; só diferem URLs públicas, scriptText e whatsappUrl com o token de cada link. recovery-send: 403 à recepção e 404 a fila fora das três, igual nas duas versões.",
-   "resultado": "aprovado",
-   "evidencias": [
-    {
-     "tipo": "texto",
-     "caminho": "textos/CT83.txt",
-     "descricao": "Texto CT83"
-    }
-   ],
-   "executado_em": "2026-12-17T18:09:58Z",
-   "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
-   "execucao_verificacao_id": "cdc6d725-3d3a-4522-aead-4d31ce930172",
-   "criterio_ambiguo": false
-  },
-  {
-   "codigo": "CT84",
-   "tipo": "regressao",
-   "requisito": {
-    "codigo": "CP11",
-    "texto": "As abas Anti-No-Show, Orçamentos Parados, Retornos Vencidos e Histórico e o card Dinheiro em risco mantêm os valores da referência; a única aba a mais é Detratores (NPS), no visual atual."
-   },
-   "passos": [
-    "Abrir a Recuperação nas duas versões; tirar print da página de cada",
-    "Abrir uma a uma as abas Anti-No-Show, Orçamentos Parados, Retornos Vencidos e Histórico; tirar print de cada",
-    "Ler o card Dinheiro em risco e os valores; comparar com a referência"
-   ],
-   "resultado_esperado": "As abas Anti-No-Show, Orçamentos Parados, Retornos Vencidos e Histórico e o card Dinheiro em risco mantêm os valores da referência; a única aba a mais é Detratores (NPS), no visual atual.",
-   "observado": "Recuperação a 1280 px: Dinheiro em risco agora R$ 7.430,00, Faltas a evitar R$ 3.430,00 46%, Orçamentos parados R$ 4.000,00 54%, Retornos atrasados R$ 0,00 nas duas versões; abas Anti-No-Show 24h 7, Orçamentos Parados 2, Retornos Vencidos 0, Histórico 2 iguais, com Detratores (NPS) 3 a mais na entrega, no visual atual.",
-   "resultado": "aprovado",
-   "evidencias": [
-    {
-     "tipo": "print",
-     "caminho": "prints/CT84-referencia.png",
-     "descricao": "Print CT84-referencia"
-    },
-    {
-     "tipo": "print",
-     "caminho": "prints/CT84-entrega.png",
-     "descricao": "Print CT84-entrega"
-    },
-    {
-     "tipo": "print",
-     "caminho": "prints/CT84-referencia-historico.png",
-     "descricao": "Print CT84-referencia-historico"
-    },
-    {
-     "tipo": "print",
-     "caminho": "prints/CT84-entrega-historico.png",
-     "descricao": "Print CT84-entrega-historico"
-    },
-    {
-     "tipo": "texto",
-     "caminho": "textos/CT84.txt",
-     "descricao": "Texto CT84"
-    }
-   ],
-   "executado_em": "2026-12-17T18:10:50Z",
-   "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
-   "execucao_verificacao_id": "9e7422d3-9be9-4a30-97f7-bf230b77a622",
-   "criterio_ambiguo": false,
-   "historia": "H39"
-  },
-  {
-   "codigo": "CT85",
-   "tipo": "regressao",
-   "requisito": {
-    "codigo": "CP12",
-    "texto": "Os blocos acessos, whatsapp, equipe e ia abrem pela âncora e pelo clique, mostram os mesmos campos da referência e salvam o valor mudado."
-   },
-   "passos": [
-    "Usar a saída da suíte do lote 1; teste [FAIL] é falha do produto, suíte que não rodou é impedimento; localizar o teste CA64 de scripts/nps-tests/parte3-tela.mjs",
-    "Abrir os blocos acessos, whatsapp, equipe e ia pela âncora e pelo clique nas duas versões; tirar print de cada",
-    "Mudar um valor em cada bloco, salvar, recarregar e ler"
-   ],
-   "resultado_esperado": "Os blocos acessos, whatsapp, equipe e ia abrem pela âncora e pelo clique, mostram os mesmos campos da referência e salvam o valor mudado.",
-   "observado": "Nas duas versões, cada bloco (acessos, whatsapp, equipe, ia) abre pela âncora /admin/configuracoes#<bloco> e pelo clique no título a partir da tela sem âncora, com os mesmos campos e botões na referência e na entrega. Na entrega, cada bloco salvou o valor mudado e o manteve após recarregar: acessos, 'Somente própria carteira' (PATCH /api/admin/clinic/visibility 200, botão ativo após recarregar; depois restaurado 'Toda a clínica'); whatsapp, Evolution API com URL https://evo.exemplo.com.br e instância clinica-v1l1 (PUT /api/admin/whatsapp/config 200, campos com esses valores após recarregar; configuração deixada assim); equipe, mensagem de encerramento com ' [V1-L1]' (PUT /api/admin/whatsapp/team/settings 200, lida após recarregar; restaurada); ia, Esperar o paciente terminar 8 -> 15 (PUT /api/admin/whatsapp/ai/settings 200, 15 após recarregar; restaurado). Teste CA64 em [OK] na suíte.",
-   "resultado": "aprovado",
-   "evidencias": [
-    {
-     "tipo": "texto",
-     "caminho": "textos/CT85-blocos.txt",
-     "descricao": "Abertura por âncora e por clique, campos e botões dos quatro blocos nas duas versões; trecho do teste CA64"
-    },
-    {
-     "tipo": "texto",
-     "caminho": "textos/CT85-persistencia.txt",
-     "descricao": "Na entrega, valor mudado, chamada de gravação e valor lido após recarregar em cada bloco"
-    },
-    {
-     "tipo": "print",
-     "caminho": "prints/CT85-referencia-acessos-ancora.png",
-     "descricao": "referencia: bloco acessos aberto pela âncora"
-    },
-    {
-     "tipo": "print",
-     "caminho": "prints/CT85-referencia-acessos-clique.png",
-     "descricao": "referencia: bloco acessos aberto pelo clique"
-    },
-    {
-     "tipo": "print",
-     "caminho": "prints/CT85-referencia-whatsapp-ancora.png",
-     "descricao": "referencia: bloco whatsapp aberto pela âncora"
-    },
-    {
-     "tipo": "print",
-     "caminho": "prints/CT85-referencia-whatsapp-clique.png",
-     "descricao": "referencia: bloco whatsapp aberto pelo clique"
-    },
-    {
-     "tipo": "print",
-     "caminho": "prints/CT85-referencia-equipe-ancora.png",
-     "descricao": "referencia: bloco equipe aberto pela âncora"
-    },
-    {
-     "tipo": "print",
-     "caminho": "prints/CT85-referencia-equipe-clique.png",
-     "descricao": "referencia: bloco equipe aberto pelo clique"
-    },
-    {
-     "tipo": "print",
-     "caminho": "prints/CT85-referencia-ia-ancora.png",
-     "descricao": "referencia: bloco ia aberto pela âncora"
-    },
-    {
-     "tipo": "print",
-     "caminho": "prints/CT85-referencia-ia-clique.png",
-     "descricao": "referencia: bloco ia aberto pelo clique"
-    },
-    {
-     "tipo": "print",
-     "caminho": "prints/CT85-entrega-acessos-ancora.png",
-     "descricao": "entrega: bloco acessos aberto pela âncora"
-    },
-    {
-     "tipo": "print",
-     "caminho": "prints/CT85-entrega-acessos-clique.png",
-     "descricao": "entrega: bloco acessos aberto pelo clique"
-    },
-    {
-     "tipo": "print",
-     "caminho": "prints/CT85-entrega-whatsapp-ancora.png",
-     "descricao": "entrega: bloco whatsapp aberto pela âncora"
-    },
-    {
-     "tipo": "print",
-     "caminho": "prints/CT85-entrega-whatsapp-clique.png",
-     "descricao": "entrega: bloco whatsapp aberto pelo clique"
-    },
-    {
-     "tipo": "print",
-     "caminho": "prints/CT85-entrega-equipe-ancora.png",
-     "descricao": "entrega: bloco equipe aberto pela âncora"
-    },
-    {
-     "tipo": "print",
-     "caminho": "prints/CT85-entrega-equipe-clique.png",
-     "descricao": "entrega: bloco equipe aberto pelo clique"
-    },
-    {
-     "tipo": "print",
-     "caminho": "prints/CT85-entrega-ia-ancora.png",
-     "descricao": "entrega: bloco ia aberto pela âncora"
-    },
-    {
-     "tipo": "print",
-     "caminho": "prints/CT85-entrega-ia-clique.png",
-     "descricao": "entrega: bloco ia aberto pelo clique"
-    },
-    {
-     "tipo": "print",
-     "caminho": "prints/CT85-entrega-acessos-recarregado.png",
-     "descricao": "entrega: bloco acessos após salvar e recarregar"
-    },
-    {
-     "tipo": "print",
-     "caminho": "prints/CT85-entrega-whatsapp-recarregado.png",
-     "descricao": "entrega: bloco whatsapp após salvar e recarregar"
-    },
-    {
-     "tipo": "print",
-     "caminho": "prints/CT85-entrega-equipe-recarregado.png",
-     "descricao": "entrega: bloco equipe após salvar e recarregar"
-    },
-    {
-     "tipo": "print",
-     "caminho": "prints/CT85-entrega-ia-recarregado.png",
-     "descricao": "entrega: bloco ia após salvar e recarregar"
-    }
-   ],
-   "executado_em": "2026-12-17T18:44:18Z",
-   "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
-   "execucao_verificacao_id": "71b85348-cbe7-40d9-a443-a1ddb049ba3a",
-   "criterio_ambiguo": false,
-   "historia": "H50",
-   "lote": "V1-L1"
-  },
-  {
-   "codigo": "CT86",
-   "tipo": "regressao",
-   "requisito": {
-    "codigo": "CP13",
-    "texto": "Os grupos e todos os itens existentes continuam, na mesma ordem, com Recuperação no grupo Pacientes, para cada acesso; a única diferença é o item novo Satisfação (NPS) para a gestão."
-   },
-   "passos": [
-    "Para cada acesso e cada versão, abrir o menu lateral; tirar print",
-    "Listar grupos (operacao, pacientes, faturamento, crescimento, sistema) e itens, na ordem",
-    "Comparar as listas e conferir Recuperação no grupo Pacientes"
-   ],
-   "resultado_esperado": "Os grupos e todos os itens existentes continuam, na mesma ordem, com Recuperação no grupo Pacientes, para cada acesso; a única diferença é o item novo Satisfação (NPS) para a gestão.",
-   "observado": "Mesmas listas do CT42: grupos e itens iguais e na mesma ordem para os quatro acessos, Recuperação no grupo Pacientes; a única diferença é Satisfação (NPS) na gestão.",
-   "resultado": "aprovado",
-   "evidencias": [
-    {
-     "tipo": "print",
-     "caminho": "prints/CT42-referencia-gestao.png",
-     "descricao": "Print CT42-referencia-gestao"
-    },
-    {
-     "tipo": "print",
-     "caminho": "prints/CT42-entrega-gestao.png",
-     "descricao": "Print CT42-entrega-gestao"
-    },
-    {
-     "tipo": "texto",
-     "caminho": "textos/CT86.txt",
-     "descricao": "Texto CT86"
-    }
-   ],
-   "executado_em": "2026-12-17T18:10:40Z",
-   "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
-   "execucao_verificacao_id": "cde30db8-a933-41df-8963-53106535de5d",
-   "criterio_ambiguo": false,
-   "historia": "H34"
-  },
-  {
-   "codigo": "CT87",
-   "tipo": "regressao",
-   "requisito": {
-    "codigo": "CP14",
-    "texto": "A clínica antiga sobe com o esquema novo sem perder dados, com o NPS desligado, e as tabelas existentes por clínica seguem iguais."
-   },
-   "passos": [
-    "Copiar as tabelas existentes da clínica (contagem de linhas e uma amostra de cada) antes de subir a entrega",
-    "Subir a entrega (npm run demo) sobre o mesmo banco e ler o log de migração",
-    "Comparar contagens e amostras das tabelas existentes e ler a configuração do NPS da clínica"
-   ],
-   "resultado_esperado": "A clínica antiga sobe com o esquema novo sem perder dados, com o NPS desligado, e as tabelas existentes por clínica seguem iguais.",
-   "observado": "Banco criado pela referência 54512f2 (demo): clinics 2, users 1, clinic_members 2, patients 20, appointments 42, professionals 5, services 11, sem tabelas nps. A entrega subiu sobre o mesmo banco ('Pulso rodando'), as contagens e amostras ficaram iguais, ganhou nps_settings, nps_surveys, nps_responses, nps_detractors e nps_detractor_events, e nps_settings das duas clínicas com ativo 0.",
-   "resultado": "aprovado",
-   "evidencias": [
-    {
-     "tipo": "texto",
-     "caminho": "textos/CT87.txt",
-     "descricao": "Texto CT87"
-    }
-   ],
-   "executado_em": "2026-12-17T18:12:10Z",
-   "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
-   "execucao_verificacao_id": "0e6be58c-ecd3-492e-bff5-468c2bd2fb8d",
-   "criterio_ambiguo": false
-  },
-  {
-   "codigo": "CT88",
-   "tipo": "regressao",
-   "requisito": {
-    "codigo": "CP15",
-    "texto": "Os 57 testes da linha de base continuam em [OK]; as únicas falhas são as 8 de DATASUS/SUS por falta de sus.sqlite; a varredura do NPS não roda em createApp dos testes."
-   },
-   "passos": [
-    "Ler o resumo [OK]/[FAIL] da suite (o código de saída do npm test é 0 mesmo com falhas e não vale)",
-    "Conferir as 57 linhas [OK] da referência e listar os [FAIL]",
-    "Ler em createApp dos testes que a varredura do NPS não roda (nenhum envio de pesquisa sem a chamada explícita)"
-   ],
-   "resultado_esperado": "Os 57 testes da linha de base continuam em [OK]; as únicas falhas são as 8 de DATASUS/SUS por falta de sus.sqlite; a varredura do NPS não roda em createApp dos testes.",
-   "observado": "Referência: 57 [OK] e 8 [FAIL]; entrega: 207 [OK] e 8 [FAIL], as mesmas 8 de DATASUS/SUS; nenhum [OK] da referência falta em [OK] na entrega (comm -23 vazio). iniciarVarreduraNps só é chamada no bloco de execução direta de server/index.mjs (linha 276), não em createApp.",
-   "resultado": "aprovado",
-   "evidencias": [
-    {
-     "tipo": "texto",
-     "caminho": "textos/CT88.txt",
-     "descricao": "Texto CT88"
-    }
-   ],
-   "executado_em": "2026-12-17T18:11:10Z",
-   "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
-   "execucao_verificacao_id": "ee5dc8b8-1b32-41ad-af0d-61ce39404f3b",
-   "criterio_ambiguo": false
-  },
-  {
-   "codigo": "CT89",
-   "tipo": "regressao",
-   "requisito": {
-    "codigo": "CP16",
-    "texto": "O envio pelo gateway, a Recuperação pelo WhatsApp, as conversas e o webhook do WhatsApp se comportam como na referência, sem serem alterados pelo envio da pesquisa."
-   },
-   "passos": [
-    "Nas duas versões, enviar uma mensagem pela Recuperação (recovery-send) e gravar o que o gateway recebeu",
-    "Enviar uma mensagem de entrada ao webhook do WhatsApp e ler as conversas gravadas",
-    "Na entrega, rodar a varredura de envios do NPS e conferir que o gateway, as conversas e o webhook não mudaram de comportamento"
-   ],
-   "resultado_esperado": "O envio pelo gateway, a Recuperação pelo WhatsApp, as conversas e o webhook do WhatsApp se comportam como na referência, sem serem alterados pelo envio da pesquisa.",
-   "observado": "Não executado: as demos do Ambiente estão com o WhatsApp desconectado e sem gateway que registre o recebido.",
-   "resultado": "bloqueado",
-   "evidencias": [],
-   "executado_em": "2026-12-17T18:13:00Z",
-   "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
-   "execucao_verificacao_id": "54eae087-b956-4e70-8395-f06b2163898d",
-   "criterio_ambiguo": false,
-   "motivo_bloqueio": "O Ambiente não traz o gateway Evolution falso nem as conversas e webhook com mensagem de entrada que a precondição pede; sem eles, o que o gateway recebe não se observa. Decisão do PM (resposta 27373d81-093f-427b-8bc9-00cd1c0d3e97): segue bloqueado no pacote; responsável PM (Italo), conferência na homologação."
-  }
- ],
- "defeitos": [
-  {
-   "codigo": "DF6",
-   "severidade": "alta",
-   "status": "verificado",
-   "caso_teste_codigo": "CT39",
-   "resumo": "Obtido na versão 9761d5e2 (rodada-1, evidências daquela rodada): Em Comentários recentes, a linha da nota 3 mostra 3, “Esperei muito”, Maria S. · Consulta · 10/12, 12:00 e o selo Detrator: a data aparece como 10/12, 12:00, sem o ano 2026 que o resultado esperado escreve (10/12/2026). Os filtros mostram Todos 10, Detratores 1 e Com comentário 4 (prints/CT39-todos.png, prints/CT39-detratores.png, prints/CT39-com-comentario.png). O critério admite duas leituras (registradas na execução). Reteste em 7f1eff0: caso aprovado, defeito verificado.",
-   "defeito_id": "08203e18-3fdb-4a1e-a38a-52f6c8e660f8"
-  },
-  {
-   "codigo": "DF7",
-   "severidade": "media",
-   "status": "verificado",
-   "caso_teste_codigo": "CT43",
-   "resumo": "Obtido na versão 9761d5e2 (rodada-1, evidências daquela rodada): No Raio-X do Dia, o atalho Ver na Recuperação do card Satisfação do mês abre /admin/radar?aba=detratores com a aba Anti-No-Show 24h selecionada e a lista Anti-No-Show; a aba Detratores (NPS) não fica aberta (prints/CT43-ver-recuperacao.png). O atalho Abrir painel NPS abre /admin/nps. Reteste em 7f1eff0 (lote V1-L1): defeito verificado.",
-   "defeito_id": "e5cf7c6b-906a-4da1-8c44-9049adffb867"
-  },
-  {
-   "codigo": "DF8",
-   "severidade": "alta",
-   "status": "verificado",
-   "caso_teste_codigo": "CT47",
-   "resumo": "Obtido na versão 9761d5e2 (rodada-1, evidências daquela rodada): Na Recuperação (gestão, 1280 px), o indicador Detratores sem contato aparece como quarta linha empilhada do card Dinheiro em risco agora, com 516 x 54 px em x 301 a 817, y 506 a 560; no Material M8 os quatro indicadores ficam lado a lado e o de detratores é um bloco de 137 x 74 px em x 717 a 853, y 218 a 291. Fundo #fff3ea, número 1 de 1 pacientes em #b5470c e texto conferem (prints/CT47.png, prints/material-T5.png, textos/CT47-complemento.json). O critério admite duas leituras (registradas na execução). Reteste em 7f1eff0 (lote V1-L1): defeito verificado.",
-   "defeito_id": "03a80351-5b2d-498e-984c-86a1ec24451e"
-  },
-  {
-   "codigo": "DF10",
-   "severidade": "alta",
-   "status": "verificado",
-   "caso_teste_codigo": "CT78",
-   "resumo": "Obtido na versão 9761d5e2 (rodada-1, evidências daquela rodada): Com Telefone abc, a tela mostra 'Perfil salvo.' e nenhuma mensagem INVALID_PHONE; o campo Telefone fica vazio e, depois de recarregar, o telefone salvo antes (11912345678) não aparece mais. Nome, e-mail, especialidade, registro e consultório continuam preenchidos. PUT /api/admin/me/perfil com phone 'abc' responde 200 com phone vazio (prints/CT78-invalido.png, textos/CT78.txt). Reteste em 7f1eff0 (lote V1-L1): defeito verificado.",
-   "defeito_id": "184f0bf6-3991-4744-a8c2-e9e41934e243"
-  },
-  {
-   "codigo": "DF11",
-   "severidade": "alta",
-   "status": "verificado",
-   "caso_teste_codigo": "CT42",
-   "resumo": "Obtido na versão 9761d5e2 (rodada-1, evidências daquela rodada): Grupos e itens de 54512f2 continuam na mesma ordem nos quatro acessos, e a gestão ganha só Satisfação (NPS) no grupo Pacientes. Mas a recepção (Rita Souza) também ganha Detratores (NPS) e Comentários NPS no grupo Pacientes (referência: Pacientes, CRM Kanban; entrega: Pacientes, CRM Kanban, Detratores (NPS), Comentários NPS) e o profissional (Dr. Rafael Nogueira) ganha Comentários NPS; a enfermagem fica igual (textos/CT42.txt; prints/CT42-ref-recepcao.png e prints/CT42-entrega-recepcao.png; prints/CT42-ref-medico.png e prints/CT42-entrega-medico.png). O critério admite duas leituras (registradas na execução). Reteste em 7f1eff0: caso aprovado, defeito verificado.",
-   "defeito_id": "a80031db-113d-497a-9f37-901361866f04"
-  },
-  {
-   "codigo": "DF13",
-   "severidade": "alta",
-   "status": "verificado",
-   "caso_teste_codigo": "CT59",
-   "resumo": "Obtido na versão 9761d5e2 (rodada-1, evidências daquela rodada): A explicação do consentimento termina em 'Pacientes sem consentimento ficam de fora.'; no Material 06 termina em 'Pacientes sem consentimento ficam de fora e aparecem no relatório.' (prints/CT59-salvo-2.png, prints/material-T6.png). Reteste em 7f1eff0 (lote V1-L1): defeito verificado.",
-   "defeito_id": "81ad27c3-5450-4d1f-9179-08241802c10d"
-  },
-  {
-   "codigo": "DF15",
-   "severidade": "alta",
-   "status": "aberto",
-   "caso_teste_codigo": "CT47",
-   "secao_tela_codigo": "T5-S01",
-   "resumo": "Na Recuperação (gestão, 1280 px), os quatro indicadores do card Dinheiro em risco agora ficam lado a lado e Detratores sem contato é o quarto, mas mede 123 x 128 px (x 694 a 816, y 246 a 373); T5-S01-L1 da Especificação escreve 137 x 74 px (x 717 a 853, y 218 a 291): a altura tem 54 px a mais. Os outros três indicadores também têm 123 x 128 px (textos/CT47-estilo-2.json; prints/CT47-indicador.png).",
-   "defeito_id": "e73b7f15-09f3-4465-9fe8-5dc7c1650d72",
-   "execucao_origem_id": "c25d4e19-3aa1-4946-8070-b257fcb37f99",
-   "versao_afetada": "7f1eff0985ce7cf8613b0794998c722977d5ffb3"
-  }
- ],
- "defeitos_fora_do_pacote": [
-  {
-   "defeito_id": "1256cad9-2afa-40bb-af40-4db7e4fce15b",
-   "codigo_registrado": "DF4",
-   "severidade": "baixa",
-   "caso_teste_codigo": "CT39",
-   "execucao_origem_id": "fe63728b-7385-4e4c-b323-cd537e9d3dd3",
-   "motivo": "Duplicado: repete o DF6 (08203e18-3fdb-4a1e-a38a-52f6c8e660f8). Registro mantido na ontologia, fora do pacote por decisão do PM (resposta 5b30b74a-5559-4cac-84f5-ec7d66964699).",
-   "status": "em_correcao"
-  }
- ]
 }
