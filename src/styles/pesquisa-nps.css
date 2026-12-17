@@ -1,0 +1,150 @@
+/* Pesquisa de satisfação do paciente (PULSO-NPS-01, telas T2 e T3, 390 px).
+   Medidas da Especificação e4113908 (prints 02-pesquisa-paciente e 03-obrigado-google). */
+
+.pnps-pagina {
+  min-height: 100vh;
+  min-height: 100dvh;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  background: #f5f7fb;
+  color: #0d1424;
+  font-family: "Manrope Variable", "Manrope", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.pnps-pagina *,
+.pnps-pagina *::before,
+.pnps-pagina *::after {
+  box-sizing: border-box;
+}
+
+/* T2-S01 / T3-S01: cabeçalho da clínica */
+.pnps-cabecalho {
+  background: #ffffff;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid #e3e7ef;
+}
+
+.pnps-selo {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: #e9efff;
+  color: #1f56ff;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.pnps-cabecalho-texto {
+  min-width: 0;
+}
+
+.pnps-clinica {
+  font-weight: 800;
+  font-size: 15px;
+  line-height: normal;
+}
+
+.pnps-subtitulo {
+  font-size: 12px;
+  line-height: normal;
+  color: #4c566b;
+}
+
+/* Conteúdo */
+.pnps-conteudo {
+  flex: 1;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.pnps-carregando {
+  font-size: 15px;
+  color: #4c566b;
+}
+
+/* T2-S02: consulta e pergunta */
+.pnps-consulta {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: normal;
+  color: #1f56ff;
+}
+
+/* T2-S03: o fieldset junta a pergunta (legend) e os 11 botões */
+.pnps-notas {
+  border: 0;
+  margin: -12px 0 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.pnps-legenda {
+  float: left;
+  width: 100%;
+  padding: 0;
+  margin: 0 0 20px;
+}
+
+.pnps-legenda + * {
+  clear: both;
+}
+
+.pnps-pergunta {
+  margin: 0;
+  font-family: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", "Manrope Variable", sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: #0d1424;
+}
+
+.pnps-grade {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.pnps-nota {
+  font: inherit;
+  height: 48px;
+  margin: 0;
+  padding: 0;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 17px;
+  cursor: pointer;
+  border: 1px solid #d7dce6;
+  background: #ffffff;
+  color: #0d1424;
+}
+
+.pnps-nota[aria-pressed="true"] {
+  border: 2px solid #1f56ff;
+  background: #1f56ff;
+  color: #ffffff;
+}
+
+.pnps-nota:focus-visible {
+  outline: 3px solid #1446e6;
+  outline-offset: 2px;
+}
+
+.pnps-escala {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  line-height: normal;
+  color: #4c566b;
+  margin-top: 8px;
+}
