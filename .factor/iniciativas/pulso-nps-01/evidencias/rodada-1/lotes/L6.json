@@ -176,6 +176,27 @@
    "criterio_ambiguo": false,
    "duvida_criterio": null,
    "defeito": null
+  },
+  {
+   "caso": "CT74",
+   "caso_teste_id": "073072d8-77dd-49f4-b330-18dbdbe04821",
+   "resultado": "aprovado",
+   "observado": "CA6 e CA7 em [OK]. Nas duas versões, POST /status completed devolveu 200 com os mesmos 59 caminhos de { appointment }, status completed, last_visit_at igual ao início da consulta, paciente de agendado para avaliado no CRM e 1 webhook appointment.completed recebido; na entrega, com a criação da pesquisa forçada a falhar, 0 pesquisas para a consulta.",
+   "executado_em": "2026-12-17T13:54:24Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT74.txt",
+     "descricao": "Comando, commit, trecho literal da saída e chamadas/respostas desta passada"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
   }
  ]
 }
