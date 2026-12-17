@@ -347,6 +347,32 @@
    "criterio_ambiguo": false,
    "duvida_criterio": null,
    "defeito": null
+  },
+  {
+   "caso": "CT70",
+   "caso_teste_id": "11bc661d-a76a-43e0-96ce-00ada9e74e28",
+   "resultado": "aprovado",
+   "observado": "Três medidas: 561, 509, 482 ms do início da navegação até cards, gráfico (6 meses), tabela (8 profissionais) e comentários (20) renderizados; até 2 s.",
+   "executado_em": "2026-12-17T09:38:06Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT70.txt",
+     "descricao": "Comando, trecho literal da saída da Fase 4 e leitura da tela"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT70.png",
+     "descricao": "Painel com 10.000 respostas renderizado na 3ª medida"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
   }
  ]
 }

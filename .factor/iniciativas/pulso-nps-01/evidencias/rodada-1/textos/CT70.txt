@@ -1,0 +1,45 @@
+Chromium headless 1280x720, /admin/nps, clínica com 10.000 respostas (preparo de CA31, massa em 2001 ms, total 10000)
+Fim: primeiro quadro com .nps-card-destaque .nps-numero, 6 colunas do gráfico, linha da tabela e comentário no DOM; início: navigationStart (performance.now()).
+[
+ {
+  "ms_ate_renderizado": 561,
+  "domContentLoaded": 57,
+  "api_painel_ms": [
+   19
+  ],
+  "cards": "NPS do período −46 Zona crítica · −1 vs. período anterior",
+  "colunas": 6,
+  "linhasTabela": 8,
+  "comentarios": 20
+ },
+ {
+  "ms_ate_renderizado": 509,
+  "domContentLoaded": 68,
+  "api_painel_ms": [
+   23
+  ],
+  "cards": "NPS do período −46 Zona crítica · −1 vs. período anterior",
+  "colunas": 6,
+  "linhasTabela": 8,
+  "comentarios": 20
+ },
+ {
+  "ms_ate_renderizado": 482,
+  "domContentLoaded": 46,
+  "api_painel_ms": [
+   14
+  ],
+  "cards": "NPS do período −46 Zona crítica · −1 vs. período anterior",
+  "colunas": 6,
+  "linhasTabela": 8,
+  "comentarios": 20
+ }
+]
+
+Ambiente (uname -a; nproc; head -2 /etc/os-release; chromium):
+Linux ea901c99-aefc-4706-a5ab-4bd75ed04878 7.0.0-44-generic #44~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov 10 20:33:11 UTC 2 x86_64 Linux
+96
+NAME="Alpine Linux"
+ID=alpine
+Chromium 136.0.7103.113 Alpine Linux
+
