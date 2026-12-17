@@ -26,14 +26,19 @@ import {
   type OverviewImmediateAction,
   type OverviewResponse,
   type OverviewSeriesPoint,
+  type NpsResumoRaioX,
 } from "../lib/api";
 import { adminPathFor, navigate } from "../lib/router";
+import { ListaDetratores, SatisfacaoMesCard } from "../components/RaioXNps";
+import "../styles/raiox-nps.css";
 
 interface AdminDashboardProps {
   ctx: AdminContextResponse;
   overview: OverviewResponse | null;
   refreshing: boolean;
   onRefresh: () => void;
+  /** Resumo do NPS já carregado (testes e renderização no servidor); sem ele, a tela busca API6. */
+  npsResumoInicial?: NpsResumoRaioX | null;
 }
 
 type ActionFilter =
@@ -41,7 +46,8 @@ type ActionFilter =
   | "pending_deposit"
   | "waiting_room"
   | "stalled_proposal"
-  | "overdue_return";
+  | "overdue_return"
+  | "detratores";
 
 type SeriesWindow = 7 | 14 | 30;
 
@@ -318,6 +324,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   overview,
   refreshing,
   onRefresh,
+  npsResumoInicial = null,
 }) => {
   const [actionFilter, setActionFilter] = useState<ActionFilter>("all");
   const [windowDays, setWindowDays] = useState<SeriesWindow>(14);
@@ -326,6 +333,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   const [busyActionId, setBusyActionId] = useState<string | null>(null);
   const [doneActionIds, setDoneActionIds] = useState<Record<string, string>>({});
   const [noShowsPerMonth, setNoShowsPerMonth] = useState<number>(10);
+  // NPS (T4): resumo próprio, fora de /overview (ADR19; R41).
+  const [npsResumo, setNpsResumo] = useState<NpsResumoRaioX | null>(npsResumoInicial);
 
   const clinic = overview?.clinic || ctx.clinic;
   const kpis = overview?.kpis;
@@ -338,6 +347,21 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   useEffect(() => {
     setCustomSeries(null);
     setWindowDays(14);
+  }, [clinic?.id, overview?.generatedAt]);
+
+  useEffect(() => {
+    let vivo = true;
+    api.nps
+      .resumoRaioX()
+      .then((r) => {
+        if (vivo) setNpsResumo(r);
+      })
+      .catch(() => {
+        if (vivo) setNpsResumo(null);
+      });
+    return () => {
+      vivo = false;
+    };
   }, [clinic?.id, overview?.generatedAt]);
 
   const handleChangeWindow = async (days: SeriesWindow) => {
@@ -375,7 +399,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   };
 
   const filteredActions = useMemo(() => {
-    if (actionFilter === "all") return actions;
+    if (actionFilter === "all" || actionFilter === "detratores") return actions;
     return actions.filter((a) => a.kind === actionFilter);
   }, [actions, actionFilter]);
 
@@ -514,6 +538,9 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   { id: "waiting_room", label: "Recepção", count: countsByKind.waiting_room },
                   { id: "stalled_proposal", label: "Orçamentos", count: countsByKind.stalled_proposal },
                   { id: "overdue_return", label: "Retornos", count: countsByKind.overdue_return },
+                  ...(npsResumo
+                    ? ([{ id: "detratores", label: "Detratores", count: npsResumo.detratores.novos }] as const)
+                    : []),
                 ] as const
               ).map((tab) => (
                 <button
@@ -521,7 +548,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   type="button"
                   role="tab"
                   aria-selected={actionFilter === tab.id}
-                  className={`bento-filter-pill${actionFilter === tab.id ? " is-active" : ""}`}
+                  className={`bento-filter-pill${tab.id === "detratores" ? " is-det" : ""}${actionFilter === tab.id ? " is-active" : ""}`}
                   onClick={() => setActionFilter(tab.id)}
                 >
                   <span>{tab.label}</span>
@@ -530,6 +557,9 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               ))}
             </div>
 
+            {actionFilter === "detratores" && npsResumo ? (
+              <ListaDetratores itens={npsResumo.itens} />
+            ) : (
             <div className="bento-action-list">
               {filteredActions.slice(0, 6).map((act) => {
                 const doneMsg = doneActionIds[act.id];
@@ -602,6 +632,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 </div>
               )}
             </div>
+            )}
           </section>
         </div>
 
@@ -656,6 +687,14 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               <span>Abrir Agenda Blindada</span>
             </button>
           </section>
+
+          {npsResumo && (
+            <SatisfacaoMesCard
+              resumo={npsResumo}
+              onAbrirPainel={() => navigate(adminPathFor("nps"))}
+              onVerRecuperacao={() => navigate(`${adminPathFor("radar")}?aba=detratores`)}
+            />
+          )}
 
           {/* Card Especialista / Economia com Sinal Pix (Estilo Medix Doctor Card) */}
           <section className="bento-card bento-doctor-card">

@@ -1,0 +1,222 @@
+/*
+ * NPS no Raio-X do Dia (PULSO-NPS-01, tela T4). Cores medidas no protótipo 04 (Especificação T4);
+ * as que já existem em tokens.css vêm de lá, as demais ficam como variáveis só deste bloco.
+ */
+.bento-grid-main {
+  --nps-promotor: #15803d;
+  --nps-promotor-suave: #e7f6ec;
+  --nps-neutro: #a3acbd;
+  --nps-detrator: var(--alerta); /* #d45a14 */
+  --nps-detrator-suave: var(--alerta-suave); /* #fff3ea */
+  --nps-detrator-tinta: #b5470c;
+  --nps-detrator-borda: #ffd2b5;
+  --nps-linha-fundo: #fff8f5;
+  --nps-chip-fundo: #fff5f6;
+  --nps-chip-borda: #ffb3bd;
+  --nps-alerta-tx: #7c2e05;
+  --nps-alerta-sub: #8a3a10;
+}
+
+/* ---------------- Card Satisfação do mês (T4-S01, T4-S03) ---------------- */
+.raiox-nps-card {
+  gap: 0;
+}
+
+.raiox-nps-respostas {
+  font-size: 12px;
+  color: var(--tinta-2);
+  white-space: nowrap;
+}
+
+.raiox-nps-big {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.raiox-nps-valor {
+  font-family: "Plus Jakarta Sans Local", "Plus Jakarta Sans", var(--fonte-titulo);
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--tinta-1);
+  font-variant-numeric: tabular-nums;
+}
+
+.raiox-nps-delta {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--nps-promotor);
+  background-color: var(--nps-promotor-suave);
+  border-radius: var(--raio-pilula);
+  padding: 3px 8px;
+  white-space: nowrap;
+}
+
+.raiox-nps-delta.is-neg {
+  color: var(--nps-detrator-tinta);
+  background-color: var(--nps-detrator-suave);
+}
+
+.raiox-nps-zona {
+  font-size: 12px;
+  color: var(--tinta-2);
+  margin-top: 2px;
+}
+
+.raiox-nps-dist {
+  display: flex;
+  height: 10px;
+  border-radius: var(--raio-pilula);
+  overflow: hidden;
+  margin: 12px 0 8px;
+  gap: 2px;
+  background-color: var(--rebaixo);
+}
+
+.raiox-nps-dist span.is-promotor { background-color: var(--nps-promotor); }
+.raiox-nps-dist span.is-neutro { background-color: var(--nps-neutro); }
+.raiox-nps-dist span.is-detrator { background-color: var(--nps-detrator); }
+
+.raiox-nps-leg {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--tinta-2);
+  white-space: nowrap;
+}
+
+.raiox-nps-leg b { font-size: 13px; }
+.raiox-nps-leg b.is-promotor { color: var(--nps-promotor); }
+.raiox-nps-leg b.is-neutro { color: var(--tinta-2); }
+.raiox-nps-leg b.is-detrator { color: var(--nps-detrator-tinta); }
+
+.raiox-nps-alerta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: var(--nps-detrator-suave);
+  border-radius: 14px;
+  padding: 10px 12px;
+  margin-top: 12px;
+}
+
+.raiox-nps-alerta-n {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background-color: var(--superficie);
+  color: var(--nps-detrator-tinta);
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.raiox-nps-alerta-tx {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--nps-alerta-tx);
+  line-height: 1.3;
+}
+
+.raiox-nps-alerta-tx span {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--nps-alerta-sub);
+}
+
+.raiox-nps-acts {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.raiox-nps-link {
+  color: var(--acao);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.raiox-nps-link:hover { color: var(--acao-hover); }
+
+.raiox-nps-btn {
+  height: 34px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--raio-pilula);
+  background-color: var(--acao);
+  color: var(--acao-texto);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.raiox-nps-btn:hover { background-color: var(--acao-hover); }
+
+/* ---------------- Chip e linha de detrator (T4-S02) ---------------- */
+.bento-filter-pill.is-det:not(.is-active) {
+  background-color: var(--nps-chip-fundo);
+  border-color: var(--nps-chip-borda);
+}
+
+.bento-filter-pill.is-det:not(.is-active) .bento-filter-count {
+  color: var(--nps-detrator-tinta);
+  opacity: 1;
+  font-weight: 700;
+}
+
+.raiox-nps-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 560px;
+  overflow-y: auto;
+}
+
+.raiox-nps-row.bento-action-row {
+  background-color: var(--nps-linha-fundo);
+  border-radius: 14px;
+  border-bottom: 0;
+  padding: 13px 10px;
+}
+
+.raiox-nps-row.bento-action-row:last-child { padding-bottom: 13px; }
+
+.raiox-nps-score {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background-color: var(--nps-detrator-suave);
+  color: var(--nps-detrator-tinta);
+  border: 1px solid var(--nps-detrator-borda);
+  font-weight: 800;
+  font-size: 15px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+}
+
+.raiox-nps-trecho { font-style: italic; }
+
+.raiox-nps-val strong {
+  color: var(--nps-detrator-tinta);
+  font-size: 12px;
+}
+
+.raiox-nps-val span {
+  color: var(--tinta-2);
+}

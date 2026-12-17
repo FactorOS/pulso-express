@@ -15,6 +15,7 @@ import path from "node:path";
 import { hasAccess, hasClinicalAccess, parseAccesses, ACCESSES } from "./auth.mjs";
 import { hashPassword, makeId, normalizePhoneDigits, safeJsonParse } from "./db.mjs";
 import { audit } from "./security.mjs";
+import { ganchoNpsSeguro } from "./nps-envio.mjs";
 import { generatePixQr, makePixTxid } from "./pix.mjs";
 import { addDaysToDateStr, getSaoPauloTodayDateStr, toSaoPauloIso } from "./routes-public.mjs";
 
@@ -573,6 +574,8 @@ export function createFilaRouter(db, { requireAuth, activeClinic, examesDir, ai 
     if (tipo === "liberar" && recado && due === 0) {
       addTask(req.clinic.id, { ...base, kind: "encaminhamento", title: "Recado do profissional", detail: recado, dueDate: today });
     }
+    // NPS (ADR13): depois da gravação e das tarefas; sem webhook nem CRM, como hoje (R47).
+    ganchoNpsSeguro(db, { clinicId: req.clinic.id, appointmentId: a.id, de: a.status, para: "completed" });
     return res.json({ item: formatFila(filaRow(a.id), req) });
   });
 

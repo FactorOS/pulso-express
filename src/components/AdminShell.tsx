@@ -28,6 +28,9 @@ import {
   X,
   Stethoscope,
   BarChart3,
+  Smile,
+  MessageSquareQuote,
+  HeartPulse,
   FileCheck2,
   FileSignature,
   Sparkles,
@@ -116,6 +119,27 @@ const ALL_NAV_ITEMS: NavDef[] = [
     shortDesc: "Anti-no-show, orçamentos parados e retornos",
     group: "pacientes",
     icon: Radar,
+  },
+  {
+    id: "nps",
+    label: "Satisfação (NPS)",
+    shortDesc: "Nota dos pacientes, comentários e detratores",
+    group: "pacientes",
+    icon: Smile,
+  },
+  {
+    id: "detratores",
+    label: "Detratores (NPS)",
+    shortDesc: "Pacientes que deram nota de 0 a 6 para contatar",
+    group: "pacientes",
+    icon: HeartPulse,
+  },
+  {
+    id: "comentarios-nps",
+    label: "Comentários NPS",
+    shortDesc: "O que os pacientes disseram na pesquisa",
+    group: "pacientes",
+    icon: MessageSquareQuote,
   },
   {
     id: "financeiro",
@@ -210,6 +234,22 @@ const ALL_NAV_ITEMS: NavDef[] = [
   },
 ];
 
+/**
+ * Itens do menu de um espaço, na ordem em que aparecem. Gestão segue a ordem de ALL_NAV_ITEMS
+ * (agrupada); os outros espaços seguem a ordem das seções do espaço. Comentários NPS só aparece
+ * na recepção quando a rota responde (comentariosRecepcao; ADR1).
+ */
+export function itensDoMenu(space: Access, opts: { comentariosRecepcao?: boolean } = {}): NavDef[] {
+  const spaceDef = SPACES[space] || SPACES.gestao;
+  const quemAtende = space === "profissional" || space === "enfermagem";
+  const itens = (
+    space === "gestao"
+      ? ALL_NAV_ITEMS.filter((i) => spaceDef.sections.includes(i.id))
+      : spaceDef.sections.map((id) => ALL_NAV_ITEMS.find((i) => i.id === id)).filter((i): i is NavDef => Boolean(i))
+  ).map((i) => (quemAtende && i.id === "agenda" ? { ...i, label: space === "profissional" ? "Minha agenda" : "Agenda do dia" } : i));
+  return space === "recepcao" && !opts.comentariosRecepcao ? itens.filter((i) => i.id !== "comentarios-nps") : itens;
+}
+
 const GROUP_LABELS: Record<NavDef["group"], string> = {
   operacao: "Operação",
   pacientes: "Pacientes",
@@ -251,11 +291,20 @@ export const AdminShell: React.FC<AdminShellProps> = ({
   const tvOk = space === "gestao" || space === "recepcao";
   const quemAtende = space === "profissional" || space === "enfermagem";
   // Fora da gestao, o menu segue a ordem do espaco (o que a equipe mais usa vem primeiro).
-  const NAV_ITEMS = (
-    space === "gestao"
-      ? ALL_NAV_ITEMS.filter((i) => spaceDef.sections.includes(i.id))
-      : spaceDef.sections.map((id) => ALL_NAV_ITEMS.find((i) => i.id === id)).filter((i): i is NavDef => Boolean(i))
-  ).map((i) => (quemAtende && i.id === "agenda" ? { ...i, label: space === "profissional" ? "Minha agenda" : "Agenda do dia" } : i));
+  // Recepção: o item Comentários NPS só entra quando a rota responde 200 (ADR1; D1).
+  const [comentariosRecepcao, setComentariosRecepcao] = useState(false);
+  useEffect(() => {
+    if (space !== "recepcao") return;
+    let vivo = true;
+    api.nps
+      .comentarios({ limite: 1 })
+      .then(() => vivo && setComentariosRecepcao(true))
+      .catch(() => vivo && setComentariosRecepcao(false));
+    return () => {
+      vivo = false;
+    };
+  }, [space, clinic?.id]);
+  const NAV_ITEMS = itensDoMenu(space, { comentariosRecepcao });
   const [mini, setMini] = useState<boolean>(() => {
     try {
       return window.localStorage.getItem(MINI_STORAGE_KEY) === "1";

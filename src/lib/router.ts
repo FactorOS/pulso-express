@@ -20,7 +20,10 @@ export type AdminSection =
   | "contratos"
   | "consulta"
   | "perfil"
-  | "bpa";
+  | "bpa"
+  | "nps"
+  | "comentarios-nps"
+  | "detratores";
 
 export type AppRoute =
   | { kind: "landing"; slug: string | null }
@@ -28,6 +31,7 @@ export type AppRoute =
   | { kind: "triage"; token: string }
   | { kind: "proposal"; token: string }
   | { kind: "tv"; slug: string }
+  | { kind: "nps"; token: string }
   | { kind: "admin"; section: AdminSection; id?: string };
 
 const ADMIN_SECTIONS: Record<string, AdminSection> = {
@@ -78,6 +82,10 @@ const ADMIN_SECTIONS: Record<string, AdminSection> = {
   cid: "consulta",
   perfil: "perfil",
   "meu-perfil": "perfil",
+  nps: "nps",
+  satisfacao: "nps",
+  "comentarios-nps": "comentarios-nps",
+  detratores: "detratores",
 };
 
 export function parseRoute(pathname: string): AppRoute {
@@ -104,6 +112,10 @@ export function parseRoute(pathname: string): AppRoute {
   }
   if (first === "tv" && second) {
     return { kind: "tv", slug: decodeURIComponent(second) };
+  }
+  // Pesquisa de satisfação do paciente, sem login, pelo token do link (R5; ADR15).
+  if (first === "n" && second) {
+    return { kind: "nps", token: decodeURIComponent(second) };
   }
   if (first === "admin") {
     const mapped = ADMIN_SECTIONS[(second || "").toLowerCase()] || "dashboard";

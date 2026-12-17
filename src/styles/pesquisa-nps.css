@@ -1,0 +1,480 @@
+/* Pesquisa de satisfação do paciente (PULSO-NPS-01, telas T2 e T3, 390 px).
+   Medidas da Especificação e4113908 (prints 02-pesquisa-paciente e 03-obrigado-google). */
+
+.pnps-pagina {
+  min-height: 100vh;
+  min-height: 100dvh;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  background: #f5f7fb;
+  color: #0d1424;
+  font-family: "Manrope Variable", "Manrope", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.pnps-pagina *,
+.pnps-pagina *::before,
+.pnps-pagina *::after {
+  box-sizing: border-box;
+}
+
+/* T2-S01 / T3-S01: cabeçalho da clínica */
+.pnps-cabecalho {
+  background: #ffffff;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid #e3e7ef;
+}
+
+.pnps-selo {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: #e9efff;
+  color: #1f56ff;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.pnps-cabecalho-texto {
+  min-width: 0;
+}
+
+.pnps-clinica {
+  font-weight: 800;
+  font-size: 15px;
+  line-height: normal;
+}
+
+.pnps-subtitulo {
+  font-size: 12px;
+  line-height: normal;
+  color: #4c566b;
+}
+
+/* Conteúdo */
+.pnps-conteudo {
+  flex: 1;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.pnps-carregando {
+  font-size: 15px;
+  color: #4c566b;
+}
+
+/* T2-S02: consulta e pergunta */
+.pnps-consulta {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: normal;
+  color: #1f56ff;
+}
+
+/* T2-S03: o fieldset junta a pergunta (legend) e os 11 botões */
+.pnps-notas {
+  border: 0;
+  margin: -12px 0 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.pnps-legenda {
+  float: left;
+  width: 100%;
+  padding: 0;
+  margin: 0 0 20px;
+}
+
+.pnps-legenda + * {
+  clear: both;
+}
+
+.pnps-pagina h1,
+.pnps-pagina h2 {
+  /* o Pulso balanceia títulos (clinical.css); aqui a quebra segue o print */
+  text-wrap: wrap;
+}
+
+.pnps-pergunta {
+  margin: 0;
+  font-family: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", "Manrope Variable", sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: #0d1424;
+}
+
+.pnps-grade {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.pnps-nota {
+  font: inherit;
+  height: 48px;
+  margin: 0;
+  padding: 0;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 17px;
+  cursor: pointer;
+  border: 1px solid #d7dce6;
+  background: #ffffff;
+  color: #0d1424;
+}
+
+.pnps-nota[aria-pressed="true"] {
+  border: 2px solid #1f56ff;
+  background: #1f56ff;
+  color: #ffffff;
+}
+
+.pnps-nota:focus-visible {
+  outline: 3px solid #1446e6;
+  outline-offset: 2px;
+}
+
+.pnps-escala {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  line-height: normal;
+  color: #4c566b;
+  margin-top: 8px;
+}
+
+/* T2-S04: cartão da pergunta seguinte */
+.pnps-cartao {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border: 1px solid #e3e7ef;
+}
+
+.pnps-cartao-titulo {
+  margin: 0;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 15px;
+  line-height: normal;
+  color: #0d1424;
+}
+
+.pnps-opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pnps-opcao {
+  font: inherit;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: normal;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid #d7dce6;
+  background: #ffffff;
+  color: #2b3447;
+  cursor: pointer;
+}
+
+.pnps-opcao[aria-pressed="true"] {
+  border-color: #1f56ff;
+  background: #e9efff;
+  color: #1446e6;
+}
+
+.pnps-opcao:focus-visible,
+.pnps-enviar:focus-visible,
+.pnps-link:focus-visible,
+.pnps-google:focus-visible {
+  outline: 3px solid #1446e6;
+  outline-offset: 2px;
+}
+
+.pnps-comentario {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: normal;
+  color: #4c566b;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pnps-comentario-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.pnps-contador {
+  font-size: 12px;
+  font-weight: 600;
+  color: #7a8396;
+  font-variant-numeric: tabular-nums;
+}
+
+.pnps-comentario textarea {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: normal;
+  color: #0d1424;
+  border: 1px solid #d7dce6;
+  border-radius: 12px;
+  padding: 10px 12px;
+  resize: none;
+  background: #ffffff;
+  width: 100%;
+}
+
+.pnps-comentario textarea:focus {
+  outline: 2px solid #1f56ff;
+  outline-offset: 0;
+  border-color: #1f56ff;
+}
+
+.pnps-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* T2-S05: enviar e rodapé */
+.pnps-pe {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.pnps-enviar {
+  font: inherit;
+  display: block;
+  width: 100%;
+  margin: 0;
+  text-align: center;
+  background: #1f56ff;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 16px;
+  line-height: normal;
+  padding: 16px;
+  border: 0;
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+.pnps-enviar:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pnps-rodape {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #4c566b;
+  text-align: center;
+}
+
+.pnps-erro {
+  margin: 0 0 -8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #b42318;
+  text-align: center;
+}
+
+/* Estados de link: inválido, encerrada, já respondida (CA26) */
+.pnps-aviso {
+  padding: 48px 24px 24px;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+}
+
+.pnps-aviso-icone {
+  width: 72px;
+  height: 72px;
+  border-radius: 24px;
+  display: grid;
+  place-items: center;
+  font-size: 32px;
+  font-weight: 800;
+  background: #eef1f6;
+  color: #4c566b;
+}
+
+.pnps-aviso-respondida {
+  background: #e7f6ec;
+  color: #15803d;
+}
+
+.pnps-aviso-encerrada {
+  background: #fff4e5;
+  color: #b45309;
+}
+
+.pnps-aviso-titulo {
+  margin: 6px 0 0;
+  font-family: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", "Manrope Variable", sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #0d1424;
+}
+
+.pnps-aviso-texto {
+  margin: 0;
+  max-width: 320px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #4c566b;
+}
+
+.pnps-tentar {
+  margin-top: 12px;
+}
+
+/* T3-S02: confirmação e agradecimento */
+.pnps-obrigado {
+  padding: 36px 24px 24px;
+  gap: 22px;
+  align-items: center;
+  text-align: center;
+}
+
+.pnps-check {
+  width: 84px;
+  height: 84px;
+  border-radius: 28px;
+  background: #e7f6ec;
+  display: grid;
+  place-items: center;
+}
+
+.pnps-obrigado-titulo {
+  margin: 0;
+  font-family: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", "Manrope Variable", sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: normal;
+  letter-spacing: -0.01em;
+  color: #0d1424;
+}
+
+.pnps-obrigado-frase {
+  margin: 10px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #4c566b;
+}
+
+.pnps-obrigado-frase b {
+  color: #0d1424;
+}
+
+/* T3-S03: cartão Avaliar no Google (notas 9 e 10) */
+.pnps-google-cartao,
+.pnps-contato {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #e3e7ef;
+  border-radius: 20px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+}
+
+.pnps-estrelas {
+  display: flex;
+  gap: 4px;
+}
+
+.pnps-estrelas svg {
+  display: block;
+}
+
+.pnps-google-titulo {
+  margin: 0;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 17px;
+  line-height: normal;
+  color: #0d1424;
+}
+
+.pnps-google-apoio {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #4c566b;
+}
+
+.pnps-google {
+  display: block;
+  width: 100%;
+  background: #1f56ff;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 16px;
+  line-height: normal;
+  padding: 15px;
+  border-radius: 14px;
+  text-decoration: none;
+}
+
+.pnps-google:hover {
+  background: #1446e6;
+  color: #ffffff;
+}
+
+/* T3-S04: Agora não */
+.pnps-link {
+  font: inherit;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: normal;
+  color: #4c566b;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.pnps-contato p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #0d1424;
+}

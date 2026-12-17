@@ -17,3 +17,7 @@ ROADMAP.json
 *.exe
 # Utilitário local de prints (enche o banco com dados de 3 meses)
 scripts/popular-3-meses.mjs
+
+# Evidências dos testes da Fase 4 (PULSO-NPS-01): os logs vão para o git na branch de evidências.
+!.factor/testes/
+!.factor/testes/*.log
