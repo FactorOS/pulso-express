@@ -244,6 +244,137 @@ export function tabelaPorProfissional(db, clinicId, inicio, fim, filtros = {}) {
     .sort((a, b) => b.respostas - a.respostas || a.nome.localeCompare(b.nome, "pt-BR") || (a.profissionalId < b.profissionalId ? -1 : 1));
 }
 
+// ------------------------------- Comentários (RN34, RN35; API5) -------------------------------
+
+export const FILTROS_COMENTARIOS = Object.freeze(["todos", "detratores", "com_comentario"]);
+export const LIMITE_COMENTARIOS = 20;
+
+/** RN35: primeiro nome e inicial do último sobrenome, com ponto ("Maria Aparecida Souza" vira "Maria S."). */
+export function nomeAbreviado(nome) {
+  const partes = String(nome || "").trim().split(/\s+/).filter(Boolean);
+  if (partes.length === 0) return "";
+  if (partes.length === 1) return partes[0];
+  const ultimo = partes[partes.length - 1];
+  return `${partes[0]} ${ultimo.charAt(0).toLocaleUpperCase("pt-BR")}.`;
+}
+
+/** Cursor opaco do último item devolvido: (respondida_em, id). */
+export function codificarCursor(respondidaEm, id) {
+  return Buffer.from(JSON.stringify([respondidaEm, id]), "utf8").toString("base64url");
+}
+
+export function decodificarCursor(cursor) {
+  if (cursor === undefined || cursor === null || cursor === "") return null;
+  try {
+    const v = JSON.parse(Buffer.from(String(cursor), "base64url").toString("utf8"));
+    if (Array.isArray(v) && v.length === 2 && typeof v[0] === "string" && typeof v[1] === "string" && !Number.isNaN(Date.parse(v[0]))) {
+      return { respondidaEm: v[0], id: v[1] };
+    }
+  } catch {
+    /* cai no erro abaixo */
+  }
+  throw new ErroPainel(400, "INVALID_CURSOR", "Cursor inválido.");
+}
+
+function lerOpcoes(raw) {
+  try {
+    const v = JSON.parse(raw || "[]");
+    return Array.isArray(v) ? v.filter((x) => typeof x === "string") : [];
+  } catch {
+    return [];
+  }
+}
+
+const COM_COMENTARIO = "(r.comentario IS NOT NULL AND trim(r.comentario) <> '')";
+
+/**
+ * Lista de comentários na ordem respondida_em desc, id desc. O cursor devolve só itens
+ * estritamente depois do último (sem repetir nem pular empates). Os totais por filtro são do
+ * mesmo recorte em toda página. `somenteProfissional` restringe às consultas desse profissional
+ * (RN34). Nunca devolve telefone.
+ */
+export function listarComentarios(
+  db,
+  clinicId,
+  { inicio = null, fim = null, filtros = {}, somenteProfissional = null, filtro = "todos", cursor = null, limite = LIMITE_COMENTARIOS } = {},
+) {
+  const args = [clinicId];
+  let where = "r.clinic_id = ?";
+  if (inicio && fim) {
+    where += " AND r.respondida_em >= ? AND r.respondida_em < ?";
+    args.push(iso(inicio), iso(fim));
+  }
+  where += sqlFiltros("r", filtros, args);
+  if (somenteProfissional !== null) {
+    where += " AND r.professional_id = ?";
+    args.push(somenteProfissional);
+  }
+  const t = db
+    .prepare(
+      `SELECT COUNT(*) AS todos,
+              SUM(CASE WHEN r.nota <= 6 THEN 1 ELSE 0 END) AS detratores,
+              SUM(CASE WHEN ${COM_COMENTARIO} THEN 1 ELSE 0 END) AS com_comentario
+         FROM nps_responses r WHERE ${where}`,
+    )
+    .get(...args) || {};
+  const totais = { todos: num(t.todos), detratores: num(t.detratores), comComentario: num(t.com_comentario) };
+
+  const argsItens = [...args];
+  let whereItens = where;
+  if (filtro === "detratores") whereItens += " AND r.nota <= 6";
+  else if (filtro === "com_comentario") whereItens += ` AND ${COM_COMENTARIO}`;
+  const c = decodificarCursor(cursor);
+  if (c) {
+    whereItens += " AND (r.respondida_em < ? OR (r.respondida_em = ? AND r.id < ?))";
+    argsItens.push(c.respondidaEm, c.respondidaEm, c.id);
+  }
+  argsItens.push(limite + 1);
+  const linhas = db
+    .prepare(
+      `SELECT r.id, r.nota, r.faixa, r.comentario, r.opcoes_json, r.respondida_em,
+              pa.name AS paciente, sv.name AS servico, pr.name AS profissional
+         FROM nps_responses r
+         LEFT JOIN patients pa ON pa.id = r.patient_id AND pa.clinic_id = r.clinic_id
+         LEFT JOIN services sv ON sv.id = r.service_id AND sv.clinic_id = r.clinic_id
+         LEFT JOIN professionals pr ON pr.id = r.professional_id AND pr.clinic_id = r.clinic_id
+        WHERE ${whereItens}
+        ORDER BY r.respondida_em DESC, r.id DESC
+        LIMIT ?`,
+    )
+    .all(...argsItens);
+  const pagina = linhas.slice(0, limite);
+  const itens = pagina.map((x) => {
+    const comentario = typeof x.comentario === "string" && x.comentario.trim() ? x.comentario : null;
+    return {
+      id: x.id,
+      nota: x.nota,
+      faixa: x.faixa,
+      comentario,
+      opcoes: lerOpcoes(x.opcoes_json),
+      pacienteAbreviado: nomeAbreviado(x.paciente),
+      servico: x.servico || "",
+      profissional: x.profissional || "",
+      respondidaEm: x.respondida_em,
+    };
+  });
+  const ultimo = pagina[pagina.length - 1];
+  const proximo = linhas.length > limite && ultimo ? codificarCursor(ultimo.respondida_em, ultimo.id) : null;
+  return { totais, itens, proximo };
+}
+
+function lerFiltroLista(v) {
+  const f = v === undefined || v === null || v === "" ? "todos" : String(v);
+  if (!FILTROS_COMENTARIOS.includes(f)) throw new ErroPainel(400, "INVALID_FILTER", "Filtro inválido: use todos, detratores ou com_comentario.");
+  return f;
+}
+
+function lerLimite(v) {
+  if (v === undefined || v === null || v === "") return LIMITE_COMENTARIOS;
+  const n = Number(v);
+  if (!Number.isInteger(n) || n < 1) throw new ErroPainel(400, "INVALID_FILTER", "Limite inválido.");
+  return Math.min(n, LIMITE_COMENTARIOS);
+}
+
 /** Todos os blocos do painel numa ida (API4; ADR5). */
 export function montarPainel(db, clinicId, query = {}, agora) {
   const periodo = resolverPeriodo(query, agora);
@@ -283,6 +414,7 @@ export function montarPainel(db, clinicId, query = {}, agora) {
     taxa: calcularTaxa(db, clinicId, periodo.inicio, periodo.fim, filtros),
     serie6Meses: serieSeisMeses(db, clinicId, periodo.mesReferencia, filtros),
     porProfissional: tabelaPorProfissional(db, clinicId, periodo.inicio, periodo.fim, filtros),
+    comentarios: listarComentarios(db, clinicId, { inicio: periodo.inicio, fim: periodo.fim, filtros, filtro: "todos" }),
   };
 }
 
@@ -305,6 +437,37 @@ export function createNpsPainelRouter(db, { agora = () => new Date() } = {}) {
     }
     try {
       return res.json(montarPainel(db, req.clinic.id, req.query || {}, agora));
+    } catch (err) {
+      return responderErro(res, err);
+    }
+  });
+
+  // API5: gestão com filtros; profissional e recepção conforme quem_ve_comentarios (RN34; D1; ADR1).
+  router.get("/comentarios", (req, res) => {
+    const a = req.clinicAccesses || new Set();
+    const q = req.query || {};
+    try {
+      const filtro = lerFiltroLista(q.filtro);
+      const limite = lerLimite(q.limite);
+      const cursor = q.cursor ? String(q.cursor) : null;
+      if (a.has("gestao")) {
+        const periodo = q.periodo ? resolverPeriodo(q, agora) : null;
+        const filtros = lerFiltros(q);
+        return res.json(
+          listarComentarios(db, req.clinic.id, { inicio: periodo?.inicio, fim: periodo?.fim, filtros, filtro, cursor, limite }),
+        );
+      }
+      const cfg = lerConfigNps(db, req.clinic.id);
+      const todaEquipe = cfg.quemVeComentarios === "toda_equipe";
+      let somenteProfissional = null;
+      if (a.has("profissional")) {
+        // Na opção padrão, só as respostas das consultas em que ele é o profissional (RN34).
+        if (!todaEquipe) somenteProfissional = req.professionalId || "";
+      } else if (!(a.has("recepcao") && todaEquipe)) {
+        return res.status(403).json({ error: "Os comentários do NPS não estão liberados para o seu acesso.", code: "NPS_COMMENTS_FORBIDDEN" });
+      }
+      // Período, profissional e serviço são filtros só da gestão: aqui não se aplicam.
+      return res.json(listarComentarios(db, req.clinic.id, { somenteProfissional, filtro, cursor, limite }));
     } catch (err) {
       return responderErro(res, err);
     }

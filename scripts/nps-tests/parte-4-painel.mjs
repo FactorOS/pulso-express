@@ -216,6 +216,152 @@ export default async function ({ test, assert, ajuda }) {
       assert.deepEqual(porId[a], { profissionalId: a, nome: "Dr. A", respostas: 6, detratores: 1, nps: 67 });
       assert.deepEqual(porId[b], { profissionalId: b, nome: "Dr. B", respostas: 4, detratores: 0, nps: 50 });
     });
+
+    // ------------------------------- G4.3 -------------------------------
+    const { NPS_TEXTO_PADRAO } = await import("../../server/db.mjs");
+    const quemVe = (c, valor) =>
+      ctx.db
+        .prepare(
+          `INSERT INTO nps_settings (clinic_id, ativo, quem_ve_comentarios, texto_mensagem, updated_at) VALUES (?, 1, ?, ?, ?)
+           ON CONFLICT(clinic_id) DO UPDATE SET quem_ve_comentarios = excluded.quem_ve_comentarios`,
+        )
+        .run(c.clinicId, valor, NPS_TEXTO_PADRAO, relogio.iso());
+
+    await test("RN35 (NPS): nome abreviado é o primeiro nome e a inicial do sobrenome, com ponto", () => {
+      assert.equal(painel.nomeAbreviado("Maria Aparecida Souza"), "Maria S.");
+      assert.equal(painel.nomeAbreviado("  João   da silva "), "João S.");
+      assert.equal(painel.nomeAbreviado("Ana"), "Ana");
+      assert.equal(painel.nomeAbreviado(""), "");
+      assert.equal(painel.nomeAbreviado(null), "");
+    });
+
+    await test("RN34 (NPS): profissional vê só as respostas das próprias consultas, com nota, texto e nome abreviado, sem telefone", async () => {
+      const c = await novaClinica("RN34");
+      const { a, b } = c.ca34({ comentarios: { 0: "Ótimo atendimento", 6: "Gostei" } });
+      const HA = await c.usuario("profissional", a);
+      const r = await get("/api/admin/nps/comentarios", HA);
+      assert.equal(r.status, 200, r.text);
+      assert.equal(r.json.itens.length, 6, "só as 6 do Dr. A");
+      assert.equal(r.json.totais.todos, 6);
+      assert.ok(r.json.itens.every((i) => i.profissional === "Dr. A"));
+      assert.ok(!/telefone|phone|11987654321/i.test(r.text), "nunca devolve telefone");
+      const com = r.json.itens.find((i) => i.comentario === "Ótimo atendimento");
+      assert.ok(com && typeof com.nota === "number" && com.pacienteAbreviado === "Paciente T.");
+      // Filtros da gestão não se aplicam ao profissional: pedir o Dr. B não mostra o Dr. B.
+      const rb = await get(`/api/admin/nps/comentarios?profissional=${b}`, HA);
+      assert.ok(rb.json.itens.every((i) => i.profissional === "Dr. A"));
+      // Profissional sem vínculo de profissional não vê nada; em toda_equipe todos veem tudo.
+      const Hsem = await c.usuario("profissional", null);
+      assert.equal((await get("/api/admin/nps/comentarios", Hsem)).json.itens.length, 0);
+      const Hrec = await c.usuario("recepcao");
+      const rRec = await get("/api/admin/nps/comentarios", Hrec);
+      assert.equal(rRec.status, 403, "recepção na opção padrão");
+      assert.equal(rRec.json.code, "NPS_COMMENTS_FORBIDDEN");
+      const Henf = await c.usuario("enfermagem");
+      assert.equal((await get("/api/admin/nps/comentarios", Henf)).status, 403, "enfermagem");
+      quemVe(c, "toda_equipe");
+      assert.equal((await get("/api/admin/nps/comentarios", HA)).json.itens.length, 10, "toda_equipe: profissional vê todas");
+      const rRec2 = await get("/api/admin/nps/comentarios", Hrec);
+      assert.equal(rRec2.status, 200, "toda_equipe: recepção vê");
+      assert.equal(rRec2.json.itens.length, 10);
+      assert.equal((await get("/api/admin/nps/comentarios", Henf)).status, 403, "enfermagem continua sem acesso");
+    });
+
+    await test("CA35 (NPS): gestão da clínica B, recepção, enfermagem e profissional da clínica A recebem 403 sem dados; a gestão da clínica A recebe os dados", async () => {
+      const A = await novaClinica("CA35-A");
+      const { a } = A.ca34({ comentarios: { 5: "Esperei muito" } });
+      const B = await novaClinica("CA35-B");
+      const HB = await B.usuario("gestao");
+      const HBnaA = { ...HB, "X-Clinic-Id": A.clinicId };
+      const usuarios = {
+        "gestão da clínica B": HBnaA,
+        recepcao: await A.usuario("recepcao"),
+        enfermagem: await A.usuario("enfermagem"),
+        profissional: await A.usuario("profissional", a),
+      };
+      for (const [quem, H] of Object.entries(usuarios)) {
+        const r = await get("/api/admin/nps/painel?periodo=30", H);
+        assert.equal(r.status, 403, `${quem}: painel`);
+        assert.ok(!r.json?.nps && !r.json?.comentarios && !/Esperei muito/.test(r.text), `${quem}: nenhum dado do painel`);
+      }
+      const rBc = await get("/api/admin/nps/comentarios", HBnaA);
+      assert.equal(rBc.status, 403, "gestão da clínica B: comentários da clínica A");
+      assert.ok(!/Esperei muito/.test(rBc.text));
+      const rBpropria = await get("/api/admin/nps/painel?periodo=30", HB);
+      assert.equal(rBpropria.status, 200);
+      assert.equal(rBpropria.json.nps.respostas, 0, "a clínica B não vê respostas da A no próprio painel");
+      const HA = await A.usuario("gestao");
+      const ok = await get("/api/admin/nps/painel?periodo=30", HA);
+      assert.equal(ok.status, 200, ok.text);
+      assert.equal(ok.json.nps.respostas, 10);
+      assert.equal(ok.json.nps.valor, 60);
+    });
+
+    await test("CA39 (NPS): filtros Todos (10), Detratores (só a nota 3) e Com comentário (4); a nota 3 mostra 3, Esperei muito, Maria S., Consulta e 10/12/2026", async () => {
+      const c = await novaClinica("CA39");
+      comCa30(c, {
+        nota3: { em: "2026-12-10T15:00:00.000Z", paciente: "Maria Aparecida Souza" },
+        comentarios: { 0: "Equipe atenciosa", 5: "Esperei muito", 6: "Voltarei", 9: "Poderia ser mais rápido" },
+      });
+      const H = await c.usuario("gestao");
+      const painelR = await get("/api/admin/nps/painel?periodo=30", H);
+      assert.equal(painelR.status, 200, painelR.text);
+      assert.deepEqual(painelR.json.comentarios.totais, { todos: 10, detratores: 1, comComentario: 4 });
+      assert.equal(painelR.json.comentarios.itens.length, 10);
+      assert.equal(painelR.json.comentarios.proximo, null);
+      const todos = await get("/api/admin/nps/comentarios?filtro=todos&periodo=30", H);
+      assert.equal(todos.json.itens.length, 10);
+      const det = await get("/api/admin/nps/comentarios?filtro=detratores&periodo=30", H);
+      assert.equal(det.json.itens.length, 1);
+      assert.deepEqual(det.json.totais, { todos: 10, detratores: 1, comComentario: 4 }, "totais do mesmo recorte em todo filtro");
+      const com = await get("/api/admin/nps/comentarios?filtro=com_comentario&periodo=30", H);
+      assert.equal(com.json.itens.length, 4);
+      assert.ok(com.json.itens.every((i) => i.comentario));
+      const n3 = det.json.itens[0];
+      assert.equal(n3.nota, 3);
+      assert.equal(n3.faixa, "detrator");
+      assert.equal(n3.comentario, "Esperei muito");
+      assert.equal(n3.pacienteAbreviado, "Maria S.");
+      assert.equal(n3.servico, "Consulta");
+      const { dataNoFuso } = await import("../../server/nps-comum.mjs");
+      assert.equal(dataNoFuso(n3.respondidaEm), "2026-12-10");
+      assert.ok(!/Aparecida|Souza|telefone|phone/i.test(det.text), "nome abreviado e sem telefone");
+      // Ordem do mais recente para o mais antigo.
+      const datas = todos.json.itens.map((i) => i.respondidaEm);
+      assert.deepEqual([...datas].sort().reverse(), datas);
+      const bad = await get("/api/admin/nps/comentarios?filtro=outros", H);
+      assert.equal(bad.status, 400);
+    });
+
+    await test("CA39 (NPS): Carregar mais com cursor (respondida_em, id) não repete nem pula itens com a mesma data, e os totais valem em toda página", async () => {
+      const c = await novaClinica("CA39-cursor");
+      const p = c.prof("Dr. Cursor");
+      const mesmoInstante = haDias(2);
+      for (let i = 0; i < 25; i++) c.resposta({ nota: i % 11, prof: p, em: mesmoInstante, comentario: `c${i}` });
+      c.resposta({ nota: 10, prof: p, em: haDias(1) });
+      const H = await c.usuario("gestao");
+      const vistos = [];
+      let cursor = null;
+      let paginas = 0;
+      do {
+        const r = await get(`/api/admin/nps/comentarios?periodo=30&limite=10${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ""}`, H);
+        assert.equal(r.status, 200, r.text);
+        assert.equal(r.json.totais.todos, 26);
+        vistos.push(...r.json.itens.map((i) => i.id));
+        cursor = r.json.proximo;
+        paginas++;
+        // Uma resposta nova entre as páginas não desloca as seguintes.
+        if (paginas === 1) c.resposta({ nota: 9, prof: p, em: relogio.iso() });
+      } while (cursor && paginas < 10);
+      assert.equal(paginas, 3);
+      assert.equal(vistos.length, 26);
+      assert.equal(new Set(vistos).size, 26, "sem repetição");
+      const inv = await get("/api/admin/nps/comentarios?cursor=nao-e-cursor", H);
+      assert.equal(inv.status, 400);
+      assert.equal(inv.json.code, "INVALID_CURSOR");
+      const lim = await get("/api/admin/nps/comentarios?limite=500", H);
+      assert.equal(lim.json.itens.length, 20, "limite até 20");
+    });
   } finally {
     await ctx.fechar();
   }
