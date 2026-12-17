@@ -160,6 +160,456 @@
      "descricao": "Comando, trecho da suíte, valores lidos e a pesquisa agendada"
     }
    ]
+  },
+  {
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null,
+   "caso": "CT42",
+   "caso_teste_id": "2c8c588e-0de2-4b5d-9bb6-9d0ffcf6d6ab",
+   "resultado": "aprovado",
+   "executado_em": "2026-12-17T18:10:40Z",
+   "observado": "Menu lateral a 1280 px, quatro acessos nas duas versões. Gestão: referência OPERAÇÃO (Raio-X do Dia, Atendimentos, Agenda Blindada, Conversas), PACIENTES (Pacientes, CRM Kanban, Recuperação), CAIXA & SUS (Financeiro & Pix, Serviços, Contratos, Relatórios, Radar SUS, BPA automático), CRESCIMENTO (Estúdio do Site, Agência & API, Pedágio), SISTEMA (Meu perfil, IA da clínica, Configurações); entrega igual, na mesma ordem, com Satisfação (NPS) a mais no grupo Pacientes, logo depois de Recuperação. Recepção, enfermagem e profissional: listas idênticas nas duas versões (sem Detratores (NPS) nem Comentários NPS no menu; DF11 não se repete).",
+   "evidencias": [
+    {
+     "tipo": "print",
+     "caminho": "prints/CT42-referencia-gestao.png",
+     "descricao": "Menu da gestão na referência"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT42-entrega-gestao.png",
+     "descricao": "Menu da gestão na entrega, com Satisfação (NPS)"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT42-referencia-recepcao.png"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT42-entrega-recepcao.png"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT42-referencia-enfermagem.png"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT42-entrega-enfermagem.png"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT42-referencia-profissional.png"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT42-entrega-profissional.png"
+    },
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT42.txt",
+     "descricao": "Listas de grupos e itens por acesso e versão"
+    }
+   ]
+  },
+  {
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null,
+   "caso": "CT74",
+   "caso_teste_id": "073072d8-77dd-49f4-b330-18dbdbe04821",
+   "resultado": "aprovado",
+   "executado_em": "2026-12-17T18:09:45Z",
+   "observado": "Na saída da suíte no commit 7f1eff0 (207 [OK], 8 [FAIL] de DATASUS/SUS), os testes CA6 (NPS) e CA7 (NPS) de parte1-g1-criacao.mjs estão [OK]: POST /status completed devolve o mesmo código e { appointment } da referência, grava last_visit_at, promove no CRM e dispara appointment.completed com a criação da pesquisa falhando.",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT74.txt",
+     "descricao": "Comando e trecho literal da suíte"
+    }
+   ]
+  },
+  {
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null,
+   "caso": "CT75",
+   "caso_teste_id": "3b4cfe9e-8f69-46f6-9c36-12bcd58a1a0b",
+   "resultado": "aprovado",
+   "executado_em": "2026-12-17T18:09:45Z",
+   "observado": "Na saída da suíte no commit 7f1eff0, o teste CA7 (NPS) de parte1-g1-criacao.mjs está [OK]: PATCH /appointments/:id com completed igual à referência, last_visit_at, CRM e webhook só na mudança de status, com a pesquisa falhando.",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT75.txt",
+     "descricao": "Comando e trecho literal da suíte"
+    }
+   ]
+  },
+  {
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null,
+   "caso": "CT76",
+   "caso_teste_id": "2accc885-326e-4378-9a13-40c378a196ba",
+   "resultado": "aprovado",
+   "executado_em": "2026-12-17T18:09:45Z",
+   "observado": "Na saída da suíte no commit 7f1eff0, o teste CA7 (NPS) de parte1-g1-criacao.mjs (parte da fila) está [OK]: finalizar na fila devolve o mesmo { item }, finished_at, desfecho, last_visit_at e tarefas da referência, sem webhook e sem CRM, com a pesquisa falhando.",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT76.txt",
+     "descricao": "Comando e trecho literal da suíte"
+    }
+   ]
+  },
+  {
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null,
+   "caso": "CT77",
+   "caso_teste_id": "70db35f4-4793-4dec-8ae7-b98379c60c79",
+   "resultado": "aprovado",
+   "executado_em": "2026-12-17T18:09:50Z",
+   "observado": "Usuário enfermagem (sem telefone). GET /api/admin/me/perfil: entrega 200 com phone \"\" (referência sem o campo); PUT só com o nome: 200 nas duas; GET depois: nome 'Enf. Lia Martins QA', e-mail e avatar iguais nas duas versões, phone continua \"\" na entrega.",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT77.txt",
+     "descricao": "Chamadas e respostas literais nas duas versões"
+    }
+   ]
+  },
+  {
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null,
+   "caso": "CT78",
+   "caso_teste_id": "faba573c-0f4b-482d-9c0e-af6cd94d9ced",
+   "resultado": "aprovado",
+   "executado_em": "2026-12-17T18:10:55Z",
+   "observado": "Meu perfil a 1280 px: a entrega mantém os campos (Nome completo, E-mail de acesso, Especialidade, Registro, Sala, Tempo de cada consulta, Apresentação no site) e as ações (Trocar minha foto, Salvar alterações, Claro, Escuro, Ativar 2FA, Instalar certificado A1, Bloquear tela agora) da referência, na mesma ordem, com Telefone a mais ('Com DDD. É para onde vai o teste da pesquisa de satisfação (NPS).'). O salvamento do telefone válido e a recusa de 'abc' com 400 INVALID_PHONE sem apagar o salvo estão no teste DF10 (CT78, API12) [OK] da suíte; DF10 não se repete.",
+   "evidencias": [
+    {
+     "tipo": "print",
+     "caminho": "prints/CT78-referencia.png"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT78-entrega.png"
+    },
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT78.txt",
+     "descricao": "Campos e ações lidos e trecho DF10 da suíte"
+    }
+   ]
+  },
+  {
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null,
+   "caso": "CT79",
+   "caso_teste_id": "1eafb666-b847-4222-b123-6d6bda6c5f4c",
+   "resultado": "aprovado",
+   "executado_em": "2026-12-17T18:09:50Z",
+   "observado": "CA58 [OK] na suíte. Por HTTP nas duas versões: GET /api/admin/recovery 403 para recepção, enfermagem e profissional (200 gestão); overview 403 para os três; prontuário com a recepção 403; rota sem regra com a recepção 403, igual à referência.",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT79.txt",
+     "descricao": "Trecho da suíte e códigos HTTP literais"
+    }
+   ]
+  },
+  {
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null,
+   "caso": "CT80",
+   "caso_teste_id": "d9c35096-073f-4265-b8d2-0769d06d96d9",
+   "resultado": "aprovado",
+   "executado_em": "2026-12-17T18:09:45Z",
+   "observado": "Na saída da suíte no commit 7f1eff0, o teste CA68 de integracao.mjs está [OK]: book, confirm, triage e proposal gravam como em 54512f2, /confirmar, /triagem e /p iguais, e dos 21 POST somados só o 21º é recusado.",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT80.txt",
+     "descricao": "Comando e trecho literal da suíte"
+    }
+   ]
+  },
+  {
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
+   "motivo_bloqueio": "A precondição 'mesma base' não se cumpre: as demos da referência (4321) e da entrega (4320) do Ambiente têm massas diferentes no dia (today.total e today.completed diferem), e o Ambiente não traz uma base igual para as duas versões.",
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null,
+   "caso": "CT81",
+   "caso_teste_id": "587dc483-8664-4b01-a07a-21fed8d77257",
+   "resultado": "bloqueado",
+   "executado_em": "2026-12-17T18:09:55Z",
+   "observado": "CA45 [OK] na suíte. Overview nas duas demos: mesmas chaves, immediateActions 12 e 12; sobram diferenças que não mudam entre duas chamadas da mesma versão (kpis.noShowRatePct, today.total, today.completed, today.expectedRevenueCents, consultas do dia), porque as duas demos não sobem com a mesma massa de consultas do dia.",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT81.txt",
+     "descricao": "Comparação chave a chave e diferenças"
+    }
+   ]
+  },
+  {
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
+   "motivo_bloqueio": "As duas demos do Ambiente não sobem com a mesma massa inicial (precondição do caso); sem massa equivalente, os números dos cartões e chips não se comparam.",
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null,
+   "caso": "CT82",
+   "caso_teste_id": "2be3324a-cdd5-4f4c-96fa-6c5e69d48580",
+   "resultado": "bloqueado",
+   "executado_em": "2026-12-17T18:10:45Z",
+   "observado": "Raio-X do Dia aberto nas duas versões (prints); a massa inicial das duas demos difere (consultas do dia e concluídas), como mostra o overview do CT81.",
+   "evidencias": [
+    {
+     "tipo": "print",
+     "caminho": "prints/CT82-referencia.png"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT82-entrega.png"
+    },
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT82.txt"
+    }
+   ]
+  },
+  {
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null,
+   "caso": "CT83",
+   "caso_teste_id": "7725d37f-7b7e-4216-99a3-7f1e23c2018e",
+   "resultado": "aprovado",
+   "executado_em": "2026-12-17T18:09:58Z",
+   "observado": "CA57 [OK] na suíte. GET /api/admin/recovery: mesmas chaves (clinicId, generatedAt, params, summary, queues, history), mesmas filas, histórico e totais; só diferem URLs públicas, scriptText e whatsappUrl com o token de cada link. recovery-send: 403 à recepção e 404 a fila fora das três, igual nas duas versões.",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT83.txt"
+    }
+   ]
+  },
+  {
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null,
+   "caso": "CT84",
+   "caso_teste_id": "27e5aabe-08b4-43ef-9682-7c6d71b702b3",
+   "resultado": "aprovado",
+   "executado_em": "2026-12-17T18:10:50Z",
+   "observado": "Recuperação a 1280 px: Dinheiro em risco agora R$ 7.430,00, Faltas a evitar R$ 3.430,00 46%, Orçamentos parados R$ 4.000,00 54%, Retornos atrasados R$ 0,00 nas duas versões; abas Anti-No-Show 24h 7, Orçamentos Parados 2, Retornos Vencidos 0, Histórico 2 iguais, com Detratores (NPS) 3 a mais na entrega, no visual atual.",
+   "evidencias": [
+    {
+     "tipo": "print",
+     "caminho": "prints/CT84-referencia.png"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT84-entrega.png"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT84-referencia-historico.png"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT84-entrega-historico.png"
+    },
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT84.txt"
+    }
+   ]
+  },
+  {
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null,
+   "caso": "CT85",
+   "caso_teste_id": "f7700ab4-acbb-4058-a008-8761347da60e",
+   "resultado": "aprovado",
+   "executado_em": "2026-12-17T18:10:52Z",
+   "observado": "Configurações pela âncora nas duas versões: acessos (6 campos), whatsapp (0 campos de formulário, mesmas opções), equipe (12), ia (24), iguais à referência. Salvar e recarregar cada bloco coberto pelo CA64 [OK] da suíte.",
+   "evidencias": [
+    {
+     "tipo": "print",
+     "caminho": "prints/CT85-referencia-acessos.png"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT85-entrega-acessos.png"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT85-referencia-whatsapp.png"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT85-entrega-whatsapp.png"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT85-referencia-equipe.png"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT85-entrega-equipe.png"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT85-referencia-ia.png"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT85-entrega-ia.png"
+    },
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT85.txt"
+    }
+   ]
+  },
+  {
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null,
+   "caso": "CT86",
+   "caso_teste_id": "dd8ce8cf-18ef-41fe-a3aa-aa595579a5bf",
+   "resultado": "aprovado",
+   "executado_em": "2026-12-17T18:10:40Z",
+   "observado": "Mesmas listas do CT42: grupos e itens iguais e na mesma ordem para os quatro acessos, Recuperação no grupo Pacientes; a única diferença é Satisfação (NPS) na gestão.",
+   "evidencias": [
+    {
+     "tipo": "print",
+     "caminho": "prints/CT42-referencia-gestao.png"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT42-entrega-gestao.png"
+    },
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT86.txt"
+    }
+   ]
+  },
+  {
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null,
+   "caso": "CT87",
+   "caso_teste_id": "ba897dea-2b6c-494c-981c-c22d8202e365",
+   "resultado": "aprovado",
+   "executado_em": "2026-12-17T18:12:10Z",
+   "observado": "Banco criado pela referência 54512f2 (demo): clinics 2, users 1, clinic_members 2, patients 20, appointments 42, professionals 5, services 11, sem tabelas nps. A entrega subiu sobre o mesmo banco ('Pulso rodando'), as contagens e amostras ficaram iguais, ganhou nps_settings, nps_surveys, nps_responses, nps_detractors e nps_detractor_events, e nps_settings das duas clínicas com ativo 0.",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT87.txt"
+    }
+   ]
+  },
+  {
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null,
+   "caso": "CT88",
+   "caso_teste_id": "a56ea9e4-6c1a-4a3a-a0f7-fa18db3644df",
+   "resultado": "aprovado",
+   "executado_em": "2026-12-17T18:11:10Z",
+   "observado": "Referência: 57 [OK] e 8 [FAIL]; entrega: 207 [OK] e 8 [FAIL], as mesmas 8 de DATASUS/SUS; nenhum [OK] da referência falta em [OK] na entrega (comm -23 vazio). iniciarVarreduraNps só é chamada no bloco de execução direta de server/index.mjs (linha 276), não em createApp.",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT88.txt"
+    }
+   ]
+  },
+  {
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
+   "motivo_bloqueio": "O Ambiente não traz o gateway Evolution falso nem as conversas e webhook com mensagem de entrada que a precondição pede; sem eles, o que o gateway recebe não se observa.",
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null,
+   "caso": "CT89",
+   "caso_teste_id": "febc05c9-2d20-4c8e-ae2f-2347dbe19feb",
+   "resultado": "bloqueado",
+   "executado_em": "2026-12-17T18:13:00Z",
+   "observado": "Não executado: as demos do Ambiente estão com o WhatsApp desconectado e sem gateway que registre o recebido.",
+   "evidencias": []
   }
  ]
 }

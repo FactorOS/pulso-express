@@ -1,0 +1,50 @@
+
+Chamadas HTTP e leituras no Chromium (entrega http://127.0.0.1:4320, referência http://localhost:4321, demo-login por acesso), literal:
+{
+ "referencia-gestao": [
+  "OPERAÇÃO | Raio-X do Dia | Atendimentos | Agenda Blindada | Conversas",
+  "PACIENTES | Pacientes | CRM Kanban | Recuperação | 12",
+  "CAIXA & SUS | Financeiro & Pix | Serviços | Contratos | Relatórios | Radar SUS | BPA automático",
+  "CRESCIMENTO | Estúdio do Site | Agência & API | Pedágio",
+  "SISTEMA | Meu perfil | IA da clínica | Configurações"
+ ],
+ "referencia-recepcao": [
+  "Atendimentos | Agenda Blindada | Conversas",
+  "Pacientes | CRM Kanban",
+  "Contratos",
+  "Meu perfil"
+ ],
+ "referencia-enfermagem": [
+  "Atendimentos | Agenda do dia",
+  "Pacientes | Consulta SUS",
+  "Meu perfil"
+ ],
+ "referencia-profissional": [
+  "Atendimentos | Minha agenda",
+  "Pacientes | Consulta SUS",
+  "Meu perfil"
+ ],
+ "entrega-gestao": [
+  "OPERAÇÃO | Raio-X do Dia | Atendimentos | Agenda Blindada | Conversas",
+  "PACIENTES | Pacientes | CRM Kanban | Recuperação | 12 | Satisfação (NPS)",
+  "CAIXA & SUS | Financeiro & Pix | Serviços | Contratos | Relatórios | Radar SUS | BPA automático",
+  "CRESCIMENTO | Estúdio do Site | Agência & API | Pedágio",
+  "SISTEMA | Meu perfil | IA da clínica | Configurações"
+ ],
+ "entrega-recepcao": [
+  "Atendimentos | Agenda Blindada | Conversas",
+  "Pacientes | CRM Kanban",
+  "Contratos",
+  "Meu perfil"
+ ],
+ "entrega-enfermagem": [
+  "Atendimentos | Agenda do dia",
+  "Pacientes | Consulta SUS",
+  "Meu perfil"
+ ],
+ "entrega-profissional": [
+  "Atendimentos | Minha agenda",
+  "Pacientes | Consulta SUS",
+  "Meu perfil"
+ ]
+}

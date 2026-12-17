@@ -1,0 +1,16 @@
+$ cd /tmp/ref && PULSO_DB_PATH=/tmp/factor/ct87.sqlite PORT=4331 node server/index.mjs --demo   (referência 54512f2)
+health 4331: 0
+demo-login referência: 200
+8955 
+Banco criado pela referência (antes da entrega):
+{"clinics":2,"users":1,"clinic_members":2,"patients":20,"appointments":42,"professionals":5,"services":11,"payments":"sem tabela","amostra_patients":[{"id":"pat_01","name":"Mariana Albuquerque","phone":"5511988124401"},{"id":"pat_02","name":"Ricardo Peixoto","phone":"5511991042219"}],"amostra_appointments":[{"id":"apt_demo_0682f7100d6dcbc7","status":"completed","starts_at":"2026-12-17T12:10:00-03:00"},{"id":"apt_demo_097e7756d1287d2f","status":"completed","starts_at":"2026-12-17T13:10:00-03:00"}],"amostra_users":[{"id":"usr_admin","email":"admin@pulso.clinic","name":"Dra. Helena Vilar"}],"tabelas_nps":[],"nps_settings":"sem tabela"}
+
+$ cd repos/pulso-express (entrega 7f1eff0) && PULSO_DB_PATH=/tmp/factor/ct87.sqlite PORT=4332 node server/index.mjs
+health 4332: 0
+Log de subida da entrega (literal):
+(Use `node --trace-warnings ...` to show where the warning was created)
+Pulso rodando em http://127.0.0.1:4332
+8986 
+
+Banco depois de a entrega subir sobre ele:
+{"clinics":2,"users":1,"clinic_members":2,"patients":20,"appointments":42,"professionals":5,"services":11,"payments":"sem tabela","amostra_patients":[{"id":"pat_01","name":"Mariana Albuquerque","phone":"5511988124401"},{"id":"pat_02","name":"Ricardo Peixoto","phone":"5511991042219"}],"amostra_appointments":[{"id":"apt_demo_0682f7100d6dcbc7","status":"completed","starts_at":"2026-12-17T12:10:00-03:00"},{"id":"apt_demo_097e7756d1287d2f","status":"completed","starts_at":"2026-12-17T13:10:00-03:00"}],"amostra_users":[{"id":"usr_admin","email":"admin@pulso.clinic","name":"Dra. Helena Vilar"}],"tabelas_nps":["nps_settings","nps_surveys","nps_responses","nps_detractors","nps_detractor_events"],"nps_settings":[{"clinic_id":"cli_helena","ativo":0},{"clinic_id":"cli_odontoprime","ativo":0}]}

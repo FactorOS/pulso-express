@@ -1,0 +1,33 @@
+
+Chamadas HTTP e leituras no Chromium (entrega http://127.0.0.1:4320, referência http://localhost:4321, demo-login por acesso), literal:
+{
+ "CT84-referencia": {
+  "topo": "Radar de recuperação Três filas ordenadas pelo maior retorno imediato: sinal pendente antes da falta, orçamentos parados e retornos vencidos. Recalcular filas O WhatsApp da clínica não está conectado: a mensagem fica na conversa como não enviada até você conectar. Conectar DINHEIRO EM RISCO AGORA R$ 7.430,00 Faltas a evitar R$ 3.430,00 46% Orçamentos parados R$ 4.000,00 54% Retornos atrasados R$ 0,00 0% RECUPERADO PELO RADAR (30D) R$ 3.080,00 2 pacientes salvos de volta para a agenda · Total acumulado: R$ 3.080,00 Anti-No-Show 24h 7 Orçamentos Parados 2 Retornos Vencidos 0 Histórico 2 Carlos Eduardo Menezes Check-up Executivo + ECG · 17/12 às 14:00 · Dra. Helena Vilar R$ 680,00 Sinal Pix pendente BLINDAGEM COM SINAL PIX (ANTI-NO-SHOW) Enviar pelo WhatsApp Copiar script Registrar contato Marcar recuperado Camila Rocha Consulta Clínica Completa · 17/12 às 15:30 · Dra. Helena Vilar R$ 420,0",
+  "abas": [
+   "Anti-No-Show 24h 7",
+   "Orçamentos Parados 2",
+   "Retornos Vencidos 0",
+   "Histórico 2"
+  ],
+  "porAba": {
+   "Orçamentos Parados": "0 Dias · Visualizou e não aprovou · há 5 dia(s) R$ 2.150,00 Visualizou proposta sem fechar RESGATE DE ORÇAMENTO COM GARANTIA Enviar pelo WhatsApp Copiar script Registrar contato Marcar recuperado Thiago Sampaio Protocolo Longevidade & Performance Executiva · Enviada sem retorno · há 7 dia(s) R$ 1.850,00 Parada há 7 dias RESGATE DE ORÇAMENTO COM GARANTIA Enviar pelo WhatsApp Copiar script Registrar contato Marcar recuperado 1–2 de 2 na fila 10 por página 25 por página 50 por página 100 por página",
+   "Retornos Vencidos": "ilas O WhatsApp da clínica não está conectado: a mensagem fica na conversa como não enviada até você conectar. Conectar DINHEIRO EM RISCO AGORA R$ 7.430,00 Faltas a evitar R$ 3.430,00 46% Orçamentos parados R$ 4.000,00 54% Retornos atrasados R$ 0,00 0% RECUPERADO PELO RADAR (30D) R$ 3.080,00 2 pacientes salvos de volta para a agenda · Total acumulado: R$ 3.080,00 Anti-No-Show 24h 7 Orçamentos Parados 2 Retornos Vencidos 0 Histórico 2 Fila limpa nesta categoria. Nenhum dinheiro parado aqui agora.",
+   "Histórico": "7.430,00 Faltas a evitar R$ 3.430,00 46% Orçamentos parados R$ 4.000,00 54% Retornos atrasados R$ 0,00 0% RECUPERADO PELO RADAR (30D) R$ 3.080,00 2 pacientes salvos de volta para a agenda · Total acumulado: R$ 3.080,00 Anti-No-Show 24h 7 Orçamentos Parados 2 Retornos Vencidos 0 Histórico 2 Mariana Albuquerque · Anti-No-Show 16/12/2026 +R$ 680,00 Recuperado Ricardo Peixoto · Orçamento parado 06/12/2026 +R$ 2.400,00 Recuperado 1–2 de 2 ações 10 por página 25 por página 50 por página 100 por página"
+  }
+ },
+ "CT84-entrega": {
+  "topo": "Radar de recuperação Quatro filas ordenadas pelo maior retorno imediato: sinal pendente antes da falta, orçamentos parados, retornos vencidos e pacientes insatisfeitos na pesquisa NPS. Recalcular filas O WhatsApp da clínica não está conectado: a mensagem fica na conversa como não enviada até você conectar. Conectar DINHEIRO EM RISCO AGORA R$ 7.430,00 Faltas a evitar R$ 3.430,00 46% Orçamentos parados R$ 4.000,00 54% Retornos atrasados R$ 0,00 0% Detratores sem contato 2 de 3 pacientes RECUPERADO PELO RADAR (30D) R$ 3.080,00 2 pacientes salvos de volta para a agenda · Total acumulado: R$ 3.080,00 Anti-No-Show 24h 7 Orçamentos Parados 2 Retornos Vencidos 0 Detratores (NPS) 3 Histórico 2 Carlos Eduardo Menezes Check-up Executivo + ECG · 17/12 às 14:00 · Dra. Helena Vilar R$ 680,00 Sinal Pix pendente BLINDAGEM COM SINAL PIX (ANTI-NO-SHOW) Enviar pelo WhatsApp Copiar script Registrar contato ",
+  "abas": [
+   "Anti-No-Show 24h 7",
+   "Orçamentos Parados 2",
+   "Retornos Vencidos 0",
+   "Detratores (NPS) 3",
+   "Histórico 2"
+  ],
+  "porAba": {
+   "Orçamentos Parados": "0 Dias · Visualizou e não aprovou · há 5 dia(s) R$ 2.150,00 Visualizou proposta sem fechar RESGATE DE ORÇAMENTO COM GARANTIA Enviar pelo WhatsApp Copiar script Registrar contato Marcar recuperado Thiago Sampaio Protocolo Longevidade & Performance Executiva · Enviada sem retorno · há 7 dia(s) R$ 1.850,00 Parada há 7 dias RESGATE DE ORÇAMENTO COM GARANTIA Enviar pelo WhatsApp Copiar script Registrar contato Marcar recuperado 1–2 de 2 na fila 10 por página 25 por página 50 por página 100 por página",
+   "Retornos Vencidos": "ica na conversa como não enviada até você conectar. Conectar DINHEIRO EM RISCO AGORA R$ 7.430,00 Faltas a evitar R$ 3.430,00 46% Orçamentos parados R$ 4.000,00 54% Retornos atrasados R$ 0,00 0% Detratores sem contato 2 de 3 pacientes RECUPERADO PELO RADAR (30D) R$ 3.080,00 2 pacientes salvos de volta para a agenda · Total acumulado: R$ 3.080,00 Anti-No-Show 24h 7 Orçamentos Parados 2 Retornos Vencidos 0 Detratores (NPS) 3 Histórico 2 Fila limpa nesta categoria. Nenhum dinheiro parado aqui agora.",
+   "Histórico": " R$ 4.000,00 54% Retornos atrasados R$ 0,00 0% Detratores sem contato 2 de 3 pacientes RECUPERADO PELO RADAR (30D) R$ 3.080,00 2 pacientes salvos de volta para a agenda · Total acumulado: R$ 3.080,00 Anti-No-Show 24h 7 Orçamentos Parados 2 Retornos Vencidos 0 Detratores (NPS) 3 Histórico 2 Mariana Albuquerque · Anti-No-Show 16/12/2026 +R$ 680,00 Recuperado Ricardo Peixoto · Orçamento parado 06/12/2026 +R$ 2.400,00 Recuperado 1–2 de 2 ações 10 por página 25 por página 50 por página 100 por página"
+  }
+ }
+}

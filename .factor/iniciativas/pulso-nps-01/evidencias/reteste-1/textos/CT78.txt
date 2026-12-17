@@ -1,0 +1,52 @@
+
+Chamadas HTTP e leituras no Chromium (entrega http://127.0.0.1:4320, referência http://localhost:4321, demo-login por acesso), literal:
+{
+ "CT78-referencia": {
+  "campos": [
+   "Nome completo",
+   "E-mail de acesso Para trocar o e-mail, fale com quem cuida da gestão.",
+   "Especialidade",
+   "Registro (CRM, COREN…)",
+   "Sala",
+   "Tempo de cada consulta 10 minutos 15 minutos 20 minutos 30 minutos 40 minutos 45 minutos 60 minutos",
+   "Apresentação no site 128/600 · Fale da sua formação e do que você cuida."
+  ],
+  "botoes": [
+   "Trocar minha foto",
+   "Painel\nCaixa e indicadores",
+   "Site e fotos\nLogo, capa e equipe",
+   "Configurações\nEquipe e acessos",
+   "Salvar alterações",
+   "Claro",
+   "Escuro",
+   "Ativar 2FA (App Autenticador)",
+   "Instalar certificado A1 (PEM)",
+   "Bloquear tela agora (Alt+L)"
+  ]
+ },
+ "CT78-entrega": {
+  "campos": [
+   "Nome completo",
+   "E-mail de acesso Para trocar o e-mail, fale com quem cuida da gestão.",
+   "Telefone Com DDD. É para onde vai o teste da pesquisa de satisfação (NPS).",
+   "Especialidade",
+   "Registro (CRM, COREN…)",
+   "Sala",
+   "Tempo de cada consulta 10 minutos 15 minutos 20 minutos 30 minutos 40 minutos 45 minutos 60 minutos",
+   "Apresentação no site 128/600 · Fale da sua formação e do que você cuida."
+  ],
+  "botoes": [
+   "Trocar minha foto",
+   "Painel\nCaixa e indicadores",
+   "Site e fotos\nLogo, capa e equipe",
+   "Configurações\nEquipe e acessos",
+   "Salvar alterações",
+   "Claro",
+   "Escuro",
+   "Ativar 2FA (App Autenticador)",
+   "Instalar certificado A1 (PEM)",
+   "Bloquear tela agora (Alt+L)"
+  ]
+ }
+}
+  [OK] DF10 (CT78, API12): Meu perfil com Telefone abc responde 400 INVALID_PHONE e não apaga o telefone salvo (915ms)

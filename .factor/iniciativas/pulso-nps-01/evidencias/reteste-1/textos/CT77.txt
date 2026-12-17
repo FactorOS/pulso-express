@@ -1,0 +1,64 @@
+
+Chamadas HTTP e leituras no Chromium (entrega http://127.0.0.1:4320, referência http://localhost:4321, demo-login por acesso), literal:
+{
+ "logins": {
+  "entrega": {
+   "gestao": 200,
+   "recepcao": 200,
+   "enfermagem": 200,
+   "profissional": 200
+  },
+  "referencia": {
+   "gestao": 200,
+   "recepcao": 200,
+   "enfermagem": 200,
+   "profissional": 200
+  }
+ },
+ "CT77": {
+  "entrega": {
+   "getAntes": {
+    "status": 200,
+    "user": {
+     "name": "Enf. Lia Martins",
+     "email": "enfermagem@demo.pulso.clinic",
+     "phone": "",
+     "avatarUrl": ""
+    }
+   },
+   "put": {
+    "status": 200
+   },
+   "getDepois": {
+    "status": 200,
+    "user": {
+     "name": "Enf. Lia Martins QA",
+     "email": "enfermagem@demo.pulso.clinic",
+     "phone": "",
+     "avatarUrl": ""
+    }
+   }
+  },
+  "referencia": {
+   "getAntes": {
+    "status": 200,
+    "user": {
+     "name": "Enf. Lia Martins",
+     "email": "enfermagem@demo.pulso.clinic",
+     "avatarUrl": ""
+    }
+   },
+   "put": {
+    "status": 200
+   },
+   "getDepois": {
+    "status": 200,
+    "user": {
+     "name": "Enf. Lia Martins QA",
+     "email": "enfermagem@demo.pulso.clinic",
+     "avatarUrl": ""
+    }
+   }
+  }
+ }
+}

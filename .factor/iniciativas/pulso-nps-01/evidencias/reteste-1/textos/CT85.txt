@@ -3,3 +3,43 @@ Resumo da suíte: 207 [OK] e 8 [FAIL] (as 8 [FAIL] são DATASUS/SUS, por falta d
 
 Trecho literal:
   [OK] CA64: os blocos acessos, whatsapp, equipe e ia abrem pela âncora, mostram os mesmos campos de 54512f2 e salvam; a única diferença é o bloco Pesquisa de satisfação (NPS) (12267ms)
+
+Chamadas HTTP e leituras no Chromium (entrega http://127.0.0.1:4320, referência http://localhost:4321, demo-login por acesso), literal:
+{
+ "CT85-referencia": {
+  "acessos": {
+   "campos": 6,
+   "texto": "Funcionários Cadastrar, escolher a equipe, trocar senha, apagar e ver como cada equipe. Cada pessoa entra com o próprio login e trabalha no espaço da sua equipe. A recepção nunca abre prontuário. Cadastrar funcionário Dr. Rafael Nogueira medico@demo.pulso.clinic · Sem 2FA 2251-20 Médico cardiologist"
+  },
+  "whatsapp": {
+   "campos": 0,
+   "texto": "WhatsApp da clínica Conectar o número: QR Code, API oficial da Meta ou gateway. Desconectado WhatsApp · Desconectado QR Code (WhatsApp Web) Não oficial QR Code (WhatsApp Web) Lê o QR com o celular da clínica, como no WhatsApp Web. Grátis, mas não é oficial. Risco de bloqueio API oficial da Meta Núme"
+  },
+  "equipe": {
+   "campos": 12,
+   "texto": "Atendimento no WhatsApp Quem atende, setores, distribuição das conversas e assinatura. Pessoas que atendem Todo mundo aqui usa o mesmo WhatsApp da clínica, cada um com seu login. DR Dr. Rafael Nogueira medico@demo.pulso.clinic · Consultório Disponível 0 abertas DH Dra. Helena Vilar (você) admin@puls"
+  },
+  "ia": {
+   "campos": 24,
+   "texto": "Assistente de IA Responde pacientes no WhatsApp com os dados da clínica. Provedor de IA Use a chave da sua conta. O custo vai direto para o provedor, sem intermediário. Provedor — Escolha — Anthropic (Claude) OpenAI Google Gemini xAI Grok DeepSeek OpenRouter Ollama / compatível com OpenAI Chave de A"
+  }
+ },
+ "CT85-entrega": {
+  "acessos": {
+   "campos": 6,
+   "texto": "Funcionários Cadastrar, escolher a equipe, trocar senha, apagar e ver como cada equipe. Cada pessoa entra com o próprio login e trabalha no espaço da sua equipe. A recepção nunca abre prontuário. Cadastrar funcionário Dr. Rafael Nogueira medico@demo.pulso.clinic · Sem 2FA 2251-20 Médico cardiologist"
+  },
+  "whatsapp": {
+   "campos": 0,
+   "texto": "WhatsApp da clínica Conectar o número: QR Code, API oficial da Meta ou gateway. Desconectado WhatsApp · Desconectado QR Code (WhatsApp Web) Não oficial QR Code (WhatsApp Web) Lê o QR com o celular da clínica, como no WhatsApp Web. Grátis, mas não é oficial. Risco de bloqueio API oficial da Meta Núme"
+  },
+  "equipe": {
+   "campos": 12,
+   "texto": "Atendimento no WhatsApp Quem atende, setores, distribuição das conversas e assinatura. Pessoas que atendem Todo mundo aqui usa o mesmo WhatsApp da clínica, cada um com seu login. DR Dr. Rafael Nogueira medico@demo.pulso.clinic · Consultório Disponível 0 abertas DH Dra. Helena Vilar (você) admin@puls"
+  },
+  "ia": {
+   "campos": 24,
+   "texto": "Assistente de IA Responde pacientes no WhatsApp com os dados da clínica. Provedor de IA Use a chave da sua conta. O custo vai direto para o provedor, sem intermediário. Provedor — Escolha — Anthropic (Claude) OpenAI Google Gemini xAI Grok DeepSeek OpenRouter Ollama / compatível com OpenAI Chave de A"
+  }
+ }
+}

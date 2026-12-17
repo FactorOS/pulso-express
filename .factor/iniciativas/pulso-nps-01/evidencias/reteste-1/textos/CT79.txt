@@ -4,3 +4,47 @@ Resumo da suíte: 207 [OK] e 8 [FAIL] (as 8 [FAIL] são DATASUS/SUS, por falta d
 Trecho literal:
   [OK] CA58 (RN46, RN32): GET /api/admin/recovery dá 403 a recepção, enfermagem e profissional; Detratores dá 403 a enfermagem e profissional [PRD₀ R17] (1975ms)
   [OK] CA58 (front): radar e dashboard não aparecem em espaço novo; a recepção ganha só a seção detratores (0ms)
+
+Chamadas HTTP e leituras no Chromium (entrega http://127.0.0.1:4320, referência http://localhost:4321, demo-login por acesso), literal:
+{
+ "entrega": {
+  "recepcao": {
+   "recovery": 403,
+   "overview": 403
+  },
+  "enfermagem": {
+   "recovery": 403,
+   "overview": 403
+  },
+  "profissional": {
+   "recovery": 403,
+   "overview": 403
+  },
+  "gestao": {
+   "recovery": 200,
+   "overview": 200
+  },
+  "prontuarioRecepcao": 403,
+  "rotaInexistenteRecepcao": 403
+ },
+ "referencia": {
+  "recepcao": {
+   "recovery": 403,
+   "overview": 403
+  },
+  "enfermagem": {
+   "recovery": 403,
+   "overview": 403
+  },
+  "profissional": {
+   "recovery": 403,
+   "overview": 403
+  },
+  "gestao": {
+   "recovery": 200,
+   "overview": 200
+  },
+  "prontuarioRecepcao": 403,
+  "rotaInexistenteRecepcao": 403
+ }
+}
