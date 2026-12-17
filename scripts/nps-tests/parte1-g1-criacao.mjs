@@ -256,7 +256,7 @@ function prepararReferencia(raiz) {
   if (!fs.existsSync(path.join(dir, "server", "index.mjs"))) {
     fs.rmSync(dir, { recursive: true, force: true });
     fs.mkdirSync(dir, { recursive: true });
-    const tar = execFileSync("git", ["-C", raiz, "archive", REF, "server", "package.json"]);
+    const tar = execFileSync("git", ["-C", raiz, "archive", REF, "server", "package.json"], { maxBuffer: 64 * 1024 * 1024 });
     execFileSync("tar", ["-x", "-C", dir], { input: tar });
     fs.symlinkSync(path.join(raiz, "node_modules"), path.join(dir, "node_modules"));
   }
