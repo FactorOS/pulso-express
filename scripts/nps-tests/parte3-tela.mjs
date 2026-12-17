@@ -248,7 +248,7 @@ export default async function ({ test, assert, ajuda }) {
         assert.equal(c.validade, "7");
         assert.ok(c.quemVe.startsWith("Gestão e profissional avaliado"));
         assert.deepEqual(c.consent, [true, true], "marcado e travado");
-        assert.ok(c.consentTxt.includes("Sempre ligado: a lei só permite mensagens a quem autorizou contato. Pacientes sem consentimento ficam de fora."));
+        assert.ok(c.consentTxt.includes("Sempre ligado: a lei só permite mensagens a quem autorizou contato. Pacientes sem consentimento ficam de fora e aparecem no relatório."), "texto do Material 06 (CT59, DF13)");
       }
       assert.equal(lida.json.tempoEnvioMin, 120);
       assert.equal(lida.json.intervaloDias, 90);
