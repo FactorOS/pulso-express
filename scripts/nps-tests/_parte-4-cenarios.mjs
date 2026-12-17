@@ -4,6 +4,8 @@
  * Começa com "_": o carregador não roda este arquivo como teste.
  */
 export const CENARIO_RELOGIO = "2026-12-17T13:00:00.000Z"; // 17/12/2026 10:00 em São Paulo
+import { createHash } from "node:crypto";
+
 const SENHA = "senha-parte4-nps-123";
 const DIA = 86_400_000;
 
@@ -78,7 +80,7 @@ export async function criarCenarios(ctx, assert) {
         `INSERT INTO nps_surveys (id, clinic_id, appointment_id, patient_id, professional_id, service_id, token, status, motivo,
            concluida_em, agendada_para, enviada_em, expira_em, nao_enviada_em, created_at)
          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-      ).run(sid, clinicId, apId, pacId, p, s, `tk${sid}`.padEnd(24, "x").slice(0, 24), status, motivo, base, base, enviadaEm, expira, naoEnviadaEm, base);
+      ).run(sid, clinicId, apId, pacId, p, s, createHash("sha256").update(sid).digest("base64url").slice(0, 24), status, motivo, base, base, enviadaEm, expira, naoEnviadaEm, base);
       return { surveyId: sid, pacienteId: pacId };
     }
 
