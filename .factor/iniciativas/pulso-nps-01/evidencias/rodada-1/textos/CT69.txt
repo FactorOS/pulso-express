@@ -1,0 +1,80 @@
+Caso CT69 (CA69) · comparação nome a nome das linhas [OK] da referência com a entrega
+Referência: $ npm test no commit 54512f25599871764be62deff2956544be70455b (git archive em /tmp/ref, sem sus.sqlite); saída completa em textos/CT69-referencia.txt
+Entrega: $ npm run build && npm test no commit 9761d5e2a3ca774b9ce18424867704484ce5d775; saída completa em saidas/pulso-express-1.txt
+Código de saída não usado (as duas terminam com exit=1); lido o resumo [OK]/[FAIL].
+
+Referência: [OK] 57 · [FAIL] 8
+Entrega:    [OK] 201 · [FAIL] 8
+
+== As 57 linhas [OK] da referência, uma a uma, na entrega ==
+[presente] NEWS2: limites da tabela, Escala 2, oxigênio suplementar e dados incompletos
+[presente] Pix EMVCo: gera payload valido, CRC16 confere e QR Code PNG DataURL e gerado
+[presente] ICS RFC 5545: gera evento VCALENDAR valido com resumo e horarios
+[presente] Parser DBF nativo: valida leitura de arquivo DBF dBase III sintetico
+[presente] Auth: bloqueia /api/admin sem sessao (401) e autentica via demo-login com HttpOnly
+[presente] Recepção recebe: gera Pix da consulta (QR + copia e cola), confirma, recebe em dinheiro e fecha o caixa do dia
+[presente] Fluxo E2E completo: Agendamento Publico -> Double-Booking 409 -> Confirmacao -> Triagem -> ICS -> Proposta -> Pix -> Metricas do Raio-X
+[presente] Isolamento Multi-Clinica: clonar clinica B nao vaza pacientes da clinica A
+[presente] API v1: cria chave pls_live_, autentica via Bearer e executa endpoints v1
+[presente] Seguranca: usuario de outra clinica NAO acessa, lista, clona nem apaga a clinica A
+[presente] Seguranca: CSRF de outro site e bloqueado, mesma origem passa
+[presente] Seguranca: forca bruta trava a conta e X-Forwarded-For forjado nao burla o limite
+[presente] Seguranca: senha antiga e re-hasheada (scrypt2 N=2^17) e cookie e HttpOnly+SameSite=Strict
+[presente] Seguranca: headers (CSP, nosniff, frame) e trocar senha derruba as outras sessoes
+[presente] Seguranca: em producao o login demo some e a conta de senha publica e desativada
+[presente] WhatsApp: credenciais criptografadas no banco e segredo nunca volta para a tela
+[presente] WhatsApp: webhook exige token/assinatura, aceita Meta e gateways, ignora grupo e repeticao
+[presente] WhatsApp: outra clinica nao le conversas nem injeta mensagem com o proprio token
+[presente] WhatsApp: envio via gateway (WAHA), falha fica registrada e Pix sai com copia e cola valido
+[presente] IA: responde sozinha com dados da clinica, respeita regras de saude, passa para a equipe e pausa quando humano assume
+[presente] IA: intruso nao le nem troca a configuracao de IA de outra clinica
+[presente] IA (Claude 5.x): boas-vindas antes da IA nao vira prefill, max_tokens com folga, data no prompt, falha vai para a equipe
+[presente] Multiatendimento: equipe, setores, distribuicao, assumir, transferir, nota interna, finalizar e reabrir
+[presente] Fase 3 ICP-Brasil/Selo: gera selo SHA-256 de documento A4 e verifica publicamente sem vazar PII
+[presente] Fase 2 Einstein: exame crítico com read-back (oculto à recepção) e trilha de override CDS na prescrição
+[presente] Fase 1 P0: imutabilidade + adendo CFM, consentimento triagem backend, sexo/CNS e auditoria /fila
+[presente] Especialidades: guarda Odontologia, Cardiologia e Fisioterapia no prontuário
+[presente] Prontuario: evolucao guarda o mapa do corpo e a receita (campo drug do painel)
+[presente] Equipes (PEC): recepcao -> escuta -> medico -> desfecho -> recepcao, exames com recado, cada um no seu quadrado
+[presente] Configurações: dono cadastra, troca senha e apaga funcionário; recepção não mexe no WhatsApp; modo visitante
+[presente] Anexos do atendimento: médico anexa foto/PDF, arquivo falso é barrado, recepção não vê, servido em caixa de areia
+[presente] Serviços: código SUS (SIGTAP), apagar com histórico só desativa, médico novo ganha cadastro na agenda
+[presente] Agentes de IA: triagem manda para o setor, agente do setor responde, passa para a equipe, pessoa assume
+[presente] Recuperação: manda pelo WhatsApp do Pulso, fica na conversa e no histórico; recuperado e dispensado gravam certo
+[presente] Relatórios e contratos: números do mês, pacote com parcelas e sessões, convênio com teto e cobrança, só a gestão
+[presente] Testar atendimento: IA responde sozinha, manda para o setor certo e passa para a equipe em assunto de saúde
+[presente] Fotos: logo, capa, galeria e foto do profissional pela gestão; cada um troca a própria; só imagem de verdade; aparece no site
+[presente] IA: grava tokens e custo, respeita o teto do mês e o modelo de cada uso; recepção não usa o assistente
+[presente] Primeiro acesso: dono só com a clínica de exemplo cria a dele; demo e equipe nunca veem; exemplo não é alterado
+[presente] Segurança: chave de API nasce só leitura e link de confirmação vence depois da consulta
+[presente] Segurança/rotas públicas: limite de gravações por IP (429) e lista de clínicas fechada sem demo
+[presente] Segurança/CORS: outra origem (até outra porta do próprio PC) não lê a API nem grava com a sessão
+[presente] Segurança/maiúsculas: /API/Admin sem sessão é 401 e a recepção não lê prontuário trocando a caixa da URL
+[presente] Segurança/SSRF: porteiro barra a rede interna em todos os jeitos de escrever; webhook de clínica não lê a rede interna
+[presente] Segurança/webhook do WhatsApp: sem token ou com token errado nada entra; mídia não escapa da pasta; outra clínica não abre a conversa
+[presente] Segurança/agendamento público: quem sabe o telefone não lê nem troca a ficha; triagem só soma alergia; link não usa Host forjado
+[presente] Segurança/recepção e equipe: salvar a ficha não devolve dado clínico; só o dono cria ou tira admin; TV com código
+[presente] LGPD: gestão baixa os dados do paciente; remover arquiva quem tem prontuário e apaga quem nunca foi atendido; recepção não faz nenhum dos dois
+[presente] Fase 3 — Escopo de visibilidade profissional (own) + break-glass auditado
+[presente] P1 #5 — Trilha de auditoria paginada e eventos break-glass (só gestão, sem expor segredos)
+[presente] P1 #11 — Consentimentos e preferências versionados (append-only, validação e exportação LGPD)
+[presente] SBIS/CFM NGS2 — Trilha de auditoria Hash Chain SHA-256, triggers append-only e detecção de adulteração
+[presente] SBIS/CFM NGS2 — 2FA/TOTP (RFC 6238), códigos reserva, bloqueio de sessão clínica (423) e política de timeout
+[presente] Bloco 3 SBIS/CFM (P1 #7): alergias e medicamentos estruturados com proveniência, status sem exclusão, sync CDS e bloqueio à recepção
+[presente] Bloco 4 SBIS/CFM NGS2: Certificado Digital A1, assinatura criptográfica real, detecção de adulteração e bloqueio por perfil
+[presente] Bloco 5: Prescrição estruturada DCB/ANVISA e receitas controladas (C1, Antimicrobiano e Notificação A/B)
+[presente] Segurança/token da API: só pelo cabeçalho, não entra no painel e tentativas erradas em sequência são limitadas (429)
+
+Ausentes na entrega: 0
+
+== Linhas [FAIL] da entrega (literais) ==
+[FAIL] DATASUS: base sus.sqlite indexada com SIGTAP, CID-10, CBOs e 5.722 municipios IBGE: Base sus.sqlite precisa estar indexada   <- também [FAIL] na referência
+[FAIL] DATASUS Diff: compara 202610 -> 202611 retornando novos, revogados, reajustes e regras: Expected values to be strictly equal:   <- também [FAIL] na referência
+[FAIL] DATASUS: serviço/classificação (S_PASRV) exigido pelo procedimento segura a glosa: Cannot read properties of undefined (reading 'competencia')   <- também [FAIL] na referência
+[FAIL] DATASUS Validador Anti-Glosa & Simulador de Edital de Prefeitura: Busca SIGTAP deveria retornar consultas   <- também [FAIL] na referência
+[FAIL] Demo por função: recepção, enfermagem e médico entram com o acesso certo; dia demo, problemas e perfil: Expected values to be strictly equal:   <- também [FAIL] na referência
+[FAIL] Radar SUS da clínica: preço SUS de cada serviço, código que saiu da tabela, preço que caiu, contrato × tabela, selo do menu, só a gestão: Provided value cannot be bound to SQLite parameter 1.   <- também [FAIL] na referência
+[FAIL] Fase 3 (SUS): CIAP-2 na evolução e exportação BPA-I com pendências/prontos, auditada: {"error":"Não foi possível verificar as regras SIGTAP/CBO agora. Tente novamente após sincronizar a base SUS.","code":"SUS_RULES_UNAVAILABLE"} (profRow=prof_helena; sessionProfessional=prof_helena; clinic=cli_helena)   <- também [FAIL] na referência
+[FAIL] Bloco 6 (P2 Demográfico APS/SUS): endereço estruturado, raça/cor, nacionalidade, responsável legal integrados a Receita Controlada e BPA-I: {"error":"Não foi possível verificar as regras SIGTAP/CBO agora. Tente novamente após sincronizar a base SUS.","code":"SUS_RULES_UNAVAILABLE"}   <- também [FAIL] na referência
+
+[FAIL] da entrega iguais aos da referência (nome, 60 primeiros caracteres): True

@@ -295,6 +295,32 @@
       "criterio_ambiguo": false,
       "duvida_criterio": null,
       "defeito": null
+    },
+    {
+      "caso": "CT69",
+      "caso_teste_id": "ed7d7214-3f8e-4d7e-8140-ee302114b85a",
+      "resultado": "aprovado",
+      "observado": "npm test no commit 54512f2 (git archive) deu 57 [OK] e 8 [FAIL]; npm run build && npm test na entrega 9761d5e2 deu 201 [OK] e 8 [FAIL]. As 57 linhas [OK] da referência aparecem, nome a nome, em [OK] na entrega (0 ausentes). Os 8 [FAIL] da entrega são os mesmos 8 da referência: 4 DATASUS, Radar SUS, Fase 3 (SUS), Bloco 6 (APS/SUS) e «Demo por função…», este também [FAIL] no commit 54512f2 sem sus.sqlite.",
+      "executado_em": "2026-12-17T09:06:37Z",
+      "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+      "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+      "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT69.txt",
+          "descricao": "Comparação nome a nome das 57 linhas [OK] da referência com a entrega e os [FAIL] da entrega"
+        },
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT69-referencia.txt",
+          "descricao": "Saída literal de npm test no commit de referência 54512f2"
+        }
+      ],
+      "motivo_bloqueio": null,
+      "criterio_ambiguo": false,
+      "duvida_criterio": null,
+      "defeito": null
     }
   ]
 }
