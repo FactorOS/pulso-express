@@ -1,0 +1,41 @@
+{
+  "lote": "L2",
+  "volta": 0,
+  "casos": [
+    {
+      "caso": "CT15",
+      "caso_teste_id": "1274f13e-f108-4444-bbf3-85b8931cb49d",
+      "resultado": "reprovado",
+      "observado": "Página abre em /n/<token> sem login (sem campo de senha); cabeçalho 'CD · Clínica Demo · Pesquisa rápida · leva 20 segundos'; linha 'Consulta de 17/12/2026 · Retorno'; pergunta 'Maria, de 0 a 10, quanto você recomendaria a clínica a um amigo?'; 11 botões 0 a 10 (0-5 na 1ª linha, 6-10 na 2ª); sem marcas do protótipo. Conferência visual (getComputedStyle): T2-S01 cabeçalho 0-77 px, selo 40x40 em x 20, nome 15 px peso 800, subtítulo correto; T2-S02 linha da consulta rgb(31,86,255) 13 px, pergunta 24 px Plus Jakarta Sans; T2-S03 grade de 6 colunas, botões 52x48 (Especificação 50x48, dentro de 4 px), legendas '0 · Nada provável' e '10 · Com certeza'; T2-S05 botão Enviar avaliação 350x54, rgb(31,86,255), raio 14 px. Diferença: o rodapé ('... expira em 7 dias.') tem cor computada rgb(76,86,107) (#4c566b) e 11 px, onde a Especificação escreve 12 px #7a8396 (rgb(122,131,150)): a cor difere 46 a 45 por canal, acima da tolerância de 8; o tamanho (1 px) fica dentro da tolerância. Captura comparada com o Material 02-pesquisa-paciente.png: mesma disposição de cabeçalho, pergunta, grade, botão e rodapé.",
+      "executado_em": "2026-12-17T09:11:59Z",
+      "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+      "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+      "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT15.txt",
+          "descricao": "Comando, linha [OK]/[FAIL] da suíte, saída das chamadas e observações da execução"
+        },
+        {
+          "tipo": "print",
+          "caminho": "prints/CT15.png",
+          "descricao": "Pesquisa aberta sem login a 390 px: cabeçalho Clínica Demo, consulta Retorno 17/12/2026, pergunta e 11 botões"
+        },
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT15-estilo.json",
+          "descricao": "getComputedStyle e getBoundingClientRect das seções T2-S01, T2-S02, T2-S03 e T2-S05"
+        }
+      ],
+      "motivo_bloqueio": null,
+      "criterio_ambiguo": false,
+      "duvida_criterio": null,
+      "defeito": {
+        "severidade": "alta",
+        "resultado_obtido": "Na pesquisa do paciente (T2-S05), o texto do rodapé 'Sua resposta vai só para a clínica. Este link vale para uma resposta e expira em 7 dias.' tem cor computada rgb(76, 86, 107) (#4c566b), não #7a8396 (rgb(122, 131, 150)) como a Especificação de tela escreve; diferença de 45 a 46 por canal, acima da tolerância de 8.",
+        "secao": "T2-S05"
+      }
+    }
+  ]
+}
