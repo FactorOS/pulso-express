@@ -323,6 +323,67 @@
    "criterio_ambiguo": false,
    "duvida_criterio": null,
    "defeito": null
+  },
+  {
+   "caso": "CT86",
+   "caso_teste_id": "dd8ce8cf-18ef-41fe-a3aa-aa595579a5bf",
+   "resultado": "reprovado",
+   "observado": "Grupos e itens de 54512f2 continuam na mesma ordem nos quatro acessos, com Recuperação no grupo Pacientes da gestão. A gestão ganha só Satisfação (NPS) no grupo Pacientes; mas a recepção também ganha Detratores (NPS) e Comentários NPS no grupo Pacientes e o profissional (Dr. Rafael Nogueira) ganha Comentários NPS; a enfermagem fica igual. Mesmo problema do CT42 (mesmas capturas).",
+   "executado_em": "2026-12-17T13:54:33Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT86.txt",
+     "descricao": "Comando, commit, trecho literal da saída e chamadas/respostas desta passada"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT42-ref-gestao.png",
+     "descricao": "Menu lateral (ref, gestao) a 1280 px"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT42-entrega-gestao.png",
+     "descricao": "Menu lateral (entrega, gestao) a 1280 px"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT42-ref-recepcao.png",
+     "descricao": "Menu lateral (ref, recepcao) a 1280 px"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT42-entrega-recepcao.png",
+     "descricao": "Menu lateral (entrega, recepcao) a 1280 px"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT42-ref-enfermagem.png",
+     "descricao": "Menu lateral (ref, enfermagem) a 1280 px"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT42-entrega-enfermagem.png",
+     "descricao": "Menu lateral (entrega, enfermagem) a 1280 px"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT42-ref-medico.png",
+     "descricao": "Menu lateral (ref, medico) a 1280 px"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT42-entrega-medico.png",
+     "descricao": "Menu lateral (entrega, medico) a 1280 px"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": true,
+   "duvida_criterio": "CA42 / CP13: 'a única diferença é o item Satisfação (NPS) no grupo Pacientes da gestão' admite duas leituras: (1) em todos os quatro acessos o menu só pode diferir de 54512f2 por esse item, e então os itens Detratores (NPS) e Comentários NPS da recepção e Comentários NPS do profissional são diferença não prevista; (2) a frase fala só do menu da gestão, e os itens dos outros acessos são regidos por outros critérios (o CA58 prevê a seção Detratores para a recepção). A execução não escolhe leitura: pelo texto literal do resultado esperado, marcou reprovado.",
+   "defeito": "DF11"
   }
  ]
 }
