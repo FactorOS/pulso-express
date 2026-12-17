@@ -285,7 +285,7 @@ export const AdminRadar: React.FC<{
         <div className="panel" style={{ padding: 20 }}>
           <div className="page-eyebrow">Dinheiro em risco agora</div>
           <div className="radar-big-num">{formatCurrency(summary?.totalAtRiskCents || 0)}</div>
-          <div className="cpill-list">
+          <div className="cpill-list radar-risco-pills">
             {(
               [
                 ["calendarX", "ambar", "Faltas a evitar", summary?.antiNoshowCents || 0],
