@@ -197,6 +197,32 @@
    "criterio_ambiguo": false,
    "duvida_criterio": null,
    "defeito": null
+  },
+  {
+   "caso": "CT38",
+   "caso_teste_id": "7a444fe8-a570-4432-b9a7-5c33d240fc1f",
+   "resultado": "aprovado",
+   "observado": "Teste CA38 [OK]. Tabela Profissional | Respostas | Detratores | NPS: Dr. A 6 1 67; Dr. B 4 0 50.",
+   "executado_em": "2026-12-17T09:31:09Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT38.txt",
+     "descricao": "Comando, trecho literal da saída da Fase 4 e leitura da tela"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT38.png",
+     "descricao": "Tabela Por profissional no período de 30 dias"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
   }
  ]
 }
