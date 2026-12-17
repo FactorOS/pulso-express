@@ -253,6 +253,27 @@
       "criterio_ambiguo": false,
       "duvida_criterio": null,
       "defeito": null
+    },
+    {
+      "caso": "CT13",
+      "caso_teste_id": "83812a1f-02c6-4e68-be3c-478c7696228b",
+      "resultado": "aprovado",
+      "observado": "O teste «CA13 (NPS): com o WhatsApp desconectado, nenhuma mensagem chega…» aparece em [OK]. Com /api/admin/whatsapp/status devolvendo disconnected, passada a hora de envio a pesquisa fica nao_enviada com motivo whatsapp_desconectado, 0 mensagens para o paciente e nada sai pelo gateway.",
+      "executado_em": "2026-12-17T09:03:49Z",
+      "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+      "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+      "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT13.txt",
+          "descricao": "Comando, linha [OK] do teste CA13 na saída da suíte e o cenário do teste"
+        }
+      ],
+      "motivo_bloqueio": null,
+      "criterio_ambiguo": false,
+      "duvida_criterio": null,
+      "defeito": null
     }
   ]
 }
