@@ -1,0 +1,72 @@
+CT81 (CP8) · reteste-1 · lote V1-L1
+commit testado (entrega): 7f1eff0985ce7cf8613b0794998c722977d5ffb3 · referencia: 54512f2 (servida de /tmp/ref)
+executado_em: 2026-12-17T18:37:04Z
+
+== Suite da Fase 4 (saidas/pulso-express-1.txt, comando: npm run build && npm test, commit 7f1eff0) ==
+  [OK] CA45 (NPS, R41): GET /api/admin/overview não muda e os cartões, os cinco chips e a lista de ações são os mesmos de 54512f2 (75ms)
+
+== Tentativa 1 (bloqueada): entrega em :4320 e referencia em :4321, cada uma com o proprio banco demo ==
+chamada: POST /api/auth/demo-login e GET /api/admin/overview (2x) em cada versao (script /tmp/factor/v1/ov.mjs)
+ "nOnlyE": 83,
+ "nOnlyR": 24,
+ "nDiff": 744,
+ "iaE": 12,
+ "iaR": 12,
+amostra de diferencas: today.total, today.completed, today.expectedRevenueCents, today.appointments[len], today.appointments[2].id ...
+conclusao: massa de dados diferente entre as versoes (quantidade e ids das consultas de hoje): impedimento, nao regressao.
+
+== Precondicao restabelecida: mesma massa nas duas versoes, mesma porta (4324), uma de cada vez ==
+massa: sha256 da copia da entrega 0fd616d745af3825 / da referencia 0fd616d745af3825
+ent login 200 overview ok
+ref login 200 overview ok
+banco: VACUUM INTO do pulso.sqlite da entrega -> massa/base.sqlite, copiado para massa/ent.sqlite e massa/ref.sqlite (mesmo sha256); PULSO_DB_PATH aponta cada versao para a sua copia; npm run demo (node server/index.mjs --demo)
+chamadas: POST /api/auth/demo-login -> 200; GET /api/admin/overview duas vezes seguidas em cada versao
+
+== Comparacao chave a chave, nos dois sentidos (saida literal) ==
+{
+ "chaves_topo_ent": [
+  "clinic",
+  "generatedAt",
+  "kpis",
+  "today",
+  "series14d",
+  "funnel",
+  "immediateActions",
+  "susSummary",
+  "susClinicAlerts"
+ ],
+ "chaves_topo_ref": [
+  "clinic",
+  "generatedAt",
+  "kpis",
+  "today",
+  "series14d",
+  "funnel",
+  "immediateActions",
+  "susSummary",
+  "susClinicAlerts"
+ ],
+ "folhas_ent": 1724,
+ "folhas_ref": 1724,
+ "so_na_entrega": [],
+ "so_na_referencia": [],
+ "diferencas": [
+  {
+   "chave": "generatedAt",
+   "entrega": "2026-12-17T18:36:31.001Z",
+   "referencia": "2026-12-17T18:36:33.149Z",
+   "muda_entre_2_chamadas_entrega": true,
+   "muda_entre_2_chamadas_referencia": true
+  }
+ ],
+ "immediateActions_entrega": 12,
+ "immediateActions_referencia": 12,
+ "tipos_immediateActions_iguais": true,
+ "tipos": [
+  null
+ ]
+}
+
+== Chips (kind) das immediateActions ==
+entrega 12 itens {"stalled_proposal":2,"pending_deposit":6,"waiting_room":4}
+referencia 12 itens {"stalled_proposal":2,"pending_deposit":6,"waiting_room":4}

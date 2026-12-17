@@ -1,0 +1,31 @@
+{
+ "lote": "V1-L1",
+ "volta": 1,
+ "casos": [
+  {
+   "caso": "CT81",
+   "caso_teste_id": "587dc483-8664-4b01-a07a-21fed8d77257",
+   "resultado": "aprovado",
+   "observado": "Primeira tentativa com cada versão no próprio banco demo (:4320 e :4321) teve massa diferente (consultas de hoje com quantidade e ids distintos): impedimento. Restabelecida a mesma massa (cópia idêntica do banco, mesmo sha256, cada versão na porta 4324, uma de cada vez): GET /api/admin/overview tem as mesmas 9 chaves de topo e as mesmas 1724 folhas nas duas versões, nenhuma chave só na entrega nem só na referência; a única diferença de valor é generatedAt, que também muda entre duas chamadas da mesma versão. immediateActions tem 12 itens nas duas, com os mesmos kinds (2 stalled_proposal, 6 pending_deposit, 4 waiting_room) na mesma ordem. Teste CA45 em [OK] na suíte da Fase 4.",
+   "executado_em": "2026-12-17T18:37:05Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT81-2.txt",
+     "descricao": "Tentativa com massa diferente, restabelecimento da mesma massa e comparação chave a chave do overview nas duas versões, com duas chamadas por versão"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null,
+   "tentativa_bloqueada": {
+    "executado_em": "2026-12-17T18:34:56Z",
+    "motivo_bloqueio": "Massa de dados diferente entre a entrega (:4320) e a referência (:4321): consultas de hoje com quantidade e ids distintos; a comparação do overview exige a mesma massa."
+   }
+  }
+ ]
+}
