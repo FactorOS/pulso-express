@@ -83,6 +83,27 @@
    "criterio_ambiguo": false,
    "duvida_criterio": null,
    "defeito": null
+  },
+  {
+   "caso": "CT57",
+   "caso_teste_id": "81640084-8285-42ef-9eb8-4915cd323ddd",
+   "resultado": "aprovado",
+   "observado": "Os dois testes CA57 em [OK] (filas, histórico e totais iguais a 54512f2 com detratores; recovery-send 403 e fila fora recusada). Nesta passada, GET /recovery na mesma base demo nas duas versões: três filas, histórico e summary iguais (Dinheiro em risco 743000 centavos, recuperado 308000), 0 diferenças; recovery-send devolveu 403 FORBIDDEN para a recepção e 400 INVALID_QUEUE_TYPE para a fila fora das três, nas duas versões.",
+   "executado_em": "2026-12-17T13:54:21Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT57.txt",
+     "descricao": "Comando, commit, trecho literal da saída e chamadas/respostas desta passada"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
   }
  ]
 }
