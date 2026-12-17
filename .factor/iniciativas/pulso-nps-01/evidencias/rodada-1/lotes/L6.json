@@ -104,6 +104,57 @@
    "criterio_ambiguo": false,
    "duvida_criterio": null,
    "defeito": null
+  },
+  {
+   "caso": "CT58",
+   "caso_teste_id": "7fa4b93c-2e71-4e94-a6ee-df4662c5b9d4",
+   "resultado": "aprovado",
+   "observado": "Os dois testes CA58 em [OK]. GET /api/admin/recovery deu 403 à recepção, enfermagem e profissional nas duas versões; GET /api/admin/nps/detratores deu 403 a enfermagem e profissional e 200 à recepção na entrega (403 aos três na referência, que não tem a rota com regra). No menu, Recuperação e Raio-X do Dia não aparecem para os três em nenhuma versão; a recepção ganha Detratores (NPS) (e Comentários NPS).",
+   "executado_em": "2026-12-17T13:54:22Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT58.txt",
+     "descricao": "Comando, commit, trecho literal da saída e chamadas/respostas desta passada"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT42-ref-recepcao.png",
+     "descricao": "Menu lateral (ref, recepcao) a 1280 px"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT42-entrega-recepcao.png",
+     "descricao": "Menu lateral (entrega, recepcao) a 1280 px"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT42-ref-enfermagem.png",
+     "descricao": "Menu lateral (ref, enfermagem) a 1280 px"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT42-entrega-enfermagem.png",
+     "descricao": "Menu lateral (entrega, enfermagem) a 1280 px"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT42-ref-medico.png",
+     "descricao": "Menu lateral (ref, medico) a 1280 px"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT42-entrega-medico.png",
+     "descricao": "Menu lateral (entrega, medico) a 1280 px"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
   }
  ]
 }
