@@ -1,0 +1,21 @@
+# CT45 · V1-L1 · commit 9761d5e2a3ca774b9ce18424867704484ce5d775
+## Saída da Fase 4
+$ npm run build && npm test
+repositorio: pulso-express (https://github.com/FactorOS/pulso-express)
+branch: factor/pulso-nps-01-202612170413
+342:   [OK] CA45 (NPS, R41): GET /api/admin/overview não muda e os cartões, os cinco chips e a lista de ações são os mesmos de 54512f2 (53ms)
+
+## Comparação do overview
+Subida: entrega 9761d5e2 com PORT=4340 PULSO_DB_PATH=/tmp/factor/v1/ent.sqlite PULSO_DEMO_NPS=0 node server/index.mjs --demo; referência 54512f2 (git archive em /tmp/ref, node_modules da entrega, vite build) com PORT=4350 PULSO_DB_PATH=/tmp/factor/v1/ref.sqlite node server/index.mjs --demo; as duas subidas juntas, banco novo, às 15:11:55Z.
+PULSO_DEMO_NPS=0 desliga só os dados de exemplo do NPS da demo (ensureDemoNps, CA66), que gravam na entrega uma consulta concluída a mais (a diferença de massa do DF9); com ele, a massa do dia é igual nas duas (today.appointments igual chave a chave depois da normalização).
+GET /api/admin/overview entrega(4340, PULSO_DEMO_NPS=0, banco novo) status 200/200; referência 54512f2 (4350, banco novo) status 200/200
+Caminhos na referência: 1661; na entrega: 1661
+Só na referência (faltam na entrega): []
+Só na entrega: []
+Normalização: host:porta das URLs (4340/4350) -> HOST, instantes ISO -> TS, ids aleatórios *_demo_<hex> -> *_demo_ID
+Valores diferentes entre as versões depois da normalização (1ª chamada): 0
+immediateActions: ref 12, ent 12
+kinds: ref {"stalled_proposal":2,"pending_deposit":6,"waiting_room":4}, ent {"stalled_proposal":2,"pending_deposit":6,"waiting_room":4}
+Chaves de topo ref: clinic,generatedAt,kpis,today,series14d,funnel,immediateActions,susSummary,susClinicAlerts
+Chaves de topo ent: clinic,generatedAt,kpis,today,series14d,funnel,immediateActions,susSummary,susClinicAlerts
+Caminhos com pix: 41

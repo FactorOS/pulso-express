@@ -1,0 +1,11 @@
+# CT63 · V1-L1 · commit 9761d5e2a3ca774b9ce18424867704484ce5d775
+## Saída da Fase 4 (simulação: gateway falso)
+$ npm run build && npm test
+repositorio: pulso-express (https://github.com/FactorOS/pulso-express)
+branch: factor/pulso-nps-01-202612170413
+399:   [OK] CA63: Enviar teste para meu WhatsApp manda o texto configurado ao telefone da gestão pelo WhatsApp da clínica; nenhum paciente recebe (718ms)
+
+## Precondição de entrega real
+Ambiente de verificação f592b807, faltas: 'entrega real de WhatsApp (instância Evolution real e aparelho de teste observável) não existe no ambiente'.
+Variáveis de ambiente com EVOLUTION no sandbox: 0. Nenhum aparelho de teste com WhatsApp observável pelo QA.
+O [OK] acima prova a chamada ao gateway falso com o texto e o número da gestão, não o recebimento no aparelho; o caso não é aprovado pela simulação.

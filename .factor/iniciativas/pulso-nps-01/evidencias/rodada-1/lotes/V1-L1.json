@@ -342,6 +342,100 @@
    "criterio_ambiguo": false,
    "duvida_criterio": null,
    "defeito": null
+  },
+  {
+   "caso": "CT45",
+   "caso_teste_id": "1e01f638-d48b-4dac-8567-585ed5c2f6c8",
+   "resultado": "aprovado",
+   "observado": "GET /api/admin/overview nas duas versões (gestão, mesma massa): 1661 caminhos em cada, nenhum só numa delas; depois de normalizar host:porta (4340/4350, também codificado em %3A nas URLs do WhatsApp), instantes ISO e ids aleatórios *_demo_<hex>, 0 valores diferentes. Os 41 caminhos com pix (inclusive pixPayload) têm valor bruto igual nas duas versões, sem normalização. generatedAt muda também entre duas chamadas da mesma versão (volátil). immediateActions 12 e 12, com os mesmos kinds (stalled_proposal 2, pending_deposit 6, waiting_room 4). Com o NPS de exemplo desligado (PULSO_DEMO_NPS=0), a entrega não traz chave a mais. Cartões e chips do Raio-X comparados no CT82 (iguais, fora o card Satisfação do mês e o chip Detratores).",
+   "executado_em": "2026-12-17T15:13:58Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT45-2.txt",
+     "descricao": "Saída do CA45, subida das duas versões, comparação chave a chave e origem de cada diferença"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
+  },
+  {
+   "caso": "CT81",
+   "caso_teste_id": "587dc483-8664-4b01-a07a-21fed8d77257",
+   "resultado": "aprovado",
+   "observado": "GET /api/admin/overview nas duas versões (gestão, mesma massa): 1661 caminhos em cada, nenhum só numa delas; depois de normalizar host:porta (4340/4350, também codificado em %3A nas URLs do WhatsApp), instantes ISO e ids aleatórios *_demo_<hex>, 0 valores diferentes. Os 41 caminhos com pix (inclusive pixPayload) têm valor bruto igual nas duas versões, sem normalização. generatedAt muda também entre duas chamadas da mesma versão (volátil). immediateActions 12 e 12, com os mesmos kinds (stalled_proposal 2, pending_deposit 6, waiting_room 4). Com o NPS de exemplo desligado (PULSO_DEMO_NPS=0), a entrega não traz chave a mais.",
+   "executado_em": "2026-12-17T15:13:58Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT81-2.txt",
+     "descricao": "Comparação chave a chave do overview nas duas versões, com a origem das diferenças (só porta, instantes e ids)"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
+  },
+  {
+   "caso": "CT82",
+   "caso_teste_id": "2be3324a-cdd5-4f4c-96fa-6c5e69d48580",
+   "resultado": "aprovado",
+   "observado": "Massa inicial lida por API antes da tela: overview das duas versões igual chave a chave depois de normalizar porta, instantes e ids (today.appointments, kpis, series14d, immediateActions 12 e 12). Raio-X do Dia a 1280 px: as 149 linhas de texto da referência estão todas na entrega; só na entrega aparecem o card Satisfação do mês (0 respostas, NPS —, 0 detratores aguardando contato, Nota 0–6 aguardando contato, Abrir painel NPS, Ver na Recuperação) e o chip Detratores; nos 40 primeiros elementos medidos por getComputedStyle, só diferem o chip Detratores (bento-filter-pill) e o botão raiox-nps-btn, partes novas.",
+   "executado_em": "2026-12-17T15:13:58Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "print",
+     "caminho": "prints/CT82-entrega-3.png",
+     "descricao": "Raio-X do Dia da entrega, mesma massa"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT82-referencia-54512f2-3.png",
+     "descricao": "Raio-X do Dia da referência 54512f2"
+    },
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT82-3.txt",
+     "descricao": "Subida, massa inicial e comparação de textos e estilos"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
+  },
+  {
+   "caso": "CT63",
+   "caso_teste_id": "7ad2eb01-9e18-4d47-bf67-dac4533fb913",
+   "resultado": "bloqueado",
+   "observado": "Sem WhatsApp da clínica conectado de verdade (instância Evolution real) e sem aparelho de teste observável; o [OK] do CA63 é da simulação com gateway falso e não comprova o recebimento.",
+   "executado_em": "2026-12-17T15:13:58Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT63-2.txt",
+     "descricao": "Saída do CA63 (simulação) e a precondição ausente"
+    }
+   ],
+   "motivo_bloqueio": "Entrega real de WhatsApp indisponível: não há instância Evolution real conectada ao WhatsApp da clínica nem aparelho de teste com o número de users.phone observável pelo QA (falta registrada no Ambiente f592b807).",
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
   }
  ]
 }
