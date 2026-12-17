@@ -217,9 +217,10 @@ export default async function ({ test, assert, ajuda }) {
     await test("CA22 (RN36): nota 4 e \"Demorou muito\" não entram no prontuário; o registro da consulta fica igual", async () => {
       const a = pesquisaEnviada(db, { relogio, clinicId });
       const gestao = await ctx.entrar();
+      const H = { ...gestao.H, "X-Clinic-Id": a.ap.clinic_id };
       const ler = async () => ({
-        pac: await http(`/api/admin/patients/${a.ap.patient_id}`, { headers: gestao.H }),
-        con: await http(`/api/admin/appointments/${a.ap.id}`, { headers: gestao.H }),
+        pac: await http(`/api/admin/patients/${a.ap.patient_id}`, { headers: H }),
+        con: await http(`/api/admin/appointments/${a.ap.id}`, { headers: H }),
       });
       const fotografia = () => {
         const tabelas = db
@@ -231,7 +232,8 @@ export default async function ({ test, assert, ajuda }) {
         return h.digest("hex");
       };
       const antes = await ler();
-      assert.equal(antes.pac.status, 200);
+      assert.equal(antes.pac.status, 200, "a gestão abre o prontuário do paciente");
+      assert.equal(antes.con.status, 200, "e a consulta respondida");
       const banco = fotografia();
       const r = await post(a.token, { nota: 4, opcoes: [], comentario: "Demorou muito" });
       assert.equal(r.status, 201);
