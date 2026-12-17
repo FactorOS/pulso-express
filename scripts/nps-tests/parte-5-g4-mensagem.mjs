@@ -92,8 +92,9 @@ export default async function ({ test, assert, ajuda }) {
       assert.equal(ab.at(-1), "https://wa.me/5511900000000?text=" + encodeURIComponent(lib.mensagemInicial("Maria", ctx.db.prepare("SELECT name FROM clinics WHERE id='cli_helena'").get().name)));
       await nav.clicar(".nps-det-drawer .nps-det-btn", "Marcar como contatado");
       await nav.aguardar(`${doItem(it.itemId)}.querySelector('.nps-det-st-contatado')`, 8000, "Contatado");
+      await nav.avaliar("document.querySelector('#nps-det-nota').focus()");
       await nav.escrever("#nps-det-nota", "Liguei");
-      await nav.clicar(".nps-det-drawer .nps-det-btn", "Salvar anotação");
+      await nav.avaliar("document.querySelector('#nps-det-nota').blur()");
       await nav.aguardar("document.querySelector('[data-evento=anotacao]')", 8000, "anotação salva");
       await nav.clicar(".nps-det-drawer .nps-det-btn-ok", "Resolvido");
       await nav.aguardar(`${doItem(it.itemId)}.querySelector('.nps-det-st-resolvido')`, 8000, "Resolvido");

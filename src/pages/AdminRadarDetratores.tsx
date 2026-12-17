@@ -210,17 +210,11 @@ export const AdminRadarDetratores: React.FC<{
               placeholder="Ex.: liguei às 10h, paciente aceitou um retorno sem custo e pediu aviso por WhatsApp em caso de atraso…"
               value={anotacaoDe(aberto)}
               onChange={(e) => setAnotacoes((m) => ({ ...m, [aberto.id]: e.target.value }))}
+              // Sem botão próprio no material: a anotação é salva ao sair do campo, se mudou.
+              onBlur={() => {
+                if (anotacaoDe(aberto).trim() !== (aberto.anotacao ?? "")) salvar(aberto, { anotacao: anotacaoDe(aberto) }, "Anotação salva.");
+              }}
             />
-            <div className="nps-det-split">
-              <button
-                type="button"
-                className="nps-det-btn"
-                disabled={ocupado === aberto.id || anotacaoDe(aberto).trim() === (aberto.anotacao ?? "")}
-                onClick={() => salvar(aberto, { anotacao: anotacaoDe(aberto) }, "Anotação salva.")}
-              >
-                Salvar anotação
-              </button>
-            </div>
             <div className="nps-det-split">{botoesStatus(aberto)}</div>
 
             <div className="nps-det-tl" aria-label="Histórico do item">
