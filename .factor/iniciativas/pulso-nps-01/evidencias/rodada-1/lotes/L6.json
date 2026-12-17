@@ -155,6 +155,27 @@
    "criterio_ambiguo": false,
    "duvida_criterio": null,
    "defeito": null
+  },
+  {
+   "caso": "CT68",
+   "caso_teste_id": "533c598b-2190-4cf4-80e4-679d4ff41eb6",
+   "resultado": "aprovado",
+   "observado": "O teste CA68 está em [OK] na saída da Fase 4: /confirmar, /triagem e /p abrem e gravam como no commit 54512f2 e, dos 21 POST públicos somados (book, confirm, triage, proposal) do mesmo IP com PULSO_PUBLIC_RATE_MAX não definido, só o 21º é recusado.",
+   "executado_em": "2026-12-17T13:54:23Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT68.txt",
+     "descricao": "Comando, commit, trecho literal da saída e chamadas/respostas desta passada"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
   }
  ]
 }
