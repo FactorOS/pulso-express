@@ -42,6 +42,47 @@
    "criterio_ambiguo": false,
    "duvida_criterio": null,
    "defeito": "DF_T1_POSICOES"
+  },
+  {
+   "caso": "CT32",
+   "caso_teste_id": "5d32b78b-0350-46fc-9477-8abfe890423a",
+   "resultado": "aprovado",
+   "observado": "Teste CA32 [OK]. Tela: 0 respostas NPS — (não 0); 1 resposta NPS 100 com poucas respostas; 9 respostas NPS 100 com poucas respostas; 10 respostas NPS 100 sem o aviso.",
+   "executado_em": "2026-12-17T09:29:51Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT32.txt",
+     "descricao": "Comando, trecho literal da saída da Fase 4 e leitura da tela"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT32-0-respostas.png",
+     "descricao": "Clínica com 0 resposta(s) de nota 10 nos últimos 30 dias: card NPS"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT32-1-respostas.png",
+     "descricao": "Clínica com 1 resposta(s) de nota 10 nos últimos 30 dias: card NPS"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT32-9-respostas.png",
+     "descricao": "Clínica com 9 resposta(s) de nota 10 nos últimos 30 dias: card NPS"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT32-10-respostas.png",
+     "descricao": "Clínica com 10 resposta(s) de nota 10 nos últimos 30 dias: card NPS"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
   }
  ]
 }

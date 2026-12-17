@@ -1,0 +1,66 @@
+$ npm run build && npm test  (saida completa em saidas/pulso-express-1.txt; commit 9761d5e2a3ca774b9ce18424867704484ce5d775)
+  [OK] CA32 (NPS): 0 respostas dá NPS — (não 0); 1 e 9 respostas dão 100 com poucas respostas; 10 dão 100 sem o aviso (2533ms)
+
+Leitura da tela (Chromium 1280 px, app da entrega com o preparo de _parte-4-cenarios.mjs):
+{
+ "0": {
+  "nps": [
+   "NPS do período —"
+  ],
+  "distribuicao": [
+   "Distribuição das 0 respostas — Promotores (9–10) — Neutros (7–8) — Detratores (0–6)"
+  ],
+  "taxa": [
+   "Taxa de resposta — 0 de 0 pesquisas enviadas"
+  ],
+  "numero": "—",
+  "aviso": [],
+  "vazio": []
+ },
+ "1": {
+  "nps": [
+   "NPS do período 100 Zona de excelência poucas respostas"
+  ],
+  "distribuicao": [
+   "Distribuição das 1 respostas 100% Promotores (9–10) 0% Neutros (7–8) 0% Detratores (0–6)"
+  ],
+  "taxa": [
+   "Taxa de resposta 100% 1 de 1 pesquisas enviadas"
+  ],
+  "numero": "100",
+  "aviso": [
+   "poucas respostas"
+  ],
+  "vazio": []
+ },
+ "9": {
+  "nps": [
+   "NPS do período 100 Zona de excelência poucas respostas"
+  ],
+  "distribuicao": [
+   "Distribuição das 9 respostas 100% Promotores (9–10) 0% Neutros (7–8) 0% Detratores (0–6)"
+  ],
+  "taxa": [
+   "Taxa de resposta 100% 9 de 9 pesquisas enviadas"
+  ],
+  "numero": "100",
+  "aviso": [
+   "poucas respostas"
+  ],
+  "vazio": []
+ },
+ "10": {
+  "nps": [
+   "NPS do período 100 Zona de excelência"
+  ],
+  "distribuicao": [
+   "Distribuição das 10 respostas 100% Promotores (9–10) 0% Neutros (7–8) 0% Detratores (0–6)"
+  ],
+  "taxa": [
+   "Taxa de resposta 100% 10 de 10 pesquisas enviadas"
+  ],
+  "numero": "100",
+  "aviso": [],
+  "vazio": []
+ }
+}
