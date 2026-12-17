@@ -209,6 +209,55 @@ export function createNpsConfigRouter(db, { agora = () => new Date(), wa = null 
     return res.json({ config: saida(req), canceladas });
   });
 
+  // G3.3>>
+  /** Variáveis do teste (ADR8): o nome do usuário no lugar do paciente e um link de exemplo. */
+  function montarTeste(req, texto) {
+    const prof =
+      (req.professionalId && db.prepare("SELECT name FROM professionals WHERE id = ? AND clinic_id = ?").get(req.professionalId, req.clinic.id)) ||
+      db.prepare("SELECT name FROM professionals WHERE clinic_id = ? AND active = 1 ORDER BY name LIMIT 1").get(req.clinic.id);
+    const base = (origemDoPainel(req) || lerConfigNps(db, req.clinic.id).publicBaseUrl || "").replace(/\/$/, "");
+    const valores = {
+      "{paciente}": nomeDe(req.user.id) || "Paciente",
+      "{profissional}": prof?.name || "o profissional",
+      "{clinica}": req.clinic.name || "",
+      "{link}": `${base}/n/teste`,
+    };
+    return String(texto).replace(/\{paciente\}|\{profissional\}|\{clinica\}|\{link\}/g, (v) => valores[v]);
+  }
+
+  router.post("/teste", soGestao, async (req, res) => {
+    const enviado = req.body?.textoMensagem;
+    const texto = enviado === undefined || enviado === null || enviado === "" ? lerConfigNps(db, req.clinic.id).textoMensagem : String(enviado);
+    const erroTexto = validarTextoMensagem(texto);
+    if (erroTexto) return res.status(400).json(erroTexto);
+    const telefone = telefoneDe(req.user.id);
+    if (telefone.length < 10) {
+      return res.status(400).json({ error: "Cadastre seu telefone no seu perfil para receber o teste.", code: "USER_PHONE_MISSING" });
+    }
+    if (!wa || !whatsappConectado(req.clinic.id)) {
+      return res.status(409).json({ error: "Conecte o WhatsApp da clínica para enviar o teste.", code: "WHATSAPP_DISCONNECTED" });
+    }
+    try {
+      // Só o telefone de quem pediu: nenhum paciente recebe (CA63).
+      const contato = wa.upsertContact(req.clinic.id, { phone: telefone, name: nomeDe(req.user.id) || "Teste do NPS" });
+      const msg = await wa.sendText(req.clinic.id, contato.id, montarTeste(req, texto), {
+        author: "Pulso NPS",
+        silentHuman: true,
+        userId: req.user.id,
+        meta: { nps_test: true },
+      });
+      if (msg?.status === "failed") {
+        audit(db, req, "nps.test.failed", { status: 502 });
+        return res.status(502).json({ error: "O WhatsApp não aceitou a mensagem de teste. Tente de novo.", code: "SEND_FAILED" });
+      }
+    } catch (err) {
+      audit(db, req, "nps.test.failed", { status: 502 });
+      return res.status(502).json({ error: "O WhatsApp não aceitou a mensagem de teste. Tente de novo.", code: "SEND_FAILED" });
+    }
+    audit(db, req, "nps.test.sent", { meta: { telefone: `••••${telefone.slice(-4)}` } });
+    return res.json({ enviado: true, telefone: `(••) •••••-${telefone.slice(-4)}` });
+  });
+  // <<G3.3
 
   return router;
 }

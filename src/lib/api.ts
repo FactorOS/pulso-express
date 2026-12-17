@@ -1625,7 +1625,7 @@ export interface PatientProblem {
 }
 
 export interface MeuPerfil {
-  user: { name: string; email: string; avatarUrl: string };
+  user: { name: string; email: string; phone?: string; avatarUrl: string };
   accesses: string[];
   clinicName?: string;
   memberSince?: string;
@@ -2181,7 +2181,7 @@ export const api = {
     enviarFoto: (body: { alvo: "logo" | "capa" | "galeria" | "profissional"; professionalId?: string; legenda?: string; file: FotoArquivo }) =>
       request<FotosDaClinica & { url: string }>("/api/admin/midia", { method: "POST", body }),
     tirarFoto: (body: { alvo: "logo" | "galeria"; url?: string }) => request<FotosDaClinica>("/api/admin/midia", { method: "DELETE", body }),
-    salvarMeuPerfil: (body: { name?: string; professional?: Partial<Omit<NonNullable<MeuPerfil["professional"]>, "id">> }) =>
+    salvarMeuPerfil: (body: { name?: string; phone?: string; professional?: Partial<Omit<NonNullable<MeuPerfil["professional"]>, "id">> }) =>
       request<MeuPerfil>("/api/admin/me/perfil", { method: "PUT", body }),
     searchDcb: (q: string, limit = 12) =>
       request<{

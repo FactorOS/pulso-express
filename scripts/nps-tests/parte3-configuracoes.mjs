@@ -236,5 +236,86 @@ export default async function ({ test, assert, ajuda }) {
   });
   // <<G3.2
 
+  // G3.3>>
+  await test("API12 e API13 (ADR8): Meu perfil lê e salva o telefone; inválido dá 400; sem o campo não muda", async () => {
+    const ctx = await criarAppNps();
+    try {
+      const g = await ctx.entrar();
+      const P = "/api/admin/me/perfil";
+      const putP = (b) => ctx.http(P, { method: "PUT", headers: g.H, body: JSON.stringify(b) });
+      assert.equal((await ctx.http(P, { headers: g.H })).json.user.phone, "");
+      const ruim = await putP({ phone: "123" });
+      assert.equal(ruim.status, 400);
+      assert.equal(ruim.json.code, "INVALID_PHONE");
+      const ok = await putP({ phone: "(11) 98888-7777" });
+      assert.equal(ok.status, 200, ok.text);
+      assert.equal(ok.json.user.phone, "11988887777");
+      assert.equal((await putP({ name: "Dra. Helena Vilar" })).json.user.phone, "11988887777", "sem o campo, não muda");
+      assert.equal((await putP({ phone: "" })).json.user.phone, "", "vazio apaga");
+    } finally {
+      await ctx.fechar();
+    }
+  });
+
+  await test("CA63: Enviar teste para meu WhatsApp manda o texto configurado ao telefone da gestão pelo WhatsApp da clínica; nenhum paciente recebe", async () => {
+    const recebidas = [];
+    const gateway = http.createServer((req, res) => {
+      let corpo = "";
+      req.on("data", (c) => (corpo += c));
+      req.on("end", () => {
+        try {
+          recebidas.push({ url: req.url, ...JSON.parse(corpo || "{}") });
+        } catch {
+          recebidas.push({ url: req.url });
+        }
+        res.writeHead(201, { "Content-Type": "application/json" });
+        res.end(JSON.stringify({ key: { id: `msg_${recebidas.length}` } }));
+      });
+    });
+    await new Promise((r) => gateway.listen(0, "127.0.0.1", r));
+    const anterior = process.env.PULSO_ALLOW_PRIVATE_GATEWAYS;
+    process.env.PULSO_ALLOW_PRIVATE_GATEWAYS = "1";
+    const ctx = await criarAppNps();
+    try {
+      const g = await ctx.entrar();
+      const T = (b) => ctx.http("/api/admin/nps/teste", { method: "POST", headers: g.H, body: JSON.stringify(b || {}) });
+      const texto = "Teste {paciente} com {profissional} na {clinica}: {link}";
+      assert.equal((await put(ctx, g.H, { textoMensagem: texto })).status, 200);
+      const semTel = await T();
+      assert.equal(semTel.status, 400);
+      assert.equal(semTel.json.code, "USER_PHONE_MISSING");
+      assert.equal((await ctx.http("/api/admin/nps/configuracoes", { headers: g.H })).json.usuarioTemTelefone, false);
+      await ctx.http("/api/admin/me/perfil", { method: "PUT", headers: g.H, body: JSON.stringify({ phone: "11977776666" }) });
+      const desconectado = await T();
+      assert.equal(desconectado.status, 409);
+      assert.equal(desconectado.json.code, "WHATSAPP_DISCONNECTED");
+      const con = await ctx.http("/api/admin/whatsapp/config", {
+        method: "PUT",
+        headers: g.H,
+        body: JSON.stringify({ provider: "evolution", fields: { url: `http://127.0.0.1:${gateway.address().port}`, instancia: "clinica", apiKey: "chave-de-teste" } }),
+      });
+      assert.equal(con.status, 200, con.text);
+      const cfg = (await ctx.http("/api/admin/nps/configuracoes", { headers: g.H })).json;
+      assert.equal(cfg.whatsappConectado, true);
+      assert.equal(cfg.usuarioTemTelefone, true);
+      const r = await T();
+      assert.equal(r.status, 200, r.text);
+      assert.equal(r.json.enviado, true);
+      assert.equal(recebidas.length, 1, "uma mensagem só");
+      assert.match(String(recebidas[0].number), /11977776666$/, "para o telefone da gestão");
+      const nome = ctx.db.prepare("SELECT u.name FROM users u WHERE u.phone = '11977776666'").get().name;
+      assert.ok(recebidas[0].text.startsWith(`Teste ${nome} com `), recebidas[0].text);
+      assert.ok(recebidas[0].text.includes("/n/teste"), "link de exemplo no lugar do {link}");
+      assert.ok(!/\{(paciente|profissional|clinica|link)\}/.test(recebidas[0].text), "variáveis trocadas");
+      const pacientes = ctx.db.prepare("SELECT phone FROM patients WHERE phone IS NOT NULL AND phone != ''").all().map((p) => String(p.phone).replace(/\D/g, ""));
+      assert.ok(!recebidas.some((m) => pacientes.some((p) => p && String(m.number).endsWith(p.slice(-8)))), "nenhum paciente recebe");
+    } finally {
+      await ctx.fechar();
+      await new Promise((r) => gateway.close(() => r()));
+      if (anterior === undefined) delete process.env.PULSO_ALLOW_PRIVATE_GATEWAYS;
+      else process.env.PULSO_ALLOW_PRIVATE_GATEWAYS = anterior;
+    }
+  });
+  // <<G3.3
   void comum;
 }

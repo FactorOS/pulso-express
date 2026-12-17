@@ -517,7 +517,7 @@ export function createGestaoRouter(db) {
   // (especialidade, registro no conselho, sala, apresentação).
   // ---------------------------------------------------------------------
   const perfilOf = (req) => {
-    const user = db.prepare("SELECT id, name, email, avatar_url, created_at FROM users WHERE id = ?").get(req.user.id);
+    const user = db.prepare("SELECT id, name, email, phone, avatar_url, created_at FROM users WHERE id = ?").get(req.user.id);
     const prof = req.professionalId
       ? db.prepare("SELECT id, name, role, registry, room_name, bio, slot_interval_min, avatar_url FROM professionals WHERE id = ? AND clinic_id = ?").get(req.professionalId, req.clinic.id)
       : null;
@@ -537,7 +537,7 @@ export function createGestaoRouter(db) {
       clinicName: req.clinic.name,
       memberSince: user?.created_at || "",
       stats: stats ? { hoje: stats.hoje || 0, mes: stats.mes || 0, pacientes: stats.pacientes || 0 } : null,
-      user: { name: user?.name || "", email: user?.email || "", avatarUrl: user?.avatar_url || (prof?.avatar_url?.startsWith("/midia/") ? prof.avatar_url : "") },
+      user: { name: user?.name || "", email: user?.email || "", phone: user?.phone || "", avatarUrl: user?.avatar_url || (prof?.avatar_url?.startsWith("/midia/") ? prof.avatar_url : "") },
       accesses: [...(req.clinicAccesses || [])],
       professional: prof
         ? { id: prof.id, name: prof.name, specialty: prof.role, registry: prof.registry, roomName: prof.room_name, bio: prof.bio, slotIntervalMin: prof.slot_interval_min, avatarUrl: prof.avatar_url || "" }
@@ -549,7 +549,16 @@ export function createGestaoRouter(db) {
     const b = req.body || {};
     const name = String(b.name ?? "").trim().slice(0, 120);
     if (b.name !== undefined && name.length < 3) return res.status(400).json({ error: "Escreva o nome completo.", code: "INVALID_NAME" });
+    // Telefone da pessoa (ADR8, D6): recebe o teste do NPS. Vazio apaga; sem o campo, não muda.
+    let phone;
+    if (b.phone !== undefined && b.phone !== null) {
+      phone = String(b.phone).replace(/\D/g, "");
+      if (phone && (phone.length < 10 || phone.length > 15)) {
+        return res.status(400).json({ error: "Telefone inválido: use DDD e número, só com dígitos.", code: "INVALID_PHONE" });
+      }
+    }
     if (name) db.prepare("UPDATE users SET name = ? WHERE id = ?").run(name, req.user.id);
+    if (phone !== undefined) db.prepare("UPDATE users SET phone = ? WHERE id = ?").run(phone || "", req.user.id);
     const p = b.professional;
     if (p && req.professionalId) {
       const cur = db.prepare("SELECT * FROM professionals WHERE id = ? AND clinic_id = ?").get(req.professionalId, req.clinic.id);
