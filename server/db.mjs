@@ -736,6 +736,9 @@ export function openDatabase(dbPath = process.env.PULSO_DB_PATH || DEFAULT_DB_PA
   ensureColumn(db, "sessions", "locked_at", "TEXT DEFAULT NULL");
   ensureColumn(db, "clinics", "clinical_idle_timeout_min", "INTEGER NOT NULL DEFAULT 15");
   ensureColumn(db, "clinics", "require_2fa_clinical", "INTEGER NOT NULL DEFAULT 0");
+  // NPS: telefone do usuário para o Enviar teste (E8; D6; ADR8) e as tabelas do NPS (E1 a E5).
+  ensureColumn(db, "users", "phone", "TEXT NOT NULL DEFAULT ''");
+  ensureNpsSchema(db);
   db.exec("CREATE UNIQUE INDEX IF NOT EXISTS idx_audit_log_seq ON audit_log(seq) WHERE seq IS NOT NULL;");
   ensureAuditHashChain(db);
   return db;
@@ -899,3 +902,141 @@ export const TABLE_NAMES = [
   "wa_contacts",
   "wa_messages",
 ];
+
+// ---------------------------------------------------------------------------
+// NPS (PULSO-NPS-01): configuração, pesquisas, respostas, fila de detratores e
+// histórico. Toda tabela tem clinic_id com FK para clinics ON DELETE CASCADE (R38).
+// Sem migração: CREATE TABLE IF NOT EXISTS e índices (E1 a E5).
+// ---------------------------------------------------------------------------
+export const NPS_TEXTO_PADRAO =
+  "Olá {paciente}! Obrigado por vir hoje à consulta com {profissional}. Pode responder em 20 segundos? De 0 a 10, quanto você nos recomendaria? 👉 {link}";
+
+export const NPS_TABLE_NAMES = ["nps_settings", "nps_surveys", "nps_responses", "nps_detractors", "nps_detractor_events"];
+
+export function ensureNpsSchema(db) {
+  const settingsExisted = Boolean(
+    db.prepare("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'nps_settings'").get(),
+  );
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS nps_settings (
+      clinic_id TEXT PRIMARY KEY REFERENCES clinics(id) ON DELETE CASCADE,
+      ativo INTEGER NOT NULL DEFAULT 1 CHECK (ativo IN (0, 1)),
+      tempo_envio_min INTEGER NOT NULL DEFAULT 120 CHECK (tempo_envio_min IN (30, 120, 1440)),
+      intervalo_dias INTEGER NOT NULL DEFAULT 90 CHECK (intervalo_dias BETWEEN 1 AND 365),
+      validade_dias INTEGER NOT NULL DEFAULT 7 CHECK (validade_dias BETWEEN 1 AND 365),
+      google_ativo INTEGER NOT NULL DEFAULT 0 CHECK (google_ativo IN (0, 1)),
+      google_link TEXT NOT NULL DEFAULT '',
+      quem_ve_comentarios TEXT NOT NULL DEFAULT 'gestao_e_profissional'
+        CHECK (quem_ve_comentarios IN ('gestao_e_profissional', 'toda_equipe')),
+      texto_mensagem TEXT NOT NULL CHECK (instr(texto_mensagem, '{link}') > 0 AND length(texto_mensagem) <= 600),
+      public_base_url TEXT NOT NULL DEFAULT '',
+      updated_at TEXT NOT NULL,
+      updated_by TEXT DEFAULT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS nps_surveys (
+      id TEXT PRIMARY KEY,
+      clinic_id TEXT NOT NULL REFERENCES clinics(id) ON DELETE CASCADE,
+      appointment_id TEXT NOT NULL UNIQUE REFERENCES appointments(id) ON DELETE CASCADE,
+      patient_id TEXT NOT NULL,
+      professional_id TEXT DEFAULT NULL,
+      service_id TEXT DEFAULT NULL,
+      token TEXT NOT NULL UNIQUE,
+      status TEXT NOT NULL DEFAULT 'agendada'
+        CHECK (status IN ('agendada', 'enviando', 'enviada', 'respondida', 'nao_enviada', 'cancelada')),
+      motivo TEXT DEFAULT NULL
+        CHECK (motivo IS NULL OR motivo IN ('sem_consentimento', 'sem_telefone_valido', 'whatsapp_desconectado', 'falha_envio', 'nps_desligado', 'consulta_nao_realizada', 'intervalo')),
+      concluida_em TEXT NOT NULL,
+      agendada_para TEXT NOT NULL,
+      reivindicada_em TEXT DEFAULT NULL,
+      enviada_em TEXT DEFAULT NULL,
+      expira_em TEXT DEFAULT NULL,
+      nao_enviada_em TEXT DEFAULT NULL,
+      cancelada_em TEXT DEFAULT NULL,
+      telefone_destino TEXT DEFAULT NULL,
+      wa_message_id TEXT DEFAULT NULL,
+      erro_envio TEXT DEFAULT NULL CHECK (erro_envio IS NULL OR length(erro_envio) <= 300),
+      created_at TEXT NOT NULL,
+      CHECK (status NOT IN ('enviada', 'respondida') OR (enviada_em IS NOT NULL AND expira_em IS NOT NULL)),
+      CHECK (status NOT IN ('nao_enviada', 'cancelada') OR motivo IS NOT NULL)
+    );
+    CREATE INDEX IF NOT EXISTS idx_nps_surveys_clinic_enviada ON nps_surveys(clinic_id, enviada_em);
+    CREATE INDEX IF NOT EXISTS idx_nps_surveys_clinic_nao_enviada ON nps_surveys(clinic_id, nao_enviada_em);
+    CREATE INDEX IF NOT EXISTS idx_nps_surveys_status_agendada ON nps_surveys(status, agendada_para);
+    CREATE INDEX IF NOT EXISTS idx_nps_surveys_clinic_patient_enviada ON nps_surveys(clinic_id, patient_id, enviada_em);
+
+    CREATE TABLE IF NOT EXISTS nps_responses (
+      id TEXT PRIMARY KEY,
+      clinic_id TEXT NOT NULL REFERENCES clinics(id) ON DELETE CASCADE,
+      survey_id TEXT NOT NULL UNIQUE REFERENCES nps_surveys(id) ON DELETE CASCADE,
+      patient_id TEXT NOT NULL,
+      professional_id TEXT DEFAULT NULL,
+      service_id TEXT DEFAULT NULL,
+      nota INTEGER NOT NULL CHECK (nota BETWEEN 0 AND 10),
+      faixa TEXT NOT NULL CHECK (
+        (faixa = 'promotor' AND nota BETWEEN 9 AND 10) OR
+        (faixa = 'neutro' AND nota BETWEEN 7 AND 8) OR
+        (faixa = 'detrator' AND nota BETWEEN 0 AND 6)
+      ),
+      opcoes_json TEXT NOT NULL DEFAULT '[]',
+      comentario TEXT DEFAULT NULL CHECK (comentario IS NULL OR length(comentario) <= 1000),
+      respondida_em TEXT NOT NULL,
+      google_cliques INTEGER NOT NULL DEFAULT 0,
+      google_clicado_em TEXT DEFAULT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_nps_responses_clinic_respondida ON nps_responses(clinic_id, respondida_em, id);
+    CREATE INDEX IF NOT EXISTS idx_nps_responses_clinic_prof_respondida ON nps_responses(clinic_id, professional_id, respondida_em, id);
+
+    CREATE TABLE IF NOT EXISTS nps_detractors (
+      id TEXT PRIMARY KEY,
+      clinic_id TEXT NOT NULL REFERENCES clinics(id) ON DELETE CASCADE,
+      survey_id TEXT NOT NULL UNIQUE REFERENCES nps_surveys(id) ON DELETE CASCADE,
+      response_id TEXT NOT NULL REFERENCES nps_responses(id) ON DELETE CASCADE,
+      patient_id TEXT NOT NULL,
+      status TEXT NOT NULL DEFAULT 'novo' CHECK (status IN ('novo', 'contatado', 'resolvido')),
+      anotacao TEXT DEFAULT NULL CHECK (anotacao IS NULL OR length(anotacao) <= 1000),
+      entrou_em TEXT NOT NULL,
+      contatado_em TEXT DEFAULT NULL,
+      resolvido_em TEXT DEFAULT NULL,
+      updated_at TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_nps_detractors_clinic_status ON nps_detractors(clinic_id, status, entrou_em);
+
+    CREATE TABLE IF NOT EXISTS nps_detractor_events (
+      id TEXT PRIMARY KEY,
+      clinic_id TEXT NOT NULL REFERENCES clinics(id) ON DELETE CASCADE,
+      detractor_id TEXT NOT NULL REFERENCES nps_detractors(id) ON DELETE CASCADE,
+      tipo TEXT NOT NULL CHECK (tipo IN ('enviada', 'respondida', 'entrou_na_fila', 'contatado', 'resolvido', 'reaberto', 'anotacao')),
+      de_status TEXT DEFAULT NULL,
+      para_status TEXT DEFAULT NULL,
+      user_id TEXT DEFAULT NULL,
+      user_name TEXT DEFAULT NULL,
+      created_at TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_nps_detractor_events_item ON nps_detractor_events(detractor_id, created_at);
+
+    -- Faixa coerente: item da fila só para resposta de 0 a 6 (RN20).
+    CREATE TRIGGER IF NOT EXISTS trg_nps_detractors_so_detrator
+    BEFORE INSERT ON nps_detractors
+    WHEN (SELECT nota FROM nps_responses WHERE id = NEW.response_id) > 6
+    BEGIN
+      SELECT RAISE(ABORT, 'NPS_DETRACTOR_SCORE: item da fila só para nota de 0 a 6');
+    END;
+
+    -- Histórico só cresce: a aplicação não altera nem apaga eventos (E5).
+    CREATE TRIGGER IF NOT EXISTS trg_nps_detractor_events_no_update
+    BEFORE UPDATE ON nps_detractor_events
+    BEGIN
+      SELECT RAISE(ABORT, 'NPS_EVENTS_IMMUTABLE: eventos do histórico não podem ser alterados');
+    END;
+  `);
+  // ADR17 e RN42: instalação que já existia sobe com o NPS desligado em cada clínica.
+  // Clínica criada depois fica sem linha e lê os padrões, com o NPS ligado.
+  if (!settingsExisted) {
+    db.prepare(`
+      INSERT OR IGNORE INTO nps_settings (clinic_id, ativo, texto_mensagem, updated_at)
+      SELECT id, 0, ?, ? FROM clinics
+    `).run(NPS_TEXTO_PADRAO, new Date().toISOString());
+  }
+}
+
