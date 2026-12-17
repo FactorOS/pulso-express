@@ -355,3 +355,120 @@
 .pnps-tentar {
   margin-top: 12px;
 }
+
+/* T3-S02: confirmação e agradecimento */
+.pnps-obrigado {
+  padding: 36px 24px 24px;
+  gap: 22px;
+  align-items: center;
+  text-align: center;
+}
+
+.pnps-check {
+  width: 84px;
+  height: 84px;
+  border-radius: 28px;
+  background: #e7f6ec;
+  display: grid;
+  place-items: center;
+}
+
+.pnps-obrigado-titulo {
+  margin: 0;
+  font-family: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", "Manrope Variable", sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: normal;
+  letter-spacing: -0.01em;
+  color: #0d1424;
+}
+
+.pnps-obrigado-frase {
+  margin: 10px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #4c566b;
+}
+
+.pnps-obrigado-frase b {
+  color: #0d1424;
+}
+
+/* T3-S03: cartão Avaliar no Google (notas 9 e 10) */
+.pnps-google-cartao,
+.pnps-contato {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #e3e7ef;
+  border-radius: 20px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+}
+
+.pnps-estrelas {
+  display: flex;
+  gap: 4px;
+}
+
+.pnps-estrelas svg {
+  display: block;
+}
+
+.pnps-google-titulo {
+  margin: 0;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 17px;
+  line-height: normal;
+  color: #0d1424;
+}
+
+.pnps-google-apoio {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #4c566b;
+}
+
+.pnps-google {
+  display: block;
+  width: 100%;
+  background: #1f56ff;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 16px;
+  line-height: normal;
+  padding: 15px;
+  border-radius: 14px;
+  text-decoration: none;
+}
+
+.pnps-google:hover {
+  background: #1446e6;
+  color: #ffffff;
+}
+
+/* T3-S04: Agora não */
+.pnps-link {
+  font: inherit;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: normal;
+  color: #4c566b;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.pnps-contato p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #0d1424;
+}

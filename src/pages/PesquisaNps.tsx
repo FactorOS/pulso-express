@@ -1,9 +1,13 @@
 import React, { useEffect, useState } from "react";
 import { api, ApiError, type NpsPesquisaPublica, type NpsRespostaResultado } from "../lib/api";
 import {
+  AVISO_CONTATO,
   MENSAGENS_LINK,
   NOTAS,
   estadoDoErro,
+  fraseNota,
+  tituloAgradecimento,
+  variacaoAgradecimento,
   type EstadoLink,
   alternarOpcao,
   contadorComentario,
@@ -49,6 +53,7 @@ export const PesquisaNps: React.FC<{ token: string }> = ({ token }) => {
   const [comentario, setComentario] = useState("");
   const [enviando, setEnviando] = useState(false);
   const [erroEnvio, setErroEnvio] = useState("");
+  const [googleDispensado, setGoogleDispensado] = useState(false);
 
   useEffect(() => {
     let vivo = true;
@@ -104,11 +109,54 @@ export const PesquisaNps: React.FC<{ token: string }> = ({ token }) => {
   const p = carga.pesquisa;
 
   if (carga.tipo === "enviada") {
+    const r = carga.resultado;
+    const variacao = variacaoAgradecimento(carga.nota, !!r.googleDisponivel);
+    const frase = fraseNota(carga.nota, p.profissional, carga.comentou);
     return (
       <div className="pnps-pagina">
-        <Cabecalho clinica={carga.resultado.clinica || p.clinica} subtitulo="Pesquisa enviada" />
-        <main className="pnps-conteudo">
-          <h1 className="pnps-pergunta">Obrigado, {carga.resultado.pacientePrimeiroNome || p.pacientePrimeiroNome}!</h1>
+        <Cabecalho clinica={r.clinica || p.clinica} subtitulo="Pesquisa enviada" />
+        <main className="pnps-conteudo pnps-obrigado" data-variacao={variacao}>
+          <span className="pnps-check" aria-hidden="true">
+            <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#15803d" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M5 12.5l4.5 4.5L19 7.5" />
+            </svg>
+          </span>
+          <div>
+            <h1 className="pnps-obrigado-titulo">{tituloAgradecimento(r.pacientePrimeiroNome || p.pacientePrimeiroNome)}</h1>
+            <p className="pnps-obrigado-frase">
+              {frase.antes}
+              <b>{frase.nota}</b>
+              {frase.depois}
+            </p>
+          </div>
+
+          {variacao === "google" && !googleDispensado ? (
+            <section className="pnps-google-cartao" aria-labelledby="pnps-google-titulo">
+              <div className="pnps-estrelas" role="img" aria-label="5 estrelas">
+                {[0, 1, 2, 3, 4].map((i) => (
+                  <svg key={i} width="26" height="26" viewBox="0 0 24 24" fill="#f5a524" aria-hidden="true">
+                    <path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z" />
+                  </svg>
+                ))}
+              </div>
+              <h2 id="pnps-google-titulo" className="pnps-google-titulo">
+                Pode ajudar outros pacientes?
+              </h2>
+              <p className="pnps-google-apoio">Leva 1 minuto. Sua avaliação no Google ajuda quem está procurando um médico de confiança.</p>
+              <a className="pnps-google" href={api.nps.linkGoogle(token)} target="_blank" rel="noopener noreferrer">
+                Avaliar no Google
+              </a>
+              <button type="button" className="pnps-link" onClick={() => setGoogleDispensado(true)}>
+                Agora não
+              </button>
+            </section>
+          ) : null}
+
+          {variacao === "contato" ? (
+            <section className="pnps-contato" aria-label="Contato da clínica">
+              <p>{AVISO_CONTATO}</p>
+            </section>
+          ) : null}
         </main>
       </div>
     );

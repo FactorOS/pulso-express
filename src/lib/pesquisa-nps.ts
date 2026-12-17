@@ -143,3 +143,41 @@ export const MENSAGENS_LINK: Readonly<Record<EstadoLink, { titulo: string; texto
     texto: "Não conseguimos abrir a pesquisa neste momento. Tente de novo em alguns minutos.",
   },
 });
+
+export type VariacaoAgradecimento = "google" | "simples" | "contato";
+
+/**
+ * Agradecimento depois de enviar (RN18, R9): 9 e 10 com Avaliar no Google se a clínica ligou o pedido e
+ * tem link (googleDisponivel de API10); 7 e 8, e 9 e 10 sem Google, simples; 0 a 6 com o aviso de contato.
+ */
+export function variacaoAgradecimento(nota: number, googleDisponivel: boolean): VariacaoAgradecimento {
+  const faixa = faixaDaNota(nota);
+  if (faixa === "detrator") return "contato";
+  if (faixa === "promotor" && googleDisponivel) return "google";
+  return "simples";
+}
+
+/** Aviso das notas 0 a 6, no lugar do cartão do Google (03-obrigado-google, variação de 0 a 6). */
+export const AVISO_CONTATO = "Sentimos muito. A clínica vai entrar em contato com você em até 1 dia útil.";
+
+function artigoProfissional(nome: string): string {
+  const n = (nome || "").trim().toLowerCase();
+  if (/^dra\.?\s/.test(n)) return "da";
+  if (/^dr\.?\s/.test(n)) return "do";
+  return "de";
+}
+
+/** Frase da nota (T3-S02-L4): "Sua nota {nota} e seu comentário já chegaram para a equipe da {profissional}." */
+export function fraseNota(nota: number, profissional: string, comentou: boolean): { antes: string; nota: string; depois: string } {
+  const prof = (profissional || "").trim();
+  const equipe = prof ? `a equipe ${artigoProfissional(prof)} ${prof}` : "a equipe da clínica";
+  return comentou
+    ? { antes: "Sua nota ", nota: String(nota), depois: ` e seu comentário já chegaram para ${equipe}.` }
+    : { antes: "Sua nota ", nota: String(nota), depois: ` já chegou para ${equipe}.` };
+}
+
+/** Título do agradecimento (T3-S02-L2). */
+export function tituloAgradecimento(primeiroNome: string): string {
+  const nome = (primeiroNome || "").trim();
+  return nome ? `Obrigado, ${nome}!` : "Obrigado!";
+}

@@ -190,6 +190,75 @@ export default async function ({ test, assert, ajuda }) {
       }
       assert.ok(!(await pagina.avaliar(`!!document.querySelector('fieldset button')`)), "já respondida não mostra os botões de nota");
     });
+
+    const GOOGLE = { ativo: true, link: "https://g.page/r/clinica-demo/review" };
+    const responderNaTela = async (nota) => {
+      const { token, surveyId } = prepararPesquisa(ctx.db, { paciente: "Maria Souza", google: GOOGLE });
+      await abrirPesquisa(token);
+      await pagina.clicar(`[aria-label="Nota ${nota} de 10"]`);
+      await pagina.clicar(".pnps-enviar");
+      await pagina.esperar(`!!document.querySelector('.pnps-obrigado')`, { oque: `agradecimento da nota ${nota}` });
+      const tela = await pagina.avaliar(`(() => ({
+        variacao: document.querySelector('.pnps-obrigado').dataset.variacao,
+        texto: document.body.innerText,
+        google: [...document.querySelectorAll('a,button')].filter((b) => b.innerText.trim() === 'Avaliar no Google').map((b) => b.getAttribute('href')),
+      }))()`);
+      return { token, surveyId, ...tela };
+    };
+    const conferirAgradecimento = (t, nota) => {
+      if (nota >= 9) {
+        assert.equal(t.variacao, "google", `nota ${nota}: agradecimento com o Google`);
+        assert.equal(t.google.length, 1, `nota ${nota}: botão Avaliar no Google`);
+      } else {
+        assert.equal(t.google.length, 0, `nota ${nota}: sem botão do Google`);
+        if (nota <= 6) {
+          assert.equal(t.variacao, "contato");
+          assert.match(t.texto, /A clínica vai entrar em contato/, `nota ${nota}: diz que a clínica vai entrar em contato`);
+        } else {
+          assert.equal(t.variacao, "simples");
+          assert.ok(!/entrar em contato/.test(t.texto), `nota ${nota}: agradecimento simples`);
+        }
+      }
+      assert.match(t.texto, /Obrigado, Maria!/);
+    };
+
+    await test("CA27 (R9, RN17, RN18, RN19): nota 10 vê Avaliar no Google, nota 8 o agradecimento simples sem botão e nota 4 o aviso de contato sem botão", async () => {
+      for (const nota of [10, 8, 4]) conferirAgradecimento(await responderNaTela(nota), nota);
+    });
+
+    await test("CA15 (R9, RN15): com o Google ligado, nota 8 agradecimento simples, nota 3 aviso de contato e nota 9 o botão Avaliar no Google", async () => {
+      for (const nota of [8, 3, 9]) conferirAgradecimento(await responderNaTela(nota), nota);
+    });
+
+    await test("CA16 (R10, RN15): nota 10 e clique em Avaliar no Google abre o link do Google da clínica e registra o clique na pesquisa", async () => {
+      const t = await responderNaTela(10);
+      conferirAgradecimento(t, 10);
+      assert.equal(t.google[0], `/api/public/nps/${encodeURIComponent(t.token)}/google`, "o botão passa pela API11");
+      const alvo = await pagina.avaliar(`document.querySelector('.pnps-google').target`);
+      assert.equal(alvo, "_blank", "abre em outra aba e o agradecimento fica");
+      const clique = await ctx.http(t.google[0]);
+      assert.equal(clique.status, 302, "API11 redireciona");
+      assert.equal(clique.headers.get("location"), GOOGLE.link, "para o link configurado pela clínica");
+      const r = ctx.db.prepare("SELECT google_cliques FROM nps_responses WHERE survey_id = ?").get(t.surveyId);
+      assert.ok(r.google_cliques >= 1, "clique registrado para essa pesquisa");
+      // Agora não: o cartão some e o botão não fica na tela
+      await pagina.clicar(".pnps-link");
+      await pagina.esperar(`!document.querySelector('.pnps-google-cartao')`, { oque: "cartão do Google fechado por Agora não" });
+    });
+
+    await test("RN18 (R9): depois de enviar, 9 e 10 veem Avaliar no Google se configurado, 7 e 8 o simples e 0 a 6 o aviso de contato", () => {
+      for (const n of [9, 10]) {
+        assert.equal(lib.variacaoAgradecimento(n, true), "google");
+        assert.equal(lib.variacaoAgradecimento(n, false), "simples", "sem Google configurado, simples");
+      }
+      for (const n of [7, 8]) for (const g of [true, false]) assert.equal(lib.variacaoAgradecimento(n, g), "simples");
+      for (let n = 0; n <= 6; n++) for (const g of [true, false]) assert.equal(lib.variacaoAgradecimento(n, g), "contato");
+      assert.match(lib.AVISO_CONTATO, /clínica vai entrar em contato/);
+      const f = lib.fraseNota(9, "Dra. Helena Vilar", true);
+      assert.equal(f.antes + f.nota + f.depois, "Sua nota 9 e seu comentário já chegaram para a equipe da Dra. Helena Vilar.");
+      const g = lib.fraseNota(7, "Dr. Rafael Nogueira", false);
+      assert.equal(g.antes + g.nota + g.depois, "Sua nota 7 já chegou para a equipe do Dr. Rafael Nogueira.");
+    });
   } finally {
     await nav.fechar();
     await ctx.fechar();
