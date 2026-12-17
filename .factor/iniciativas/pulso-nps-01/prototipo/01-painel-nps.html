@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Painel Satisfação (NPS)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1f56ff}a:hover{color:#1446e6}
+</style>
+</head>
+<body>
+<div style="width: 1280px; height: 1040px; box-sizing: border-box; background: #edf0f5; font-family: Manrope, sans-serif; color: #0d1424; display: flex; gap: 24px; padding: 16px">
+  <nav aria-label="Módulos do painel" style="width: 232px; flex-shrink: 0; background: #fff; border-radius: 22px; padding: 20px 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px">
+    <div style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 20px; padding: 0 10px 14px; display: flex; align-items: center; gap: 8px"><svg width="26" height="26" viewBox="0 0 24 24" fill="#1f56ff" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3 4.5 6.8 4.5c2.1 0 3.6 1.1 5.2 3 1.6-1.9 3.1-3 5.2-3 3.8 0 5.9 3.8 4.4 7.3C19.5 16.4 12 21 12 21z"></path></svg>Pulso</div>
+    <div style="font-size: 11px; font-weight: 700; letter-spacing: .08em; color: #6b7487; padding: 10px 12px 4px">PACIENTES</div>
+      
+        <a href="#" style="display: block; padding: 11px 12px; border-radius: 12px; color: #2b3447; font-weight: 600; font-size: 14px; text-decoration: none">Pacientes</a>
+    
+      
+        <a href="#" style="display: block; padding: 11px 12px; border-radius: 12px; color: #2b3447; font-weight: 600; font-size: 14px; text-decoration: none">CRM Kanban</a>
+    
+      
+        <a href="#" style="display: block; padding: 11px 12px; border-radius: 12px; color: #2b3447; font-weight: 600; font-size: 14px; text-decoration: none">Recuperação</a>
+    
+        <a href="#" style="display: flex; align-items: center; justify-content: space-between; padding: 11px 12px; border-radius: 12px; background: #1f56ff; color: #fff; font-weight: 700; font-size: 14px; text-decoration: none">Satisfação (NPS)<span style="font-size: 10px; font-weight: 800; background: #fff; color: #1f56ff; border-radius: 999px; padding: 2px 7px">NOVO</span></a>
+      
+      
+        <a href="#" style="display: block; padding: 11px 12px; border-radius: 12px; color: #2b3447; font-weight: 600; font-size: 14px; text-decoration: none">Financeiro &amp; Pix</a>
+    
+      
+        <a href="#" style="display: block; padding: 11px 12px; border-radius: 12px; color: #2b3447; font-weight: 600; font-size: 14px; text-decoration: none">Relatórios</a>
+    
+      
+        <a href="#" style="display: block; padding: 11px 12px; border-radius: 12px; color: #2b3447; font-weight: 600; font-size: 14px; text-decoration: none">Configurações</a>
+    
+  </nav>
+
+  <main style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 18px; padding-top: 8px">
+    <header style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px">
+      <div>
+        <h1 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 30px; letter-spacing: -.02em">Satisfação (NPS)</h1>
+        <p style="margin: 6px 0 0; color: #4c566b; font-size: 14px">Pesquisa enviada pelo WhatsApp depois de cada consulta realizada.</p>
+      </div>
+      <div style="display: flex; gap: 8px">
+        <label style="font-size: 13px; font-weight: 600; color: #4c566b; display: flex; flex-direction: column; gap: 4px">Período<select style="font: inherit; font-weight: 700; color: #0d1424; padding: 10px 12px; border: 1px solid #d7dce6; border-radius: 12px; background: #fff"><option>Últimos 30 dias</option></select></label>
+        <label style="font-size: 13px; font-weight: 600; color: #4c566b; display: flex; flex-direction: column; gap: 4px">Profissional<select style="font: inherit; font-weight: 700; color: #0d1424; padding: 10px 12px; border: 1px solid #d7dce6; border-radius: 12px; background: #fff"><option>Todos (3)</option></select></label>
+        <label style="font-size: 13px; font-weight: 600; color: #4c566b; display: flex; flex-direction: column; gap: 4px">Serviço<select style="font: inherit; font-weight: 700; color: #0d1424; padding: 10px 12px; border: 1px solid #d7dce6; border-radius: 12px; background: #fff"><option>Todos</option></select></label>
+      </div>
+    </header>
+
+    <section style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px">
+      <div style="background: linear-gradient(160deg, #1f56ff, #123ad1); color: #fff; border-radius: 22px; padding: 20px">
+        <div style="font-size: 13px; font-weight: 700; opacity: .85">NPS do período</div>
+        <div style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 52px; font-weight: 800; line-height: 1.05; margin-top: 6px">72</div>
+        <div style="font-size: 13px; font-weight: 700; margin-top: 4px">Zona de excelência · +6 vs. mês anterior</div>
+      </div>
+      <div style="background: #fff; border-radius: 22px; padding: 20px; grid-column: span 2">
+        <div style="font-size: 13px; font-weight: 700; color: #4c566b">Distribuição das 142 respostas</div>
+        <div style="display: flex; height: 14px; border-radius: 999px; overflow: hidden; margin: 16px 0 14px"><div style="width: 78%; background: #15803d"></div><div style="width: 16%; background: #a3acbd"></div><div style="width: 6%; background: #d45a14"></div></div>
+        <div style="display: flex; gap: 22px; font-size: 13px; color: #4c566b">
+          <span><b style="color: #15803d; font-size: 18px">78%</b> Promotores (9–10)</span>
+          <span><b style="color: #4c566b; font-size: 18px">16%</b> Neutros (7–8)</span>
+          <span><b style="color: #b5470c; font-size: 18px">6%</b> Detratores (0–6)</span>
+        </div>
+      </div>
+      <div style="background: #fff; border-radius: 22px; padding: 20px">
+        <div style="font-size: 13px; font-weight: 700; color: #4c566b">Taxa de resposta</div>
+        <div style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 40px; font-weight: 800; margin-top: 8px">61%</div>
+        <div style="font-size: 13px; color: #4c566b">142 de 233 pesquisas enviadas</div>
+      </div>
+    </section>
+
+    <section style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+      <div style="background: #fff; border-radius: 22px; padding: 20px">
+        <h2 style="margin: 0 0 14px; font-size: 16px; font-family: 'Plus Jakarta Sans', sans-serif">NPS mês a mês</h2>
+        <div style="display: flex; align-items: flex-end; gap: 14px; height: 170px; border-bottom: 1px solid #e3e7ef; padding-bottom: 6px">
+            <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; justify-content: flex-end; height: 100%">
+              <span style="font-size: 12px; font-weight: 800; color: #0d1424">54</span>
+              <div style="width: 100%; max-width: 42px; border-radius: 10px 10px 4px 4px; background: #c9d6ff; height: 103px"></div>
+            </div>
+            <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; justify-content: flex-end; height: 100%">
+              <span style="font-size: 12px; font-weight: 800; color: #0d1424">58</span>
+              <div style="width: 100%; max-width: 42px; border-radius: 10px 10px 4px 4px; background: #c9d6ff; height: 110px"></div>
+            </div>
+            <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; justify-content: flex-end; height: 100%">
+              <span style="font-size: 12px; font-weight: 800; color: #0d1424">61</span>
+              <div style="width: 100%; max-width: 42px; border-radius: 10px 10px 4px 4px; background: #c9d6ff; height: 116px"></div>
+            </div>
+            <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; justify-content: flex-end; height: 100%">
+              <span style="font-size: 12px; font-weight: 800; color: #0d1424">63</span>
+              <div style="width: 100%; max-width: 42px; border-radius: 10px 10px 4px 4px; background: #c9d6ff; height: 120px"></div>
+            </div>
+            <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; justify-content: flex-end; height: 100%">
+              <span style="font-size: 12px; font-weight: 800; color: #0d1424">66</span>
+              <div style="width: 100%; max-width: 42px; border-radius: 10px 10px 4px 4px; background: #c9d6ff; height: 125px"></div>
+            </div>
+            <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; justify-content: flex-end; height: 100%">
+              <span style="font-size: 12px; font-weight: 800; color: #0d1424">72</span>
+              <div style="width: 100%; max-width: 42px; border-radius: 10px 10px 4px 4px; background: #1f56ff; height: 137px"></div>
+            </div>
+        </div>
+        <div style="display: flex; gap: 14px; margin-top: 6px">
+          <span style="flex: 1; text-align: center; font-size: 12px; color: #4c566b">Jul</span><span style="flex: 1; text-align: center; font-size: 12px; color: #4c566b">Ago</span><span style="flex: 1; text-align: center; font-size: 12px; color: #4c566b">Set</span><span style="flex: 1; text-align: center; font-size: 12px; color: #4c566b">Out</span><span style="flex: 1; text-align: center; font-size: 12px; color: #4c566b">Nov</span><span style="flex: 1; text-align: center; font-size: 12px; color: #4c566b">Dez</span>
+        </div>
+      </div>
+      <div style="background: #fff; border-radius: 22px; padding: 20px">
+        <h2 style="margin: 0 0 10px; font-size: 16px; font-family: 'Plus Jakarta Sans', sans-serif">Por profissional</h2>
+        <table style="width: 100%; border-collapse: collapse; font-size: 14px">
+          <thead><tr style="color: #4c566b; font-size: 12px; text-align: left"><th style="padding: 8px 0; font-weight: 700">Profissional</th><th style="font-weight: 700">Respostas</th><th style="font-weight: 700">Detratores</th><th style="font-weight: 700; text-align: right">NPS</th></tr></thead>
+          <tbody>
+              <tr style="border-top: 1px solid #edf0f5"><td style="padding: 13px 0"><b>Dra. Helena Vilar</b><div style="font-size: 12px; color: #4c566b">Clínica Médica</div></td><td>71</td><td>3</td><td style="text-align: right; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 18px; color: #15803d">76</td></tr>
+              <tr style="border-top: 1px solid #edf0f5"><td style="padding: 13px 0"><b>Dr. Rafael Nogueira</b><div style="font-size: 12px; color: #4c566b">Cardiologia</div></td><td>38</td><td>4</td><td style="text-align: right; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 18px; color: #15803d">63</td></tr>
+              <tr style="border-top: 1px solid #edf0f5"><td style="padding: 13px 0"><b>Dra. Camila Duarte</b><div style="font-size: 12px; color: #4c566b">Nutrologia</div></td><td>33</td><td>2</td><td style="text-align: right; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 18px; color: #15803d">73</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section style="background: #fff; border-radius: 22px; padding: 20px; flex: 1">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px">
+        <h2 style="margin: 0; font-size: 16px; font-family: 'Plus Jakarta Sans', sans-serif">Comentários recentes</h2>
+        <div style="display: flex; gap: 6px">
+          <button type="button" style="font: inherit; font-size: 13px; font-weight: 700; border: 0; border-radius: 999px; padding: 8px 14px; background: #0d1424; color: #fff">Todos 142</button>
+          <button type="button" style="font: inherit; font-size: 13px; font-weight: 700; border: 1px solid #d7dce6; border-radius: 999px; padding: 8px 14px; background: #fff; color: #0d1424">Detratores 9</button>
+          <button type="button" style="font: inherit; font-size: 13px; font-weight: 700; border: 1px solid #d7dce6; border-radius: 999px; padding: 8px 14px; background: #fff; color: #0d1424">Com comentário 64</button>
+        </div>
+      </div>
+        <div style="display: flex; gap: 14px; align-items: flex-start; padding: 13px 0; border-top: 1px solid #edf0f5">
+          <span style="flex-shrink: 0; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 17px; background: #e7f6ec; color: #15803d">10</span>
+          <div style="flex: 1; min-width: 0">
+            <div style="font-size: 14px; line-height: 1.45">“A Dra. Helena explicou tudo com calma e saí com o plano por escrito. Atendimento no horário.”</div>
+            <div style="font-size: 12px; color: #4c566b; margin-top: 3px">Mariana A. · Check-up Executivo + ECG · hoje, 11:42</div>
+          </div>
+          <span style="font-size: 12px; font-weight: 700; color: #15803d; background: #e7f6ec; border-radius: 999px; padding: 4px 10px">Promotor</span>
+        </div>
+        <div style="display: flex; gap: 14px; align-items: flex-start; padding: 13px 0; border-top: 1px solid #edf0f5">
+          <span style="flex-shrink: 0; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 17px; background: #fff3ea; color: #b5470c">4</span>
+          <div style="flex: 1; min-width: 0">
+            <div style="font-size: 14px; line-height: 1.45">“Esperei 40 minutos na recepção mesmo tendo pago o sinal.”</div>
+            <div style="font-size: 12px; color: #4c566b; margin-top: 3px">Paulo R. · Consulta Cardiológica · ontem, 18:10</div>
+          </div>
+          <span style="font-size: 12px; font-weight: 700; color: #b5470c; background: #fff3ea; border-radius: 999px; padding: 4px 10px">Detrator</span>
+        </div>
+        <div style="display: flex; gap: 14px; align-items: flex-start; padding: 13px 0; border-top: 1px solid #edf0f5">
+          <span style="flex-shrink: 0; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 17px; background: #eef0f4; color: #4c566b">8</span>
+          <div style="flex: 1; min-width: 0">
+            <div style="font-size: 14px; line-height: 1.45">“Gostei da consulta, mas o estacionamento é difícil.”</div>
+            <div style="font-size: 12px; color: #4c566b; margin-top: 3px">Juliana F. · Protocolo Metabólico · ontem, 16:03</div>
+          </div>
+          <span style="font-size: 12px; font-weight: 700; color: #4c566b; background: #eef0f4; border-radius: 999px; padding: 4px 10px">Neutro</span>
+        </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

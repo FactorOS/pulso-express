@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Raio-X do dia (alterado com NPS)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+a{color:#1f56ff;text-decoration:none}a:hover{color:#1446e6}
+.root{width:1280px;min-height:820px;background:#edf0f5;font-family:Manrope,sans-serif;color:#0d1424;display:flex;gap:24px;padding:16px}
+.h{font-family:'Plus Jakarta Sans',sans-serif}
+.card{background:#fff;border-radius:22px}
+.novo{display:inline-block;background:#d62840;color:#fff;font-size:10px;font-weight:800;line-height:1;letter-spacing:.04em;border-radius:999px;padding:3px 6px;vertical-align:middle;font-family:Manrope,sans-serif}
+.novo-ring{outline:2px dashed #d62840;outline-offset:3px}
+
+/* sidebar */
+.side{width:232px;flex-shrink:0;padding:18px 12px;display:flex;flex-direction:column;gap:2px;align-self:flex-start}
+.brand{font-weight:800;font-size:20px;padding:0 10px 14px;display:flex;align-items:center;gap:8px}
+.clinic{display:flex;align-items:center;gap:10px;background:#f3f5f9;border-radius:14px;padding:9px 10px;margin-bottom:8px}
+.av{width:30px;height:30px;border-radius:9px;background:#fff1c7;color:#7a4b00;font-weight:800;font-size:12px;display:grid;place-items:center;flex-shrink:0}
+.clinic b{display:block;font-size:13px}
+.clinic span{font-size:11px;color:#4c566b}
+.search{border:1px solid #e1e5ed;border-radius:12px;padding:7px 10px;font-size:13px;color:#4c566b;margin-bottom:6px}
+.grp{font-size:11px;font-weight:700;letter-spacing:.08em;color:#5d6679;padding:12px 12px 4px}
+.nav{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;color:#2b3447;font-weight:600;font-size:14px}
+.nav svg{flex-shrink:0}
+.nav.active{background:#1f56ff;color:#fff;font-weight:700}
+.nav .cnt{margin-left:auto;font-size:11px;font-weight:800;background:#fff1c7;color:#7a4b00;border-radius:999px;padding:2px 7px}
+.nav.new{background:#fff5f6;color:#0d1424}
+.nav.new .novo{margin-left:auto}
+
+/* main */
+.main{flex:1;min-width:0;display:flex;flex-direction:column;gap:16px;padding-top:6px}
+.top{display:flex;justify-content:space-between;align-items:flex-end}
+.top h1{margin:0;font-size:30px;letter-spacing:-.02em}
+.top p{margin:4px 0 0;color:#4c566b;font-size:14px}
+.top .r{display:flex;align-items:center;gap:14px;font-size:13px;color:#4c566b;font-weight:600}
+.btn-ghost{font:inherit;font-weight:700;font-size:13px;background:#fff;color:#0d1424;border:0;border-radius:14px;padding:10px 14px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+.col{display:flex;flex-direction:column;gap:16px}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kpi{padding:16px 12px;text-align:center;position:relative}
+.kpi .ic{width:38px;height:38px;border-radius:12px;margin:0 auto 8px;display:grid;place-items:center;background:#f1f4fa}
+.kpi .lb{font-size:13px;font-weight:600;color:#2b3447}
+.kpi .v{font-size:24px;font-weight:800;margin:4px 0 2px;letter-spacing:-.02em}
+.kpi .s{font-size:12px;color:#4c566b}
+.kpi .tag{position:absolute;top:10px;right:10px;font-size:11px;font-weight:700;border-radius:999px;padding:3px 8px}
+.kpi.blue{background:linear-gradient(160deg,#2b62ff,#1446e6);color:#fff}
+.kpi.blue .lb,.kpi.blue .s{color:#fff}
+.kpi.blue .ic{background:#fff}
+.prog{height:6px;background:rgba(255,255,255,.3);border-radius:999px;margin:8px 14px 4px;overflow:hidden}
+.prog i{display:block;width:70%;height:100%;background:#fff}
+
+.chart{background:linear-gradient(160deg,#2a5fff,#1340e0);color:#fff;border-radius:22px;padding:18px 20px 14px;box-shadow:0 18px 40px -20px rgba(31,86,255,.6)}
+.chart .hd{display:flex;justify-content:space-between;align-items:center}
+.chart .hd b{font-size:16px}
+.seg{display:flex;background:rgba(255,255,255,.16);border-radius:999px;padding:3px;font-size:12px;font-weight:700}
+.seg span{padding:5px 12px;border-radius:999px}
+.seg .on{background:#fff;color:#1446e6}
+.tot{display:flex;align-items:center;gap:28px;margin-top:10px}
+.tot .n{font-size:22px;font-weight:800}
+.tot .d{font-size:12px;color:#e2e9ff}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px}
+.pill-day{margin-left:auto;background:rgba(255,255,255,.16);border-radius:12px;padding:7px 12px;font-size:13px;font-weight:700}
+.pill-day span{font-weight:500;color:#e2e9ff;font-size:12px}
+.bars{display:flex;align-items:flex-end;justify-content:space-between;height:110px;margin-top:10px}
+.day{display:flex;align-items:flex-end;gap:3px}
+.day i{display:block;width:13px;border-radius:7px;background:rgba(255,255,255,.42)}
+.day i+i{background:#8fd8ff;height:16px}
+.day.today i:first-child{background:#fff}
+.xl{display:flex;justify-content:space-between;font-size:11px;color:#dbe4ff;margin-top:6px}
+
+.queue{padding:18px 20px 10px}
+.queue .hd{display:flex;justify-content:space-between;align-items:flex-start}
+.queue h2{margin:0;font-size:17px}
+.queue .sub{font-size:13px;color:#4c566b;margin-top:2px}
+.chips{display:flex;gap:8px;margin:12px 0 6px;flex-wrap:wrap}
+.chip{font:inherit;font-size:13px;font-weight:700;border:1px solid #d7dce6;border-radius:999px;padding:7px 12px;background:#fff;color:#0d1424;display:inline-flex;align-items:center;gap:6px}
+.chip small{font-size:11px;color:#4c566b;font-weight:700}
+.chip.on{background:#1f56ff;border-color:#1f56ff;color:#fff}
+.chip.on small{color:#fff}
+.chip.det{border-color:#ffb3bd;background:#fff5f6}
+.chip.det small{color:#b5470c}
+.row{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #edf0f5}
+.ini{width:34px;height:34px;border-radius:50%;background:#f1f3f7;font-size:12px;font-weight:800;display:grid;place-items:center;flex-shrink:0}
+.row .t{flex:1;min-width:0}
+.row .t b{font-size:14px}
+.row .t div{font-size:12.5px;color:#4c566b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .m{text-align:right;font-size:14px;font-weight:800;white-space:nowrap}
+.row .m span{display:block;font-size:12px;font-weight:600;color:#b5470c}
+.wa{font:inherit;font-size:13px;font-weight:700;border:1px solid #d7dce6;background:#fff;color:#0d1424;border-radius:999px;padding:7px 12px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.pri{font:inherit;font-size:13px;font-weight:700;border:0;background:#1f56ff;color:#fff;border-radius:999px;padding:8px 13px;white-space:nowrap}
+.pri:hover{background:#1446e6}
+.row.det{background:#fff8f5;border-radius:14px;padding:10px 10px;border-top:0;margin:2px -10px;outline:2px dashed #d62840;outline-offset:-2px}
+.score{width:34px;height:34px;border-radius:10px;background:#fff3ea;color:#b5470c;font-weight:800;font-size:16px;display:grid;place-items:center;flex-shrink:0;border:1px solid #ffd2b5}
+.qt{font-style:italic;color:#2b3447}
+
+/* right column */
+.rc{padding:16px 18px}
+.rc h3{margin:0;font-size:16px}
+.rc .hd{display:flex;justify-content:space-between;align-items:center}
+.muted{font-size:12px;color:#4c566b;font-weight:600}
+.week{display:flex;justify-content:space-between;margin:10px 0 8px;font-size:11px;color:#4c566b;text-align:center}
+.week div{padding:5px 6px;border-radius:10px}
+.week b{display:block;font-size:14px;color:#0d1424;margin-top:2px}
+.week .on{background:#1f56ff;color:#fff}.week .on b{color:#fff}
+.ag{display:flex;align-items:center;gap:10px;background:#f6f7fa;border-radius:12px;padding:8px 10px;margin-top:6px;font-size:12px}
+.ag .hr{font-weight:800;font-size:13px}
+.ag .t{flex:1;min-width:0}
+.ag .t b{display:block;font-size:13px}
+.ag .t span{color:#4c566b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.st{font-size:11px;font-weight:700;border-radius:999px;padding:3px 8px;white-space:nowrap}
+.full{display:block;width:100%;text-align:center;margin-top:10px}
+
+.nps{position:relative;border:2px solid #d62840}
+.nps .hd .novo{margin-left:6px}
+.big{display:flex;align-items:baseline;gap:10px;margin-top:8px}
+.big .v{font-size:44px;font-weight:800;line-height:1;letter-spacing:-.02em}
+.delta{font-size:12px;font-weight:800;color:#15803d;background:#e7f6ec;border-radius:999px;padding:3px 8px}
+.zone{font-size:12px;color:#4c566b;margin-top:2px}
+.dist{display:flex;height:10px;border-radius:999px;overflow:hidden;margin:12px 0 8px;gap:2px}
+.leg{display:flex;justify-content:space-between;font-size:12px;color:#4c566b}
+.leg b{font-size:13px}
+.alert{display:flex;align-items:center;gap:10px;background:#fff3ea;border-radius:14px;padding:10px 12px;margin-top:12px}
+.alert .n{width:30px;height:30px;border-radius:9px;background:#fff;color:#b5470c;font-weight:800;display:grid;place-items:center;flex-shrink:0}
+.alert .tx{flex:1;font-size:13px;font-weight:700;color:#7c2e05;line-height:1.3}
+.alert .tx span{display:block;font-size:11.5px;font-weight:600;color:#8a3a10}
+.nps .acts{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.nps .acts a{font-size:13px;font-weight:700}
+
+.pix{display:flex;gap:10px;align-items:center}
+.ph{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,#c9d6ff,#e9eefc);display:grid;place-items:center;font-weight:800;color:#1446e6;flex-shrink:0}
+.badge{font-size:11px;font-weight:700;color:#1446e6;background:#e6edff;border-radius:999px;padding:2px 8px}
+.eco{display:flex;justify-content:space-between;align-items:center;background:#f6f7fa;border-radius:12px;padding:9px 12px;margin-top:10px;font-size:12px;color:#4c566b}
+.eco b{color:#15803d;font-size:15px}
+
+.fn{margin-top:8px}
+.fn div{display:flex;justify-content:space-between;font-size:12.5px;margin-top:7px}
+.fn div span{color:#4c566b}
+.fn div b{font-size:12.5px}
+.fn i{display:block;height:4px;border-radius:999px;background:#1f56ff;margin-top:4px}
+</style>
+</head>
+<body>
+<div class="root">
+
+  <!-- MENU LATERAL -->
+  <nav class="card side" aria-label="Módulos do painel">
+    <div class="brand h"><svg width="26" height="26" viewBox="0 0 24 24" fill="#1f56ff" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3 4.5 6.8 4.5c2.1 0 3.6 1.1 5.2 3 1.6-1.9 3.1-3 5.2-3 3.8 0 5.9 3.8 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg>Pulso</div>
+    <div class="clinic"><span class="av">HM</span><div><b>Dra. Helena Vilar</b><span>Clínica Médica, Check-up</span></div></div>
+    <div class="search">Buscar · Ctrl K</div>
+
+    <div class="grp">OPERAÇÃO</div>
+    <a href="#" class="nav active" aria-current="page"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Raio-X do Dia</a>
+    <a href="#" class="nav">Atendimentos</a>
+    <a href="#" class="nav">Agenda Blindada</a>
+    <a href="#" class="nav">Conversas</a>
+
+    <div class="grp">PACIENTES</div>
+    <a href="#" class="nav">Pacientes</a>
+    <a href="#" class="nav">CRM Kanban</a>
+    <a href="#" class="nav">Recuperação<span class="cnt">13</span></a>
+    <a href="#" class="nav new"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1f56ff" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.3 1.8 3.5 1.8 3.5-1.8 3.5-1.8M9 9.5h.01M15 9.5h.01"/></svg>Satisfação (NPS)<span class="novo">NOVO</span></a>
+
+    <div class="grp">CAIXA &amp; SUS</div>
+    <a href="#" class="nav">Financeiro &amp; Pix</a>
+    <a href="#" class="nav">Serviços</a>
+    <a href="#" class="nav">Contratos</a>
+    <a href="#" class="nav">Relatórios</a>
+    <a href="#" class="nav">Radar SUS</a>
+    <a href="#" class="nav">BPA automático</a>
+  </nav>
+
+  <main class="main">
+    <header class="top">
+      <div>
+        <h1 class="h">Raio-X do dia</h1>
+        <p>Quanto já está garantido no caixa hoje, onde há sangria e onde agir agora.</p>
+      </div>
+      <div class="r">Quinta-feira, 17 de dezembro <button type="button" class="btn-ghost">↻ Atualizar</button></div>
+    </header>
+
+    <div class="grid">
+      <!-- COLUNA CENTRAL -->
+      <div class="col">
+        <section class="kpis" aria-label="Indicadores do dia">
+          <div class="card kpi blue">
+            <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1f56ff" stroke-width="2.2" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+            <div class="lb">Caixa garantido hoje</div>
+            <div class="v h">R$ 2.190,00</div>
+            <div class="s">de R$ 3.290,00 previstos</div>
+            <div class="prog"><i></i></div>
+            <div class="s" style="font-weight:700">70% com sinal Pix</div>
+          </div>
+          <div class="card kpi">
+            <span class="tag" style="background:#fff1c7;color:#7a4b00">13 ações</span>
+            <div class="ic" style="background:#fff7e0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a86400" stroke-width="2.2" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M3 20c1-4 4-6 7-6s4 1 5 2M17 12h5"/></svg></div>
+            <div class="lb">Dinheiro em risco</div>
+            <div class="v h">R$ 7.200,00</div>
+            <div class="s">Recuperado: R$ 3.080,00</div>
+          </div>
+          <div class="card kpi">
+            <div class="ic" style="background:#e7f6ec"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2.2" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 15l2 2 4-4"/></svg></div>
+            <div class="lb">Falta evitada (30 dias)</div>
+            <div class="v h">R$ 1.820,00</div>
+            <div class="s">Sinais Pix: R$ 330,00</div>
+          </div>
+          <div class="card kpi">
+            <span class="tag" style="background:#efeaff;color:#5b33c7">+0 novos</span>
+            <div class="ic" style="background:#f3efff"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6d45d9" stroke-width="2.2" aria-hidden="true"><path d="M4 20V8l8-4 8 4v12M9 20v-6h6v6"/></svg></div>
+            <div class="lb">Mudanças na tabela SUS</div>
+            <div class="v h">0</div>
+            <div class="s">0 revogados · 0 reajustes</div>
+          </div>
+        </section>
+
+        <section class="chart" aria-label="Série real do caixa">
+          <div class="hd"><b class="h">Série real do caixa</b><div class="seg"><span>7d</span><span class="on">14d</span><span>30d</span></div></div>
+          <div class="tot">
+            <div><span class="dot" style="background:#fff"></span><span class="n h">R$ 12.050,00</span><div class="d" style="margin-left:17px">Confirmado (14d)</div></div>
+            <div><span class="dot" style="background:#8fd8ff"></span><span class="n h">R$ 1.702,40</span><div class="d" style="margin-left:17px">No-show evitado (70% Pix)</div></div>
+            <div class="pill-day">17/12 &nbsp;R$ 2.190,00 <span>· 7 consultas</span></div>
+          </div>
+          <div class="bars" aria-hidden="true">
+            <div class="day"><i style="height:26px"></i><i></i></div>
+            <div class="day"><i style="height:26px"></i><i></i></div>
+            <div class="day"><i style="height:20px"></i><i></i></div>
+            <div class="day"><i style="height:78px"></i><i></i></div>
+            <div class="day"><i style="height:26px"></i><i></i></div>
+            <div class="day"><i style="height:68px"></i><i></i></div>
+            <div class="day"><i style="height:50px"></i><i></i></div>
+            <div class="day"><i style="height:84px"></i><i></i></div>
+            <div class="day"><i style="height:26px"></i><i></i></div>
+            <div class="day"><i style="height:20px"></i><i></i></div>
+            <div class="day"><i style="height:68px"></i><i></i></div>
+            <div class="day"><i style="height:82px"></i><i></i></div>
+            <div class="day"><i style="height:56px"></i><i></i></div>
+            <div class="day today"><i style="height:106px"></i><i style="height:28px"></i></div>
+          </div>
+          <div class="xl"><span>04/12</span><span>06/12</span><span>08/12</span><span>10/12</span><span>12/12</span><span>14/12</span><span>16/12</span><b style="color:#fff">17/12</b></div>
+        </section>
+
+        <section class="card queue" aria-label="Fila de ação imediata">
+          <div class="hd">
+            <div><h2 class="h">Fila de ação imediata</h2><div class="sub">Priorizada por urgência e dinheiro em jogo agora</div></div>
+            <a href="#" style="font-size:13px;font-weight:700">Ver tudo no Radar ↗</a>
+          </div>
+          <div class="chips" role="tablist" aria-label="Filtrar fila">
+            <button type="button" class="chip on" role="tab" aria-selected="true">Todas <small>13</small></button>
+            <button type="button" class="chip" role="tab">Sinal Pix <small>4</small></button>
+            <button type="button" class="chip" role="tab">Recepção <small>2</small></button>
+            <button type="button" class="chip" role="tab">Orçamentos <small>2</small></button>
+            <button type="button" class="chip" role="tab">Retornos <small>2</small></button>
+            <button type="button" class="chip det" role="tab">Detratores <small>3</small><span class="novo">NOVO</span></button>
+          </div>
+
+          <div class="row">
+            <span class="ini">BV</span>
+            <div class="t"><b>Beatriz Vasconcelos</b><div>Programa Metabólico &amp; Energia 90 Dias (visualizou e não fechou)</div></div>
+            <div class="m">R$ 2.150,00<span>Sinal R$ 350,00</span></div>
+            <button type="button" class="wa">◯ WhatsApp</button>
+          </div>
+
+          <div class="row det">
+            <span class="score" aria-label="Nota 4">4</span>
+            <div class="t"><b>Paulo Ribeiro</b> <span class="novo" style="margin-left:4px">NOVO</span>
+              <div>Nota 4 · Consulta Cardiológica · <span class="qt">“Esperei 40 minutos na recepção”</span></div></div>
+            <div class="m" style="color:#b5470c;font-size:12px">Detrator<span style="color:#4c566b">respondeu ontem, 18:10</span></div>
+            <button type="button" class="wa">◯ WhatsApp</button>
+          </div>
+
+          <div class="row">
+            <span class="ini">CM</span>
+            <div class="t"><b>Carlos Eduardo Menezes</b><div>Check-up Executivo + ECG em 17/12 às 14:00 com Dra. Helena</div></div>
+            <div class="m">R$ 680,00<span>Sinal R$ 150,00</span></div>
+            <button type="button" class="pri">Baixar sinal</button>
+            <button type="button" class="wa">◯ WhatsApp</button>
+          </div>
+
+          <div class="row">
+            <span class="ini">JF</span>
+            <div class="t"><b>Juliana Ferraz</b><div>Check-in feito · Protocolo Metabólico &amp; Nutrologia (Consultório 03)</div></div>
+            <div class="m">R$ 460,00<span>Sinal R$ 100,00</span></div>
+            <button type="button" class="pri">Chamar TV</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- COLUNA LATERAL DIREITA -->
+      <aside class="col">
+        <section class="card rc" aria-label="Agenda de hoje">
+          <div class="hd"><h3 class="h">Agenda de hoje</h3><span class="muted" style="background:#f1f3f7;border-radius:999px;padding:3px 9px">7 horários</span></div>
+          <div class="week"><div>Seg<b>14</b></div><div>Ter<b>15</b></div><div>Qua<b>16</b></div><div class="on">Qui<b>17</b></div><div>Sex<b>18</b></div><div>Sáb<b>19</b></div></div>
+          <div class="ag"><span class="hr">08:30</span><div class="t"><b>Ricardo Peixoto</b><span>Consulta Cardiológica Preventiva</span></div><span class="st" style="background:#e7f6ec;color:#15803d">Concluída</span></div>
+          <div class="ag"><span class="hr">09:30</span><div class="t"><b>Mariana Albuquerque</b><span>Check-up Executivo + ECG</span></div><span class="st" style="background:#e6edff;color:#1446e6">Chamada TV</span></div>
+          <div class="ag"><span class="hr">10:00</span><div class="t"><b>Juliana Ferraz</b><span>Protocolo Metabólico &amp; Nutrologia</span></div><span class="st" style="background:#e6edff;color:#1446e6">Na espera</span></div>
+          <a href="#" class="pri full">Abrir Agenda Blindada</a>
+        </section>
+
+        <!-- NOVO: Satisfação do mês -->
+        <section class="card rc nps" aria-label="Satisfação do mês">
+          <div class="hd"><h3 class="h">Satisfação do mês<span class="novo">NOVO</span></h3><span class="muted">142 respostas</span></div>
+          <div class="big"><span class="v h">72</span><span class="delta">+6 vs. mês anterior</span></div>
+          <div class="zone">NPS · zona de excelência</div>
+          <div class="dist" role="img" aria-label="Promotores 78%, neutros 16%, detratores 6%">
+            <div style="width:78%;background:#15803d"></div><div style="width:16%;background:#a3acbd"></div><div style="width:6%;background:#d45a14"></div>
+          </div>
+          <div class="leg">
+            <span><b style="color:#15803d">78%</b> promotores</span>
+            <span><b style="color:#4c566b">16%</b> neutros</span>
+            <span><b style="color:#b5470c">6%</b> detratores</span>
+          </div>
+          <div class="alert">
+            <span class="n">3</span>
+            <div class="tx">3 detratores aguardando contato<span>Nota 0–6 nos últimos 7 dias</span></div>
+          </div>
+          <div class="acts">
+            <a href="#">Abrir painel NPS ↗</a>
+            <a href="#" class="pri" style="color:#fff">Ver na Recuperação</a>
+          </div>
+        </section>
+
+        <section class="card rc" aria-label="Blindagem Pix">
+          <div class="pix"><span class="ph">HV</span><div><span class="badge">Blindagem Pix</span><div class="h" style="font-weight:800;font-size:14px;margin-top:3px">Dra. Helena Vilar · Clínica Médica</div></div></div>
+          <div class="eco"><span>Economia estimada/ano</span><b class="h">+ R$ 39.600,00</b></div>
+        </section>
+
+        <section class="card rc" aria-label="Funil comercial">
+          <div class="hd"><h3 class="h">Funil comercial</h3><a href="#" style="font-size:12px;font-weight:700">CRM ↗</a></div>
+          <div class="fn">
+            <div><span>Lead do Site (2)</span><b>R$ 1.140,00</b></div><i style="width:28%"></i>
+            <div><span>Agendado (3)</span><b>R$ 1.590,00</b></div><i style="width:40%"></i>
+            <div><span>Confirmado (Pix) (3)</span><b>R$ 1.460,00</b></div><i style="width:37%"></i>
+            <div><span>Avaliado (2)</span><b>R$ 4.000,00</b></div><i style="width:100%"></i>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+</div>
+</body>
+</html>

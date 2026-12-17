@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Radar de recuperação · Detratores (NPS)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+.root{width:1280px;min-height:820px;background:#edf0f5;font-family:Manrope,sans-serif;color:#0d1424;display:flex;gap:24px;padding:16px}
+h1,h2,h3,.jk{font-family:'Plus Jakarta Sans',sans-serif}
+.pill .novo,.pill.nps span.novo{display:inline-block;width:auto;color:#fff;font-size:10px;margin:0 0 0 4px}
+.novo{display:inline-block;font-family:Manrope,sans-serif;font-size:10px;font-weight:700;line-height:1;letter-spacing:.03em;background:#d62840;color:#fff;border-radius:999px;padding:3px 6px;vertical-align:middle}
+svg{flex-shrink:0}
+
+/* sidebar */
+.nav{width:232px;flex-shrink:0;background:#fff;border-radius:22px;padding:20px 14px;display:flex;flex-direction:column;gap:2px;align-self:flex-start}
+.brand{font-weight:800;font-size:20px;padding:0 10px 14px;display:flex;align-items:center;gap:8px}
+.clinic{display:flex;align-items:center;gap:10px;background:#f4f6fa;border-radius:14px;padding:9px 10px;margin-bottom:8px}
+.clinic .av{width:32px;height:32px;border-radius:10px;background:#fff1c9;color:#7a5200;font-weight:800;font-size:12px;display:grid;place-items:center}
+.clinic b{display:block;font-size:13px}
+.clinic small{font-size:11px;color:#4c566b}
+.grp{font-size:11px;font-weight:700;letter-spacing:.08em;color:#5d6679;padding:12px 12px 4px}
+.it{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;color:#2b3447;font-weight:600;font-size:14px;text-decoration:none}
+.it svg{stroke:#4c566b}
+.it .grow{flex:1}
+.it.act{background:#1f56ff;color:#fff;font-weight:700}
+.it.act svg{stroke:#fff}
+.it .cnt{font-size:11px;font-weight:800;background:#fff;color:#1f56ff;border-radius:999px;padding:2px 7px}
+
+/* main */
+main{flex:1;min-width:0;display:flex;flex-direction:column;gap:16px;padding-top:8px}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.head h1{margin:0;font-size:30px;letter-spacing:-.02em}
+.head p{margin:6px 0 0;color:#4c566b;font-size:14px;max-width:620px;line-height:1.45}
+.btn{font:inherit;font-size:13px;font-weight:700;border-radius:999px;padding:8px 14px;display:inline-flex;align-items:center;gap:6px;border:1px solid #d7dce6;background:#fff;color:#0d1424;white-space:nowrap}
+.btn svg{stroke:currentColor}
+.btn.pri{background:#1f56ff;border-color:#1f56ff;color:#fff}
+.btn.ok{color:#15803d;border-color:#b9e2c6}
+.btn.sm{padding:6px 11px;font-size:12px}
+.btn.on{background:#eaf0ff;border-color:#c5d4ff;color:#1640c9}
+
+.impact{display:grid;grid-template-columns:1.6fr 1fr;gap:16px}
+.card{background:#fff;border-radius:22px;padding:18px 20px}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.08em;color:#4c566b;text-transform:uppercase}
+.big{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:34px;letter-spacing:-.02em;margin:4px 0 12px}
+.pills{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pill{background:#f4f6fa;border-radius:14px;padding:9px 11px}
+.pill span{display:block;font-size:11px;color:#4c566b}
+.pill b{font-size:14px}
+.pill.nps{background:#fff3ea;outline:1px solid #ffd9bf}
+.pill.nps span{color:#8f3a0a}
+.pill.nps b{color:#b5470c}
+.blue{background:#1f56ff;color:#fff}
+.blue .eyebrow{color:#dfe7ff}
+.blue p{margin:0;font-size:13px;color:#e8eeff;line-height:1.5}
+
+.tabs{display:inline-flex;gap:4px;background:#fff;border-radius:999px;padding:5px;align-self:flex-start}
+.tab{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:700;color:#2b3447}
+.tab .c{font-size:11px;font-weight:800;background:#eef0f4;color:#4c566b;border-radius:999px;padding:2px 7px}
+.tab.sel{background:#fff;box-shadow:inset 0 0 0 1.5px #b5470c;color:#0d1424}
+.tab.sel .c{background:#fff3ea;color:#b5470c}
+
+.work{display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:16px;align-items:start}
+.list{display:flex;flex-direction:column;gap:12px}
+.det{background:#fff;border-radius:22px;padding:16px 18px;display:flex;gap:14px;border:2px solid transparent}
+.det.sel{border-color:#1f56ff}
+.det.done{opacity:1;background:#fafbfd}
+.score{flex-shrink:0;width:52px;height:52px;border-radius:14px;background:#fff3ea;color:#b5470c;border:1.5px solid #f3b48a;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.score b{font-family:'Plus Jakarta Sans',sans-serif;font-size:24px;font-weight:800}
+.score small{font-size:10px;font-weight:700;margin-top:2px}
+.body{flex:1;min-width:0}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.name{font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:800;margin:0}
+.meta{font-size:12.5px;color:#4c566b;margin-top:3px}
+.quote{font-size:14px;line-height:1.45;margin:10px 0 8px;padding-left:10px;border-left:3px solid #f3b48a;color:#1c2436}
+.when{font-size:12px;color:#4c566b;display:flex;align-items:center;gap:6px}
+.st{font-size:12px;font-weight:800;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.st.new{background:#fff3ea;color:#b5470c}
+.st.cont{background:#eaf0ff;color:#1640c9}
+.st.res{background:#e7f6ec;color:#15803d}
+.acts{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+
+/* drawer */
+.drawer{background:#fff;border-radius:22px;padding:18px 18px 16px;border:2px solid #1f56ff;display:flex;flex-direction:column;gap:12px}
+.drawer h2{margin:0;font-size:17px}
+.drawer .sub{font-size:12.5px;color:#4c566b;margin-top:3px}
+.lbl{font-size:11px;font-weight:800;letter-spacing:.08em;color:#4c566b;text-transform:uppercase;display:flex;align-items:center;justify-content:space-between}
+.msg{background:#f4f6fa;border:1px solid #d7dce6;border-radius:14px;padding:12px;font-size:13.5px;line-height:1.5;color:#0d1424}
+.note{border:1px solid #c3c9d6;border-radius:14px;padding:10px 12px;font-size:13px;color:#5d6679;min-height:74px;line-height:1.45}
+.tl{font-size:12px;color:#4c566b;border-top:1px solid #edf0f5;padding-top:10px;display:flex;flex-direction:column;gap:5px}
+.tl div{display:flex;gap:8px;align-items:center}
+.dot{width:7px;height:7px;border-radius:50%;background:#a3acbd}
+.split{display:flex;gap:8px}
+.split .btn{flex:1;justify-content:center}
+.x{width:30px;height:30px;border-radius:50%;border:1px solid #d7dce6;display:grid;place-items:center}
+</style>
+</head>
+<body>
+<div class="root">
+
+  <!-- Menu lateral -->
+  <nav class="nav" aria-label="Módulos do painel">
+    <div class="brand jk"><svg width="26" height="26" viewBox="0 0 24 24" fill="#1f56ff" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3 4.5 6.8 4.5c2.1 0 3.6 1.1 5.2 3 1.6-1.9 3.1-3 5.2-3 3.8 0 5.9 3.8 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg>Pulso</div>
+    <div class="clinic"><span class="av">HM</span><span><b>Dra. Helena Vilar</b><small>Clínica Médica</small></span></div>
+
+    <div class="grp">OPERAÇÃO</div>
+    <a class="it" href="#"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Raio-X do Dia</a>
+    <a class="it" href="#"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1"/></svg>Atendimentos</a>
+    <a class="it" href="#"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agenda Blindada</a>
+    <a class="it" href="#"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Conversas</a>
+
+    <div class="grp">PACIENTES</div>
+    <a class="it" href="#"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M8 17c1-2 2.4-3 4-3s3 1 4 3"/></svg>Pacientes</a>
+    <a class="it" href="#"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 5v8M12 5v14M18 5v5"/></svg>CRM Kanban</a>
+    <a class="it act" href="#" aria-current="page"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6-6"/></svg><span class="grow">Recuperação</span><span class="cnt">13</span></a>
+    <a class="it" href="#"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c.9 1.2 2.1 1.8 3.5 1.8s2.6-.6 3.5-1.8M9 9.5h.01M15 9.5h.01"/></svg><span class="grow">Satisfação (NPS)</span><span class="novo">NOVO</span></a>
+    <a class="it" href="#"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Consulta SUS</a>
+
+    <div class="grp">CAIXA &amp; SUS</div>
+    <a class="it" href="#"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg>Financeiro &amp; Pix</a>
+    <a class="it" href="#"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20h16M7 16V9M12 16V5M17 16v-4"/></svg>Relatórios</a>
+    <a class="it" href="#"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>Configurações</a>
+  </nav>
+
+  <main>
+    <header class="head">
+      <div>
+        <h1>Radar de recuperação</h1>
+        <p>Quatro filas ordenadas pelo maior retorno imediato: sinal pendente antes da falta, orçamentos parados, retornos vencidos e <b>pacientes insatisfeitos na pesquisa NPS</b> <span class="novo">NOVO</span></p>
+      </div>
+      <span class="btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-3M4 13a8 8 0 0 0 14.9 3M4 4v4h4M20 20v-4h-4"/></svg>Recalcular filas</span>
+    </header>
+
+    <section class="impact">
+      <div class="card">
+        <div class="eyebrow">Dinheiro em risco agora</div>
+        <div class="big">R$ 7.200,00</div>
+        <div class="pills">
+          <div class="pill"><span>Faltas a evitar</span><b>R$ 2.270,00</b></div>
+          <div class="pill"><span>Orçamentos parados</span><b>R$ 4.000,00</b></div>
+          <div class="pill"><span>Retornos atrasados</span><b>R$ 930,00</b></div>
+          <div class="pill nps"><span>Detratores sem contato <span class="novo">NOVO</span></span><b>1 de 3 pacientes</b></div>
+        </div>
+      </div>
+      <div class="card blue">
+        <div class="eyebrow">Recuperado pelo Radar (30d)</div>
+        <div class="big">R$ 3.080,00</div>
+        <p>2 pacientes salvos de volta para a agenda · Total acumulado: <b>R$ 3.080,00</b></p>
+      </div>
+    </section>
+
+    <div class="tabs" role="tablist" aria-label="Filas do radar">
+      <span class="tab" role="tab" aria-selected="false">Anti-No-Show 24h <span class="c">4</span></span>
+      <span class="tab" role="tab" aria-selected="false">Orçamentos Parados <span class="c">2</span></span>
+      <span class="tab" role="tab" aria-selected="false">Retornos Vencidos <span class="c">2</span></span>
+      <span class="tab sel" role="tab" aria-selected="true">Detratores (NPS) <span class="c">3</span> <span class="novo">NOVO</span></span>
+      <span class="tab" role="tab" aria-selected="false">Histórico <span class="c">2</span></span>
+    </div>
+
+    <section class="work">
+      <div class="list" aria-label="Fila de detratores">
+
+        <article class="det sel">
+          <div class="score" aria-label="Nota 4 de 10"><b>4</b><small>de 10</small></div>
+          <div class="body">
+            <div class="row">
+              <div><h3 class="name">Paulo Ribeiro</h3><div class="meta">Consulta Cardiológica · Dr. Rafael Nogueira · 16/12 às 17:00</div></div>
+              <span class="st new">Novo</span>
+            </div>
+            <p class="quote">“Esperei 40 minutos na recepção mesmo tendo pago o sinal. Ninguém avisou do atraso.”</p>
+            <div class="when"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#4c566b" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Respondeu há 19 h pelo WhatsApp</div>
+            <div class="acts">
+              <span class="btn pri sm"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>WhatsApp</span>
+              <span class="btn sm"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>Marcar como contatado</span>
+              <span class="btn ok sm"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Resolvido</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="det">
+          <div class="score" aria-label="Nota 6 de 10"><b>6</b><small>de 10</small></div>
+          <div class="body">
+            <div class="row">
+              <div><h3 class="name">Sandra Lima</h3><div class="meta">Check-up Executivo + ECG · Dra. Helena Vilar · 15/12 às 09:30</div></div>
+              <span class="st cont">Contatado</span>
+            </div>
+            <p class="quote">“A consulta foi ótima, mas o resultado do ECG demorou 5 dias para chegar.”</p>
+            <div class="when"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#4c566b" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Respondeu há 2 dias · contatada por Ana (recepção) ontem, 10:20</div>
+            <div class="acts">
+              <span class="btn pri sm"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>WhatsApp</span>
+              <span class="btn on sm" aria-pressed="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Contatado</span>
+              <span class="btn ok sm"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Resolvido</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="det done">
+          <div class="score" aria-label="Nota 2 de 10"><b>2</b><small>de 10</small></div>
+          <div class="body">
+            <div class="row">
+              <div><h3 class="name">Marcos Tavares</h3><div class="meta">Protocolo Metabólico · Dra. Camila Duarte · 13/12 às 15:00</div></div>
+              <span class="st res">Resolvido</span>
+            </div>
+            <p class="quote">“Cobraram um valor diferente do orçamento que recebi por mensagem.”</p>
+            <div class="when"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#4c566b" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Respondeu há 4 dias · resolvido: diferença estornada no Pix</div>
+            <div class="acts">
+              <span class="btn pri sm"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>WhatsApp</span>
+              <span class="btn sm"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>Marcar como contatado</span>
+              <span class="btn ok sm" aria-pressed="true" style="background:#e7f6ec"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Resolvido</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Painel lateral -->
+      <aside class="drawer" aria-label="Contato com Paulo Ribeiro">
+        <div class="row">
+          <div>
+            <h2>Contato com Paulo Ribeiro <span class="novo">NOVO</span></h2>
+            <div class="sub">Nota <b style="color:#b5470c">4</b> · Consulta Cardiológica · (11) 98412-3307</div>
+          </div>
+          <span class="x" aria-label="Fechar painel"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#4c566b" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+        </div>
+
+        <div class="lbl">Mensagem pronta para o WhatsApp</div>
+        <div class="msg">Olá Paulo, aqui é da clínica da Dra. Helena. Vimos sua avaliação e sentimos muito pela espera. Podemos conversar?</div>
+        <div class="split">
+          <span class="btn pri sm"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Enviar pelo WhatsApp</span>
+          <span class="btn sm"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>Copiar script</span>
+        </div>
+
+        <div class="lbl"><span>Anotação do contato</span><span style="letter-spacing:0;text-transform:none;font-weight:600">visível só para a equipe</span></div>
+        <div class="note">Ex.: liguei às 10h, paciente aceitou um retorno sem custo e pediu aviso por WhatsApp em caso de atraso…</div>
+
+        <div class="split">
+          <span class="btn sm"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>Marcar como contatado</span>
+          <span class="btn ok sm"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Resolvido</span>
+        </div>
+
+        <div class="tl" aria-label="Linha do tempo">
+          <div><span class="dot"></span>16/12 18:02 · Pesquisa NPS enviada pelo WhatsApp</div>
+          <div><span class="dot" style="background:#d45a14"></span>16/12 18:10 · Respondeu nota 4 com comentário</div>
+          <div><span class="dot" style="background:#1f56ff"></span>Entrou na fila de Detratores · aguardando contato</div>
+        </div>
+      </aside>
+    </section>
+  </main>
+</div>
+</body>
+</html>
