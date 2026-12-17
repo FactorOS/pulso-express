@@ -1,0 +1,44 @@
+CT85 (CP12) · reteste-1 · V1-L1 · Chromium 1280x720
+commit entrega 7f1eff0985ce7cf8613b0794998c722977d5ffb3 · referencia 54512f2 (:4321)
+script: /tmp/factor/v1/ct85.mjs
+
+== referencia (http://localhost:4321) · demo-login 200 ==
+[acessos] âncora /admin/configuracoes#acessos: blocos abertos = ["acessos"]
+[acessos] campos: ["select[select-one]","select[select-one]","select[select-one]","input[checkbox]","select[select-one]"]
+[acessos] botões: ["Cadastrar funcionário","Recepção","Enfermagem","Consultório","Gestão","Dados","Senha","Apagar","Recepção","Enfermagem","Consultório","Gestão","Dados","Recepção","Enfermagem","Consultório","Gestão","Senha","Apagar","Recepção","Enfermagem","Consultório","Gestão","Senha","Apagar","Toda a clínica","Somente própria carteira (com break-glas","Abrir trilha de auditoria","Recepção","Enfermagem","Consultório"]
+[acessos] clique no bloco (sem âncora): abertos antes [] depois ["acessos"]
+[whatsapp] âncora /admin/configuracoes#whatsapp: blocos abertos = ["acessos","whatsapp"]
+[whatsapp] campos: []
+[whatsapp] botões: ["QR Code (WhatsApp Web)Lê o QR com o celu","API oficial da MetaNúmero verificado na ","Evolution APIServidor Evolution API que ","Z-APIInstância contratada na Z-API.Risco","UAZAPIInstância contratada na UAZAPI.Ris","WAHAServidor WAHA (WhatsApp HTTP API) qu","Conectar com QR"]
+[whatsapp] clique no bloco (sem âncora): abertos antes [] depois ["whatsapp"]
+[equipe] âncora /admin/configuracoes#equipe: blocos abertos = ["whatsapp","equipe"]
+[equipe] campos: ["input[text] ph=\"Nome\"","input[email] ph=\"E-mail de login\"","input[password] ph=\"Senha inicial (10+ caracteres)\"","select[select-one]","input[checkbox]","input[checkbox]","input[checkbox]","textarea[textarea]#tm-closing"]
+[equipe] botões: ["","","","Adicionar","Criar Recepção, Agendamento, Financeiro,","Novo setor","Novo agente","Salvar regras"]
+[equipe] clique no bloco (sem âncora): abertos antes [] depois ["equipe"]
+[ia] âncora /admin/configuracoes#ia: blocos abertos = ["equipe","ia"]
+[ia] campos: ["select[select-one]#ai-provider","input[password]#ai-key ph=\"Cole a chave aqui\"","input[text]#ai-model ph=\"padrão do provedor\"","input[checkbox] (desab.)","input[number]#ai-wait","input[number]#ai-pause","input[number]#ai-cap","textarea[textarea]#ai-instr ph=\"Ex.: Atendemos Unimed e Bradesco. Estacionamento conveniado na rua de trás. Tratar todos por você.\"","input[checkbox]","textarea[textarea]","input[checkbox]","input[time]","input[time]","textarea[textarea]"]
+[ia] botões: ["Salvar IA","Dom","Seg","Ter","Qua","Qui","Sex","Sáb","Adicionar palavra-chave","Salvar assistente"]
+[ia] clique no bloco (sem âncora): abertos antes [] depois ["ia"]
+
+== entrega (http://localhost:4320) · demo-login 200 ==
+[acessos] âncora /admin/configuracoes#acessos: blocos abertos = ["acessos"]
+[acessos] campos: ["select[select-one]","select[select-one]","select[select-one]","input[checkbox]","select[select-one]"]
+[acessos] botões: ["Cadastrar funcionário","Recepção","Enfermagem","Consultório","Gestão","Dados","Senha","Apagar","Recepção","Enfermagem","Consultório","Gestão","Dados","Recepção","Enfermagem","Consultório","Gestão","Senha","Apagar","Recepção","Enfermagem","Consultório","Gestão","Senha","Apagar","Toda a clínica","Somente própria carteira (com break-glas","Abrir trilha de auditoria","Recepção","Enfermagem","Consultório"]
+[acessos] clique no bloco (sem âncora): abertos antes [] depois ["acessos"]
+[whatsapp] âncora /admin/configuracoes#whatsapp: blocos abertos = ["acessos","whatsapp"]
+[whatsapp] campos: []
+[whatsapp] botões: ["QR Code (WhatsApp Web)Lê o QR com o celu","API oficial da MetaNúmero verificado na ","Evolution APIServidor Evolution API que ","Z-APIInstância contratada na Z-API.Risco","UAZAPIInstância contratada na UAZAPI.Ris","WAHAServidor WAHA (WhatsApp HTTP API) qu","Conectar com QR"]
+[whatsapp] clique no bloco (sem âncora): abertos antes [] depois ["whatsapp"]
+[equipe] âncora /admin/configuracoes#equipe: blocos abertos = ["whatsapp","equipe"]
+[equipe] campos: ["input[text] ph=\"Nome\"","input[email] ph=\"E-mail de login\"","input[password] ph=\"Senha inicial (10+ caracteres)\"","select[select-one]","input[checkbox]","input[checkbox]","input[checkbox]","textarea[textarea]#tm-closing"]
+[equipe] botões: ["","","","Adicionar","Criar Recepção, Agendamento, Financeiro,","Novo setor","Novo agente","Salvar regras"]
+[equipe] clique no bloco (sem âncora): abertos antes [] depois ["equipe"]
+[ia] âncora /admin/configuracoes#ia: blocos abertos = ["equipe","ia"]
+[ia] campos: ["select[select-one]#ai-provider","input[password]#ai-key ph=\"Cole a chave aqui\"","input[text]#ai-model ph=\"padrão do provedor\"","input[checkbox] (desab.)","input[number]#ai-wait","input[number]#ai-pause","input[number]#ai-cap","textarea[textarea]#ai-instr ph=\"Ex.: Atendemos Unimed e Bradesco. Estacionamento conveniado na rua de trás. Tratar todos por você.\"","input[checkbox]","textarea[textarea]","input[checkbox]","input[time]","input[time]","textarea[textarea]"]
+[ia] botões: ["Salvar IA","Dom","Seg","Ter","Qua","Qui","Sex","Sáb","Adicionar palavra-chave","Salvar assistente"]
+[ia] clique no bloco (sem âncora): abertos antes [] depois ["ia"]
+
+prints: [["referencia","acessos pela âncora",{"caminho":"prints/CT85-referencia-acessos-ancora.png","bytes":49587}],["referencia","acessos pelo clique",{"caminho":"prints/CT85-referencia-acessos-clique.png","bytes":49587}],["referencia","whatsapp pela âncora",{"caminho":"prints/CT85-referencia-whatsapp-ancora.png","bytes":38291}],["referencia","whatsapp pelo clique",{"caminho":"prints/CT85-referencia-whatsapp-clique.png","bytes":38566}],["referencia","equipe pela âncora",{"caminho":"prints/CT85-referencia-equipe-ancora.png","bytes":40128}],["referencia","equipe pelo clique",{"caminho":"prints/CT85-referencia-equipe-clique.png","bytes":40265}],["referencia","ia pela âncora",{"caminho":"prints/CT85-referencia-ia-ancora.png","bytes":37171}],["referencia","ia pelo clique",{"caminho":"prints/CT85-referencia-ia-clique.png","bytes":36998}],["entrega","acessos pela âncora",{"caminho":"prints/CT85-entrega-acessos-ancora.png","bytes":49768}],["entrega","acessos pelo clique",{"caminho":"prints/CT85-entrega-acessos-clique.png","bytes":49768}],["entrega","whatsapp pela âncora",{"caminho":"prints/CT85-entrega-whatsapp-ancora.png","bytes":38910}],["entrega","whatsapp pelo clique",{"caminho":"prints/CT85-entrega-whatsapp-clique.png","bytes":39354}],["entrega","equipe pela âncora",{"caminho":"prints/CT85-entrega-equipe-ancora.png","bytes":40065}],["entrega","equipe pelo clique",{"caminho":"prints/CT85-entrega-equipe-clique.png","bytes":40540}],["entrega","ia pela âncora",{"caminho":"prints/CT85-entrega-ia-ancora.png","bytes":37308}],["entrega","ia pelo clique",{"caminho":"prints/CT85-entrega-ia-clique.png","bytes":38137}]]
+
+== Suite da Fase 4 (saidas/pulso-express-1.txt, npm run build && npm test, commit 7f1eff0) ==
+  [OK] CA64: os blocos acessos, whatsapp, equipe e ia abrem pela âncora, mostram os mesmos campos de 54512f2 e salvam; a única diferença é o bloco Pesquisa de satisfação (NPS) (12267ms)

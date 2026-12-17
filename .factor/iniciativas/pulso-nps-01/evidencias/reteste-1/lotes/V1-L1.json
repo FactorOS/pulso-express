@@ -87,6 +87,132 @@
    "criterio_ambiguo": false,
    "duvida_criterio": null,
    "defeito": null
+  },
+  {
+   "caso": "CT85",
+   "caso_teste_id": "f7700ab4-acbb-4058-a008-8761347da60e",
+   "resultado": "aprovado",
+   "observado": "Nas duas versões, cada bloco (acessos, whatsapp, equipe, ia) abre pela âncora /admin/configuracoes#<bloco> e pelo clique no título a partir da tela sem âncora, com os mesmos campos e botões na referência e na entrega. Na entrega, cada bloco salvou o valor mudado e o manteve após recarregar: acessos, 'Somente própria carteira' (PATCH /api/admin/clinic/visibility 200, botão ativo após recarregar; depois restaurado 'Toda a clínica'); whatsapp, Evolution API com URL https://evo.exemplo.com.br e instância clinica-v1l1 (PUT /api/admin/whatsapp/config 200, campos com esses valores após recarregar; configuração deixada assim); equipe, mensagem de encerramento com ' [V1-L1]' (PUT /api/admin/whatsapp/team/settings 200, lida após recarregar; restaurada); ia, Esperar o paciente terminar 8 -> 15 (PUT /api/admin/whatsapp/ai/settings 200, 15 após recarregar; restaurado). Teste CA64 em [OK] na suíte.",
+   "executado_em": "2026-12-17T18:44:18Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "7f1eff0985ce7cf8613b0794998c722977d5ffb3",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT85-blocos.txt",
+     "descricao": "Abertura por âncora e por clique, campos e botões dos quatro blocos nas duas versões; trecho do teste CA64"
+    },
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT85-persistencia.txt",
+     "descricao": "Na entrega, valor mudado, chamada de gravação e valor lido após recarregar em cada bloco"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT85-referencia-acessos-ancora.png",
+     "descricao": "referencia: bloco acessos aberto pela âncora"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT85-referencia-acessos-clique.png",
+     "descricao": "referencia: bloco acessos aberto pelo clique"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT85-referencia-whatsapp-ancora.png",
+     "descricao": "referencia: bloco whatsapp aberto pela âncora"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT85-referencia-whatsapp-clique.png",
+     "descricao": "referencia: bloco whatsapp aberto pelo clique"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT85-referencia-equipe-ancora.png",
+     "descricao": "referencia: bloco equipe aberto pela âncora"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT85-referencia-equipe-clique.png",
+     "descricao": "referencia: bloco equipe aberto pelo clique"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT85-referencia-ia-ancora.png",
+     "descricao": "referencia: bloco ia aberto pela âncora"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT85-referencia-ia-clique.png",
+     "descricao": "referencia: bloco ia aberto pelo clique"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT85-entrega-acessos-ancora.png",
+     "descricao": "entrega: bloco acessos aberto pela âncora"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT85-entrega-acessos-clique.png",
+     "descricao": "entrega: bloco acessos aberto pelo clique"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT85-entrega-whatsapp-ancora.png",
+     "descricao": "entrega: bloco whatsapp aberto pela âncora"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT85-entrega-whatsapp-clique.png",
+     "descricao": "entrega: bloco whatsapp aberto pelo clique"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT85-entrega-equipe-ancora.png",
+     "descricao": "entrega: bloco equipe aberto pela âncora"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT85-entrega-equipe-clique.png",
+     "descricao": "entrega: bloco equipe aberto pelo clique"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT85-entrega-ia-ancora.png",
+     "descricao": "entrega: bloco ia aberto pela âncora"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT85-entrega-ia-clique.png",
+     "descricao": "entrega: bloco ia aberto pelo clique"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT85-entrega-acessos-recarregado.png",
+     "descricao": "entrega: bloco acessos após salvar e recarregar"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT85-entrega-whatsapp-recarregado.png",
+     "descricao": "entrega: bloco whatsapp após salvar e recarregar"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT85-entrega-equipe-recarregado.png",
+     "descricao": "entrega: bloco equipe após salvar e recarregar"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT85-entrega-ia-recarregado.png",
+     "descricao": "entrega: bloco ia após salvar e recarregar"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
   }
  ]
 }

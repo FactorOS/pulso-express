@@ -1,0 +1,18 @@
+CT85 (CP12) · persistência dos quatro blocos na entrega · Chromium 1280x720
+commit 7f1eff0985ce7cf8613b0794998c722977d5ffb3 · script /tmp/factor/v1/ct85b.mjs (cada recarga: about:blank e GET /admin/configuracoes#<bloco>)
+== entrega (http://localhost:4320) · demo-login 200 ==
+[acessos] antes: ["Toda a clínica [btn btn-sm btn-primary]","Somente própria carteira (com  [btn btn-sm btn-secondary]"]
+[acessos] clique em Somente própria carteira: PATCH /api/admin/clinic/visibility -> 200
+[acessos] após recarregar: ["Toda a clínica [btn btn-sm btn-secondary]","Somente própria carteira (com  [btn btn-sm btn-primary]"]
+[acessos] restaura Toda a clínica: PATCH /api/admin/clinic/visibility -> 200
+[whatsapp] botões com Evolution: ["QR Code (WhatsApp Web)Lê o QR ","API oficial da MetaNúmero veri","Evolution APIServidor Evolutio","Z-APIInstância contratada na Z","UAZAPIInstância contratada na ","WAHAServidor WAHA (WhatsApp HT","Salvar e usar esta conexão","Copiar","Gerar novo token"]
+[whatsapp] clico em: "Salvar e usar esta conexão"
+[whatsapp] gravação: PUT /api/admin/whatsapp/config -> 200
+[whatsapp] após recarregar: inputs ["wa-f-url=https://evo.exemplo.com.br","wa-f-instancia=clinica-v1l1","wa-f-apiKey=(senha)"] · texto do bloco contém clinica-v1l1: não · contém evo.exemplo.com.br: sim · trecho: "WhatsApp da clínica Conectar o número: QR Code, API oficial da Meta ou gateway. Conectado WhatsApp · Conectado Evolution API · Evolution API Não oficial QR Code (WhatsApp Web) Lê o QR com o celular da clínica, como no Wh"
+[equipe] #tm-closing "Atendimento finalizado. Se precisar de algo, é só chamar por" -> ...[V1-L1]; Salvar regras: PUT /api/admin/whatsapp/team/settings -> 200
+[equipe] após recarregar termina com [V1-L1]: sim "Atendimento finalizado. Se precisar de algo, é só chamar por aqui. 💙 [V1-L1]"
+[equipe] restaura: PUT /api/admin/whatsapp/team/settings -> 200
+[ia] #ai-wait 8 -> 15; Salvar assistente: PUT /api/admin/whatsapp/ai/settings -> 200
+[ia] após recarregar #ai-wait = 15 (igual ao salvo)
+[ia] restaura: PUT /api/admin/whatsapp/ai/settings -> 200
+prints: [["acessos",{"caminho":"prints/CT85-entrega-acessos-recarregado.png","bytes":48610}],["whatsapp",{"caminho":"prints/CT85-entrega-whatsapp-recarregado.png","bytes":37338}],["equipe",{"caminho":"prints/CT85-entrega-equipe-recarregado.png","bytes":35270}],["ia",{"caminho":"prints/CT85-entrega-ia-recarregado.png","bytes":37042}]]
