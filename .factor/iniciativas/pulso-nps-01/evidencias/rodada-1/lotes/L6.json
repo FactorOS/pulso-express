@@ -410,6 +410,27 @@
    "criterio_ambiguo": false,
    "duvida_criterio": null,
    "defeito": null
+  },
+  {
+   "caso": "CT89",
+   "caso_teste_id": "febc05c9-2d20-4c8e-ae2f-2347dbe19feb",
+   "resultado": "aprovado",
+   "observado": "Nas duas versões, com o gateway Evolution falso, recovery-send devolveu 201 com os mesmos 31 caminhos e o gateway recebeu um POST /message/sendText/teste com {number 5511955556004, text 'Olá, podemos remarcar?'}; a entrada pelo webhook devolveu 200 {ok: true, received: 1} e a conversa ficou com evento, a saída 'sent' e a entrada 'received'. Na entrega, a varredura do NPS rodou (0 processadas) e o envio e a entrada seguintes repetiram o mesmo comportamento.",
+   "executado_em": "2026-12-17T13:54:35Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT89.txt",
+     "descricao": "Comando, commit, trecho literal da saída e chamadas/respostas desta passada"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": false,
+   "duvida_criterio": null,
+   "defeito": null
   }
  ]
 }
