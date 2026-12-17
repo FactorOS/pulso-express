@@ -181,6 +181,27 @@
       "criterio_ambiguo": false,
       "duvida_criterio": null,
       "defeito": null
+    },
+    {
+      "caso": "CT20",
+      "caso_teste_id": "87d88efb-c64c-4ad0-a0ff-5d33e18816b8",
+      "resultado": "aprovado",
+      "observado": "Os quatro POST /api/public/nps/<token>/resposta (sem nota, nota 11, nota −1, nota 7.5) voltaram 400 'Escolha uma nota de 0 a 10.' (INVALID_SCORE); a pesquisa continuou com status enviada e sem linha em nps_responses.",
+      "executado_em": "2026-12-17T09:16:06Z",
+      "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+      "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+      "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT20.txt",
+          "descricao": "Comando, linha [OK]/[FAIL] da suíte, saída das chamadas e observações da execução"
+        }
+      ],
+      "motivo_bloqueio": null,
+      "criterio_ambiguo": false,
+      "duvida_criterio": null,
+      "defeito": null
     }
   ]
 }
