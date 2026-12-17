@@ -106,6 +106,27 @@
       "criterio_ambiguo": false,
       "duvida_criterio": null,
       "defeito": null
+    },
+    {
+      "caso": "CT6",
+      "caso_teste_id": "71bd6652-3d45-46c6-ad81-cd97cf899607",
+      "resultado": "aprovado",
+      "observado": "O teste «CA6 (NPS): com a criação da pesquisa forçada a falhar, POST /status responde 200…» aparece em [OK]. Com configurarNps({ falharGancho: true }), POST /status responde 200 com appointment.status completed, a consulta fica completed, last_visit_at muda para o starts_at da consulta, stage vira avaliado (CRM), o webhook appointment.completed chega ao receptor e nenhuma pesquisa é criada.",
+      "executado_em": "2026-12-17T09:03:42Z",
+      "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+      "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+      "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+      "evidencias": [
+        {
+          "tipo": "texto",
+          "caminho": "textos/CT6.txt",
+          "descricao": "Comando, linha [OK] do teste CA6 na saída da suíte e o cenário do teste"
+        }
+      ],
+      "motivo_bloqueio": null,
+      "criterio_ambiguo": false,
+      "duvida_criterio": null,
+      "defeito": null
     }
   ]
 }
