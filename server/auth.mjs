@@ -351,6 +351,12 @@ export function isAllowedByAccess(req) {
   if (path === "/studio/services") return R && m === "GET";
   // Agenda: lista de convênios ativos para escolher quem paga o atendimento.
   if (path === "/contracts/payers") return m === "GET" && (R || clinical);
+  // NPS (ADR20): a recepção trabalha só a fila de detratores; Comentários NPS vai para
+  // recepção e profissional (o handler aplica quem_ve_comentarios, ADR1). Configurações,
+  // teste, painel e resumo do Raio-X ficam só da gestão pela negação padrão abaixo (RN46).
+  if (path === "/nps/detratores") return R && m === "GET";
+  if (/^\/nps\/detratores\/[^/]+$/.test(path)) return R && m === "PATCH";
+  if (path === "/nps/comentarios") return m === "GET" && (R || a.has("profissional"));
   return false;
 }
 

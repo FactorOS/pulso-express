@@ -81,6 +81,8 @@ type RadarTab = "antiNoshow" | "stalledProposals" | "overdueReturns" | "history"
 export const AdminRadar: React.FC<{
   context: AdminContextResponse | null;
   onRefreshContext?: () => void;
+  /** Só a aba Detratores (NPS), na seção detratores do espaço da recepção (D1; ADR1). */
+  somenteDetratores?: boolean;
 }> = ({ context, onRefreshContext }) => {
   const [data, setData] = useState<RecoveryPayload | null>(null);
   const [loading, setLoading] = useState(true);

@@ -61,6 +61,9 @@ const AdminAgency = lazy(() =>
 );
 const ConsultaSus = lazy(() => import("./pages/ConsultaSus").then((m) => ({ default: m.ConsultaSus })));
 const MeuPerfil = lazy(() => import("./pages/MeuPerfil").then((m) => ({ default: m.MeuPerfil })));
+const AdminNps = lazy(() => import("./pages/AdminNps").then((m) => ({ default: m.AdminNps })));
+const AdminNpsComentarios = lazy(() => import("./pages/AdminNpsComentarios").then((m) => ({ default: m.AdminNpsComentarios })));
+const PesquisaNps = lazy(() => import("./pages/PesquisaNps").then((m) => ({ default: m.PesquisaNps })));
 const AdminPacientes = lazy(() =>
   import("./pages/AdminPacientes").then((m) => ({ default: m.AdminPacientes })),
 );
@@ -382,6 +385,13 @@ export const App: React.FC = () => {
       </Suspense>
     );
   }
+  if (route.kind === "nps") {
+    return (
+      <Suspense fallback={<ModuleFallback />}>
+        <PesquisaNps token={route.token} />
+      </Suspense>
+    );
+  }
   if (route.kind === "tv") {
     return (
       <Suspense fallback={<ModuleFallback />}>
@@ -531,6 +541,11 @@ export const App: React.FC = () => {
           )}
           {route.section === "radar" && (
             <AdminRadar context={adminCtx} onRefreshContext={refreshActive} />
+          )}
+          {route.section === "nps" && <AdminNps context={adminCtx} />}
+          {route.section === "comentarios-nps" && <AdminNpsComentarios context={adminCtx} space={space} />}
+          {route.section === "detratores" && (
+            <AdminRadar context={adminCtx} onRefreshContext={refreshActive} somenteDetratores />
           )}
           {route.section === "sus" && <AdminSusRadar context={adminCtx} />}
           {route.section === "financeiro" && (
