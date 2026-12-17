@@ -112,6 +112,56 @@
    "criterio_ambiguo": false,
    "duvida_criterio": null,
    "defeito": null
+  },
+  {
+   "caso": "CT47",
+   "caso_teste_id": "17d7770b-0f0f-4531-86fb-dfdec3b7f9a4",
+   "resultado": "reprovado",
+   "observado": "Teste CA47 [OK] na saída da Fase 4. Tela (Chromium 1280x966): abas na ordem Anti-No-Show 24h 7, Orçamentos Parados 2, Retornos Vencidos 0, Detratores (NPS) 1, Histórico 2; item 4 de 10, Maria Souza, Retorno · Dr. Paulo · 16/12/2026 às 14:00, Novo, “Demorou muito”, Respondeu há 3 horas, botões WhatsApp (#1f56ff), Marcar como contatado (borda #d7dce6), Resolvido (#15803d, borda #b9e2c6). T5-S01: o indicador Detratores sem contato (fundo #fff3ea, número 1 de 1 pacientes #b5470c peso 750, rótulo #8f3a0a) é a quarta linha empilhada do card Dinheiro em risco agora, x 301 a 817, y 506 a 560 (516 x 54 px), como os três indicadores existentes, que também estão em linhas na referência 54512f2 (x 301 a 817); no Material e na Especificação (T5-S01-L1) os quatro indicadores são blocos lado a lado e o quarto fica em x 717 a 853, y 218 a 291 (137 x 74 px). T5-S02: barra branca x 280 a 1117, y 601 a 647; aba Detratores (NPS) com contorno marrom visível no print (border computada 0px; Especificação #b5470c). T5-S03: item x 280 a 864, y 667 a 847, borda 2px #1f56ff; quadrado da nota 52 px (x 300 a 352), fundo #fff3ea, borda #f3b48a, nota #b5470c; selo Novo x 794 a 844, fundo #fff3ea, texto #b5470c. T5-S04: painel x 880 a 1252 (372 px), y 667 a 1194, borda 2px #1f56ff; título Contato com Maria Souza e telefone (11) 98765-4321; caixa da mensagem #f4f6fa y 775 a 882; Enviar pelo WhatsApp (#1f56ff) e Copiar script; Anotação do contato · visível só para a equipe com o placeholder do exemplo; mensagem pronta igual ao modelo fixo (Olá Maria, aqui é da Dra. Helena Vilar · Clínica Médica. Vimos sua avaliação...). A tela fica deslocada 8 a 12 px na horizontal e cerca de 280 px para baixo em relação às medidas da Especificação, com o aviso de WhatsApp não conectado e o card de dinheiro em linhas, como na referência.",
+   "executado_em": "2026-12-17T10:27:33Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT47.txt",
+     "descricao": "Saída da Fase 4 (CA47), abas, item e mensagem pronta"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT47.png",
+     "descricao": "Recuperação a 1280x966, aba Detratores (NPS) com o item de Maria Souza e o painel de contato (T5-S01 a T5-S04)"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/material-T5.png",
+     "descricao": "Material M8 (05-recuperacao-detratores.png, commit 54512f2), para comparar com prints/CT47.png"
+    },
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT47-estilo.json",
+     "descricao": "getComputedStyle e getBoundingClientRect das seções T5-S01 a T5-S04"
+    },
+    {
+     "tipo": "print",
+     "caminho": "prints/CT47-referencia-54512f2.png",
+     "descricao": "Recuperação na referência 54512f2 a 1280x966: card Dinheiro em risco agora com os indicadores existentes em linhas empilhadas"
+    },
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT47-complemento.json",
+     "descricao": "Cor do número e do rótulo do indicador, placeholder da anotação e posição dos indicadores da referência"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": true,
+   "duvida_criterio": "T5-S01-L1 (posição: quarto indicador do card Dinheiro em risco agora, x 717 a 853, y 218 a 291, 137 x 74 px) e resultado esperado do CT47 (cada seção igual às linhas e ao Material) contra o Setup (as telas existentes devem manter o visual atual do Pulso). Leitura 1: o card passa a ter os quatro indicadores em blocos lado a lado como no Material, e a linha empilhada é diferença visível (defeito). Leitura 2: o card existente mantém as linhas empilhadas da referência 54512f2 e o indicador novo entra como quarta linha no mesmo estilo, e só o conteúdo e as cores do indicador são cobrados. As mesmas leituras valem para os deslocamentos de posição das seções T5-S02 a T5-S04, que vêm do quadro existente da página.",
+   "defeito": {
+    "severidade": "alta",
+    "secao_tela_codigo": "T5-S01",
+    "resultado_obtido": "Na Recuperação (gestão, 1280 px), o indicador Detratores sem contato aparece como quarta linha empilhada do card Dinheiro em risco agora, com 516 x 54 px em x 301 a 817, y 506 a 560; no Material M8 os quatro indicadores ficam lado a lado e o de detratores é um bloco de 137 x 74 px em x 717 a 853, y 218 a 291 (prints/CT47.png, prints/material-T5.png, textos/CT47-complemento.json)."
+   }
   }
  ]
 }

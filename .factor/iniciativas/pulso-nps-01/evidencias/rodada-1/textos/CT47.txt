@@ -1,0 +1,6 @@
+$ npm run build && npm test   (commit 9761d5e2...; saida em saidas/pulso-express-1.txt)
+  [OK] CA47 (aceite, RN33): a aba fica ao lado das outras e o item mostra nota, paciente, consulta, comentário, há quanto tempo e Novo [PRD₀ R15] (2722ms)
+
+Tela: abas = ["Anti-No-Show 24h 7","Orçamentos Parados 2","Retornos Vencidos 0","Detratores (NPS) 1","Histórico 2"]
+item = 4 de 10 Maria Souza Retorno · Dr. Paulo · 16/12/2026 às 14:00 Novo “Demorou muito” Respondeu há 3 horas WhatsApp Marcar como contatado Resolvido
+mensagem pronta = Olá Maria, aqui é da Dra. Helena Vilar · Clínica Médica. Vimos sua avaliação da consulta e queremos entender o que aconteceu para melhorar. Podemos conversar?

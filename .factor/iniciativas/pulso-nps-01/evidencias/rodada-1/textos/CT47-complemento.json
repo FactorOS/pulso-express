@@ -1,0 +1,62 @@
+{
+ "refLogin": 200,
+ "refUrl": "http://127.0.0.1:4330/admin/radar",
+ "refIndicadores": [
+  {
+   "t": "Faltas a evitar",
+   "x": 301,
+   "x2": 817,
+   "y": 320,
+   "y2": 374
+  },
+  {
+   "t": "Orçamentos parados",
+   "x": 301,
+   "x2": 817,
+   "y": 382,
+   "y2": 436
+  },
+  {
+   "t": "Retornos atrasados",
+   "x": 301,
+   "x2": 817,
+   "y": 444,
+   "y2": 498
+  }
+ ],
+ "refPrint": "prints/CT47-referencia-54512f2.png",
+ "entrega": {
+  "caixaIndicador": {
+   "texto": "Detratores sem contato1 de 1 pacientes",
+   "cor": "rgb(13, 20, 36)",
+   "fundo": "rgb(255, 243, 234)",
+   "peso": "400",
+   "x": 301,
+   "x2": 817,
+   "y": 506,
+   "y2": 560
+  },
+  "numeroIndicador": {
+   "texto": "1 de 1 pacientes",
+   "cor": "rgb(181, 71, 12)",
+   "fundo": "rgba(0, 0, 0, 0)",
+   "peso": "750",
+   "x": 359,
+   "x2": 801,
+   "y": 535,
+   "y2": 552
+  },
+  "rotuloIndicador": {
+   "texto": "Detratores sem contato",
+   "cor": "rgb(143, 58, 10)",
+   "fundo": "rgba(0, 0, 0, 0)",
+   "peso": "400",
+   "x": 359,
+   "x2": 801,
+   "y": 515,
+   "y2": 533
+  },
+  "placeholderAnotacao": "Ex.: liguei às 10h, paciente aceitou um retorno sem custo e pediu aviso por WhatsApp em caso de atraso…"
+ },
+ "descricao": "Medidas complementares de T5 (Chromium 1280x966): indicador Detratores sem contato e placeholder da anotação na entrega 9761d5e2 (127.0.0.1:4421); posição dos indicadores existentes do card Dinheiro em risco agora na referência 54512f2 (127.0.0.1:4330, /admin/radar)"
+}
