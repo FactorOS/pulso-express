@@ -373,6 +373,27 @@
    "criterio_ambiguo": false,
    "duvida_criterio": null,
    "defeito": null
+  },
+  {
+   "caso": "CT35",
+   "caso_teste_id": "061a0246-994d-4ca7-b2d9-9790a6bb02ae",
+   "resultado": "aprovado",
+   "observado": "Teste CA35 [OK]. GET /api/admin/nps/painel da clínica A: 403 sem dados para gestão da B, recepção, enfermagem e profissional; 200 com os dados para a gestão da A. GET /api/admin/nps/comentarios: 403 para gestão da B, recepção e enfermagem; 200 para o profissional da A (RN34: só as próprias consultas) e para a gestão da A.",
+   "executado_em": "2026-12-17T09:38:13Z",
+   "repositorio_id": "4f400b17-b4bc-4a64-844d-d11413ddccc1",
+   "pull_request_id": "5ba0aea5-ff70-48eb-9a64-da64b3a1bed9",
+   "commit": "9761d5e2a3ca774b9ce18424867704484ce5d775",
+   "evidencias": [
+    {
+     "tipo": "texto",
+     "caminho": "textos/CT35.txt",
+     "descricao": "Comando, trecho literal da saída da Fase 4 e leitura da tela"
+    }
+   ],
+   "motivo_bloqueio": null,
+   "criterio_ambiguo": true,
+   "duvida_criterio": "CA35: 'as rotas do painel NPS da clínica A ... todos recebem 403'. Leitura 1: só a rota do painel (API4, /api/admin/nps/painel), que dá 403 aos quatro. Leitura 2: também a rota de comentários (API5, /api/admin/nps/comentarios), que dá 200 ao profissional da clínica A com as respostas das próprias consultas (RN34).",
+   "defeito": null
   }
  ]
 }
