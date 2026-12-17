@@ -1,0 +1,39 @@
+# CT83 (CP10) · Recuperação nas duas versões
+Comando (Fase 4, rodado uma vez no lote 1): npm run build && npm test
+repositorio: pulso-express (https://github.com/FactorOS/pulso-express)
+branch: factor/pulso-nps-01-202612170413
+commit: 9761d5e2a3ca774b9ce18424867704484ce5d775
+executado_em: 2026-12-17T08:59:04Z
+Saída completa: saidas/pulso-express-1.txt (201 [OK], 8 [FAIL])
+Teste: scripts/nps-tests/parte-5-g5-radar.mjs
+Trecho literal da saída:
+  334:   [OK] CA57 (RN45): três filas, histórico, Dinheiro em risco e Recuperado pelo Radar iguais em 54512f2 e na entrega (29ms)
+  335:   [OK] CA57 (RN45): recovery-send dá 403 FORBIDDEN para a recepção e recusa a fila fora das três, nas duas versões (646ms)
+
+## Passos que o teste não cobre: /tmp/factor/h6.mjs (node, PULSO_DEMO=1), cada versão com createApp e banco :memory: semeado pela demo
+Referência: /tmp/ref (git archive 54512f2; cmp de server/index.mjs com git show 54512f2 igual). Entrega: /root/repos/pulso-express (9761d5e2).
+Chamada: GET /api/admin/recovery (gestão)
+Chaves de topo ref/entrega: [
+ [
+  "clinicId",
+  "generatedAt",
+  "history",
+  "params",
+  "queues",
+  "summary"
+ ],
+ [
+  "clinicId",
+  "generatedAt",
+  "history",
+  "params",
+  "queues",
+  "summary"
+ ]
+]
+summary (referência): {"antiNoshowCents": 343000, "antiNoshowCount": 7, "contactedCount": 0, "dismissedCount": 0, "overdueReturnsCents": 0, "overdueReturnsCount": 0, "recovered30dCents": 308000, "recoveredCount": 2, "recoveredTotalCents": 308000, "stalledProposalsCents": 400000, "stalledProposalsCount": 2, "totalAtRiskCents": 743000, "totalItems": 9}
+summary (entrega): {"antiNoshowCents": 343000, "antiNoshowCount": 7, "contactedCount": 0, "dismissedCount": 0, "overdueReturnsCents": 0, "overdueReturnsCount": 0, "recovered30dCents": 308000, "recoveredCount": 2, "recoveredTotalCents": 308000, "stalledProposalsCents": 400000, "stalledProposalsCount": 2, "totalAtRiskCents": 743000, "totalItems": 9}
+Valores diferentes (filas, histórico, totais) depois de normalizar ids e portas: 0 []
+POST /api/admin/whatsapp/recovery-send com a recepção (queueType anti_noshow) e com a gestão numa fila fora das três (queueType detratores):
+Referência: {"recepcao": {"http": 403, "code": "FORBIDDEN"}, "gestao_fila_fora": {"http": 400, "code": "INVALID_QUEUE_TYPE"}}
+Entrega: {"recepcao": {"http": 403, "code": "FORBIDDEN"}, "gestao_fila_fora": {"http": 400, "code": "INVALID_QUEUE_TYPE"}}

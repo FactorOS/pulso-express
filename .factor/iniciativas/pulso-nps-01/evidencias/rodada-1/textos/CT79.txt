@@ -1,0 +1,71 @@
+# CT79 (CP6) · regras de acesso
+Comando (Fase 4, rodado uma vez no lote 1): npm run build && npm test
+repositorio: pulso-express (https://github.com/FactorOS/pulso-express)
+branch: factor/pulso-nps-01-202612170413
+commit: 9761d5e2a3ca774b9ce18424867704484ce5d775
+executado_em: 2026-12-17T08:59:04Z
+Saída completa: saidas/pulso-express-1.txt (201 [OK], 8 [FAIL])
+Teste: scripts/nps-tests/base-comum.mjs
+Trecho literal da saída:
+  265:   [OK] CA58 (RN46, RN32): GET /api/admin/recovery dá 403 a recepção, enfermagem e profissional; Detratores dá 403 a enfermagem e profissional [PRD₀ R17] (1696ms)
+  268:   [OK] CA58 (front): radar e dashboard não aparecem em espaço novo; a recepção ganha só a seção detratores (0ms)
+
+## Passos que o teste não cobre: /tmp/factor/h6.mjs (node, PULSO_DEMO=1), cada versão com createApp e banco :memory: semeado pela demo
+Referência: /tmp/ref (git archive 54512f2; cmp de server/index.mjs com git show 54512f2 igual). Entrega: /root/repos/pulso-express (9761d5e2).
+Chamadas com cada usuário demo (POST /api/auth/demo-login {as}):
+Referência: {
+ "recepcao": {
+  "login": 200,
+  "recovery": 403,
+  "nps_detratores": 403,
+  "nps_detratores_patch": 403,
+  "overview": 403,
+  "prontuario_notas": 403
+ },
+ "enfermagem": {
+  "login": 200,
+  "recovery": 403,
+  "nps_detratores": 403,
+  "nps_detratores_patch": 403,
+  "overview": 403,
+  "prontuario_notas": 404
+ },
+ "medico": {
+  "login": 200,
+  "recovery": 403,
+  "nps_detratores": 403,
+  "nps_detratores_patch": 403,
+  "overview": 403,
+  "prontuario_notas": 404
+ }
+}
+Entrega: {
+ "recepcao": {
+  "login": 200,
+  "recovery": 403,
+  "nps_detratores": 200,
+  "nps_detratores_patch": 404,
+  "overview": 403,
+  "prontuario_notas": 403
+ },
+ "enfermagem": {
+  "login": 200,
+  "recovery": 403,
+  "nps_detratores": 403,
+  "nps_detratores_patch": 403,
+  "overview": 403,
+  "prontuario_notas": 404
+ },
+ "medico": {
+  "login": 200,
+  "recovery": 403,
+  "nps_detratores": 403,
+  "nps_detratores_patch": 403,
+  "overview": 403,
+  "prontuario_notas": 404
+ }
+}
+(prontuario_notas = GET /api/admin/patients/<id>/notes; 404 quando o acesso passa da regra e a rota GET não existe)
+isAllowedByAccess (server/auth.mjs) chamada direto com req {clinicAccesses, originalUrl, method GET}:
+  referência: {recepcao_sem_regra: false, recepcao_recovery: false, recepcao_overview: false, recepcao_detratores: false, enfermagem_detratores: false, gestao_sem_regra: true}
+  entrega:    {recepcao_sem_regra: false, recepcao_recovery: false, recepcao_overview: false, recepcao_detratores: true, enfermagem_detratores: false, gestao_sem_regra: true}

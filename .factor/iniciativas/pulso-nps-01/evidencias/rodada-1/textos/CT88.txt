@@ -1,0 +1,28 @@
+# CT88 (CP15) · suíte anterior e varredura fora dos testes
+Entrega: saidas/pulso-express-1.txt (Fase 4, lote 1). Cabeçalho:
+  $ npm run build && npm test
+  repositorio: pulso-express (https://github.com/FactorOS/pulso-express)
+  branch: factor/pulso-nps-01-202612170413
+  commit: 9761d5e2a3ca774b9ce18424867704484ce5d775
+  executado_em: 2026-12-17T08:59:04Z
+Referência 54512f2: cd /tmp/ref && npm test > /tmp/factor/ref-test.txt (rodado nesta passada, 2026-12-17, sem sus.sqlite)
+Contagens: referência 57 [OK] e 8 [FAIL]; entrega 201 [OK] e 8 [FAIL] (o código de saída do npm test não vale)
+Testes [OK] da referência que não estão em [OK] na entrega: 0 []
+[FAIL] da entrega iguais aos da referência: True
+[FAIL] da entrega (literal, até 160 caracteres):
+  [FAIL] DATASUS: base sus.sqlite indexada com SIGTAP, CID-10, CBOs e 5.722 municipios IBGE: Base sus.sqlite precisa estar indexada
+  [FAIL] DATASUS Diff: compara 202610 -> 202611 retornando novos, revogados, reajustes e regras: Expected values to be strictly equal:
+  [FAIL] DATASUS: serviço/classificação (S_PASRV) exigido pelo procedimento segura a glosa: Cannot read properties of undefined (reading 'competencia')
+  [FAIL] DATASUS Validador Anti-Glosa & Simulador de Edital de Prefeitura: Busca SIGTAP deveria retornar consultas
+  [FAIL] Demo por função: recepção, enfermagem e médico entram com o acesso certo; dia demo, problemas e perfil: Expected values to be strictly equal:
+  [FAIL] Radar SUS da clínica: preço SUS de cada serviço, código que saiu da tabela, preço que caiu, contrato × tabela, selo do menu, só a gestão: Provided value cannot 
+  [FAIL] Fase 3 (SUS): CIAP-2 na evolução e exportação BPA-I com pendências/prontos, auditada: {"error":"Não foi possível verificar as regras SIGTAP/CBO agora. Tente nov
+  [FAIL] Bloco 6 (P2 Demográfico APS/SUS): endereço estruturado, raça/cor, nacionalidade, responsável legal integrados a Receita Controlada e BPA-I: {"error":"Não foi po
+
+Varredura do NPS em createApp (server/index.mjs, grep):
+  8:import { configurarNps, iniciarVarreduraNps } from "./nps-envio.mjs";
+  252:const isDirectRun = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+  253:if (isDirectRun) {
+  276:    iniciarVarreduraNps(db, wa);
+iniciarVarreduraNps só é chamada dentro de if (isDirectRun) { ... app.listen(...) }: createApp, usado pelos testes, não a inicia.
+Nesta passada, h6.mjs subiu createApp da entrega com banco :memory: e a varredura só rodou pela chamada explícita varrerEnvios (retorno processadas 0).

@@ -1,0 +1,57 @@
+# CT81 (CP8) · GET /api/admin/overview
+Comando (Fase 4, rodado uma vez no lote 1): npm run build && npm test
+repositorio: pulso-express (https://github.com/FactorOS/pulso-express)
+branch: factor/pulso-nps-01-202612170413
+commit: 9761d5e2a3ca774b9ce18424867704484ce5d775
+executado_em: 2026-12-17T08:59:04Z
+Saída completa: saidas/pulso-express-1.txt (201 [OK], 8 [FAIL])
+Teste: scripts/nps-tests/parte-6-raiox.mjs
+Trecho literal da saída:
+  342:   [OK] CA45 (NPS, R41): GET /api/admin/overview não muda e os cartões, os cinco chips e a lista de ações são os mesmos de 54512f2 (53ms)
+
+## Passos que o teste não cobre: /tmp/factor/h6.mjs (node, PULSO_DEMO=1), cada versão com createApp e banco :memory: semeado pela demo
+Referência: /tmp/ref (git archive 54512f2; cmp de server/index.mjs com git show 54512f2 igual). Entrega: /root/repos/pulso-express (9761d5e2).
+Chamada: GET /api/admin/overview (gestão)
+Referência: {
+ "http": 200,
+ "chaves_topo": [
+  "clinic",
+  "funnel",
+  "generatedAt",
+  "immediateActions",
+  "kpis",
+  "series14d",
+  "susClinicAlerts",
+  "susSummary",
+  "today"
+ ],
+ "immediateActions": 12,
+ "kinds": [
+  "pending_deposit",
+  "stalled_proposal",
+  "waiting_room"
+ ]
+}
+Entrega: {
+ "http": 200,
+ "chaves_topo": [
+  "clinic",
+  "funnel",
+  "generatedAt",
+  "immediateActions",
+  "kpis",
+  "series14d",
+  "susClinicAlerts",
+  "susSummary",
+  "today"
+ ],
+ "immediateActions": 12,
+ "kinds": [
+  "pending_deposit",
+  "stalled_proposal",
+  "waiting_room"
+ ]
+}
+Caminhos da resposta iguais: True (75 caminhos)
+Valores diferentes depois de normalizar ids, portas, tokens de confirmação/triagem e txid Pix (gerados a cada execução): 3 ['.today.appointments[3].pixPayload', '.today.appointments[4].pixPayload', '.today.appointments[5].pixPayload']
+Resumo kpis (referência): {"actualNoShowCount": 2, "actualNoShowLossCents": 74000, "depositProtectionRatePct": 66.7, "depositsPaid30dCents": 33000, "futureConfirmedCents": 372000, "futureConfirmedCount": 12, "guaranteedCashCents": 2385000, "moneyAtRiskBreakdown": {"overdueReturns": {"cents": 0, "count": 0}, "stalledProposals": {"cents": 400000, "count": 2}, "unconfirmedAppointments": {"cents": 343000, "count": 7}}, "moneyAtRiskCents": 743000, "noShowAvoidedCents": 307440, "noShowRatePct": 11.8, "pendingDepositsCents": 62000, "protectedAppointmentsCount": 24, "protectedValueCents": 1098000, "received30dCents": 2013000, 
